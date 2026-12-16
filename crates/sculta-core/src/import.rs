@@ -1193,6 +1193,8 @@ pub(crate) fn read_glb_geometry(
                         normal_tex: None,
                         normal_scale: 1.0,
                         orm_tex: None,
+                        alpha_cutout: false,
+                        alpha_cutoff: 0.5,
                     });
                     mat_map.insert(mi, (slot, uv_xf));
                     Some((slot, uv_xf))

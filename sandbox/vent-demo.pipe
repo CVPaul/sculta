@@ -1,0 +1,30 @@
+# A baffle plate with real vent slots, in front of a dark interior and two glowing
+# pipes. The slots have to cut through to read as vents; multiplying alpha would
+# just print dark bars on a plate.
+
+interior = box(3.6, 4.4, 0.12)
+  | mat("interior", color=(0.10, 0.11, 0.13), metallic=0.2, roughness=0.75)
+  | move(0, 0, 0.06)
+
+pipes = cylinder(0.10, 3.4)
+  | mat("pipe", color=(0.55, 0.30, 0.12), metallic=0.9, roughness=0.25,
+        emissive=(1.0, 0.55, 0.18), emissive_strength=1.6)
+  | rot(90, 0, 0)
+  | move(-0.45, 0, 0.30)
+
+pipes2 = cylinder(0.10, 3.4)
+  | mat("pipe2", color=(0.55, 0.30, 0.12), metallic=0.9, roughness=0.25,
+        emissive=(1.0, 0.55, 0.18), emissive_strength=1.6)
+  | rot(90, 0, 0)
+  | move(0.45, 0, 0.30)
+
+baffle = box(3.6, 4.4, 0.10)
+  | bevel(vertical, 0.04, 1)
+  | unwrap()
+  | mat("baffle", color=(1, 1, 1, 1), metallic=0.55, roughness=0.40,
+        texture="sandbox/tex/vent.png", alpha_mode="mask", alpha_cutoff=0.5)
+  | move(0, 0, 0.50)
+
+ground = box(10, 10, 0.2)
+  | mat("ground", color=(0.30, 0.31, 0.34), metallic=0.05, roughness=0.9)
+  | move(0, 0, -0.10)

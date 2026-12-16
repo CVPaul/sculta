@@ -172,6 +172,14 @@ pub struct Material {
     /// sand-blasted in others.
     #[serde(skip)]
     pub orm_tex: Option<Texture>,
+    /// glTF `alphaMode: MASK`. When set, a texel whose alpha is below `alpha_cutoff`
+    /// discards the pixel instead of darkening it, which is the only way stencilled
+    /// shapes (grilles, vents, decals) get clean edges.
+    #[serde(default)]
+    pub alpha_cutout: bool,
+    /// Threshold for `alpha_cutout`, glTF's `alphaCutoff` (default 0.5).
+    #[serde(default = "default_alpha_cutoff")]
+    pub alpha_cutoff: f32,
 }
 
 impl Default for Material {
@@ -191,12 +199,18 @@ impl Default for Material {
             normal_tex: None,
             normal_scale: 1.0,
             orm_tex: None,
+            alpha_cutout: false,
+            alpha_cutoff: 0.5,
         }
     }
 }
 
 fn default_normal_scale() -> f32 {
     1.0
+}
+
+fn default_alpha_cutoff() -> f32 {
+    0.5
 }
 
 /// Where a part's exported glTF node origin (pivot) sits. Geometry is written relative to the

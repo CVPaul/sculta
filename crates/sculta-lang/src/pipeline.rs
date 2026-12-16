@@ -1018,6 +1018,8 @@ fn allowed_pipe_kwargs(op_name: &str) -> Option<&'static [&'static str]> {
             "orm",
             "roughness_map",
             "metal_map",
+            "alpha_mode",
+            "alpha_cutoff",
             "faces",
             "tag",
         ],
@@ -3913,6 +3915,26 @@ impl<'a> Parser<'a> {    fn enter(&mut self) -> Result<(), String> {
                     }
                     None => None,
                 };
+                let cutoff = kw
+                    .get("alpha_cutoff")
+                    .map(|v| v.as_num(&ctx))
+                    .transpose()?
+                    .unwrap_or(0.5) as f32;
+                let (alpha_cutout, alpha_cutoff) = match kw.get("alpha_mode") {
+                    Some(mv) => {
+                        let mode = mv.as_str(&ctx)?.trim().to_ascii_lowercase();
+                        match mode.as_str() {
+                            "mask" | "cutout" | "cut-out" => (true, cutoff),
+                            "blend" | "opaque" => (false, cutoff),
+                            other => {
+                                return Err(format!(
+                                    "{ctx}: alpha_mode wants mask|cutout|blend|opaque, got '{other}'"
+                                ))
+                            }
+                        }
+                    }
+                    None => (false, cutoff),
+                };
                 let normal_scale = kw
                     .get("normal_scale")
                     .map(|v| v.as_num(&ctx))
@@ -3932,6 +3954,8 @@ impl<'a> Parser<'a> {    fn enter(&mut self) -> Result<(), String> {
                     normal_tex,
                     normal_scale: normal_scale.clamp(0.0, 4.0),
                     orm_tex,
+                    alpha_cutout,
+                    alpha_cutoff: alpha_cutoff.clamp(0.0, 1.0),
                     ..Default::default()
                 };
                 if (pos.len() == 1 || (pos.is_empty() && kw.contains_key("name")))

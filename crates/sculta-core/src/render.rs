@@ -763,6 +763,11 @@ impl Framebuffer {
                     continue;
                 }
                 let c = shade(weights);
+                // NaN is the discard signal: an alpha-cutout texel leaves the pixel
+                // alone, including its depth, so geometry behind it still draws.
+                if !c[0].is_finite() {
+                    continue;
+                }
                 self.zbuf[idx] = z;
                 let ci = idx * 3;
                 // Scene-linear: the tone curve runs once, in the resolve pass.
@@ -1949,6 +1954,102 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn an_alpha_cutout_removes_pixels_instead_of_darkening_them() {
+        // Half the map is transparent. With alphaMode: MASK those texels must let the
+        // background through, so the number of covered pixels should drop sharply.
+        // Multiplying alpha instead would darken them and keep the count the same -
+        // which is exactly the bug this replaces.
+        let png = {
+            // Every texel fully transparent, and all four the same, so the bilinear
+            // filter cannot average the edge texels back up past the cutoff. A 2x2
+            // checkerboard averages to exactly 0.5 and sits *on* the threshold, which
+            // is how the first version of this test measured nothing at all.
+            let mut raw = Vec::new();
+            for _ in 0..2 {
+                raw.push(0u8);
+                raw.extend_from_slice(&[255, 255, 255, 0]);
+                raw.extend_from_slice(&[255, 255, 255, 0]);
+            }
+            let mut zlib = vec![0x78, 0x01, 0x01, raw.len() as u8, 0x00, 0xfc, 0xff];
+            zlib.extend_from_slice(&raw);
+            let mut out = vec![137, 80, 78, 71, 13, 10, 26, 10];
+            let mut chunk = |tag: &[u8], data: &[u8]| {
+                out.extend_from_slice(&(data.len() as u32).to_be_bytes());
+                out.extend_from_slice(tag);
+                out.extend_from_slice(data);
+                out.extend_from_slice(&[0, 0, 0, 0]);
+            };
+            chunk(b"IHDR", &[0, 0, 0, 2, 0, 0, 0, 2, 8, 6, 0, 0, 0]);
+            chunk(b"IDAT", &zlib);
+            chunk(b"IEND", &[]);
+            out
+        };
+        // Assert the fixture itself first: if it does not decode, every count below
+        // matches trivially and the test proves nothing.
+        let img = crate::texture::decode_png(&png).expect("fixture decodes");
+        assert_eq!(img.sample(0.25, 0.25)[3], 0.0, "fixture alpha should be 0");
+        let build = |cutout: bool| {
+            let mut mesh = make_box(2.0, 2.0, 2.0, 0);
+            let mat = mesh.add_material(crate::mesh::Material {
+                color: [1.0, 1.0, 1.0, 1.0],
+                base_color_tex: Some(crate::mesh::Texture {
+                    name: "stencil".into(),
+                    mime: "image/png",
+                    data: png.clone().into(),
+                    sampler: [0; 4],
+                }),
+                alpha_cutout: cutout,
+                alpha_cutoff: 0.5,
+                ..crate::mesh::Material::default()
+            });
+            for f in &mut mesh.faces {
+                f.mat_id = mat;
+                f.uvs = vec![[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]];
+            }
+            mesh
+        };
+        let stats = |cutout: bool| {
+            let mesh = build(cutout);
+            let cam = Camera {
+                eye: [0., -6., 0.],
+                target: [0., 0., 0.],
+                up: [0., 0., 1.],
+                width: 96,
+                height: 96,
+                ortho_height: Some(3.0),
+                fov_y_degrees: None,
+            };
+            render_camera_png_bytes(&mesh, &cam).expect("render");
+            RENDER_POOL.with(|pool| {
+                let fb = pool.borrow();
+                // The background is the only untouched pixel value here, and the map is
+                // half transparent, so counting non-background pixels counts the holes.
+                // Count geometry, not background. The canvas is a vertical gradient
+                // (~238..246), so comparing against one sampled background pixel counts
+                // every other row as geometry - which is how the first version of this
+                // test reported the same number for both cases.
+                let mut dark = 0usize;
+                let mut sum = 0f64;
+                for px in fb.rgb.chunks_exact(3) {
+                    let l = (f64::from(px[0]) + f64::from(px[1]) + f64::from(px[2])) / 3.0;
+                    if l < 200.0 {
+                        dark += 1;
+                        sum += l;
+                    }
+                }
+                (dark, if dark > 0 { sum / dark as f64 } else { 0.0 })
+            })
+        };
+        let (blended, blended_mean) = stats(false);
+        let (masked, masked_mean) = stats(true);
+        assert!(blended > 4000, "the stencil should cover the box: {blended} px");
+        assert!(
+            masked * 20 < blended,
+            "cutout removed too little: blended {blended} px (mean {blended_mean:.1}) vs masked {masked} px (mean {masked_mean:.1})"
+        );
+    }
+
+    #[test]
     fn a_block_casts_a_shadow_but_does_not_darken_the_whole_plate() {
         // Two failure modes were hit while building this, and both are caught here:
         // a shadow map that is never consulted (no shadow at all) and a bias pointing
@@ -2271,6 +2372,9 @@ fn render_framebuffer(
         normal_scale: f32,
         /// Index into `orm_textures`: green channel is roughness, blue is metallic.
         orm_tex: Option<usize>,
+        /// glTF `alphaMode: MASK` - texels below the cutoff discard the pixel.
+        alpha_cutout: bool,
+        alpha_cutoff: f32,
     }
 
     let corner_normals = if mesh.smooth_angle_deg.is_some() {
@@ -2282,11 +2386,15 @@ fn render_framebuffer(
     let mut tris: Vec<RenderTri> = Vec::with_capacity(mesh.faces.len() * 2);
     let mut translucent_faces = Vec::new();
     let mut face_normals: Vec<Vec3> = Vec::with_capacity(mesh.faces.len());
+    // Faces whose material discards texels still cast feature edges otherwise, which
+    // leaves the outline of a hole hanging in the air.
+    let mut face_cutout: Vec<bool> = Vec::with_capacity(mesh.faces.len());
     let mut edge_runs: Vec<(u64, u32)> = Vec::with_capacity(mesh.faces.len() * 4);
     for (fi, f) in mesh.faces.iter().enumerate() {
         let n = mesh.face_normal(fi);
         face_normals.push(n);
         let material = mesh.materials.get(f.mat_id as usize);
+        face_cutout.push(material.is_some_and(|m| m.alpha_cutout));
         let mut metallic = 0.0f32;
         let mut roughness = 0.5f32;
         let (base_rgb, emissive_rgb, mut alpha, double_sided) =
@@ -2347,6 +2455,8 @@ fn render_framebuffer(
             .and_then(|m| m.normal_tex.as_ref().map(|_| f.mat_id as usize))
             .filter(|i| has_uvs && normal_textures.get(*i).is_some_and(|t| t.is_some()));
         let normal_scale = material.map_or(1.0, |m| m.normal_scale.clamp(0.0, 4.0));
+        let alpha_cutout = material.is_some_and(|m| m.alpha_cutout);
+        let alpha_cutoff = material.map_or(0.5, |m| m.alpha_cutoff.clamp(0.0, 1.0));
         let orm_tex = material
             .and_then(|m| m.orm_tex.as_ref().map(|_| f.mat_id as usize))
             .filter(|i| has_uvs && orm_textures.get(*i).is_some_and(|t| t.is_some()));
@@ -2396,6 +2506,8 @@ fn render_framebuffer(
                     normal_tex,
                     normal_scale,
                     orm_tex,
+                    alpha_cutout,
+                    alpha_cutoff,
                 });
             }
         } else {
@@ -2417,6 +2529,8 @@ fn render_framebuffer(
                     normal_tex,
                     normal_scale,
                     orm_tex,
+                    alpha_cutout,
+                    alpha_cutoff,
                 });
             }
         }
@@ -2443,7 +2557,15 @@ fn render_framebuffer(
             let n1 = face_normals[edge_runs[ei + 1].1 as usize];
             n0.len_sq() > 1e-18 && n1.len_sq() > 1e-18 && n0.dot(n1) < cos_thresh
         };
-        if is_sharp {
+        // Skip edges that only belong to cut-out faces: the surface is gone, so its
+        // outline must go with it.
+        let all_cutout = (ei..ej).all(|k| {
+            face_cutout
+                .get(edge_runs[k].1 as usize)
+                .copied()
+                .unwrap_or(false)
+        });
+        if is_sharp && !all_cutout {
             feature_edges.push(((key >> 32) as usize, (key & 0xFFFF_FFFF) as usize));
         }
         ei = ej;
@@ -2654,6 +2776,12 @@ fn render_framebuffer(
                             c[1].max(0.0),
                             c[2].max(0.0),
                         ];
+                        // glTF alphaMode: MASK. A texel below the cutoff removes the
+                        // pixel entirely rather than darkening it - stencilled vents
+                        // and decals only read correctly when the hole is a hole.
+                        if t.alpha_cutout && tex_alpha < t.alpha_cutoff {
+                            return [f32::NAN; 3];
+                        }
                         // A map's alpha punches through the same way vertex alpha does.
                         if tex_alpha >= 0.995 {
                             c
