@@ -716,7 +716,8 @@ fn shade_pbr(
     roughness: f32,
     emissive_rgb: [f32; 3],
     shadow: Option<&ShadowMap>,
-    lamp_shadows: &[LampShadow],
+    lamp_shadows: &[Option<LampShadow>],
+    spot_shadows: &[Option<LampShadow>],
 ) -> [f32; 3] {
     let m = metallic.clamp(0.0, 1.0) as f32;
     let rough = (roughness as f32).clamp(0.04, 1.0);
@@ -802,6 +803,7 @@ fn shade_pbr(
             }
             let vis = lamp_shadows
                 .get(lamp_index)
+                .and_then(|s| s.as_ref())
                 .map_or(1.0, |s: &LampShadow| s.visibility(point, n));
             att *= vis;
             lamp_index += 1;
@@ -819,21 +821,25 @@ fn shade_pbr(
 
     // Cone lights. Same falloff as a lamp, times a window over the cone angle, so the edge of the
     // pool is soft instead of stamped.
+    let mut spot_index = 0usize;
     SPOT_LIGHTS.with(|spots| {
         for spot in spots.borrow().iter() {
             let to_spot = spot.pos - point;
             let dist = to_spot.len();
             if dist >= spot.range as f64 || dist < 1e-4 {
+                spot_index += 1;
                 continue;
             }
             let ldir = to_spot * (1.0 / dist);
             let ndl = n.dot(ldir).max(0.0) as f32;
             if ndl <= 1e-4 {
+                spot_index += 1;
                 continue;
             }
             // How far off the axis this surface point sits, seen from the fixture.
             let cosang = (-ldir).dot(spot.dir) as f32;
             if cosang <= spot.cos_outer {
+                spot_index += 1;
                 continue;
             }
             let cone = if cosang >= spot.cos_inner {
@@ -846,7 +852,17 @@ fn shade_pbr(
             let t = (dist / spot.range as f64).powi(4) as f32;
             let window = (1.0 - t).max(0.0).powi(2);
             let d = dist as f32;
-            let att = spot.intensity * cone * window / (d * d + 0.05);
+            let mut att = spot.intensity * cone * window / (d * d + 0.05);
+            if att <= 1e-6 {
+                spot_index += 1;
+                continue;
+            }
+            let vis = spot_shadows
+                .get(spot_index)
+                .and_then(|s| s.as_ref())
+                .map_or(1.0, |s: &LampShadow| s.visibility(point, n));
+            att *= vis;
+            spot_index += 1;
             if att <= 1e-6 {
                 continue;
             }
@@ -1273,6 +1289,10 @@ impl LampShadow {
     const RES: usize = 512;
 
     fn build(mesh: &PolyMesh, lamp: &PointLight) -> Option<Self> {
+        Self::build_with_res(mesh, lamp, Self::RES)
+    }
+
+    fn build_with_res(mesh: &PolyMesh, lamp: &PointLight, res: usize) -> Option<Self> {
         if mesh.verts.is_empty() || mesh.faces.is_empty() {
             return None;
         }
@@ -1300,7 +1320,7 @@ impl LampShadow {
         let right = seed.cross(fwd).normalized();
         let up = fwd.cross(right).normalized();
         let tan_half = (Self::FOV_DEGREES.to_radians() * 0.5).tan();
-        let res = Self::RES;
+        let res = res.clamp(64, Self::RES);
 
         let mut depth = vec![f32::INFINITY; res * res];
         let scale = res as f64 * 0.5 / tan_half;
@@ -1339,6 +1359,76 @@ impl LampShadow {
             up,
             tan_half,
             range: lamp.range,
+            bias: (texel_world * 1.5) as f32,
+        })
+    }
+
+    /// Same map, aimed down a cone instead of at whatever the lamp can reach.
+    ///
+    /// The field of view is the cone plus a little, so every texel that matters lands inside the
+    /// cone the shading pass will ask about, and the texels outside it are simply never sampled.
+    fn build_for_spot(mesh: &PolyMesh, spot: &SpotLight) -> Option<Self> {
+        Self::build_for_spot_with_res(mesh, spot, Self::RES)
+    }
+
+    fn build_for_spot_with_res(mesh: &PolyMesh, spot: &SpotLight, res: usize) -> Option<Self> {
+        if mesh.verts.is_empty() || mesh.faces.is_empty() {
+            return None;
+        }
+        let half_deg = f64::from(spot.cos_outer.clamp(-1.0, 1.0).acos().to_degrees());
+        // Degrees, and never so narrow that the soft edge climbs out of the map.
+        Self::build_aimed_with_res(mesh, spot.pos, spot.dir, half_deg * 2.0 + 10.0, spot.range, res)
+    }
+
+    fn build_aimed_with_res(
+        mesh: &PolyMesh,
+        origin: Vec3,
+        fwd: Vec3,
+        fov_degrees: f64,
+        range: f32,
+        res: usize,
+    ) -> Option<Self> {
+        let fov_degrees = fov_degrees.clamp(5.0, 175.0);
+        let seed = if fwd.z.abs() < 0.9 { Vec3::Z } else { Vec3::X };
+        let right = seed.cross(fwd).normalized();
+        let up = fwd.cross(right).normalized();
+        let tan_half = (fov_degrees.to_radians() * 0.5).tan();
+        let res = res.clamp(64, Self::RES);
+        let mut depth = vec![f32::INFINITY; res * res];
+        let scale = res as f64 * 0.5 / tan_half;
+        for fi in 0..mesh.faces.len() {
+            for tri in mesh.triangulate_face(fi) {
+                let mut p = [[0.0f64; 3]; 3];
+                let mut behind = false;
+                for i in 0..3 {
+                    let v = mesh.verts[tri[i]] - origin;
+                    let z = v.dot(fwd);
+                    if z <= 1e-6 {
+                        behind = true;
+                        break;
+                    }
+                    p[i] = [
+                        v.dot(right) / z * scale + res as f64 * 0.5,
+                        v.dot(up) / z * scale + res as f64 * 0.5,
+                        (v.len()) as f64,
+                    ];
+                }
+                if behind {
+                    continue;
+                }
+                Self::raster_near(&mut depth, res, p);
+            }
+        }
+        let texel_world = 2.0 * (range as f64) * tan_half / res as f64;
+        Some(Self {
+            res,
+            depth,
+            origin,
+            fwd,
+            right,
+            up,
+            tan_half,
+            range,
             bias: (texel_world * 1.5) as f32,
         })
     }
@@ -4255,6 +4345,89 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn a_cone_light_is_blocked_by_what_stands_between_it_and_the_floor() {
+        // Without this the cone was a light that ignored the model: a cache of geometry could sit
+        // in the beam and the floor behind it stayed just as bright, which on a dark set reads as a
+        // glow with no cause.
+        let mut mesh = make_box(8.0, 8.0, 0.4, 0);
+        for v in &mut mesh.verts {
+            v.z -= 0.2;
+        }
+        let mut block = make_box(1.4, 1.4, 1.4, 0);
+        for v in &mut block.verts {
+            v.z += 1.4;
+        }
+        mesh.append_mesh(&block);
+
+        let half = 25f32.to_radians();
+        let spot = SpotLight {
+            pos: Vec3::new(0.0, 0.0, 6.0),
+            dir: Vec3::new(0.0, 0.0, -1.0),
+            intensity: 60.0,
+            range: 12.0,
+            cos_inner: (half * 0.66).cos(),
+            cos_outer: half.cos(),
+        };
+        let map = LampShadow::build_for_spot(&mesh, &spot).expect("a cone over a floor has a map");
+        let up = Vec3::Z;
+        let under = map.visibility(Vec3::new(0.0, 0.0, 0.0), up);
+        let beside = map.visibility(Vec3::new(1.5, 0.0, 0.0), up);
+        assert!(
+            under < 0.05,
+            "the floor under the block is still lit ({under:.2}): the cone is shining through it"
+        );
+        assert!(
+            beside > 0.95,
+            "the floor beside the block is shadowed ({beside:.2}): the cone's map is blocking itself"
+        );
+    }
+
+    #[test]
+    fn a_cone_light_maps_its_own_direction_and_its_own_width() {
+        // The map has to be aimed down the cone, not at the centroid of whatever is in range the
+        // way a lamp's is - otherwise a rim from behind throws its shadow as though it stood in
+        // front. And its field of view has to follow the cone angle, so a narrow fixture spends its
+        // texels on the cone instead of on a 110 degree fan.
+        //
+        // Note what is *not* tested here: which point is shadowed. That depends on the geometry and
+        // the light's position only, never on where the cone points - the first version of this
+        // test asserted the opposite and was simply wrong about what a shadow map is.
+        let mut mesh = make_box(8.0, 8.0, 0.4, 0);
+        for v in &mut mesh.verts {
+            v.z -= 0.2;
+        }
+        let make = |dir: Vec3, half_deg: f32| SpotLight {
+            pos: Vec3::new(0.0, 0.0, 6.0),
+            dir: dir.normalized(),
+            intensity: 60.0,
+            range: 14.0,
+            cos_inner: (half_deg.to_radians() * 0.66).cos(),
+            cos_outer: half_deg.to_radians().cos(),
+        };
+        let down = make(Vec3::new(0.0, 0.0, -1.0), 30.0);
+        let past = make(Vec3::new(1.0, 0.0, -1.0), 30.0);
+        let narrow = make(Vec3::new(0.0, 0.0, -1.0), 8.0);
+        let m_down = LampShadow::build_for_spot(&mesh, &down).expect("map");
+        let m_past = LampShadow::build_for_spot(&mesh, &past).expect("map");
+        let m_narrow = LampShadow::build_for_spot(&mesh, &narrow).expect("map");
+
+        assert!(
+            (m_down.fwd - down.dir).len() < 1e-9,
+            "the cone's map is not aimed down the cone"
+        );
+        assert!(
+            (m_down.fwd - m_past.fwd).len() > 0.1,
+            "aiming the fixture somewhere else left the map pointing the same way"
+        );
+        assert!(
+            m_narrow.tan_half < m_down.tan_half * 0.5,
+            "an 8 degree cone produced the same field of view as a 30 degree one ({:.3} vs {:.3})",
+            m_narrow.tan_half,
+            m_down.tan_half
+        );
+    }
+
+    #[test]
     fn a_lamp_is_blocked_by_what_stands_between_it_and_the_floor() {
         // Before this, one shadow map existed and the key light owned it, so a lamp poured
         // straight through the model onto the floor behind it: the pool under the feet and the
@@ -4325,6 +4498,7 @@ mod look_at_camera_tests {
                 0.9,
                 [0.0; 3],
                 None,
+                &[],
                 &[],
             )[0]
         };
@@ -5450,9 +5624,19 @@ fn render_framebuffer(
             let shadow = ShadowMap::build(mesh, key_dir, shadow_res);
             // One perspective map per lamp, in the same order the shading loop walks them, so
             // the index in `lamp_shadows` is the index of the lamp it belongs to.
-            let lamp_shadows: Vec<LampShadow> = collect_point_lights()
+            // Same reasoning as the key map: a map for a 240-pixel panel does not need 512
+            // texels, and the lamps were paying for four times the fill on every preview.
+            let lamp_shadows: Vec<Option<LampShadow>> = collect_point_lights()
                 .iter()
-                .filter_map(|l| LampShadow::build(mesh, l))
+                .map(|l| LampShadow::build_with_res(mesh, l, shadow_res))
+                .collect();
+            // Cone lights own a map when the mesh gives them something to aim at. The vector keeps
+            // one slot per spot, in the order the shading loop walks them, so a spot whose map
+            // could not be built cannot shift every later spot's shadow onto the wrong light.
+            let spot_shadows: Vec<Option<LampShadow>> = SPOT_LIGHTS
+                .with(|s| s.borrow().clone())
+                .iter()
+                .map(|s| LampShadow::build_for_spot_with_res(mesh, s, shadow_res))
                 .collect();
 
             let paint_frame = |t: &RenderTri| {
@@ -5598,6 +5782,7 @@ fn render_framebuffer(
                             t.emissive,
                             shadow.as_ref(),
                             &lamp_shadows,
+                &spot_shadows,
                         );
                         // Scene-linear out; the resolve pass applies exposure and the
                         // tone curve once for the whole frame.
@@ -5646,6 +5831,7 @@ fn render_framebuffer(
                             t.emissive,
                             shadow.as_ref(),
                             &lamp_shadows,
+                &spot_shadows,
                         ))
                         .map(|v| v as f32)
                     };
@@ -5678,6 +5864,7 @@ fn render_framebuffer(
                             t.emissive,
                             shadow.as_ref(),
                             &lamp_shadows,
+                &spot_shadows,
                         ))
                         .map(|v| v as f32)
                     };
@@ -5767,6 +5954,7 @@ fn render_framebuffer(
                             t.emissive,
                             shadow.as_ref(),
                             &lamp_shadows,
+                &spot_shadows,
                         ))
                         .map(|v| v as f32)
                     };
