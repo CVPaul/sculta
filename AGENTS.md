@@ -124,3 +124,37 @@ sculta spec --gbnf > sculta_pipe.gbnf
 - **Sharp revolved/mechanical subsurf:** Use `subsurf(1, crease=true)` if you want smooth curvature without shrinking sharp rims.
 - **Multi-part scenes & translucency:** Always pass `--scene` (CLI) or `scene: true` (MCP) when exporting/rendering scripts with multiple named parts — never boolean-merge separate objects just to export them together (`--scene` supports `.glb`, `.blend`, `.obj`, `.3mf`, `.stl`, `.step`, `.png`, `.svg`). For steam, glass, water, or lamps, use `mat(..., color=(r,g,b[,a]), alpha=, transmission=, ior=, emissive=(r,g,b), emissive_strength=, double_sided=)` (colors are display sRGB and automatically converted to linear RGB in `.glb`).
 - **Exporting for downstream tools:** Use `.glb` for web/Blender/Three.js (glTF 2.0 Y-up, sRGB→linear PBR materials + `alphaMode: "BLEND"` + `KHR_materials_transmission`/`emissive_strength` + LSCM UVs via `unwrap()`; pass `--scene` / `scene: true` for multi-part scenes), analytic B-Rep `.step` (watertight ISO 10303-21 AP214 solid lifting planes, cylinders, cones, spheres, and tori with exact intersection curves; supports multi-solid `--scene`), `.3mf`/`.stl` for 3D printing (model in mm? start the script with `units("mm")` so `.3mf`/`.step` declare millimetres; `.3mf` supports multi-object `--scene`; `.stl`/`.obj` have no unit field and keep model units; `.obj` supports multi-object `o <name>` `--scene`), `.svg` for dimensioned blueprints (supports `--scene` / `scene: true`), and `.blend` via Blender bridge.
+
+---
+
+## 本地 fork 工作约定（CVPaul/sculta）
+
+这是 `wrong-nebula/sculta` 的 fork。上游只收 issue 不收 PR，所以改动留在这里。
+完整说明见 [`docs/fork/README.md`](docs/fork/README.md)。
+
+### 构建与测试只在 WSL 里跑
+
+Windows 侧连不上 GitHub，也没装 Rust。源码放在 Windows 盘上（方便编辑器），
+编译在 WSL 里：
+
+```bash
+wsl -e bash -c 'cd /mnt/c/Users/xqli/WorkSpace/sculta && \
+  export PATH=$HOME/.cargo/bin:$PATH && cargo build --release'
+```
+
+- Rust 1.100.1，装在 WSL 的 `~/.cargo`
+- 默认只构建 `default-members`；`sculta-print` 之类要显式 `-p`
+- 冒烟：`printf 'b = box(4,2,0.4)\n' | ./target/release/sculta eval --strict --scene --out /tmp/b.glb`
+- 测试：`cargo test -p sculta-core --release`
+
+### 代码约定
+
+- 新功能放 **opt-in crate**，不进 `default-members`（照 `sculta-print` 的先例）
+- 不改 core 行为，除非是 bug；上游更新要能 rebase
+- 我们的文档只写 `docs/fork/`，根目录只加这一段
+
+### 当前目标
+
+把渲染器补到 EEVEE 那一档：贴图 → 逐像素 PBR → 阴影 → IBL → 线性色彩/色调映射
+→ 景深/运动模糊。路线见 [`docs/fork/MILESTONES.md`](docs/fork/MILESTONES.md)，
+差距清单见 [`docs/fork/GAP-TO-BLENDER.md`](docs/fork/GAP-TO-BLENDER.md)。
