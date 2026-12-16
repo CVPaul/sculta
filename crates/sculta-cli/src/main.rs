@@ -358,6 +358,7 @@ fn main() {
     let mut draw_path: Option<PathBuf> = None;
     let mut render_size: usize = 512;
     let mut render_view: String = "quad".into();
+        let mut render_fog: f32 = 0.0;
     let mut camera_path = None;
     let mut preset_option = false;
     let mut in_file: Option<String> = None;
@@ -477,6 +478,23 @@ fn main() {
                     Ok(ev) if ev.is_finite() => sculta_core::render::set_exposure_ev(ev),
                     _ => {
                         eprintln!("ERR: --exposure expects a number in stops, got '{v}'");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
+            // Aerial perspective density, per metre. Zero (the default) keeps the
+            // previews comparable with everything rendered before it existed.
+            "--fog" => {
+                preset_option = true;
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --fog requires a density per metre, e.g. --fog 0.04");
+                    process::exit(2);
+                };
+                match v.parse::<f32>() {
+                    Ok(d) if d.is_finite() && d >= 0.0 => render_fog = d,
+                    _ => {
+                        eprintln!("ERR: --fog expects a non-negative number, got '{v}'");
                         process::exit(2);
                     }
                 }
@@ -683,9 +701,15 @@ fn main() {
                     let res = if let Some(ref path) = camera_path {
                         camera::render(&scene, export_scene, path, out)
                     } else if export_scene {
-                        scene.render_preview_scene_view(out, render_size, &render_view)
+                        {
+                            sculta_core::render::set_fog_density(render_fog);
+                            scene.render_preview_scene_view(out, render_size, &render_view)
+                        }
                     } else {
-                        scene.render_preview_view(out, None, render_size, &render_view)
+                        {
+                            sculta_core::render::set_fog_density(render_fog);
+                            scene.render_preview_view(out, None, render_size, &render_view)
+                        }
                     };
                     if let Err(e) = res {
                         fail_output(format!("render failed: {e}"));

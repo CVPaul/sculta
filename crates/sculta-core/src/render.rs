@@ -405,6 +405,26 @@ fn exposure_gain() -> f32 {
     (2.0f32).powf(exposure_ev())
 }
 
+thread_local! {
+    /// Aerial-perspective density per metre, set from the command line.
+    static FOG_DENSITY: std::cell::Cell<f32> = const { std::cell::Cell::new(0.0) };
+}
+
+/// Set the haze density per metre. `0.0` disables it, which is the default so that
+/// every render made before this existed still reproduces.
+///
+/// This is distance haze, not volumetric fog: it fades contrast with distance the way
+/// air does, and it is the cheapest thing that stops a mecha from looking like a model
+/// photographed in a vacuum. God rays and real scattering are a different feature.
+pub fn set_fog_density(density: f32) {
+    FOG_DENSITY.with(|f| f.set(if density.is_finite() { density.max(0.0) } else { 0.0 }));
+}
+
+/// Current haze density per metre.
+pub fn fog_density() -> f32 {
+    FOG_DENSITY.with(|f| f.get())
+}
+
 // ---------------------------------------------------------------------------
 // Shadow mapping.
 //
@@ -2253,6 +2273,71 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn haze_fades_distant_geometry_more_than_near_geometry() {
+        // Distance haze is the cheapest cue that separates a mecha from its backdrop.
+        // The failure to catch is a uniform wash: if fog were applied after shading or
+        // without a distance term, the whole frame would shift by the same amount and
+        // the picture would just look foggy rather than deep.
+        let mut mesh = make_box(40.0, 40.0, 0.2, 0);
+        let mat = mesh.add_material(crate::mesh::Material {
+            color: [0.05, 0.05, 0.06, 1.0],
+            roughness: 0.95,
+            ..crate::mesh::Material::default()
+        });
+        for f in &mut mesh.faces {
+            f.mat_id = mat;
+        }
+        let cam = Camera {
+            eye: [0., -3.0, 1.2],
+            target: [0., 20.0, 0.0],
+            up: [0., 0., 1.],
+            width: 96,
+            height: 96,
+            ortho_height: None,
+            fov_y_degrees: Some(50.0),
+        };
+        // Pixels the plate actually covers, as (depth, brightness). Rows are a bad
+        // proxy: the top of this frame is empty canvas, which the first version of
+        // this test happily compared against the floor.
+        let sample = |density: f32| {
+            set_fog_density(density);
+            render_camera_png_bytes(&mesh, &cam).expect("render");
+            RENDER_POOL.with(|pool| {
+                let fb = pool.borrow();
+                let mut out = Vec::new();
+                for i in 0..fb.zbuf.len() {
+                    let z = fb.zbuf[i];
+                    if z > 1.5 {
+                        continue;
+                    }
+                    let c = &fb.rgb[i * 3..i * 3 + 3];
+                    let lum = (f64::from(c[0]) + f64::from(c[1]) + f64::from(c[2])) / 3.0;
+                    out.push((z, lum));
+                }
+                out
+            })
+        };
+        let clear = sample(0.0);
+        let hazy = sample(0.18);
+        set_fog_density(0.0);
+        assert_eq!(clear.len(), hazy.len(), "fog must not change coverage");
+        assert!(clear.len() > 200, "camera sees too little geometry: {}", clear.len());
+        // Larger z is farther from the eye here (the buffer stores z_infinity - k/dist).
+        let mut order: Vec<usize> = (0..clear.len()).collect();
+        order.sort_by(|&a, &b| clear[a].0.total_cmp(&clear[b].0));
+        let decile = clear.len() / 10;
+        let mean_delta = |slice: &[usize]| -> f64 {
+            slice.iter().map(|&i| (hazy[i].1 - clear[i].1).abs()).sum::<f64>() / slice.len() as f64
+        };
+        let near_delta = mean_delta(&order[..decile]);
+        let far_delta = mean_delta(&order[order.len() - decile..]);
+        assert!(
+            far_delta > near_delta * 2.0 + 1.0,
+            "haze is uniform: far decile {far_delta:.2} vs near decile {near_delta:.2}"
+        );
+    }
+
+    #[test]
     fn a_block_casts_a_shadow_but_does_not_darken_the_whole_plate() {
         // Two failure modes were hit while building this, and both are caught here:
         // a shadow map that is never consulted (no shadow at all) and a bias pointing
@@ -2486,6 +2571,12 @@ pub struct PreviewOptions {
     pub transparent: bool,
     /// Omit view names and quad dividers, and centre each view.
     pub hide_labels: bool,
+    /// Aerial-perspective density, per metre. Zero means no haze.
+    ///
+    /// Real scenes lose contrast with distance; without it every part of a mecha
+    /// reads as equally close, which is the flattest thing a render can do. Fog is
+    /// left off by default so existing previews stay comparable.
+    pub fog: f32,
 }
 
 fn render_views_to_png(
@@ -2826,6 +2917,16 @@ fn render_framebuffer(
             };
             let key_dir = (cam.right * 0.45 + cam.up * 0.65 - cam.fwd * 0.62).normalized();
             let fill_dir = (-cam.right * 0.6 + cam.up * 0.3 - cam.fwd * 0.5).normalized();
+            // Aerial perspective. The colour is the light the background already has
+            // at the horizon, so distant parts dissolve into the plate instead of
+            // turning a separate grey.
+            let fog_density = options.fog.max(fog_density());
+            let fog_colour = [0.760f32, 0.783, 0.842];
+            // Orthographic previews have no eye point, so haze falls back to depth
+            // along the view axis measured from a short nominal standoff. Using a camera
+            // distance here instead would fog the whole preview flat - an orthographic
+            // view genuinely has no perspective distance to speak of.
+            let eye_pos = frame.map(|f| f.eye);
             // Built per view because the key direction is camera-relative.
             let shadow = ShadowMap::build(mesh, key_dir, 1024);
 
@@ -2974,11 +3075,22 @@ fn render_framebuffer(
                         );
                         // Scene-linear out; the resolve pass applies exposure and the
                         // tone curve once for the whole frame.
-                        let c = [
-                            c[0].max(0.0),
-                            c[1].max(0.0),
-                            c[2].max(0.0),
-                        ];
+                        let mut c = [c[0].max(0.0), c[1].max(0.0), c[2].max(0.0)];
+                        // Aerial perspective: contrast falls off with distance, which is
+                        // what tells the eye how far away a shoulder is. Applied to the
+                        // radiance, so it behaves like haze rather than a grey wash on
+                        // top of the finished frame - a bright light behind fog still
+                        // glows through it.
+                        if fog_density > 0.0 {
+                            let d = match eye_pos {
+                                Some(e) => (wp - e).len() as f32,
+                                None => (2.0 + wp.dot(cam.fwd) as f32).max(0.0),
+                            };
+                            let f = 1.0 - (-fog_density * d).exp();
+                            for k in 0..3 {
+                                c[k] = c[k] * (1.0 - f) + fog_colour[k] * f;
+                            }
+                        }
                         // glTF alphaMode: MASK. A texel below the cutoff removes the
                         // pixel entirely rather than darkening it - stencilled vents
                         // and decals only read correctly when the hole is a hole.
