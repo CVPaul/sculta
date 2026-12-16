@@ -1,0 +1,45 @@
+# A mecha torso block: armour plates with real bevels, a shoulder cylinder, a vented
+# panel and an emissive strip. Everything here exists to exercise one renderer feature
+# at once - bevels for specular breakup, the vent for alpha cut-out, the strip for
+# bloom, the ground for a cast shadow.
+
+ground = box(5.2, 5.2, 0.2)
+  | mat("ground", color=(0.26, 0.27, 0.30), metallic=0.0, roughness=0.92)
+  | move(0, 0, -0.10)
+
+torso = box(1.60, 1.10, 2.00)
+  | bevel(all, 0.10, 2)
+  | mat("armour", color=(0.42, 0.45, 0.52), metallic=0.85, roughness=0.34)
+  | move(0, 0, 1.20)
+
+chest = box(1.20, 0.22, 0.90)
+  | bevel(all, 0.06, 2)
+  | mat("chest", color=(0.55, 0.50, 0.42), metallic=0.90, roughness=0.22)
+  | move(0, -0.60, 1.45)
+
+shoulder_l = cylinder(0.34, 0.70)
+  | mat("joint", color=(0.20, 0.21, 0.24), metallic=0.70, roughness=0.55)
+  | rot(90, 0, 0)
+  | move(-0.95, 0, 1.95)
+
+shoulder_r = cylinder(0.34, 0.70)
+  | mat("joint", color=(0.20, 0.21, 0.24), metallic=0.70, roughness=0.55)
+  | rot(90, 0, 0)
+  | move(0.95, 0, 1.95)
+
+vent = box(0.62, 0.10, 0.46)
+  | bevel(all, 0.03, 1)
+  | unwrap()
+  | mat("vent", color=(1, 1, 1, 1), metallic=0.60, roughness=0.45,
+        texture="sandbox/tex/vent.png", alpha_mode="mask", alpha_cutoff=0.5)
+  | move(0, -0.72, 0.95)
+
+strip = box(0.90, 0.06, 0.10)
+  | mat("strip", color=(0.60, 0.30, 0.12), metallic=0.0, roughness=0.40,
+        emissive=(1.0, 0.58, 0.20), emissive_strength=6.0)
+  | move(0, -0.68, 2.02)
+
+collar = box(0.52, 0.52, 0.30)
+  | bevel(all, 0.05, 2)
+  | mat("joint2", color=(0.20, 0.21, 0.24), metallic=0.70, roughness=0.55)
+  | move(0, 0, 2.32)

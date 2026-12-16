@@ -535,25 +535,34 @@ impl ShadowMap {
     }
 
     /// Fraction of the light that reaches `point`, in `0.0..=1.0`.
+    ///
+    /// The tap grid deliberately spans more than one texel: a single-texel comparison
+    /// gives a one-pixel hard edge no matter how big the map is, and a hard edge under a
+    /// large key light is the fastest way to make a render look like a diagram. Offsets
+    /// are fixed rather than rotated per pixel, because a film sequence has to be
+    /// reproducible frame to frame.
     fn visibility(&self, point: Vec3, normal: Vec3) -> f32 {
         let u = (point.dot(self.right) - self.u0) / self.u_span * self.res as f64;
         let v = (point.dot(self.up) - self.v0) / self.v_span * self.res as f64;
-        if u < 0.0 || v < 0.0 || u >= self.res as f64 || v >= self.res as f64 {
+        if u < -2.0 || v < -2.0 || u >= self.res as f64 + 2.0 || v >= self.res as f64 + 2.0 {
             return 1.0;
         }
         let ndl = normal.dot(self.to_light).clamp(0.0, 1.0);
         // Grazing surfaces need more slack or they shadow themselves in stripes.
         let bias = (self.bias_scale * (1.0 + 2.0 * (1.0 - ndl))) as f32;
         let t = point.dot(self.to_light) as f32;
-        let cx = u.floor() as i64;
-        let cy = v.floor() as i64;
-        let mut lit = 0u32;
-        for dy in -1i64..=1 {
-            for dx in -1i64..=1 {
-                let sx = cx + dx;
-                let sy = cy + dy;
+        // 4x4 taps covering roughly 2.4 texels: wide enough to read as a soft edge,
+        // narrow enough that a thin cast shadow still survives.
+        const TAP: f32 = 0.6;
+        let base_x = u as f32 - 1.5 * TAP;
+        let base_y = v as f32 - 1.5 * TAP;
+        let mut lit = 0.0f32;
+        for dy in 0..4 {
+            let sy = (base_y + dy as f32 * TAP).floor() as i64;
+            for dx in 0..4 {
+                let sx = (base_x + dx as f32 * TAP).floor() as i64;
                 if sx < 0 || sy < 0 || sx >= self.res as i64 || sy >= self.res as i64 {
-                    lit += 1;
+                    lit += 1.0;
                     continue;
                 }
                 let stored = self.depth[sy as usize * self.res + sx as usize];
@@ -561,11 +570,11 @@ impl ShadowMap {
                 // is no further than that surface plus the bias - the bias must loosen
                 // the comparison, or every flat receiver shadows itself uniformly.
                 if t + bias >= stored {
-                    lit += 1;
+                    lit += 1.0;
                 }
             }
         }
-        lit as f32 / 9.0
+        lit / 16.0
     }
 }
 
@@ -2818,7 +2827,7 @@ fn render_framebuffer(
             let key_dir = (cam.right * 0.45 + cam.up * 0.65 - cam.fwd * 0.62).normalized();
             let fill_dir = (-cam.right * 0.6 + cam.up * 0.3 - cam.fwd * 0.5).normalized();
             // Built per view because the key direction is camera-relative.
-            let shadow = ShadowMap::build(mesh, key_dir, 512);
+            let shadow = ShadowMap::build(mesh, key_dir, 1024);
 
             let paint_frame = |t: &RenderTri| {
                 frame.filter(|f| f.perspective && (t.base[0] != t.base[1] || t.base[1] != t.base[2]))
