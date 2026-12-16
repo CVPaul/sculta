@@ -18,7 +18,7 @@ ARMOUR = 'color=(0.47, 0.50, 0.57), metallic=0.70, roughness=0.46, texture="sand
 ARMOUR_DARK = 'color=(0.31, 0.33, 0.38), metallic=0.62, roughness=0.52, texture="sandbox/panel.png"'
 JOINT = 'color=(0.17, 0.18, 0.21), metallic=0.70, roughness=0.55'
 GOLD = 'color=(0.62, 0.52, 0.34), metallic=0.92, roughness=0.22'
-GLOW = 'color=(0.60, 0.28, 0.10), metallic=0.0, roughness=0.40, emissive=(1.0, 0.55, 0.20), emissive_strength=2.45'
+GLOW = 'color=(0.60, 0.28, 0.10), metallic=0.0, roughness=0.40, emissive=(1.0, 0.55, 0.20), emissive_strength=1.85'
 
 
 def bevel_box(name, size, at, bevel_w, mat, beveled=True, tag=None, uv=False):
@@ -182,6 +182,29 @@ def rig():
   ]
 }
 """
+
+
+def set_dressing():
+    """A practical light on the hangar wall, behind the mecha.
+
+    Not decoration. Every wide frame of this shot measured zero clipped pixels: nothing in the
+    frame was bright enough to reach the top of the range, which reads on screen as a photo of
+    grey shapes rather than as a lit set. A practical puts a clipped source in the frame, gives
+    the background something to be measured against, and is what a real hangar has anyway.
+    """
+    out = []
+    strip = (
+        'color=(0.9, 0.94, 1.0), metallic=0.0, roughness=0.35, '
+        'emissive=(0.86, 0.93, 1.0), emissive_strength=26.0'
+    )
+    # Off to one side and close enough to read: a practical behind the subject is hidden by the
+    # subject. This one stands in the room beside it, which is also what gives the wide shot a
+    # second depth plane.
+    out.append(bevel_box("set_strip", (0.34, 0.16, 2.60), (2.55, 3.30, 1.55), 0.03, strip, uv=False))
+    housing = "color=(0.06, 0.065, 0.075), metallic=0.5, roughness=0.62"
+    out.append(bevel_box("set_head", (0.52, 0.34, 0.30), (2.55, 3.30, 2.96), 0.03, housing))
+    out.append(bevel_box("set_base", (0.62, 0.44, 0.16), (2.55, 3.30, 0.20), 0.03, housing))
+    return "\n".join(out)
 
 
 def main():

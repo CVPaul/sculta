@@ -3253,6 +3253,66 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn the_shutter_integrates_light_not_printed_pixels() {
+        // Averaging after the tone curve is not averaging light. Two bright samples that overlap
+        // nowhere sum in radiance and then get printed; printed separately and averaged, the
+        // compressed values add up to less. So a bright edge dragged across the frame has to come
+        // out *brighter* than the average of its two end positions - if it does not, the shutter
+        // is still working on display bytes.
+        clear_point_lights();
+        clear_env_sources();
+        let mut mesh = make_box(0.02, 0.6, 0.6, 0);
+        let mat = mesh.add_material(crate::mesh::Material {
+            color: [0.0, 0.0, 0.0, 1.0],
+            roughness: 1.0,
+            emissive: [60.0, 60.0, 60.0],
+            ..crate::mesh::Material::default()
+        });
+        for f in &mut mesh.faces {
+            f.mat_id = mat;
+        }
+        let cam = Camera {
+            eye: [0.0, -6.0, 0.0],
+            target: [0.0, 0.0, 0.0],
+            up: [0.0, 0.0, 1.0],
+            width: 96,
+            height: 96,
+            ortho_height: Some(3.0),
+            fov_y_degrees: None,
+        };
+        let row_mean = |png: &[u8]| -> f64 {
+            let img = crate::texture::decode_png(png).expect("decode");
+            let y = img.height / 2;
+            let mut acc = 0.0;
+            let mut n = 0.0;
+            for x in 0..img.width {
+                acc += f64::from(img.rgba[(y * img.width + x) * 4]);
+                n += 1.0;
+            }
+            acc / n
+        };
+        // Two ends of a sweep: the bar parked left, then parked right.
+        let mut left = mesh.clone();
+        left.translate(Vec3::new(-0.35, 0.0, 0.0));
+        let mut right = mesh.clone();
+        right.translate(Vec3::new(0.35, 0.0, 0.0));
+        set_shutter(1, 0.0);
+        let a = row_mean(&render_camera_png_bytes(&left, &cam).expect("left"));
+        let b = row_mean(&render_camera_png_bytes(&right, &cam).expect("right"));
+        // The sweep itself: same travel the blur will integrate over.
+        set_shutter(16, 0.7);
+        let swept = row_mean(&render_camera_png_bytes(&mesh, &cam).expect("swept"));
+        set_shutter(1, 0.0);
+
+        let display_average = (a + b) * 0.5;
+        assert!(a > 40.0 && b > 40.0, "the test needs a bright bar: {a:.0} {b:.0}");
+        assert!(
+            swept > display_average + 3.0,
+            "the shutter averaged printed pixels, not light: swept {swept:.1} vs printed average {display_average:.1}"
+        );
+    }
+
+    #[test]
     fn a_stopped_down_lens_keeps_more_in_focus() {
         // The acceptance criterion for P3, measured on finished pixels rather than on
         // the formula: two apertures, same subject distance, and the sharpness has to
@@ -4150,13 +4210,23 @@ pub fn render_camera_png_bytes(mesh: &PolyMesh, camera: &Camera) -> Result<Vec<u
     render_camera_frame(mesh, camera)
 }
 
+thread_local! {
+    /// When set, `render_framebuffer` hands back the scene-linear buffer instead of a PNG.
+    ///
+    /// The shutter needs this. Averaging sub-frames is a physical operation: what a film plane
+    /// integrates over the shutter is radiance, not the printed image. The first version averaged
+    /// finished 8-bit pixels, which cost a PNG round trip per sub-frame and, worse, averaged on
+    /// the far side of the tone curve where two bright samples no longer add up to their sum.
+    static HDR_CAPTURE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    static CAPTURED_HDR: std::cell::RefCell<Option<Vec<f32>>> =
+        const { std::cell::RefCell::new(None) };
+    /// Depth comes along because the lens needs it, and the shutter runs out of the lens's
+    /// sight: the gather happens once, on the integrated image, not once per sub-frame.
+    static CAPTURED_ZBUF: std::cell::RefCell<Option<Vec<f32>>> =
+        const { std::cell::RefCell::new(None) };
+}
+
 /// One frame, accumulated over the shutter.
-///
-/// Averaging happens on the finished pixels, in display space. That is honest rather
-/// than ideal: summing in linear light is what a real shutter does, and averaging after
-/// the tone curve loses some of the energy where bright moving edges overlap. It is
-/// enough to make the motion read, which is the point of the effect, and it costs no
-/// restructuring of the frame pipeline.
 fn render_camera_frame(mesh: &PolyMesh, camera: &Camera) -> Result<Vec<u8>, String> {
     let (subframes, travel) = shutter();
     let frame = Frame::new(camera, mesh)?;
@@ -4177,7 +4247,8 @@ fn render_camera_frame(mesh: &PolyMesh, camera: &Camera) -> Result<Vec<u8>, Stri
     }
     // Move the world instead of the camera: a camera sliding right and a world sliding
     // left produce the same image, and only one of them needs a mesh copy per sample.
-    let mut sum: Vec<u64> = Vec::new();
+    HDR_CAPTURE.with(|c| c.set(true));
+    let mut sum: Vec<f32> = Vec::new();
     let mut size = 0usize;
     for k in 0..subframes {
         let t = if subframes == 1 {
@@ -4188,34 +4259,51 @@ fn render_camera_frame(mesh: &PolyMesh, camera: &Camera) -> Result<Vec<u8>, Stri
         let shift = -frame.axes.right * f64::from(travel) * f64::from(t);
         let mut world = mesh.clone();
         world.translate(shift);
-        let png = render_one(&world)?;
-        let decoded = crate::texture::decode_png(&png)?;
+        render_one(&world)?;
+        let hdr = CAPTURED_HDR
+            .with(|c| c.borrow_mut().take())
+            .ok_or("the shutter lost a sub-frame")?;
         if sum.is_empty() {
-            size = decoded.rgba.len() / 4;
-            sum = vec![0u64; size * 3];
+            size = hdr.len();
+            sum = vec![0.0f32; size];
         }
-        if decoded.rgba.len() / 4 != size {
+        if hdr.len() != size {
+            HDR_CAPTURE.with(|c| c.set(false));
             return Err("sub-frames disagree on size".into());
         }
-        for i in 0..size {
-            sum[i * 3] += u64::from(decoded.rgba[i * 4]);
-            sum[i * 3 + 1] += u64::from(decoded.rgba[i * 4 + 1]);
-            sum[i * 3 + 2] += u64::from(decoded.rgba[i * 4 + 2]);
+        // NaN marks "not written by the linear path", and adding it would poison the sum
+        // permanently. A sub-frame simply has nothing to say about that pixel.
+        for (acc, v) in sum.iter_mut().zip(&hdr) {
+            if !v.is_nan() {
+                *acc += v;
+            }
         }
     }
-    let n = u64::from(subframes);
-    let mut rgb = vec![0u8; size * 3];
-    for i in 0..size * 3 {
-        rgb[i] = ((sum[i] + n / 2) / n) as u8;
+    HDR_CAPTURE.with(|c| c.set(false));
+
+    let n = subframes as f32;
+    for v in sum.iter_mut() {
+        if v.is_nan() {
+            *v = 0.0;
+        } else {
+            *v /= n;
+        }
     }
-    let fb = Framebuffer {
+    // Exposure, the tone curve and sRGB happen once, on the integrated radiance. The lens comes
+    // first, because a defocused edge and a moving edge are two properties of the same sample:
+    // the gather reads the depth the last sub-frame left behind, which for a translating camera
+    // is the depth of the object that is now there.
+    let mut fb = Framebuffer {
         w: camera.width,
         h: camera.height,
-        rgb,
-        hdr: Vec::new(),
+        rgb: vec![0u8; camera.width * camera.height * 3],
+        hdr: sum,
         alpha: Vec::new(),
-        zbuf: Vec::new(),
+        zbuf: CAPTURED_ZBUF.with(|c| c.borrow_mut().take()).unwrap_or_default(),
     };
+    fb.apply_dof_vp(vp, Some(&frame), lens());
+    fb.apply_bloom_vp(vp);
+    fb.resolve_hdr_vp(vp);
     Ok(encode_png(&fb))
 }
 
@@ -4820,6 +4908,14 @@ fn render_framebuffer(
             // time round: every dark panel seam silently disappeared.
             // Lens first, then the glow: out-of-focus highlights bloom the way a real
             // lens renders them instead of staying crisp points that then get haloes.
+            // The shutter integrates radiance, so hand the linear buffer back before the lens and
+            // the tone curve. Both then happen once, on the integrated image: seven of eight
+            // sub-frames no longer pay for a full depth-of-field pass.
+            if HDR_CAPTURE.with(|c| c.get()) {
+                CAPTURED_HDR.with(|c| *c.borrow_mut() = Some(fb.hdr.clone()));
+                CAPTURED_ZBUF.with(|c| *c.borrow_mut() = Some(fb.zbuf.clone()));
+                return Ok(Vec::new());
+            }
             fb.apply_dof_vp(ssao_vp, frame, lens());
             fb.apply_bloom_vp(ssao_vp);
             fb.resolve_hdr_vp(ssao_vp);
