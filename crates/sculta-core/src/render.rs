@@ -426,6 +426,33 @@ pub fn fog_density() -> f32 {
 }
 
 thread_local! {
+    /// Sub-frame accumulation for motion blur: how many samples over the shutter, and
+    /// how far the camera travels during it, in metres, along its own right axis.
+    static SHUTTER: std::cell::Cell<(u32, f32)> = const { std::cell::Cell::new((1, 0.0)) };
+}
+
+/// Set the shutter: `subframes` renders across it, during which the camera slides
+/// `travel_metres` sideways. One subframe (the default) is no motion blur at all.
+///
+/// Translating the camera is the same as translating the world the other way, so this
+/// smears a shot along the screen's horizontal axis - a pan or a dolly, which is most of
+/// what a shot does. Rotation would need the world rotated about the eye, not shifted.
+pub fn set_shutter(subframes: u32, travel_metres: f32) {
+    let n = subframes.clamp(1, 64);
+    let travel = if travel_metres.is_finite() {
+        travel_metres.clamp(-50.0, 50.0)
+    } else {
+        0.0
+    };
+    SHUTTER.with(|s| s.set((n, travel)));
+}
+
+/// Current `(subframes, travel_metres)`.
+pub fn shutter() -> (u32, f32) {
+    SHUTTER.with(|s| s.get())
+}
+
+thread_local! {
     /// The lens in use. Depth of field is off by default, so a preview stays comparable
     /// with every render made before this existed.
     static LENS: std::cell::Cell<Lens> = const { std::cell::Cell::new(Lens {
@@ -2565,6 +2592,80 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn motion_blur_smears_along_the_shutter_and_stays_deterministic() {
+        // A travelling camera has to do three things: leave a still frame untouched,
+        // smear edges along its own axis, and give the same answer every time.
+        let mut mesh = make_box(1.0, 1.0, 1.4, 0);
+        let dark = mesh.add_material(crate::mesh::Material {
+            color: [0.05, 0.05, 0.06, 1.0],
+            roughness: 0.9,
+            ..crate::mesh::Material::default()
+        });
+        let bright = mesh.add_material(crate::mesh::Material {
+            color: [0.9, 0.9, 0.92, 1.0],
+            roughness: 0.4,
+            ..crate::mesh::Material::default()
+        });
+        // Split the box into two halves, one light and one dark, so there is a hard
+        // vertical edge for the smear to act on.
+        let centroids: Vec<f64> = (0..mesh.faces.len())
+            .map(|i| mesh.face_centroid(i).x)
+            .collect();
+        for (f, x) in mesh.faces.iter_mut().zip(centroids) {
+            f.mat_id = if x > 0.0 { bright } else { dark };
+        }
+        let cam = Camera {
+            eye: [0., -6.0, 0.4],
+            target: [0., 0., 0.],
+            up: [0., 0., 1.],
+            width: 128,
+            height: 128,
+            ortho_height: None,
+            fov_y_degrees: Some(35.0),
+        };
+        // The steepest single step, not the sum of them. Averaging whole frames does not
+        // reduce total variation: one big step becomes several small ones whose absolute
+        // values still add up, which is what the first version of this measured before
+        // concluding the blur had done nothing.
+        let edge_energy = |png: &[u8]| -> f64 {
+            let img = crate::texture::decode_png(png).expect("decode");
+            let mut worst = 0.0f64;
+            for y in 0..img.height {
+                for x in 1..img.width {
+                    let i = (y * img.width + x) * 4;
+                    let a = f64::from(img.rgba[i]);
+                    let b = f64::from(img.rgba[i - 4]);
+                    worst = worst.max((a - b).abs());
+                }
+            }
+            worst
+        };
+        set_shutter(1, 0.0);
+        let still = render_camera_png_bytes(&mesh, &cam).expect("still");
+        // A shutter with no travel is the still frame, byte for byte.
+        set_shutter(12, 0.0);
+        let no_travel = render_camera_png_bytes(&mesh, &cam).expect("no travel");
+        assert!(still == no_travel, "a shutter with no travel must not change the frame");
+        // With travel the edges smear, so total horizontal gradient drops.
+        set_shutter(16, 0.6);
+        let moving = render_camera_png_bytes(&mesh, &cam).expect("moving");
+        let moving_again = render_camera_png_bytes(&mesh, &cam).expect("moving again");
+        set_shutter(1, 0.0);
+        assert!(moving == moving_again, "motion blur must be deterministic");
+        assert!(still != moving, "the shutter did nothing");
+        let sharp_energy = edge_energy(&still);
+        let blurred_energy = edge_energy(&moving);
+        assert!(
+            blurred_energy < sharp_energy * 0.8,
+            "edges did not smear: {sharp_energy:.0} -> {blurred_energy:.0}"
+        );
+        // Off again after the fact.
+        assert_eq!(shutter(), (1, 0.0));
+        let restored = render_camera_png_bytes(&mesh, &cam).expect("restored");
+        assert!(restored == still, "clearing the shutter did not restore the frame");
+    }
+
+    #[test]
     fn the_same_scene_renders_to_the_same_bytes() {
         // A shot is only shootable if take two matches take one. Everything downstream -
         // comparing frames, checking a fix against a previous render, assembling a
@@ -2897,11 +2998,76 @@ fn render_views_to_png(
 /// Render one explicitly framed view. The camera's vertical span or field of
 /// view stays fixed when the aspect ratio changes.
 pub fn render_camera_png_bytes(mesh: &PolyMesh, camera: &Camera) -> Result<Vec<u8>, String> {
+    render_camera_frame(mesh, camera)
+}
+
+/// One frame, accumulated over the shutter.
+///
+/// Averaging happens on the finished pixels, in display space. That is honest rather
+/// than ideal: summing in linear light is what a real shutter does, and averaging after
+/// the tone curve loses some of the energy where bright moving edges overlap. It is
+/// enough to make the motion read, which is the point of the effect, and it costs no
+/// restructuring of the frame pipeline.
+fn render_camera_frame(mesh: &PolyMesh, camera: &Camera) -> Result<Vec<u8>, String> {
+    let (subframes, travel) = shutter();
     let frame = Frame::new(camera, mesh)?;
-    let clipped = frame.clip(mesh);
     let vp = (0, 0, camera.width as i32, camera.height as i32);
-    render_framebuffer(clipped.as_ref().unwrap_or(mesh), camera.width, camera.height,
-        &[("", frame.axes, vp)], PreviewOptions::default(), Some(&frame))
+    let render_one = |world: &PolyMesh| -> Result<Vec<u8>, String> {
+        let clipped = frame.clip(world);
+        render_framebuffer(
+            clipped.as_ref().unwrap_or(world),
+            camera.width,
+            camera.height,
+            &[("", frame.axes, vp)],
+            PreviewOptions::default(),
+            Some(&frame),
+        )
+    };
+    if subframes <= 1 || travel == 0.0 {
+        return render_one(mesh);
+    }
+    // Move the world instead of the camera: a camera sliding right and a world sliding
+    // left produce the same image, and only one of them needs a mesh copy per sample.
+    let mut sum: Vec<u64> = Vec::new();
+    let mut size = 0usize;
+    for k in 0..subframes {
+        let t = if subframes == 1 {
+            0.0
+        } else {
+            k as f32 / (subframes - 1) as f32 - 0.5
+        };
+        let shift = -frame.axes.right * f64::from(travel) * f64::from(t);
+        let mut world = mesh.clone();
+        world.translate(shift);
+        let png = render_one(&world)?;
+        let decoded = crate::texture::decode_png(&png)?;
+        if sum.is_empty() {
+            size = decoded.rgba.len() / 4;
+            sum = vec![0u64; size * 3];
+        }
+        if decoded.rgba.len() / 4 != size {
+            return Err("sub-frames disagree on size".into());
+        }
+        for i in 0..size {
+            sum[i * 3] += u64::from(decoded.rgba[i * 4]);
+            sum[i * 3 + 1] += u64::from(decoded.rgba[i * 4 + 1]);
+            sum[i * 3 + 2] += u64::from(decoded.rgba[i * 4 + 2]);
+        }
+    }
+    let n = u64::from(subframes);
+    let mut rgb = vec![0u8; size * 3];
+    for i in 0..size * 3 {
+        rgb[i] = ((sum[i] + n / 2) / n) as u8;
+    }
+    let fb = Framebuffer {
+        w: camera.width,
+        h: camera.height,
+        rgb,
+        hdr: Vec::new(),
+        alpha: Vec::new(),
+        zbuf: Vec::new(),
+    };
+    Ok(encode_png(&fb))
 }
 
 fn render_framebuffer(

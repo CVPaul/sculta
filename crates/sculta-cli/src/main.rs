@@ -73,6 +73,8 @@ fn print_help() {
            --sensor MM           Sensor height in mm, default 24 (full-frame)\n\
            --dof GAIN            Depth of field on; 1 = the blur the lens really gives\n\
            --fog DENSITY         Aerial haze per metre (0 = off)\n\
+           --shutter N           Motion blur samples across the shutter (default 1 = off)\n\
+           --travel METRES       How far the camera slides during the shutter\n\
            --draw SVG            Emit 3-view orthographic blueprint SVG (combine with --scene for full assembly)\n\
            --unit, -u UNIT       Model unit: m|cm|mm|um|in|ft (default: m)\n\
            --strict/--no-strict  Enforce watertight manifold geometry and reject perturbed Boolean results (default: --strict)\n\
@@ -366,6 +368,8 @@ fn main() {
     let mut render_view: String = "quad".into();
         let mut render_fog: f32 = 0.0;
         let mut lens = sculta_core::render::Lens::default();
+        let mut shutter_steps: u32 = 1;
+        let mut shutter_travel: f32 = 0.0;
     let mut camera_path = None;
     let mut preset_option = false;
     let mut in_file: Option<String> = None;
@@ -582,6 +586,37 @@ fn main() {
                 }
                 i += 2;
             }
+            // Motion blur: how many samples across the shutter, and how far the camera
+            // slides during it. Two numbers because a shutter is a duration and a speed,
+            // and a shot sets both.
+            "--shutter" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --shutter requires a sample count, e.g. --shutter 16");
+                    process::exit(2);
+                };
+                match v.parse::<u32>() {
+                    Ok(n) if (1..=64).contains(&n) => shutter_steps = n,
+                    _ => {
+                        eprintln!("ERR: --shutter expects 1..64 samples, got '{v}'");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
+            "--travel" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --travel requires a distance in metres, e.g. --travel 0.35");
+                    process::exit(2);
+                };
+                match v.parse::<f32>() {
+                    Ok(d) if d.is_finite() => shutter_travel = d,
+                    _ => {
+                        eprintln!("ERR: --travel expects a number of metres, got '{v}'");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
             "--strict" => {
                 strict = true;
                 i += 1;
@@ -784,6 +819,7 @@ fn main() {
                 // free-camera path used to skip these and silently ignore --dof.
                 sculta_core::render::set_fog_density(render_fog);
                 sculta_core::render::set_lens(lens);
+                sculta_core::render::set_shutter(shutter_steps, shutter_travel);
                 let res = if let Some(ref path) = camera_path {
                         camera::render(&scene, export_scene, path, out)
                     } else if export_scene {
