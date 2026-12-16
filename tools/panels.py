@@ -22,24 +22,24 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "sandbox", "panel.png")
 
 
-def panel_grid(draw, size, rng, cell=128):
+def panel_grid(draw, size, rng, cell=256):
     """Seams on a jittered grid, so it tiles without looking like graph paper."""
     for y in range(0, size, cell):
         for x in range(0, size, cell):
             # Each cell holds one or two plates, offset and inset, which is what makes a hull
             # read as assembled rather than drawn.
-            inset = rng.randint(3, 9)
+            inset = rng.randint(4, 14)
             draw.rectangle([x + inset, y + inset, x + cell - inset, y + cell - inset],
-                           outline=(150, 150, 150), width=2)
-            if rng.random() < 0.5:
+                           outline=(118, 118, 118), width=5)
+            if rng.random() < 0.34:
                 mx = x + cell // 2 + rng.randint(-14, 14)
-                draw.line([mx, y + inset, mx, y + cell - inset], fill=(168, 168, 168), width=2)
+                draw.line([mx, y + inset, mx, y + cell - inset], fill=(132, 132, 132), width=4)
             if rng.random() < 0.40:
                 my = y + cell // 2 + rng.randint(-12, 12)
-                draw.line([x + inset, my, x + cell - inset, my], fill=(168, 168, 168), width=2)
+                draw.line([x + inset, my, x + cell - inset, my], fill=(132, 132, 132), width=4)
 
 
-def rivets(draw, size, rng, cell=128):
+def rivets(draw, size, rng, cell=256):
     for y in range(0, size, cell):
         for x in range(0, size, cell):
             if rng.random() < 0.55:
