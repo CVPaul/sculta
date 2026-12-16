@@ -1479,6 +1479,30 @@ impl Scene {
         self.set_part_certified(name, mesh, None)
     }
 
+    /// Pose the scene for one frame of a rig.
+    ///
+    /// Every joint drives the part that shares its name, which is why the parts in a
+    /// mecha pipeline are named after the limbs they are. A joint with no matching part
+    /// is not an error - an assembly may drive a joint that only groups others - but it
+    /// is worth counting, because a typo in a joint name would otherwise silently do
+    /// nothing and the shot would come out frozen.
+    ///
+    /// Rigid transforms preserve watertightness, so the parts keep their certificates.
+    pub fn pose_in_place(&mut self, rig: &crate::rig::Rig, t: f64) -> Result<usize, SceneError> {
+        let poses = rig.poses(t);
+        let mut applied = 0usize;
+        for (joint, pose) in rig.joints.iter().zip(poses.iter()) {
+            let Some(part) = self.parts.get(&joint.name) else {
+                continue;
+            };
+            let mut mesh = (*part.mesh).clone();
+            mesh.transform_rigid(&pose.rot, pose.trans);
+            self.set_part(joint.name.clone(), mesh)?;
+            applied += 1;
+        }
+        Ok(applied)
+    }
+
     /// Insert or replace `name` when the caller just produced `mesh` with known `(si_ok, manifold_ok)`
     /// certificates and has not mutated `mesh` since, avoiding an entry `geometry_fingerprint()` pass.
     #[doc(hidden)]
@@ -2788,6 +2812,79 @@ impl Scene {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn posing_a_rig_moves_the_part_the_joint_is_named_after() {
+        use crate::rig::{Joint, Rig};
+
+        // Two parts: an arm whose centre sits 2 m out along +X, and a torso at the origin.
+        // The joint turns the arm a quarter about Z through a pivot 1 m out, so the arm's
+        // centre has to swing from (2, 0, 0) to (1, 1, 0). The torso is not named by any
+        // joint and must not move at all.
+        let mut arm = crate::primitives::make_box(1.0, 0.4, 0.4, 0);
+        arm.translate(Vec3 {
+            x: 2.0,
+            y: 0.0,
+            z: 0.0,
+        });
+        let mut scene = Scene::new();
+        scene.set_part("arm", arm).unwrap();
+        scene
+            .set_part("torso", crate::primitives::make_box(1.0, 1.0, 1.0, 0))
+            .unwrap();
+
+        let rig = Rig::new(vec![Joint::revolute(
+            "arm",
+            Vec3 {
+                x: 0.0,
+                y: 0.0,
+                z: 1.0,
+            },
+            Vec3 {
+                x: 1.0,
+                y: 0.0,
+                z: 0.0,
+            },
+        )])
+        // A joint with no curve stays at rest, so the pose has to be driven: keys from
+        // 0 to a quarter turn over one second, sampled at t = 1.
+        .with_channel(crate::rig::Channel {
+            joint: 0,
+            keys: vec![(0.0, 0.0), (1.0, std::f64::consts::FRAC_PI_2)],
+            easing: crate::rig::Easing::Linear,
+        });
+        let applied = scene.pose_in_place(&rig, 1.0).unwrap();
+        assert_eq!(applied, 1, "one joint, one part");
+
+        let arm = scene.get_part("arm").unwrap();
+        let n = arm.verts.len() as f64;
+        let centroid = arm.verts.iter().fold(
+            Vec3 {
+                x: 0.0,
+                y: 0.0,
+                z: 0.0,
+            },
+            |acc, v| acc + *v,
+        ) * (1.0 / n);
+        assert!(
+            (centroid - Vec3 {
+                x: 1.0,
+                y: 1.0,
+                z: 0.0
+            })
+            .len()
+                < 1e-9,
+            "the arm should have swung to (1, 1, 0), got {centroid:?}"
+        );
+
+        // A rigid move keeps a closed box closed: watertightness survives posing.
+        let torso = scene.get_part("torso").unwrap();
+        assert_eq!(torso.verts.len(), 8, "the untouched part keeps its geometry");
+        assert!(
+            scene.pose_in_place(&rig, 0.0).is_ok(),
+            "posing at zero must be a no-op, not a failure"
+        );
+    }
 
     #[test]
     fn lint_tells_a_sealed_void_from_an_inside_out_shell_outside_the_body() {

@@ -1682,6 +1682,40 @@ impl PolyMesh {
         }
     }
 
+    /// Rigid transform: rotate by `m`, then translate by `t`.
+    ///
+    /// Same bookkeeping as [`Self::rotate_deg`] - surfaces, tangent frames and decal
+    /// anchors all have to follow the geometry, or a posed part renders with its
+    /// textures projected from where it used to be.
+    pub fn transform_rigid(&mut self, m: &[[f64; 3]; 3], t: Vec3) {
+        let had_mf = self.manifold_certified();
+        for v in &mut self.verts {
+            *v = v.mul_mat3(m) + t;
+        }
+        for s in &mut self.surfaces {
+            *s = s.rotated_mat3(m).translated(t);
+        }
+        if let Some(ref mut meta) = self.render_meta {
+            if let Some(TangentMode::Radial { origin, axis }) = meta.tangent_mode {
+                let rot_ax = axis.mul_mat3(m);
+                meta.tangent_mode = Some(TangentMode::Radial {
+                    origin: origin.mul_mat3(m) + t,
+                    axis: if rot_ax.len_sq() > 1e-18 {
+                        rot_ax.normalized()
+                    } else {
+                        axis
+                    },
+                });
+            }
+            for a in &mut meta.decal_anchors {
+                *a = a.rotated_mat3(m).translated(t);
+            }
+        }
+        if had_mf && self.verts.iter().all(|v| v.is_finite()) {
+            self.add_certificates(false, true);
+        }
+    }
+
     pub fn flip_winding(&mut self) {
         for f in &mut self.faces {
             f.verts.reverse();
