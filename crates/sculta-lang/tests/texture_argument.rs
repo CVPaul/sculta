@@ -59,6 +59,49 @@ fn a_texture_argument_reaches_the_material() {
 }
 
 #[test]
+fn unwrap_tile_multiplies_the_charts_it_just_packed() {
+    // A chart always lands in 0..1 however big the part is, so the same sheet puts eight
+    // panels across a shin and eight across the torso. `tile` is the knob that fixes that,
+    // and it has to multiply what unwrap produced rather than anything else.
+    let uvs = |src: &str| {
+        let mut scene = Scene::new();
+        eval_script(&mut scene, Dialect::Pipe, src).expect("unwrap");
+        let mesh = scene.merged_scene_mesh().expect("scene mesh");
+        mesh.faces
+            .iter()
+            .flat_map(|f| f.uvs.iter().copied())
+            .collect::<Vec<_>>()
+    };
+
+    let once = uvs("p = box(1,1,1) | unwrap()\n");
+    let twice = uvs("p = box(1,1,1) | unwrap(tile=2)\n");
+    let half = uvs("p = box(1,1,1) | unwrap(tile=0.5)\n");
+    assert!(!once.is_empty(), "unwrap produced no UVs at all");
+    assert_eq!(once.len(), twice.len());
+
+    for (a, b) in once.iter().zip(twice.iter()) {
+        assert!(
+            (a[0] * 2.0 - b[0]).abs() < 1e-6 && (a[1] * 2.0 - b[1]).abs() < 1e-6,
+            "tile=2 is not twice the chart: {a:?} -> {b:?}"
+        );
+    }
+    for (a, b) in once.iter().zip(half.iter()) {
+        assert!(
+            (a[0] * 0.5 - b[0]).abs() < 1e-6 && (a[1] * 0.5 - b[1]).abs() < 1e-6,
+            "tile=0.5 is not half the chart: {a:?} -> {b:?}"
+        );
+    }
+
+    let mut scene = Scene::new();
+    let err = eval_script(&mut scene, Dialect::Pipe, "p = box(1,1,1) | unwrap(tile=0)\n")
+        .expect_err("tile=0 must be refused");
+    assert!(
+        err.to_string().contains("positive"),
+        "unhelpful message for a zero tile: {err}"
+    );
+}
+
+#[test]
 fn a_missing_texture_file_is_an_error_not_a_silent_no_op() {
     let mut scene = Scene::new();
     let src = "p = box(1,1,1) | mat(\"m\", texture=\"does-not-exist.png\")\n";

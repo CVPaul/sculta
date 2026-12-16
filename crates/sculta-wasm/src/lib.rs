@@ -749,6 +749,8 @@ pub unsafe extern "C" fn sculta_session_export_view_png_opts(
         let options = sculta_core::render::PreviewOptions {
             transparent: transparent != 0,
             hide_labels: hide_labels != 0,
+            // The browser preview wants the same default as the CLI: no haze unless asked.
+            fog: 0.0,
         };
         let res = mesh.and_then(|m| {
             sculta_core::render::render_view_png_with_options(&m, sz, &view, options)

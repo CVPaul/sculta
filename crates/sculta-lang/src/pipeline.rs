@@ -1033,7 +1033,7 @@ fn allowed_pipe_kwargs(op_name: &str) -> Option<&'static [&'static str]> {
         "deform" => &[
             "mode", "axis", "path", "corners", "angle", "factor", "subdivs",
         ],
-        "unwrap" | "uv" => &["angle", "margin"],
+        "unwrap" | "uv" => &["angle", "margin", "tile", "repeat"],
         "tangents" => &["mode", "origin", "at", "axis"],
         "decal_anchor" | "anchor" => &["name", "size", "at", "origin", "normal", "up", "mode"],
         "vcolor" | "bake_color" => &[
@@ -4280,8 +4280,31 @@ impl<'a> Parser<'a> {    fn enter(&mut self) -> Result<(), String> {
                     .map(|v| v.as_num(&ctx))
                     .transpose()?
                     .unwrap_or(0.01) as f32;
+                // How many times the map repeats across a chart. A painter's plate and a
+                // shin are both one chart, so without this the panel grid is coarse on the
+                // shin and fine on the torso purely because of part size - the seams say
+                // nothing about the design, only about how big the box happened to be.
+                let tile = kw
+                    .get("tile")
+                    .or_else(|| kw.get("repeat"))
+                    .or_else(|| pos.get(2))
+                    .map(|v| v.as_num(&ctx))
+                    .transpose()?
+                    .unwrap_or(1.0);
+                if !tile.is_finite() || tile <= 0.0 {
+                    return Err(format!("{ctx}: unwrap tile must be a positive number"));
+                }
                 let stats = sculta_core::uv::unwrap_lscm(&mut mesh, angle, margin)
                     .map_err(|e| format!("{ctx}: {e}"))?;
+                if (tile - 1.0).abs() > 1e-9 {
+                    let s = tile as f32;
+                    for f in &mut mesh.faces {
+                        for uv in &mut f.uvs {
+                            uv[0] *= s;
+                            uv[1] *= s;
+                        }
+                    }
+                }
                 self.scene.push_note(format!(
                     "uv: charts={} util={:.1}% stretch={:.3} inv={}",
                     stats.charts,
