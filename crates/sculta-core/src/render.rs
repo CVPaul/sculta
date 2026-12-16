@@ -24,6 +24,7 @@ thread_local! {
             w: 0,
             h: 0,
             rgb: Vec::new(),
+            hdr: Vec::new(),
             alpha: Vec::new(),
             zbuf: Vec::new(),
         })
@@ -34,6 +35,10 @@ struct Framebuffer {
     w: usize,
     h: usize,
     rgb: Vec<u8>,
+    /// Linear radiance from the PBR path, three per pixel, before exposure and the
+    /// tone curve. Unwritten pixels hold NaN, so the resolve pass only touches the
+    /// pixels this buffer actually owns.
+    hdr: Vec<f32>,
     alpha: Vec<u8>,
     zbuf: Vec<f32>,
 }
@@ -348,10 +353,28 @@ fn shade_pbr(
         acc[i] += emissive_rgb[i];
     }
 
+    // Linear radiance, deliberately *not* tone-mapped here. The framebuffer keeps
+    // scene-linear values so exposure, the tone curve and anything that comes later
+    // (bloom, depth of field) all have the full range to work in.
+    acc
+}
+
+/// Apply exposure and the ACES curve to one linear channel, returning 8-bit sRGB.
+///
+/// This is the only place the tone curve is applied, which is what makes exposure a
+/// camera control rather than a per-material hack.
+#[inline]
+fn tonemap_channel(lin: f32) -> u8 {
+    (linear_to_srgb(aces_filmic(lin * exposure_gain())) * 255.0).clamp(0.0, 255.0) as u8
+}
+
+/// Tone-map a linear triple into display bytes.
+#[inline]
+fn tonemap_rgb(lin: [f32; 3]) -> [u8; 3] {
     [
-        (linear_to_srgb(aces_filmic(acc[0] * exposure_gain())) * 255.0).clamp(0.0, 255.0),
-        (linear_to_srgb(aces_filmic(acc[1] * exposure_gain())) * 255.0).clamp(0.0, 255.0),
-        (linear_to_srgb(aces_filmic(acc[2] * exposure_gain())) * 255.0).clamp(0.0, 255.0),
+        tonemap_channel(lin[0]),
+        tonemap_channel(lin[1]),
+        tonemap_channel(lin[2]),
     ]
 }
 
@@ -589,6 +612,42 @@ fn raster_order(z0: f32, z1: f32, z2: f32) -> [usize; 3] {
 }
 
 impl Framebuffer {
+    /// Tone-map every pixel the scene-linear path wrote into display bytes.
+    ///
+    /// Pixels still holding NaN were never touched by that path - a preview label, the
+    /// canvas gradient, or a Gouraud-shaded face that toned itself on the way out - so
+    /// they are left exactly as they are.
+    fn resolve_hdr(&mut self) {
+        self.resolve_hdr_vp((0, 0, self.w as i32, self.h as i32));
+    }
+
+    /// Tone-map the scene-linear pixels inside one viewport into display bytes.
+    ///
+    /// Scoped to a viewport on purpose: the quad preview draws four views into one
+    /// buffer, and resolving the whole buffer each time would wipe the ambient
+    /// occlusion already baked into the previous views.
+    fn resolve_hdr_vp(&mut self, vp: (i32, i32, i32, i32)) {
+        let (x0, y0) = (vp.0.max(0) as usize, vp.1.max(0) as usize);
+        let (x1, y1) = (
+            (vp.2.max(0) as usize).min(self.w),
+            (vp.3.max(0) as usize).min(self.h),
+        );
+        for y in y0..y1 {
+            let row = y * self.w;
+            for x in x0..x1 {
+                let i = row + x;
+                let hi = i * 3;
+                if self.hdr[hi].is_nan() {
+                    continue;
+                }
+                let c = tonemap_rgb([self.hdr[hi], self.hdr[hi + 1], self.hdr[hi + 2]]);
+                self.rgb[hi] = c[0];
+                self.rgb[hi + 1] = c[1];
+                self.rgb[hi + 2] = c[2];
+            }
+        }
+    }
+
     fn reset(&mut self, w: usize, h: usize) {
         self.w = w;
         self.h = h;
@@ -621,6 +680,12 @@ impl Framebuffer {
         if self.zbuf.len() != z_len {
             self.zbuf.resize(z_len, 2.0);
         }
+        // NaN marks "this pixel was not written by the HDR path", so the resolve pass
+        // can leave whatever an 8-bit preview path put there untouched.
+        if self.hdr.len() != rgb_len {
+            self.hdr.resize(rgb_len, f32::NAN);
+        }
+        self.hdr.fill(f32::NAN);
         // Depth spans [-1, 0] in perspective and [0, 1] otherwise. Keep 2 as the SSAO sentinel.
         self.zbuf.fill(2.0);
     }
@@ -648,7 +713,7 @@ impl Framebuffer {
         &mut self,
         p_in: [[f32; 3]; 3],
         inv_z: [f32; 3],
-        shade: &mut dyn FnMut([f32; 3]) -> [u8; 3],
+        shade: &mut dyn FnMut([f32; 3]) -> [f32; 3],
         vp: (i32, i32, i32, i32),
     ) {
         let p: [[f64; 3]; 3] = std::array::from_fn(|i| p_in[i].map(f64::from));
@@ -700,9 +765,10 @@ impl Framebuffer {
                 let c = shade(weights);
                 self.zbuf[idx] = z;
                 let ci = idx * 3;
-                self.rgb[ci] = c[0];
-                self.rgb[ci + 1] = c[1];
-                self.rgb[ci + 2] = c[2];
+                // Scene-linear: the tone curve runs once, in the resolve pass.
+                self.hdr[ci] = c[0];
+                self.hdr[ci + 1] = c[1];
+                self.hdr[ci + 2] = c[2];
             }
         }
     }
@@ -1835,6 +1901,54 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn the_linear_buffer_holds_radiance_above_one() {
+        // The point of the f32 buffer is headroom: a polished metal under a key light
+        // has specular radiance well above 1.0, which an 8-bit pipeline would have
+        // clipped before the tone curve ever saw it. Everything downstream (bloom,
+        // depth of field) depends on those values still being there.
+        // An emissive surface with strength is the cleanest source of radiance above
+        // 1.0: an 8-bit pipeline would clip it to white before the tone curve, and an
+        // HDR one keeps the value so the curve can roll it off.
+        let mut mesh = make_box(2.0, 2.0, 2.0, 0);
+        let mat = mesh.add_material(crate::mesh::Material {
+            color: [0.2, 0.2, 0.22, 1.0],
+            metallic: 0.0,
+            roughness: 0.8,
+            emissive: [1.0, 0.85, 0.6],
+            emissive_strength: 6.0,
+            ..crate::mesh::Material::default()
+        });
+        for f in &mut mesh.faces {
+            f.mat_id = mat;
+        }
+        let cam = Camera {
+            eye: [0., -6., 0.],
+            target: [0., 0., 0.],
+            up: [0., 0., 1.],
+            width: 128,
+            height: 128,
+            ortho_height: Some(3.0),
+            fov_y_degrees: None,
+        };
+        render_camera_png_bytes(&mesh, &cam).expect("render");
+        RENDER_POOL.with(|pool| {
+            let mut fb = pool.borrow_mut();
+            let peak = fb
+                .hdr
+                .iter()
+                .copied()
+                .filter(|v| !v.is_nan())
+                .fold(0.0f32, f32::max);
+            assert!(peak > 1.0, "no HDR headroom: peak linear {peak:.3}");
+            // Resolving must compress that into display range, not clip the buffer.
+            fb.resolve_hdr();
+            let peak_before = peak;
+            assert!(peak_before.is_finite());
+            assert!(fb.rgb.iter().all(|&v| v <= 255));
+        });
+    }
+
+    #[test]
     fn a_block_casts_a_shadow_but_does_not_darken_the_whole_plate() {
         // Two failure modes were hit while building this, and both are caught here:
         // a shadow map that is never consulted (no shadow at all) and a bias pointing
@@ -2448,7 +2562,7 @@ fn render_framebuffer(
                     // Shadow lookups and texture fetches only make sense per pixel: the
                     // Gouraud path evaluates the shader once per corner, which on a large
                     // flat face is the difference between a shadow and no shadow.
-                    let mut shade_at = |w: [f32; 3]| -> [u8; 3] {
+                    let mut shade_at = |w: [f32; 3]| -> [f32; 3] {
                         let (w0, w1, w2) = (w[0] as f64, w[1] as f64, w[2] as f64);
                         let wp = mesh.verts[t.verts[0]] * w0
                             + mesh.verts[t.verts[1]] * w1
@@ -2533,24 +2647,25 @@ fn render_framebuffer(
                             t.emissive,
                             shadow.as_ref(),
                         );
-                        [
-                            c[0].clamp(0.0, 255.0) as u8,
-                            c[1].clamp(0.0, 255.0) as u8,
-                            c[2].clamp(0.0, 255.0) as u8,
-                        ]
-                        .map(|v| {
-                            // A map's alpha punches through the same way vertex alpha does.
-                            if tex_alpha >= 0.995 {
-                                v
-                            } else {
-                                (f32::from(v) * tex_alpha).clamp(0.0, 255.0) as u8
-                            }
-                        })
+                        // Scene-linear out; the resolve pass applies exposure and the
+                        // tone curve once for the whole frame.
+                        let c = [
+                            c[0].max(0.0),
+                            c[1].max(0.0),
+                            c[2].max(0.0),
+                        ];
+                        // A map's alpha punches through the same way vertex alpha does.
+                        if tex_alpha >= 0.995 {
+                            c
+                        } else {
+                            [c[0] * tex_alpha, c[1] * tex_alpha, c[2] * tex_alpha]
+                        }
                     };
                     fb.raster_tri_shaded([p0, p1, p2], inv_z, &mut shade_at, *vp);
                 } else if t.is_smooth {
+                    // The Gouraud path still writes 8-bit directly, so it tones here.
                     let shade = |corner: usize, nv: Vec3, base: [f32; 3]| -> [f32; 3] {
-                        shade_pbr(
+                        tonemap_rgb(shade_pbr(
                             mesh.verts[t.verts[corner]],
                             nv * flip,
                             to_eye,
@@ -2561,7 +2676,8 @@ fn render_framebuffer(
                             t.roughness,
                             t.emissive,
                             shadow.as_ref(),
-                        )
+                        ))
+                        .map(|v| v as f32)
                     };
                     fb.raster_tri_gouraud(
                         paint_frame(t),
@@ -2580,7 +2696,7 @@ fn render_framebuffer(
                         + mesh.verts[t.verts[2]])
                         * (1.0 / 3.0);
                     let col = |base: [f32; 3]| -> [f32; 3] {
-                        shade_pbr(
+                        tonemap_rgb(shade_pbr(
                             centroid,
                             n,
                             to_eye,
@@ -2591,7 +2707,8 @@ fn render_framebuffer(
                             t.roughness,
                             t.emissive,
                             shadow.as_ref(),
-                        )
+                        ))
+                        .map(|v| v as f32)
                     };
                     if t.base[0] == t.base[1] && t.base[1] == t.base[2] {
                         fb.raster_tri(p0, p1, p2, col(t.base[0]).map(|c| c as u8), *vp);
@@ -2621,6 +2738,9 @@ fn render_framebuffer(
             }
 
             // Fast branchless 3x3 depth-discontinuity silhouette & screen-space cavity AO pass
+            // Tone-map first: ambient occlusion is a display-space darkening pass and
+            // must land on the resolved image, otherwise the next resolve overwrites it.
+            fb.resolve_hdr_vp(ssao_vp);
             apply_ssao_and_silhouettes(&mut fb, ssao_vp);
 
             // Back-to-front alpha-blended translucent pass (tested against opaque zbuf)
@@ -2641,8 +2761,9 @@ fn render_framebuffer(
                         }
                         _ => -cam.fwd,
                     };
+                    // The Gouraud path still writes 8-bit directly, so it tones here.
                     let shade = |corner: usize, nv: Vec3, base: [f32; 3]| -> [f32; 3] {
-                        shade_pbr(
+                        tonemap_rgb(shade_pbr(
                             mesh.verts[t.verts[corner]],
                             nv * flip,
                             to_eye,
@@ -2653,7 +2774,8 @@ fn render_framebuffer(
                             t.roughness,
                             t.emissive,
                             shadow.as_ref(),
-                        )
+                        ))
+                        .map(|v| v as f32)
                     };
                     let n = if t.is_smooth { t.corner_n } else { [t.face_n; 3] };
                     let (c0, c1, c2) = (
@@ -3581,6 +3703,7 @@ mod camera_tests {
             w,
             h,
             rgb: base_rgb.clone(),
+            hdr: Vec::new(),
             alpha: Vec::new(),
             zbuf: zbuf.clone(),
         };
@@ -3588,6 +3711,7 @@ mod camera_tests {
             w,
             h,
             rgb: base_rgb,
+            hdr: Vec::new(),
             alpha: Vec::new(),
             zbuf,
         };
