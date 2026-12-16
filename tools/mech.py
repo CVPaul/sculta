@@ -119,6 +119,15 @@ def build():
     # ---- arms (mirrored by sign)
     for side, tag in ((1, "r"), (-1, "l")):
         add(cyl(f"shoulder_{tag}", 0.24, 0.40, (0.95 * side, 0, 2.92), "x", JOINT))
+        # A ball at the pivot, so the joint is covered from every angle. A cylinder axle
+        # only covers the axis it points along: swing the arm and daylight appears between
+        # the torso and the top of the upper arm. Every real mecha design solves this the
+        # same way, which is why they all have ball shoulders.
+        add(
+            f'ball_{tag} = sphere(0.275, segs=24)\n'
+            f"  | mat(\"JOINT\", color=(0.20, 0.22, 0.26), metallic=0.72, roughness=0.44)\n"
+            f"  | move({0.95 * side:.3f}, 0, 2.92)"
+        )
         add(pauldron(tag, side))
         add(bevel_box(f"upper_{tag}", (0.30, 0.32, 0.62), (1.02 * side, 0, 2.44), 0.04, ARMOUR))
         add(cyl(f"elbow_{tag}", 0.15, 0.32, (1.02 * side, 0, 2.06), "x", JOINT))
@@ -143,17 +152,17 @@ def rig():
   "joints": [
     { "name": "head",     "axis": [0, 0, 1], "pivot": [0, 0, 3.24], "limits": [-40, 40] },
     { "name": "upper_r",  "parent": "head",  "axis": [0, 1, 0], "pivot": [0.95, 0, 2.92], "limits": [-70, 30],
-      "carries": ["shoulder_r", "pad_r"] },
+      "carries": ["shoulder_r", "pad_r", "ball_r"] },
     { "name": "fore_r",   "parent": "upper_r", "axis": [0, 1, 0], "pivot": [1.02, 0, 2.06], "limits": [0, 115],
       "carries": ["elbow_r", "hand_r"] },
     { "name": "upper_l",  "parent": "head",  "axis": [0, 1, 0], "pivot": [-0.95, 0, 2.92], "limits": [-70, 30],
-      "carries": ["shoulder_l", "pad_l"] },
+      "carries": ["shoulder_l", "pad_l", "ball_l"] },
     { "name": "fore_l",   "parent": "upper_l", "axis": [0, 1, 0], "pivot": [-1.02, 0, 2.06], "limits": [0, 115],
       "carries": ["elbow_l", "hand_l"] }
   ],
   "channels": [
     { "joint": "head",    "easing": "smooth", "keys": [[0, 0], [2.0, -12], [4.0, 6]] },
-    { "joint": "upper_r", "easing": "smooth", "keys": [[0, 0], [1.6, -28], [3.0, -28], [4.5, 0]] },
+    { "joint": "upper_r", "easing": "smooth", "keys": [[0, 0], [1.6, -16], [3.0, -16], [4.5, 0]] },
     { "joint": "fore_r",  "easing": "smooth", "keys": [[0, 0], [1.8, 62], [3.2, 40], [4.5, 0]] },
     { "joint": "upper_l", "easing": "smooth", "keys": [[0, 0], [2.0, 14], [4.0, 0]] },
     { "joint": "fore_l",  "easing": "smooth", "keys": [[0, 0], [2.2, 48], [4.2, 10]] }
