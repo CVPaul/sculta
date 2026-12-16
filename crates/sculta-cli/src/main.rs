@@ -67,6 +67,12 @@ fn print_help() {
            --size PX             Preview PNG size in pixels (default: 512)\n\
            --camera FILE         Render one JSON camera frame (eye, target, up, width, height,\n\
                                  and ortho_height or fov_y_degrees)\n\
+           --focus METRES        Lens focus distance for depth of field (used with --dof)\n\
+           --focal MM            Focal length, default 50 (35 wide, 85 portrait)\n\
+           --fstop N             f-number, default 2.8 (smaller = shallower focus)\n\
+           --sensor MM           Sensor height in mm, default 24 (full-frame)\n\
+           --dof GAIN            Depth of field on; 1 = the blur the lens really gives\n\
+           --fog DENSITY         Aerial haze per metre (0 = off)\n\
            --draw SVG            Emit 3-view orthographic blueprint SVG (combine with --scene for full assembly)\n\
            --unit, -u UNIT       Model unit: m|cm|mm|um|in|ft (default: m)\n\
            --strict/--no-strict  Enforce watertight manifold geometry and reject perturbed Boolean results (default: --strict)\n\
@@ -359,8 +365,7 @@ fn main() {
     let mut render_size: usize = 512;
     let mut render_view: String = "quad".into();
         let mut render_fog: f32 = 0.0;
-        let mut render_focus: f32 = 5.0;
-        let mut render_dof: f32 = 0.0;
+        let mut lens = sculta_core::render::Lens::default();
     let mut camera_path = None;
     let mut preset_option = false;
     let mut in_file: Option<String> = None;
@@ -510,7 +515,7 @@ fn main() {
                     process::exit(2);
                 };
                 match v.parse::<f32>() {
-                    Ok(d) if d.is_finite() && d > 0.0 => render_focus = d,
+                    Ok(d) if d.is_finite() && d > 0.0 => lens.focus = d,
                     _ => {
                         eprintln!("ERR: --focus expects a positive distance, got '{v}'");
                         process::exit(2);
@@ -518,15 +523,60 @@ fn main() {
                 }
                 i += 2;
             }
+            // A lens, not a slider: `--dof 1` means "the real blur this lens gives",
+            // and any other number scales it for effect. Zero (the default) means the
+            // preview is sharp, so every earlier render still reproduces.
             "--dof" | "--aperture" => {
                 let Some(v) = option_value(&args, i) else {
-                    eprintln!("ERR: --dof requires a strength, e.g. --dof 20");
+                    eprintln!("ERR: --dof requires a gain, e.g. --dof 1");
                     process::exit(2);
                 };
                 match v.parse::<f32>() {
-                    Ok(s) if s.is_finite() && s >= 0.0 => render_dof = s,
+                    Ok(s) if s.is_finite() && s >= 0.0 => lens.gain = s,
                     _ => {
                         eprintln!("ERR: --dof expects a non-negative number, got '{v}'");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
+            "--fstop" | "--f-number" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --fstop requires an f-number, e.g. --fstop 2.8");
+                    process::exit(2);
+                };
+                match v.parse::<f32>() {
+                    Ok(n) if n.is_finite() && n > 0.0 => lens.fstop = n,
+                    _ => {
+                        eprintln!("ERR: --fstop expects a positive f-number, got '{v}'");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
+            "--focal" | "--focal-length" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --focal requires a focal length in millimetres");
+                    process::exit(2);
+                };
+                match v.parse::<f32>() {
+                    Ok(f) if f.is_finite() && f > 0.0 => lens.focal_mm = f,
+                    _ => {
+                        eprintln!("ERR: --focal expects a positive length in mm, got '{v}'");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
+            "--sensor" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --sensor requires a sensor height in millimetres");
+                    process::exit(2);
+                };
+                match v.parse::<f32>() {
+                    Ok(s) if s.is_finite() && s > 0.0 => lens.sensor_mm = s,
+                    _ => {
+                        eprintln!("ERR: --sensor expects a positive height in mm, got '{v}'");
                         process::exit(2);
                     }
                 }
@@ -733,7 +783,7 @@ fn main() {
                     // Image effects belong to the frame, not to one render entry point: the
                 // free-camera path used to skip these and silently ignore --dof.
                 sculta_core::render::set_fog_density(render_fog);
-                sculta_core::render::set_depth_of_field(render_focus, render_dof);
+                sculta_core::render::set_lens(lens);
                 let res = if let Some(ref path) = camera_path {
                         camera::render(&scene, export_scene, path, out)
                     } else if export_scene {

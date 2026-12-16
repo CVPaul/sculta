@@ -426,28 +426,30 @@ pub fn fog_density() -> f32 {
 }
 
 thread_local! {
-    /// Focus distance in metres and blur strength, both set from the command line.
-    static DOF: std::cell::Cell<(f32, f32)> = const { std::cell::Cell::new((5.0, 0.0)) };
+    /// The lens in use. Depth of field is off by default, so a preview stays comparable
+    /// with every render made before this existed.
+    static LENS: std::cell::Cell<Lens> = const { std::cell::Cell::new(Lens {
+        focus: 3.0,
+        focal_mm: 50.0,
+        fstop: 2.8,
+        sensor_mm: 24.0,
+        gain: 0.0,
+    }) };
 }
 
-/// Set the focus distance in metres and the blur strength. Strength `0.0` disables
-/// depth of field, which is the default so previews stay comparable.
-///
-/// Focus is a distance, not a strength: the whole point is that a shot has one plane
-/// that is sharp, and everything else falls away from it at a rate the strength sets.
-pub fn set_depth_of_field(focus_metres: f32, strength: f32) {
-    let focus = if focus_metres.is_finite() && focus_metres > 0.01 {
-        focus_metres
-    } else {
-        5.0
+/// Set the lens for subsequent renders. `gain` of `0.0` disables depth of field.
+pub fn set_lens(lens: Lens) {
+    let clamped = Lens {
+        focus: if lens.focus.is_finite() && lens.focus > 0.01 { lens.focus } else { 3.0 },
+        focal_mm: if lens.focal_mm.is_finite() { lens.focal_mm.clamp(4.0, 1200.0) } else { 50.0 },
+        fstop: if lens.fstop.is_finite() { lens.fstop.clamp(0.7, 64.0) } else { 2.8 },
+        sensor_mm: if lens.sensor_mm.is_finite() { lens.sensor_mm.clamp(1.0, 200.0) } else { 24.0 },
+        gain: if lens.gain.is_finite() { lens.gain.max(0.0) } else { 0.0 },
     };
-    let strength = if strength.is_finite() { strength.max(0.0) } else { 0.0 };
-    DOF.with(|d| d.set((focus, strength.min(400.0))));
+    LENS.with(|l| l.set(clamped));
 }
-
-/// Current `(focus_metres, strength)`.
-pub fn depth_of_field() -> (f32, f32) {
-    DOF.with(|d| d.get())
+pub fn lens() -> Lens {
+    LENS.with(|l| l.get())
 }
 
 // ---------------------------------------------------------------------------
@@ -665,26 +667,71 @@ fn raster_order(z0: f32, z1: f32, z2: f32) -> [usize; 3] {
     }
 }
 
-/// Blur radius in pixels for a surface whose focal power is `inv_dist` away,
-/// given an in-focus surface at `inv_focus`.
+/// A lens, as the three numbers a shot actually sets plus a focus distance.
 ///
-/// Written as a free-standing piece of maths because the whole depth-of-field
-/// behaviour lives in this one curve: everything else is sampling. Keeping it here
-/// means a test can pin the curve without standing up a camera, a mesh and a
-/// rasteriser - which is exactly what defeated the first attempt at testing this.
-#[inline]
-fn circle_of_confusion(inv_dist: f32, inv_focus: f32, amount: f32, max_radius: f32) -> f32 {
-    if amount <= 0.0 || !inv_dist.is_finite() || !inv_focus.is_finite() {
-        if inv_focus.is_finite() && amount > 0.0 && !inv_dist.is_finite() {
-            // An infinitely distant surface sits as far from focus as the maths
-            // allows, so it takes the maximum blur rather than none.
-            return max_radius;
-        }
-        return 0.0;
-    }
-    ((inv_dist - inv_focus).abs() * amount).min(max_radius)
+/// This exists because a hand-tuned blur strength is not cinematography: it says "blur
+/// this much", where a lens says "a 50 mm at f/2.8 focused at 3 m", and the blur follows.
+/// The difference matters as soon as two shots have to feel like the same lens.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Lens {
+    /// Focus distance from the camera, in metres.
+    pub focus: f32,
+    /// Focal length in millimetres. 50 mm is a normal lens; 24 is wide, 85 portrait.
+    pub focal_mm: f32,
+    /// f-number: 1.4 is very fast, 2.8 normal, 16 everything sharp.
+    pub fstop: f32,
+    /// Sensor height in millimetres. 24 mm is full-frame; 13.2 is Micro Four Thirds.
+    pub sensor_mm: f32,
+    /// Multiplier on the physical blur, so a shot can be pushed for effect. `1.0` is
+    /// the honest lens; `0.0` disables depth of field entirely.
+    pub gain: f32,
 }
 
+impl Default for Lens {
+    fn default() -> Self {
+        // Full-frame, 50 mm at f/2.8, focused 3 m out - a normal, slightly fast lens.
+        Self {
+            focus: 3.0,
+            focal_mm: 50.0,
+            fstop: 2.8,
+            sensor_mm: 24.0,
+            gain: 0.0,
+        }
+    }
+}
+
+/// Blur radius in pixels for a surface `dist` metres away, given a lens focused at
+/// `focus`.
+///
+/// The thin-lens result: the circle of confusion on the sensor is
+/// `f^2 / (N (S - f)) * |d - S| / d`, which grows without bound in front of focus,
+/// peaks at infinity behind it, and is zero at `d == S`. That asymmetry is real - a lens
+/// blurs the foreground faster than the background - and a naive `|d - S|` does not have
+/// it.
+///
+/// Note what is *not* monotonic in distance: going further out than the focus does not
+/// keep increasing the blur once the far limit is approached, and that far limit is the
+/// maximum which the `d` in the denominator sets.
+pub fn circle_of_confusion(dist: f32, focus: f32, lens: Lens, frame_height: usize) -> f32 {
+    if lens.gain <= 0.0 || focus <= 0.0 || frame_height == 0 {
+        return 0.0;
+    }
+    let f = lens.focal_mm.max(0.1) / 1000.0;
+    // A lens cannot focus closer than its own focal length.
+    let s = focus.max(f * 1.01);
+    if dist.is_infinite() {
+        // At infinity the subject term |d - S| / d tends to 1.
+        let c = f * f / (lens.fstop.max(0.7) * (s - f));
+        let pixels = c / (lens.sensor_mm.max(1.0) / 1000.0) * frame_height as f32;
+        return pixels * lens.gain;
+    }
+    if dist <= 1e-4 {
+        return 0.0;
+    }
+    let c = f * f / (lens.fstop.max(0.7) * (s - f)) * ((dist - s).abs() / dist);
+    let pixels = c / (lens.sensor_mm.max(1.0) / 1000.0) * frame_height as f32;
+    pixels * lens.gain
+}
 
 impl Framebuffer {
     /// Tone-map every pixel the scene-linear path wrote into display bytes.
@@ -858,17 +905,11 @@ impl Framebuffer {
     ///
     /// Only perspective views get depth of field. An orthographic preview has no lens,
     /// so blurring it would be a lie about what the preview means.
-    fn apply_dof_vp(
-        &mut self,
-        vp: (i32, i32, i32, i32),
-        frame: Option<&Frame>,
-        focus: f32,
-        amount: f32,
-    ) {
+    fn apply_dof_vp(&mut self, vp: (i32, i32, i32, i32), frame: Option<&Frame>, lens: Lens) {
         let Some(frame) = frame.filter(|f| f.perspective) else {
             return;
         };
-        if amount <= 0.0 || focus <= 0.0 {
+        if lens.gain <= 0.0 || lens.focus <= 0.0 {
             return;
         }
         const MAX_RADIUS: f32 = 9.0;
@@ -882,7 +923,7 @@ impl Framebuffer {
             return;
         }
         let src = self.hdr.clone();
-        let inv_focus = 1.0 / focus;
+        let frame_height = (vp.3 - vp.1).max(1) as usize;
         // Golden-angle spiral: evenly spread taps at every radius without a lookup table.
         let mut taps = [(0.0f32, 0.0f32); TAPS];
         for (i, tap) in taps.iter_mut().enumerate() {
@@ -910,8 +951,8 @@ impl Framebuffer {
                 };
                 // Circle of confusion: how far this depth's focal power sits from the
                 // focus plane, expressed in pixels of blur.
-                let inv_d = if dist.is_finite() { 1.0 / dist } else { f32::INFINITY };
-                let coc = circle_of_confusion(inv_d, inv_focus, amount, MAX_RADIUS);
+                let coc = circle_of_confusion(dist, lens.focus, lens, frame_height)
+                    .min(MAX_RADIUS);
                 if coc < 0.6 {
                     continue;
                 }
@@ -2481,35 +2522,125 @@ mod look_at_camera_tests {
     }
 
     #[test]
-    fn depth_of_field_falls_off_from_the_focus_plane() {
-        // The curve, not the pixels. An integration test here kept measuring zero
-        // because it read a buffer the camera path had already overwritten; the
-        // behaviour that actually matters is this one line of optics, and it is
-        // checkable directly.
-        //
-        // Note the shape: blur is proportional to the difference in *focal power*, so
-        // it is smallest at the focus distance and grows both in front of and behind
-        // it. Going further out than 3 m monotonically does not mean "blurrier" per
-        // metre - 4 m and 40 m are not at the same distance from focus.
-        let max = 50.0;
-        let amount = 3.0;
-        let focus = 1.0 / 3.0;
-        let at = |metres: f32| circle_of_confusion(1.0 / metres, focus, amount, max);
-
-        assert_eq!(at(3.0), 0.0, "the focus plane must be sharp");
-        // Behind focus, blur has to keep rising.
-        let (a, b, c) = (at(4.0), at(8.0), at(24.0));
-        assert!(a > 0.0 && b > a && c > b, "falloff behind focus is wrong: {a}, {b}, {c}");
-        // In front of focus, likewise, and 1.5 m is closer to focus than 0.5 m.
-        assert!(at(2.0) < at(1.0), "falloff in front of focus is wrong");
-        // An infinitely distant surface takes the full radius.
-        assert_eq!(
-            circle_of_confusion(f32::INFINITY, focus, amount, max),
-            max
+    fn depth_of_field_follows_the_lens_not_a_slider() {
+        // A 50 mm f/2.8 lens focused at 3 m on a 24 mm sensor at 512 px: a subject at
+        // 12 m should be a few pixels of blur, not a hand-tuned constant. These numbers
+        // come from the thin-lens formula, so the test pins the physics rather than
+        // the mood.
+        let lens = Lens {
+            focus: 3.0,
+            focal_mm: 50.0,
+            fstop: 2.8,
+            sensor_mm: 24.0,
+            gain: 1.0,
+        };
+        let px = |metres: f32| circle_of_confusion(metres, 3.0, lens, 512);
+        assert_eq!(px(3.0), 0.0, "the focus plane must be sharp");
+        // Hand calculation: c = 0.05^2 / (2.8 * 2.95) * |12 - 3| / 12 = 0.000227 m,
+        // which over a 0.024 m sensor at 512 px is 4.8 px.
+        let at_12m = px(12.0);
+        assert!(
+            (at_12m - 4.8).abs() < 0.3,
+            "12 m should blur ~4.8 px, got {at_12m:.2}"
         );
-        // Strength zero disables it outright, and the radius always clamps.
-        assert_eq!(circle_of_confusion(1.0 / 24.0, focus, 0.0, max), 0.0);
-        assert!(at(0.2) <= max, "radius must clamp");
+        // Stopping down shrinks the blur; opening up grows it.
+        let stopped = circle_of_confusion(12.0, 3.0, Lens { fstop: 11.0, ..lens }, 512);
+        let opened = circle_of_confusion(12.0, 3.0, Lens { fstop: 1.4, ..lens }, 512);
+        assert!(stopped < at_12m && at_12m < opened, "aperture direction is wrong");
+        // A longer lens blurs more at the same subject distance and aperture.
+        let long = circle_of_confusion(12.0, 3.0, Lens { focal_mm: 85.0, ..lens }, 512);
+        assert!(long > at_12m, "a longer lens must blur more");
+        // The foreground blurs faster than the background - that asymmetry is the
+        // reason for the (S - f) denominator, and a plain |d - S| would not produce it.
+        let front = px(1.5);
+        let back = px(4.5);
+        assert!(front > back, "foreground should blur more than equal-distance background");
+        // Resolution matters: the same lens on a taller frame has more pixels per mm.
+        let tall = circle_of_confusion(12.0, 3.0, lens, 1024);
+        assert!((tall - at_12m * 2.0).abs() < 0.1, "blur must scale with frame height");
+        // Gain zero turns the lens off; gain two doubles the blur.
+        assert_eq!(circle_of_confusion(12.0, 3.0, Lens { gain: 0.0, ..lens }, 512), 0.0);
+        let doubled = circle_of_confusion(12.0, 3.0, Lens { gain: 2.0, ..lens }, 512);
+        assert!((doubled - at_12m * 2.0).abs() < 0.01);
+    }
+
+    #[test]
+    fn the_same_scene_renders_to_the_same_bytes() {
+        // A shot is only shootable if take two matches take one. Everything downstream -
+        // comparing frames, checking a fix against a previous render, assembling a
+        // sequence - assumes this, and a single byte of drift makes all of it useless.
+        let mut mesh = make_box(1.4, 1.0, 0.8, 0);
+        let mat = mesh.add_material(crate::mesh::Material {
+            color: [0.4, 0.25, 0.15, 1.0],
+            roughness: 0.35,
+            metallic: 0.8,
+            ..crate::mesh::Material::default()
+        });
+        for f in &mut mesh.faces {
+            f.mat_id = mat;
+        }
+        let cam = Camera {
+            eye: [2.4, -3.1, 1.7],
+            target: [0., 0., 0.2],
+            up: [0., 0., 1.],
+            width: 160,
+            height: 120,
+            ortho_height: None,
+            fov_y_degrees: Some(45.0),
+        };
+        let lens = Lens { focus: 2.2, focal_mm: 35.0, fstop: 2.0, sensor_mm: 24.0, gain: 1.0 };
+        set_lens(lens);
+        set_fog_density(0.04);
+        let first = render_camera_png_bytes(&mesh, &cam).expect("first render");
+        let second = render_camera_png_bytes(&mesh, &cam).expect("second render");
+        // And a third after resetting the knobs, then setting them back: the per-thread
+        // effect state must not carry anything between frames.
+        set_lens(Lens::default());
+        set_fog_density(0.0);
+        set_lens(lens);
+        set_fog_density(0.04);
+        let third = render_camera_png_bytes(&mesh, &cam).expect("third render");
+        set_lens(Lens::default());
+        set_fog_density(0.0);
+        assert_eq!(first.len(), second.len(), "size drifted between renders");
+        assert!(first == second, "the same scene produced different bytes");
+        assert!(first == third, "effect state leaked between frames");
+    }
+
+    #[test]
+    fn effects_off_by_default_so_older_renders_still_match() {
+        // The knobs are thread-locals, so a forgotten reset in one render would silently
+        // change the next. Defaults have to stay off, and setting then clearing must
+        // return to exactly the untouched output.
+        let mut mesh = make_box(1.0, 1.0, 1.0, 0);
+        let mat = mesh.add_material(crate::mesh::Material {
+            color: [0.2, 0.55, 0.8, 1.0],
+            roughness: 0.2,
+            ..crate::mesh::Material::default()
+        });
+        for f in &mut mesh.faces {
+            f.mat_id = mat;
+        }
+        let cam = Camera {
+            eye: [0., -5.0, 0.6],
+            target: [0., 0., 0.],
+            up: [0., 0., 1.],
+            width: 128,
+            height: 128,
+            ortho_height: None,
+            fov_y_degrees: Some(40.0),
+        };
+        assert_eq!(fog_density(), 0.0, "haze must default to off");
+        assert_eq!(lens().gain, 0.0, "depth of field must default to off");
+        let plain = render_camera_png_bytes(&mesh, &cam).expect("plain render");
+        set_fog_density(0.2);
+        set_lens(Lens { gain: 1.0, ..Lens::default() });
+        let affected = render_camera_png_bytes(&mesh, &cam).expect("fogged render");
+        set_fog_density(0.0);
+        set_lens(Lens::default());
+        let restored = render_camera_png_bytes(&mesh, &cam).expect("restored render");
+        assert!(plain != affected, "the effects did nothing, so the reset proves nothing");
+        assert!(plain == restored, "clearing the effects did not restore the original");
     }
 
     #[test]
@@ -3354,8 +3485,7 @@ fn render_framebuffer(
             // time round: every dark panel seam silently disappeared.
             // Lens first, then the glow: out-of-focus highlights bloom the way a real
             // lens renders them instead of staying crisp points that then get haloes.
-            let (focus_m, dof_amount) = depth_of_field();
-            fb.apply_dof_vp(ssao_vp, frame, focus_m, dof_amount);
+            fb.apply_dof_vp(ssao_vp, frame, lens());
             fb.apply_bloom_vp(ssao_vp);
             fb.resolve_hdr_vp(ssao_vp);
 
