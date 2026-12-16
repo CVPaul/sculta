@@ -5,7 +5,7 @@
     { "name": "fore", "parent": "upper", "axis": [0, 1, 0], "pivot": [-1.90, 0, 1.95], "limits": [0, 110] }
   ],
   "channels": [
-    { "joint": "upper", "easing": "smooth", "keys": [[0, 0], [2.0, 55]] },
-    { "joint": "fore", "easing": "smooth", "keys": [[0, 0], [2.0, 85]] }
+    { "joint": "upper", "easing": "smooth", "keys": [[0, 0], [1.6, 55], [2.6, 55], [4.0, 12], [5.0, 0]] },
+    { "joint": "fore", "easing": "smooth", "keys": [[0, 0], [1.8, 85], [2.8, 20], [4.2, 95], [5.0, 0]] }
   ]
 }
