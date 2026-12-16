@@ -1,0 +1,24 @@
+# A mech arm that actually moves. Three parts, two joints, nothing else: the point of
+# this file is to watch the rig drive geometry, not to look finished.
+
+ground = box(6.0, 6.0, 0.2)
+  | mat("ground", color=(0.26, 0.27, 0.30), metallic=0.0, roughness=0.92)
+  | move(0, 0, -0.10)
+
+# Shoulder ball, fixed to the body. Not driven by a joint, so it stays put.
+socket = cylinder(0.30, 0.46)
+  | mat("joint", color=(0.20, 0.21, 0.24), metallic=0.70, roughness=0.55)
+  | rot(0, 90, 0)
+  | move(-0.95, 0, 1.95)
+
+# Upper arm: pivot at the shoulder, spans -1.00 .. -1.85 in X.
+upper = box(0.85, 0.38, 0.42)
+  | bevel(all, 0.05, 2)
+  | mat("armour", color=(0.42, 0.45, 0.52), metallic=0.85, roughness=0.34)
+  | move(-1.425, 0, 1.95)
+
+# Forearm: pivot at the elbow, spans -1.90 .. -2.60 in X.
+fore = box(0.70, 0.32, 0.36)
+  | bevel(all, 0.04, 2)
+  | mat("armour2", color=(0.50, 0.46, 0.40), metallic=0.88, roughness=0.30)
+  | move(-2.25, 0, 1.95)

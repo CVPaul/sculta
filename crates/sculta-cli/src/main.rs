@@ -370,6 +370,9 @@ fn main() {
         let mut lens = sculta_core::render::Lens::default();
         let mut shutter_steps: u32 = 1;
         let mut shutter_travel: f32 = 0.0;
+    // Rig animation: a pose file and a time. Frame 0 with no rig is the still render.
+    let mut rig_path: Option<String> = None;
+    let mut frame_time: f64 = 0.0;
     let mut camera_path = None;
     let mut preset_option = false;
     let mut in_file: Option<String> = None;
@@ -617,6 +620,29 @@ fn main() {
                 }
                 i += 2;
             }
+            // Rig animation: --rig points at the pose file, --frame picks the time.
+            "--rig" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --rig requires a JSON path, e.g. --rig shot/pose.json");
+                    process::exit(2);
+                };
+                rig_path = Some(v.to_string());
+                i += 2;
+            }
+            "--frame" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --frame requires a time in seconds, e.g. --frame 1.5");
+                    process::exit(2);
+                };
+                match v.parse::<f64>() {
+                    Ok(t) if t.is_finite() && t >= 0.0 => frame_time = t,
+                    _ => {
+                        eprintln!("ERR: --frame expects a time in seconds, got '{v}'");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
             "--strict" => {
                 strict = true;
                 i += 1;
@@ -802,6 +828,28 @@ fn main() {
                 }
                 process::exit(1);
             };
+            // Pose before anything reads the scene, so exports and renders agree on the
+            // frame. A rig that names no existing part is reported rather than ignored: a
+            // typo in a joint name would otherwise render a frozen shot that looks fine.
+            if let Some(ref path) = rig_path {
+                let text = match std::fs::read_to_string(path) {
+                    Ok(t) => t,
+                    Err(e) => fail_output(format!("cannot read rig '{path}': {e}")),
+                };
+                let rig = match sculta_core::rig::Rig::from_json(&text) {
+                    Ok(r) => r,
+                    Err(e) => fail_output(format!("rig '{path}': {e}")),
+                };
+                match scene.pose_in_place(&rig, frame_time) {
+                    Ok(0) => fail_output(format!(
+                        "rig '{path}' drives no parts in this scene; joint names are [{}], parts are [{}]",
+                        rig.joints.iter().map(|j| j.name.as_str()).collect::<Vec<_>>().join(", "),
+                        scene.part_names().join(", ")
+                    )),
+                    Ok(_) => {}
+                    Err(e) => fail_output(format!("posing at t={frame_time}: {e}")),
+                }
+            }
             // Reject an unsupported later format before replacing any earlier output.
             if out_paths.len() > 1 {
                 for out in &out_paths {

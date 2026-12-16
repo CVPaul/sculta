@@ -346,6 +346,208 @@ fn axis_angle(axis: &Vec3, radians: f64) -> [[f64; 3]; 3] {
     ]
 }
 
+impl Rig {
+    /// Load a rig from JSON.
+    ///
+    /// Written for hand-editing, because the first mecha shot is going to be posed by hand
+    /// a lot before anything looks right. That means human units: with `"degrees": true`
+    /// every angle and limit is read in degrees, and a `parent` may name the parent joint
+    /// instead of counting indices, since a human reordering the list should not silently
+    /// re-parent an arm.
+    ///
+    /// ```json
+    /// {
+    ///   "degrees": true,
+    ///   "joints": [
+    ///     { "name": "shoulder", "axis": [0, 0, 1], "pivot": [0.8, 0, 1.6] },
+    ///     { "name": "forearm", "parent": "shoulder", "axis": [0, 0, 1],
+    ///       "pivot": [1.6, 0, 1.6], "limits": [-10, 120] }
+    ///   ],
+    ///   "channels": [
+    ///     { "joint": "shoulder", "easing": "smooth", "keys": [[0, 0], [2, 45]] }
+    ///   ]
+    /// }
+    /// ```
+    pub fn from_json(src: &str) -> Result<Rig, String> {
+        let root: serde_json::Value =
+            serde_json::from_str(src).map_err(|e| format!("rig is not valid JSON: {e}"))?;
+        let degrees = root
+            .get("degrees")
+            .and_then(serde_json::Value::as_bool)
+            .unwrap_or(false);
+        let to_rad = |v: f64| if degrees { v.to_radians() } else { v };
+
+        let vec3 = |v: Option<&serde_json::Value>, what: &str| -> Result<Vec3, String> {
+            let arr = v
+                .and_then(serde_json::Value::as_array)
+                .ok_or_else(|| format!("{what} must be [x, y, z]"))?;
+            if arr.len() != 3 {
+                return Err(format!("{what} must have three components"));
+            }
+            let mut out = [0.0f64; 3];
+            for (i, a) in arr.iter().enumerate() {
+                out[i] = a
+                    .as_f64()
+                    .ok_or_else(|| format!("{what} component {i} is not a number"))?;
+            }
+            Ok(Vec3 {
+                x: out[0],
+                y: out[1],
+                z: out[2],
+            })
+        };
+
+        let empty = Vec::new();
+        let jlist = root
+            .get("joints")
+            .and_then(serde_json::Value::as_array)
+            .unwrap_or(&empty);
+        if jlist.is_empty() {
+            return Err("rig has no joints".into());
+        }
+        let mut joints: Vec<Joint> = Vec::with_capacity(jlist.len());
+        for (i, j) in jlist.iter().enumerate() {
+            let name = j
+                .get("name")
+                .and_then(serde_json::Value::as_str)
+                .ok_or_else(|| format!("joint {i} has no name"))?
+                .to_string();
+            let kind = match j.get("kind").and_then(serde_json::Value::as_str) {
+                None | Some("revolute") => JointKind::Revolute,
+                Some("prismatic") => JointKind::Prismatic,
+                Some(other) => return Err(format!("joint '{name}' has unknown kind '{other}'")),
+            };
+            let axis = vec3(j.get("axis"), &format!("joint '{name}' axis"))?;
+            if axis.len() < 1e-9 {
+                return Err(format!("joint '{name}' has a zero axis"));
+            }
+            let pivot = match j.get("pivot") {
+                Some(v) => vec3(Some(v), &format!("joint '{name}' pivot"))?,
+                None => Vec3 {
+                    x: 0.0,
+                    y: 0.0,
+                    z: 0.0,
+                },
+            };
+            let parent = match j.get("parent") {
+                None | Some(serde_json::Value::Null) => None,
+                Some(serde_json::Value::String(p)) => Some(
+                    joints
+                        .iter()
+                        .position(|x| &x.name == p)
+                        .ok_or_else(|| {
+                            format!("joint '{name}' names parent '{p}', which is not defined before it")
+                        })?,
+                ),
+                Some(serde_json::Value::Number(n)) => {
+                    let idx = n
+                        .as_u64()
+                        .ok_or_else(|| format!("joint '{name}' has a non-integer parent"))?
+                        as usize;
+                    if idx >= joints.len() {
+                        return Err(format!(
+                            "joint '{name}' has parent index {idx}, which is not defined before it"
+                        ));
+                    }
+                    Some(idx)
+                }
+                Some(_) => return Err(format!("joint '{name}' has an unusable parent")),
+            };
+            let limits = match j.get("limits").and_then(serde_json::Value::as_array) {
+                None => None,
+                Some(pair) if pair.len() == 2 => {
+                    let lo = pair[0]
+                        .as_f64()
+                        .ok_or_else(|| format!("joint '{name}' limit is not a number"))?;
+                    let hi = pair[1]
+                        .as_f64()
+                        .ok_or_else(|| format!("joint '{name}' limit is not a number"))?;
+                    if kind == JointKind::Prismatic {
+                        Some((lo.min(hi), lo.max(hi)))
+                    } else {
+                        Some((to_rad(lo.min(hi)), to_rad(lo.max(hi))))
+                    }
+                }
+                Some(_) => return Err(format!("joint '{name}' limits must be [lo, hi]")),
+            };
+            joints.push(Joint {
+                name,
+                parent,
+                pivot,
+                axis,
+                kind,
+                limits,
+            });
+        }
+
+        let clist = root
+            .get("channels")
+            .and_then(serde_json::Value::as_array)
+            .unwrap_or(&empty);
+        let mut channels = Vec::with_capacity(clist.len());
+        for (i, c) in clist.iter().enumerate() {
+            let who = match c.get("joint") {
+                Some(serde_json::Value::String(s)) => joints
+                    .iter()
+                    .position(|j| &j.name == s)
+                    .ok_or_else(|| format!("channel {i} drives unknown joint '{s}'"))?,
+                Some(serde_json::Value::Number(n)) => n
+                    .as_u64()
+                    .map(|n| n as usize)
+                    .filter(|n| *n < joints.len())
+                    .ok_or_else(|| format!("channel {i} drives a joint that does not exist"))?,
+                _ => return Err(format!("channel {i} has no joint")),
+            };
+            let easing = match c.get("easing").and_then(serde_json::Value::as_str) {
+                None | Some("smooth") => Easing::Smooth,
+                Some("linear") => Easing::Linear,
+                Some(other) => return Err(format!("channel {i} has unknown easing '{other}'")),
+            };
+            let raw = c
+                .get("keys")
+                .and_then(serde_json::Value::as_array)
+                .ok_or_else(|| format!("channel {i} has no keys"))?;
+            let mut keys: Vec<(f64, f64)> = Vec::with_capacity(raw.len());
+            for k in raw {
+                let pair = k
+                    .as_array()
+                    .filter(|p| p.len() == 2)
+                    .ok_or_else(|| format!("channel {i} has a key that is not [time, value]"))?;
+                let t = pair[0]
+                    .as_f64()
+                    .ok_or_else(|| format!("channel {i} key time is not a number"))?;
+                let v = pair[1]
+                    .as_f64()
+                    .ok_or_else(|| format!("channel {i} key value is not a number"))?;
+                keys.push((t, v));
+            }
+            if keys.is_empty() {
+                return Err(format!("channel {i} has no keys"));
+            }
+            // Unsorted keys are a typo, not a feature: sample() assumes order.
+            keys.sort_by(|a, b| a.0.total_cmp(&b.0));
+            let keys = if joints[who].kind == JointKind::Revolute {
+                keys.into_iter().map(|(t, v)| (t, to_rad(v))).collect()
+            } else {
+                keys
+            };
+            channels.push(Channel {
+                joint: who,
+                keys,
+                easing,
+            });
+        }
+
+        Ok(Rig { joints, channels })
+    }
+
+    /// Index of the joint with this name.
+    #[must_use]
+    pub fn joint_index(&self, name: &str) -> Option<usize> {
+        self.joints.iter().position(|j| j.name == name)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -356,6 +558,60 @@ mod tests {
 
     fn close(a: Vec3, b: Vec3, eps: f64) -> bool {
         (a - b).len() < eps
+    }
+
+    #[test]
+    fn json_rigs_are_read_in_human_units_and_names() {
+        // The format a human will actually type: degrees, parent by name, joint by name.
+        let src = r#"{
+            "degrees": true,
+            "joints": [
+                { "name": "shoulder", "axis": [0, 0, 1], "pivot": [0.0, 0.0, 0.0] },
+                { "name": "forearm", "parent": "shoulder", "axis": [0, 0, 1],
+                  "pivot": [2.0, 0.0, 0.0], "limits": [-10, 120] }
+            ],
+            "channels": [
+                { "joint": "shoulder", "keys": [[0, 0], [1, 90]] },
+                { "joint": "forearm", "easing": "linear", "keys": [[0, 0], [1, 200]] }
+            ]
+        }"#;
+        let rig = Rig::from_json(src).expect("parse");
+        assert_eq!(rig.joints.len(), 2);
+        assert_eq!(rig.joints[1].parent, Some(0), "parent found by name");
+        assert_eq!(rig.channels[1].easing, Easing::Linear);
+        // 90 degrees of shoulder is a quarter turn in radians.
+        let poses = rig.poses(1.0);
+        assert!(
+            close(poses[0].apply(v(1.0, 0.0, 0.0)), v(0.0, 1.0, 0.0), 1e-12),
+            "90 degrees should be a quarter turn"
+        );
+        // The forearm asks for 200 degrees but its stop is at 120, so it turns 120
+        // about its own pivot at (2, 0); the shoulder then carries the whole thing
+        // through its quarter turn. The tip starts 1 m beyond the pivot.
+        let turn = std::f64::consts::PI * 120.0 / 180.0;
+        let placed = v(2.0 + turn.cos(), turn.sin(), 0.0);
+        let expected = v(-placed.y, placed.x, 0.0);
+        let tip = poses[1].apply(v(3.0, 0.0, 0.0));
+        assert!(close(tip, expected, 1e-12), "got {tip:?} want {expected:?}");
+    }
+
+    #[test]
+    fn a_bad_rig_is_refused_rather_than_silently_wrong() {
+        // A parent that does not exist yet, a zero axis, and an unsorted key list are the
+        // three mistakes that would otherwise produce a plausible-looking frozen or
+        // inside-out animation instead of an error.
+        assert!(Rig::from_json(r#"{"joints":[]}"#).is_err());
+        assert!(Rig::from_json(
+            r#"{"joints":[{"name":"a","parent":"nope","axis":[0,0,1]}]}"#
+        )
+        .is_err());
+        assert!(Rig::from_json(r#"{"joints":[{"name":"a","axis":[0,0,0]}]}"#).is_err());
+        let ok = Rig::from_json(
+            r#"{"joints":[{"name":"a","axis":[0,0,1]}],
+                "channels":[{"joint":"a","keys":[[2,1.0],[0,0.0]]}]}"#,
+        )
+        .expect("unsorted keys are sorted, not rejected");
+        assert!((ok.channels[0].sample(1.0) - 0.5).abs() < 1e-12);
     }
 
     #[test]
