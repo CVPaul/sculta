@@ -58,6 +58,29 @@ def dist(a, b):
     return math.sqrt(sum((y - x) * (y - x) for x, y in zip(a, b)))
 
 
+def sub(a, b):
+    return [y - x for x, y in zip(b, a)]
+
+
+def pan_degrees(a, b):
+    """Signed angle from direction `a` to `b` about world up, in degrees.
+
+    Only the horizontal component is used: that is the axis the shutter pans about, and a
+    tilt (the camera looking further up) moves the frame's top and bottom edges, not its
+    sides, so it is a different smear that this flag does not model.
+    """
+    import math as _m
+
+    aa = _m.atan2(a[1], a[0])
+    bb = _m.atan2(b[1], b[0])
+    d = _m.degrees(bb - aa)
+    while d > 180.0:
+        d -= 360.0
+    while d < -180.0:
+        d += 360.0
+    return d
+
+
 def hermite(ts, vs, t):
     """C1 interpolation through (ts, vs) with Catmull-Rom tangents.
 
@@ -121,6 +144,7 @@ def build(frames: int, width: int, height: int) -> str:
         "B=./target/release/sculta",
     ]
     prev_eye = None
+    prev_dir = None
     for i in range(frames):
         t = shot_time(i, frames)
         cam = camera(t, width, height)
@@ -132,6 +156,13 @@ def build(frames: int, width: int, height: int) -> str:
         # blur is decorative rather than physical.
         travel = 0.0 if prev_eye is None else dist(prev_eye, eye)
         prev_eye = eye
+        # A pan is not a slide. The camera also rotates, and a rotated view moves its edges
+        # further than its middle - which a translated world cannot imitate, however far it
+        # travels. Measured here as the signed angle the view direction turned by this frame,
+        # about world up, in degrees.
+        d = sub(cam["target"], cam["eye"])
+        pan = 0.0 if prev_dir is None else pan_degrees(prev_dir, d)
+        prev_dir = d
         focus = dist(cam["eye"], cam["target"])
         lines.append(
             f"\"$B\" render --scene --camera sandbox/shot/cam{i:04d}.json "
@@ -141,7 +172,7 @@ def build(frames: int, width: int, height: int) -> str:
             f"--lamp {LAMPS[0][0]},{LAMPS[0][1]},{LAMPS[0][2]},{LAMPS[0][3]},{LAMPS[0][4]} "
             f"--lamp {LAMPS[1][0]},{LAMPS[1][1]},{LAMPS[1][2]},{LAMPS[1][3]},{LAMPS[1][4]} "
             f""
-            f"--shutter 8 --travel {travel:.4f} "
+            f"--shutter 8 --travel {travel:.4f} --pan {pan:.4f} "
             f"--out sandbox/shot/f{i:04d}.png < sandbox/mech.pipe > /dev/null 2>&1"
         )
     lines.append('echo "frames: $(ls sandbox/shot/f*.png | wc -l)"')

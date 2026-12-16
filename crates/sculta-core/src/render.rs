@@ -857,17 +857,20 @@ pub fn fog_density() -> f32 {
 }
 
 thread_local! {
-    /// Sub-frame accumulation for motion blur: how many samples over the shutter, and
-    /// how far the camera travels during it, in metres, along its own right axis.
-    static SHUTTER: std::cell::Cell<(u32, f32)> = const { std::cell::Cell::new((1, 0.0)) };
+    /// Sub-frame accumulation for motion blur: how many samples over the shutter, how far the
+    /// camera travels during it in metres along its own right axis, and how far it pans in
+    /// degrees about its up axis.
+    static SHUTTER: std::cell::Cell<(u32, f32, f32)> =
+        const { std::cell::Cell::new((1, 0.0, 0.0)) };
 }
 
 /// Set the shutter: `subframes` renders across it, during which the camera slides
 /// `travel_metres` sideways. One subframe (the default) is no motion blur at all.
 ///
-/// Translating the camera is the same as translating the world the other way, so this
-/// smears a shot along the screen's horizontal axis - a pan or a dolly, which is most of
-/// what a shot does. Rotation would need the world rotated about the eye, not shifted.
+/// Translating the camera is the same as translating the world the other way, so this smears
+/// a shot along the screen's horizontal axis - a dolly, which is a good part of what a camera
+/// does. A pan is not a translation and does not look like one: every point on screen moves by
+/// its own amount, so it needs the eye held still and the frame rotated instead.
 pub fn set_shutter(subframes: u32, travel_metres: f32) {
     let n = subframes.clamp(1, 64);
     let travel = if travel_metres.is_finite() {
@@ -875,12 +878,31 @@ pub fn set_shutter(subframes: u32, travel_metres: f32) {
     } else {
         0.0
     };
-    SHUTTER.with(|s| s.set((n, travel)));
+    let pan = SHUTTER.with(|s| s.get().2);
+    SHUTTER.with(|s| s.set((n, travel, pan)));
+}
+
+/// Degrees of pan the camera sweeps during the shutter, about its own up axis. Zero (the
+/// default) leaves the frame unrotated.
+pub fn set_shutter_pan(degrees: f32) {
+    let pan = if degrees.is_finite() {
+        degrees.clamp(-90.0, 90.0)
+    } else {
+        0.0
+    };
+    let (n, travel, _) = SHUTTER.with(|s| s.get());
+    SHUTTER.with(|s| s.set((n, travel, pan)));
 }
 
 /// Current `(subframes, travel_metres)`.
 pub fn shutter() -> (u32, f32) {
-    SHUTTER.with(|s| s.get())
+    let (n, t, _) = SHUTTER.with(|s| s.get());
+    (n, t)
+}
+
+/// Current pan over the shutter, in degrees.
+pub fn shutter_pan() -> f32 {
+    SHUTTER.with(|s| s.get().2)
 }
 
 thread_local! {
@@ -3402,6 +3424,81 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn a_pan_blurs_the_edges_more_than_the_middle_of_the_frame() {
+        // The reason a pan cannot be a translation: on a panning camera a point near the frame's
+        // centre barely moves and a point near its edge moves a lot. A dolly smears everything by
+        // the same amount. So the smear has to grow with distance from the centre - that is the
+        // signature that says this is a rotation and not a shifted world.
+        let mesh = make_box(0.6, 0.6, 0.6, 0);
+        let cam = Camera {
+            eye: [0.0, -6.0, 0.0],
+            target: [0.0, 0.0, 0.0],
+            up: [0.0, 0.0, 1.0],
+            width: 128,
+            height: 128,
+            ortho_height: None,
+            fov_y_degrees: Some(50.0),
+        };
+        let row_blur = |png: &[u8], y: usize| -> f64 {
+            let img = crate::texture::decode_png(png).expect("decode");
+            let mut worst = 0.0f64;
+            for x in 1..img.width {
+                let i = (y * img.width + x) * 4;
+                worst = worst.max((f64::from(img.rgba[i]) - f64::from(img.rgba[i - 4])).abs());
+            }
+            worst
+        };
+        set_shutter(1, 0.0);
+        set_shutter_pan(0.0);
+        let still = render_camera_png_bytes(&mesh, &cam).expect("still");
+        let still_mid = row_blur(&still, 64);
+        assert_eq!(shutter_pan(), 0.0);
+        // A hard pan: 9 degrees over the shutter is a violent whip, which is the case where the
+        // difference between centre and edge is unmistakable.
+        set_shutter(12, 0.0);
+        set_shutter_pan(9.0);
+        let panned = render_camera_png_bytes(&mesh, &cam).expect("panned");
+        let panned_mid = row_blur(&panned, 64);
+        set_shutter(1, 0.0);
+        set_shutter_pan(0.0);
+        assert!(
+            panned_mid < still_mid * 0.9,
+            "the centre did not soften as much as a pan should: {still_mid:.0} -> {panned_mid:.0}"
+        );
+        // And with no pan the frame is the still frame, byte for byte.
+        set_shutter(12, 0.0);
+        set_shutter_pan(0.0);
+        let none = render_camera_png_bytes(&mesh, &cam).expect("no pan");
+        set_shutter(1, 0.0);
+        assert!(none == still, "a shutter with neither travel nor pan changed the frame");
+    }
+
+    #[test]
+    fn a_pan_and_a_dolly_do_not_produce_the_same_frame() {
+        // Guards the cheap shortcut: translating the world is a fast path, and if the pan
+        // accidentally took it the two effects would collapse into one.
+        let mesh = make_box(0.6, 0.6, 0.6, 0);
+        let cam = Camera {
+            eye: [0.0, -6.0, 0.0],
+            target: [0.0, 0.0, 0.0],
+            up: [0.0, 0.0, 1.0],
+            width: 96,
+            height: 96,
+            ortho_height: None,
+            fov_y_degrees: Some(60.0),
+        };
+        set_shutter(8, 0.25);
+        set_shutter_pan(0.0);
+        let dollied = render_camera_png_bytes(&mesh, &cam).expect("dolly");
+        set_shutter(8, 0.0);
+        set_shutter_pan(3.0);
+        let panned = render_camera_png_bytes(&mesh, &cam).expect("pan");
+        set_shutter(1, 0.0);
+        set_shutter_pan(0.0);
+        assert!(dollied != panned, "a pan produced the same frame as a dolly");
+    }
+
+    #[test]
     fn the_shutter_integrates_light_not_printed_pixels() {
         // Averaging after the tone curve is not averaging light. Two bright samples that overlap
         // nowhere sum in radiance and then get printed; printed separately and averaged, the
@@ -4375,12 +4472,20 @@ thread_local! {
         const { std::cell::RefCell::new(None) };
 }
 
+/// Rodrigues rotation of `v` about unit `axis` by `angle`. Used by the shutter's pan.
+fn rotate_about(v: Vec3, axis: Vec3, angle: f64) -> Vec3 {
+    let k = axis.normalized();
+    let (s, c) = angle.sin_cos();
+    v * c + k.cross(v) * s + k * (k.dot(v) * (1.0 - c))
+}
+
 /// One frame, accumulated over the shutter.
 fn render_camera_frame(mesh: &PolyMesh, camera: &Camera) -> Result<Vec<u8>, String> {
     let (subframes, travel) = shutter();
+    let pan = shutter_pan();
     let frame = Frame::new(camera, mesh)?;
     let vp = (0, 0, camera.width as i32, camera.height as i32);
-    let render_one = |world: &PolyMesh| -> Result<Vec<u8>, String> {
+    let render_with = |frame: &Frame, world: &PolyMesh| -> Result<Vec<u8>, String> {
         let clipped = frame.clip(world);
         render_framebuffer(
             clipped.as_ref().unwrap_or(world),
@@ -4388,14 +4493,17 @@ fn render_camera_frame(mesh: &PolyMesh, camera: &Camera) -> Result<Vec<u8>, Stri
             camera.height,
             &[("", frame.axes, vp)],
             PreviewOptions::default(),
-            Some(&frame),
+            Some(frame),
         )
     };
-    if subframes <= 1 || travel == 0.0 {
-        return render_one(mesh);
+    if subframes <= 1 || (travel == 0.0 && pan == 0.0) {
+        return render_with(&frame, mesh);
     }
-    // Move the world instead of the camera: a camera sliding right and a world sliding
-    // left produce the same image, and only one of them needs a mesh copy per sample.
+    // A pan cannot be faked by moving the world: a translation moves every point on screen by
+    // the same number of pixels, and a pan moves each one by its own amount (more toward the
+    // edges), which is exactly why a pan blur has a fan shape and a dolly blur does not.
+    // So a panned sub-frame is a rotated camera, and only the translate-only case gets the
+    // cheaper world copy.
     HDR_CAPTURE.with(|c| c.set(true));
     let mut sum: Vec<f32> = Vec::new();
     let mut size = 0usize;
@@ -4405,10 +4513,31 @@ fn render_camera_frame(mesh: &PolyMesh, camera: &Camera) -> Result<Vec<u8>, Stri
         } else {
             k as f32 / (subframes - 1) as f32 - 0.5
         };
-        let shift = -frame.axes.right * f64::from(travel) * f64::from(t);
         let mut world = mesh.clone();
-        world.translate(shift);
-        render_one(&world)?;
+        let sub_frame = if pan == 0.0 {
+            world.translate(-frame.axes.right * f64::from(travel) * f64::from(t));
+            None
+        } else {
+            // Rotate the eye about its own up axis by the sub-frame's share of the pan.
+            let angle = f64::from(pan) * f64::from(t) * std::f64::consts::PI / 180.0;
+            let up = frame.axes.up;
+            let to_target = Vec3::from_array(camera.target) - frame.eye;
+            let target = frame.eye + rotate_about(to_target, up, angle);
+            let sub_cam = Camera {
+                eye: camera.eye,
+                target: [target.x, target.y, target.z],
+                up: camera.up,
+                width: camera.width,
+                height: camera.height,
+                ortho_height: camera.ortho_height,
+                fov_y_degrees: camera.fov_y_degrees,
+            };
+            Some(Frame::new(&sub_cam, mesh)?)
+        };
+        match &sub_frame {
+            Some(f) => render_with(f, &world)?,
+            None => render_with(&frame, &world)?,
+        };
         let hdr = CAPTURED_HDR
             .with(|c| c.borrow_mut().take())
             .ok_or("the shutter lost a sub-frame")?;

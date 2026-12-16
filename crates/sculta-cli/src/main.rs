@@ -74,7 +74,10 @@ fn print_help() {
            --dof GAIN            Depth of field on; 1 = the blur the lens really gives\n\
            --fog DENSITY         Aerial haze per metre (0 = off)\n\
            --shutter N           Motion blur samples across the shutter (default 1 = off)\n\
+           --white-balance K     Print for a K-kelvin illuminant (default 6500 = neutral)\n\
+           --wb-gain R,G,B       The same balance written as gains\n\
            --travel METRES       How far the camera slides during the shutter\n\
+           --pan DEGREES         How far the camera pans during the shutter (rotation, not a slide)\n\
            --draw SVG            Emit 3-view orthographic blueprint SVG (combine with --scene for full assembly)\n\
            --unit, -u UNIT       Model unit: m|cm|mm|um|in|ft (default: m)\n\
            --strict/--no-strict  Enforce watertight manifold geometry and reject perturbed Boolean results (default: --strict)\n\
@@ -370,6 +373,7 @@ fn main() {
         let mut lens = sculta_core::render::Lens::default();
         let mut shutter_steps: u32 = 1;
         let mut shutter_travel: f32 = 0.0;
+    let mut shutter_pan: f32 = 0.0;
     // Rig animation: a pose file and a time. Frame 0 with no rig is the still render.
     let mut softboxes: Vec<(f64, f64, f64, f32)> = Vec::new();
     // Lamps: position, intensity, range. Empty means the two directional lights only.
@@ -793,6 +797,22 @@ fn main() {
                 }
                 i += 2;
             }
+            // Degrees of pan swept during the shutter. A pan is not a dolly: each point on
+            // screen moves by its own amount, more toward the edges.
+            "--pan" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --pan requires degrees swept during the shutter, e.g. --pan 1.2");
+                    process::exit(2);
+                };
+                match v.parse::<f32>() {
+                    Ok(d) if d.is_finite() => shutter_pan = d,
+                    _ => {
+                        eprintln!("ERR: --pan expects degrees, got '{v}'");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
             // Rig animation: --rig points at the pose file, --frame picks the time.
             "--rig" => {
                 let Some(v) = option_value(&args, i) else {
@@ -1050,6 +1070,7 @@ fn main() {
                 sculta_core::render::set_fog_density(render_fog);
                 sculta_core::render::set_lens(lens);
                 sculta_core::render::set_shutter(shutter_steps, shutter_travel);
+    sculta_core::render::set_shutter_pan(shutter_pan);
                 let res = if let Some(ref path) = camera_path {
                         camera::render(&scene, export_scene, path, out)
                     } else if export_scene {
