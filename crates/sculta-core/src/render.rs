@@ -2926,6 +2926,119 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn a_shadow_follows_the_pose_of_the_part_that_casts_it() {
+        // The sequence demo could not answer this: a moving arm left the ground shadow
+        // almost unchanged, which looked like a stale shadow map and was probably just the
+        // shadow falling outside the visible ground. So ask the question here, with a big
+        // plate that fills the frame and a block that slides 3 m sideways.
+        //
+        // If the shadow map were built once from the rest pose, both frames would put the
+        // dark patch in the same place and only the block itself would move.
+        use crate::rig::{Channel, Easing, Joint, Rig};
+        use crate::scene::Scene;
+
+        let pose_and_render = |travel: f64| -> Vec<u8> {
+            let mut plate = make_box(9.0, 9.0, 0.4, 0);
+            for v in &mut plate.verts {
+                v.z -= 0.2;
+            }
+            let mut block = make_box(1.2, 1.2, 1.2, 0);
+            for v in &mut block.verts {
+                v.z += 1.2;
+            }
+            let mut scene = Scene::new();
+            scene.set_part("plate", plate.clone()).unwrap();
+            scene.set_part("block", block).unwrap();
+            let rig = Rig::new(vec![Joint::prismatic(
+                "block",
+                Vec3 {
+                    x: 1.0,
+                    y: 0.0,
+                    z: 0.0,
+                },
+            )])
+            .with_channel(Channel {
+                joint: 0,
+                keys: vec![(0.0, 0.0), (1.0, travel)],
+                easing: Easing::Linear,
+            });
+            // Same call the CLI makes, so this measures the production path and not a
+            // private shortcut.
+            scene.pose_in_place(&rig, 1.0).unwrap();
+            let posed = (**scene.get_part("block").unwrap()).clone();
+            let mut mesh = plate;
+            mesh.append_mesh(&posed);
+            let cam = Camera {
+                eye: [0.0, -0.0, 9.0],
+                target: [0.0, 0.0, 0.0],
+                up: [0.0, 1.0, 0.0],
+                width: 200,
+                height: 200,
+                ortho_height: Some(9.0),
+                fov_y_degrees: None,
+            };
+            render_camera_png_bytes(&mesh, &cam).unwrap();
+            RENDER_POOL.with(|pool| {
+                let fb = pool.borrow();
+                fb.rgb.chunks_exact(3).map(|p| p[0]).collect::<Vec<u8>>()
+            })
+        };
+
+        let left = pose_and_render(0.0);
+        let right = pose_and_render(3.0);
+        // The plate without the block is the reference for "in shadow".
+        let bare = {
+            let mut plate = make_box(9.0, 9.0, 0.4, 0);
+            for v in &mut plate.verts {
+                v.z -= 0.2;
+            }
+            let cam = Camera {
+                eye: [0.0, -0.0, 9.0],
+                target: [0.0, 0.0, 0.0],
+                up: [0.0, 1.0, 0.0],
+                width: 200,
+                height: 200,
+                ortho_height: Some(9.0),
+                fov_y_degrees: None,
+            };
+            render_camera_png_bytes(&plate, &cam).unwrap();
+            RENDER_POOL.with(|pool| {
+                let fb = pool.borrow();
+                fb.rgb.chunks_exact(3).map(|p| p[0]).collect::<Vec<u8>>()
+            })
+        };
+
+        // Shadowed means darker than the bare plate by a clear margin. The block itself
+        // also covers pixels, so the centroid is over the whole dark set; sliding 3 m in a
+        // 9 m frame has to move that centroid by a large fraction of the image.
+        let centroid = |img: &[u8]| -> f64 {
+            let mut sum = 0.0f64;
+            let mut n = 0.0f64;
+            for (i, (a, b)) in bare.iter().zip(img).enumerate() {
+                if *b + 20 < *a {
+                    sum += (i % 200) as f64;
+                    n += 1.0;
+                }
+            }
+            assert!(n > 200.0, "no shadow at all: {n} dark pixels");
+            sum / n
+        };
+        let xl = centroid(&left);
+        let xr = centroid(&right);
+        // 3 m of travel across a 9 m frame is a third of 200 px, about 67. Require half of
+        // that so the test measures direction and magnitude without demanding the exact
+        // projection.
+        assert!(
+            (xr - xl).abs() > 30.0,
+            "the shadow did not follow the block: centroid {xl:.1} -> {xr:.1}"
+        );
+        assert!(
+            xr > xl,
+            "the shadow moved the wrong way: {xl:.1} -> {xr:.1} for a +3 m travel"
+        );
+    }
+
+    #[test]
     fn metalness_and_roughness_are_visible_in_the_preview() {
         // Acceptance for the material pass. The old shader had no specular lobe, no
         // metalness and no roughness, so all four renders below were pixel-identical:
