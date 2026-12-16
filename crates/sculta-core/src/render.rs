@@ -417,6 +417,48 @@ fn sky_radiance_rough(dir: Vec3, roughness: f32) -> [f32; 3] {
     out
 }
 
+/// A loaded equirectangular environment, shared by every pixel of a render.
+///
+/// Kept in a thread-local next to the other knobs so the shading signature does not grow another
+/// parameter, and so a frame cannot half-use one environment and half-use another.
+thread_local! {
+    static ENV_MAP: std::cell::RefCell<Option<std::sync::Arc<crate::env::EnvMap>>> =
+        const { std::cell::RefCell::new(None) };
+}
+
+/// Install an HDR environment. Once set it replaces the analytic sky for the background and for
+/// every reflection, which is the point: the thing a metal reflects and the thing the camera sees
+/// have to be the same picture.
+pub fn set_env_map(map: crate::env::EnvMap) {
+    ENV_MAP.with(|m| *m.borrow_mut() = Some(std::sync::Arc::new(map)));
+}
+
+pub fn clear_env_map() {
+    ENV_MAP.with(|m| *m.borrow_mut() = None);
+}
+
+#[must_use]
+pub fn has_env_map() -> bool {
+    ENV_MAP.with(|m| m.borrow().is_some())
+}
+
+/// Sample the installed environment, or `None` when the analytic sky is in charge.
+///
+/// `--env` scales the map as well as the analytic sky. An HDRI carries absolute radiance, so
+/// without the gain a shot could not dim the room it stands in without also dimming its own
+/// reflections - and those have to move together or the metal stops matching the set.
+#[inline]
+fn sample_environment(dir: Vec3, roughness: f32) -> Option<[f32; 3]> {
+    let gain = light_gain().2;
+    ENV_MAP.with(|m| {
+        let map = m.borrow();
+        map.as_ref().map(|env| {
+            let s = env.sample([dir.x, dir.y, dir.z], roughness);
+            [s[0] * gain, s[1] * gain, s[2] * gain]
+        })
+    })
+}
+
 /// The gradient half of the environment: sky, horizon band and ground, no softboxes.
 ///
 /// Split out because the rough path needs the gradient and the softboxes separately, and the
@@ -636,16 +678,39 @@ fn shade_pbr(
     // reflection for metals.
     let ndv = n.dot(view).max(1e-3);
     let r = n * (2.0 * ndv) - view;
-    let mut env = sky_radiance_rough(r, rough);
+    // An installed HDR map answers both halves: the reflection is a read from it, and the
+    // ambient irradiance is read from the same map in a few directions rather than from the
+    // invented hemisphere function. Mixing the two would put the subject in one room and its
+    // reflections in another.
+    let mut env = match sample_environment(r, rough) {
+        Some(e) => e,
+        None => sky_radiance_rough(r, rough),
+    };
     // A small bright disc in the environment, aligned with the key light. Without
     // it a polished metal only mirrors the soft sky gradient, every roughness looks
     // the same, and nothing reads as "metal" - the highlight is the whole tell.
-    let sun_pow = (2.0f32 / (rough * rough + 0.02)).min(3000.0);
-    let sun_disc = (r.dot(key_dir).max(0.0) as f32).powf(sun_pow) * 1.8;
-    env[0] += sun_disc;
-    env[1] += sun_disc * 0.96;
-    env[2] += sun_disc * 0.88;
-    let hemi = sky_radiance(Vec3::new(0.0, 0.0, 1.0));
+    // An HDR map already carries the lamps that made it, so the disc is only for the
+    // analytic sky.
+    if !has_env_map() {
+        let sun_pow = (2.0f32 / (rough * rough + 0.02)).min(3000.0);
+        let sun_disc = (r.dot(key_dir).max(0.0) as f32).powf(sun_pow) * 1.8;
+        env[0] += sun_disc;
+        env[1] += sun_disc * 0.96;
+        env[2] += sun_disc * 0.88;
+    }
+    let hemi = match sample_environment(Vec3::new(0.0, 0.0, 1.0), 1.0) {
+        Some(up) => {
+            // Half the dome: the zenith read plus a horizon read, weighted the way a diffuse
+            // surface under an open sky sees them.
+            let mid = sample_environment(Vec3::new(0.0, 0.0, 0.15), 1.0).unwrap_or(up);
+            [
+                up[0] * 0.55 + mid[0] * 0.45,
+                up[1] * 0.55 + mid[1] * 0.45,
+                up[2] * 0.55 + mid[2] * 0.45,
+            ]
+        }
+        None => sky_radiance(Vec3::new(0.0, 0.0, 1.0)),
+    };
     let fres = (1.0 - ndv as f32).powi(5);
     let amb_up = ((n.z * 0.5 + 0.5) as f32).clamp(0.0, 1.0);
     for i in 0..3 {
@@ -1257,7 +1322,10 @@ impl Framebuffer {
                 if !self.hdr[hi].is_nan() {
                     continue;
                 }
-                let sky = sky_radiance(frame.ray_dir(x, y));
+                let dir = frame.ray_dir(x, y);
+                // The backdrop is the environment itself when one is installed: a camera in a
+                // room sees the room, and the metal reflects the same room.
+                let sky = sample_environment(dir, 0.0).unwrap_or_else(|| sky_radiance(dir));
                 // Exposure and bloom both act on the stored radiance, so store radiance.
                 // Fill with a value the HDR path can carry, not with a display byte.
                 self.hdr[hi] = sky[0];
@@ -3439,6 +3507,47 @@ mod look_at_camera_tests {
         assert!(
             changed * 100 / total < 45,
             "the whole plate darkened, which means it is shadowing itself: {changed} of {total}"
+        );
+    }
+
+    #[test]
+    fn an_installed_environment_replaces_the_sky_and_the_reflection() {
+        // The point of an HDRI is that the backdrop and the mirror show the same room. A test
+        // that only checked "the image changed" would pass even if the map were wired into one
+        // half; this checks the round trip too, because the map is a thread-local and a leak
+        // would silently repaint every later render in the process.
+        let mut mesh = make_box(1.0, 1.0, 1.0, 0);
+        let mat = mesh.add_material(crate::mesh::Material {
+            color: [0.7, 0.7, 0.72, 1.0],
+            metallic: 1.0,
+            roughness: 0.15,
+            ..crate::mesh::Material::default()
+        });
+        for f in &mut mesh.faces {
+            f.mat_id = mat;
+        }
+        let cam = Camera {
+            eye: [0.0, -4.0, 1.2],
+            target: [0.0, 0.0, 0.0],
+            up: [0.0, 0.0, 1.0],
+            width: 96,
+            height: 96,
+            ortho_height: None,
+            fov_y_degrees: Some(40.0),
+        };
+        let sky_only = render_camera_png_bytes(&mesh, &cam).expect("analytic render");
+
+        // A map that is green everywhere: unmistakable in both halves.
+        let map = crate::env::EnvMap::with_mips(16, 8, vec![[0.05, 0.9, 0.1]; 16 * 8]);
+        set_env_map(map);
+        let mirrored = render_camera_png_bytes(&mesh, &cam).expect("hdri render");
+        clear_env_map();
+        let restored = render_camera_png_bytes(&mesh, &cam).expect("restored render");
+
+        assert_ne!(sky_only, mirrored, "the environment map did not reach the shader");
+        assert_eq!(
+            sky_only, restored,
+            "clearing the environment map did not restore the analytic sky"
         );
     }
 

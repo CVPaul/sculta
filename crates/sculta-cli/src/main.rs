@@ -596,6 +596,38 @@ fn main() {
                 }
                 i += 2;
             }
+            // A real HDRI, not the analytic three-band sky. `--env` still scales it: the gain is
+            // the exposure of the environment, the file is its shape.
+            "--envmap" | "--hdri" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --envmap requires a path to a Radiance .hdr, e.g. --envmap sandbox/studio.hdr");
+                    process::exit(2);
+                };
+                match std::fs::read(&v) {
+                    Ok(bytes) => match sculta_core::env::EnvMap::from_hdr(&bytes) {
+                        Ok(map) => {
+                            if std::env::var_os("SCULTA_TRACE").is_some() {
+                                eprintln!(
+                                    "TRACE: envmap {v} {}x{} {} mips",
+                                    map.base().width,
+                                    map.base().height,
+                                    map.level_count()
+                                );
+                            }
+                            sculta_core::render::set_env_map(map);
+                        }
+                        Err(e) => {
+                            eprintln!("ERR: --envmap could not read '{v}': {e}");
+                            process::exit(2);
+                        }
+                    },
+                    Err(e) => {
+                        eprintln!("ERR: --envmap cannot open '{v}': {e}");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
             // Aerial perspective density, per metre. Zero (the default) keeps the
             // previews comparable with everything rendered before it existed.
             "--fog" => {

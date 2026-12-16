@@ -137,10 +137,10 @@ def build(frames: int, width: int, height: int) -> str:
             f"\"$B\" render --scene --camera sandbox/shot/cam{i:04d}.json "
             f"--rig sandbox/mech.json --frame {t:.4f} "
             f"--focus {focus:.3f} --focal 40 --fstop 2.0 --sensor 36 --dof 1 "
-            f"--fog 0.03 --exposure -1.45 --key 1.2 --fill 0.35 --env 0.060 "
+            f"--fog 0.03 --exposure -1.50 --key 1.2 --fill 0.35 --env 0.55 --envmap sandbox/studio.hdr "
             f"--lamp {LAMPS[0][0]},{LAMPS[0][1]},{LAMPS[0][2]},{LAMPS[0][3]},{LAMPS[0][4]} "
             f"--lamp {LAMPS[1][0]},{LAMPS[1][1]},{LAMPS[1][2]},{LAMPS[1][3]},{LAMPS[1][4]} "
-            f"--softbox 40,16,18,22 --softbox -150,10,14,10 "
+            f""
             f"--shutter 8 --travel {travel:.4f} "
             f"--out sandbox/shot/f{i:04d}.png < sandbox/mech.pipe > /dev/null 2>&1"
         )
