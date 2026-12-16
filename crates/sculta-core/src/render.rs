@@ -648,6 +648,131 @@ impl Framebuffer {
         }
     }
 
+    /// Add bloom to the scene-linear pixels inside one viewport.
+    ///
+    /// Bright pixels are gathered at quarter resolution, blurred, and added back. Doing
+    /// it here rather than in display space is the whole reason for the f32 buffer: the
+    /// glow should come from radiance that exceeded 1.0, not from pixels that happened
+    /// to be white after the tone curve - otherwise every lit wall blooms too.
+    ///
+    /// Scoped to a viewport so the four-view preview does not bleed one view's highlights
+    /// into its neighbour.
+    fn apply_bloom_vp(&mut self, vp: (i32, i32, i32, i32)) {
+        const THRESHOLD: f32 = 1.0;
+        const INTENSITY: f32 = 0.42;
+        let (x0, y0) = (vp.0.max(0) as usize, vp.1.max(0) as usize);
+        let (x1, y1) = (
+            (vp.2.max(0) as usize).min(self.w),
+            (vp.3.max(0) as usize).min(self.h),
+        );
+        if x1 <= x0 || y1 <= y0 {
+            return;
+        }
+        let (vw, vh) = (x1 - x0, y1 - y0);
+        let (bw, bh) = ((vw + 3) / 4, (vh + 3) / 4);
+        if bw == 0 || bh == 0 {
+            return;
+        }
+
+        // Downsample the part of each quarter-res texel that is above the threshold,
+        // keeping the excess so a very bright source glows harder than a barely-lit one.
+        let mut small = vec![0.0f32; bw * bh * 3];
+        for by in 0..bh {
+            for bx in 0..bw {
+                let (mut acc, mut n) = ([0.0f32; 3], 0.0f32);
+                for dy in 0..4 {
+                    let y = y0 + by * 4 + dy;
+                    if y >= y1 {
+                        continue;
+                    }
+                    for dx in 0..4 {
+                        let x = x0 + bx * 4 + dx;
+                        if x >= x1 {
+                            continue;
+                        }
+                        let hi = (y * self.w + x) * 3;
+                        if self.hdr[hi].is_nan() {
+                            continue;
+                        }
+                        for c in 0..3 {
+                            acc[c] += (self.hdr[hi + c] - THRESHOLD).max(0.0);
+                        }
+                        n += 1.0;
+                    }
+                }
+                let inv = if n > 0.0 { 1.0 / n } else { 0.0 };
+                let bi = (by * bw + bx) * 3;
+                for c in 0..3 {
+                    small[bi + c] = acc[c] * inv;
+                }
+            }
+        }
+
+        // Two separable 5-tap passes. Radius is fixed, so the result is identical every
+        // render - a deterministic film sequence cannot have a random glow.
+        let kernel = [0.061_36f32, 0.244_77, 0.387_74, 0.244_77, 0.061_36];
+        let mut tmp = vec![0.0f32; bw * bh * 3];
+        for by in 0..bh {
+            for bx in 0..bw {
+                let mut acc = [0.0f32; 3];
+                for (k, &wgt) in kernel.iter().enumerate() {
+                    let sx = (bx as i32 + k as i32 - 2).clamp(0, bw as i32 - 1) as usize;
+                    let si = (by * bw + sx) * 3;
+                    for c in 0..3 {
+                        acc[c] += small[si + c] * wgt;
+                    }
+                }
+                let di = (by * bw + bx) * 3;
+                tmp[di..di + 3].copy_from_slice(&acc);
+            }
+        }
+        let mut blurred = vec![0.0f32; bw * bh * 3];
+        for by in 0..bh {
+            for bx in 0..bw {
+                let mut acc = [0.0f32; 3];
+                for (k, &wgt) in kernel.iter().enumerate() {
+                    let sy = (by as i32 + k as i32 - 2).clamp(0, bh as i32 - 1) as usize;
+                    let si = (sy * bw + bx) * 3;
+                    for c in 0..3 {
+                        acc[c] += tmp[si + c] * wgt;
+                    }
+                }
+                let di = (by * bw + bx) * 3;
+                blurred[di..di + 3].copy_from_slice(&acc);
+            }
+        }
+
+        // Upsample with bilinear weights and add back into the linear buffer.
+        for y in y0..y1 {
+            let fy = ((y - y0) as f32 + 0.5) * 0.25 - 0.5;
+            let y0i = fy.floor();
+            let ty = (fy - y0i).clamp(0.0, 1.0);
+            let by0 = (y0i.max(0.0) as usize).min(bh - 1);
+            let by1 = ((y0i + 1.0).max(0.0) as usize).min(bh - 1);
+            for x in x0..x1 {
+                let fx = ((x - x0) as f32 + 0.5) * 0.25 - 0.5;
+                let x0i = fx.floor();
+                let tx = (fx - x0i).clamp(0.0, 1.0);
+                let bx0 = (x0i.max(0.0) as usize).min(bw - 1);
+                let bx1 = ((x0i + 1.0).max(0.0) as usize).min(bw - 1);
+                let p00 = (by0 * bw + bx0) * 3;
+                let p10 = (by0 * bw + bx1) * 3;
+                let p01 = (by1 * bw + bx0) * 3;
+                let p11 = (by1 * bw + bx1) * 3;
+                let hi = (y * self.w + x) * 3;
+                if self.hdr[hi].is_nan() {
+                    continue;
+                }
+                for c in 0..3 {
+                    let top = blurred[p00 + c] * (1.0 - tx) + blurred[p10 + c] * tx;
+                    let bottom = blurred[p01 + c] * (1.0 - tx) + blurred[p11 + c] * tx;
+                    let glow = top * (1.0 - ty) + bottom * ty;
+                    self.hdr[hi + c] += glow * INTENSITY;
+                }
+            }
+        }
+    }
+
     fn reset(&mut self, w: usize, h: usize) {
         self.w = w;
         self.h = h;
@@ -2050,6 +2175,59 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn bloom_bleeds_light_out_from_a_bright_source() {
+        // A small emissive block on dark ground. The glow must show up *outside* the
+        // block and fade with distance - a constant haze everywhere would mean the
+        // threshold is being applied after the tone curve instead of before it.
+        let mut mesh = make_box(0.5, 0.5, 0.5, 0);
+        let mat = mesh.add_material(crate::mesh::Material {
+            color: [0.05, 0.05, 0.06, 1.0],
+            emissive: [1.0, 0.9, 0.7],
+            emissive_strength: 40.0,
+            ..crate::mesh::Material::default()
+        });
+        for f in &mut mesh.faces {
+            f.mat_id = mat;
+        }
+        let ground = make_box(8.0, 8.0, 0.1, 0);
+        let ground_mat = ground.materials.len() as u32;
+        let mut scene = ground.clone();
+        let dark = scene.add_material(crate::mesh::Material {
+            color: [0.02, 0.02, 0.02, 1.0],
+            roughness: 0.9,
+            ..crate::mesh::Material::default()
+        });
+        for f in &mut scene.faces {
+            f.mat_id = dark;
+        }
+        let _ = ground_mat;
+        scene.append(&mesh, [0.0, 0.0, 0.35]);
+        let cam = Camera {
+            eye: [0., 0., 6.],
+            target: [0., 0., 0.],
+            up: [0., 1., 0.],
+            width: 128,
+            height: 128,
+            ortho_height: Some(4.0),
+            fov_y_degrees: None,
+        };
+        render_camera_png_bytes(&scene, &cam).expect("render");
+        RENDER_POOL.with(|pool| {
+            let fb = pool.borrow();
+            let lum = |x: usize, y: usize| {
+                let hi = (y * fb.w + x) * 3;
+                (fb.hdr[hi] + fb.hdr[hi + 1] + fb.hdr[hi + 2]) / 3.0
+            };
+            let near = lum(64, 40); // just outside the block
+            let far = lum(64, 12); // far from it
+            assert!(
+                near > far * 1.5 + 0.002,
+                "no bloom falloff: near {near:.4} far {far:.4}"
+            );
+        });
+    }
+
+    #[test]
     fn a_block_casts_a_shadow_but_does_not_darken_the_whole_plate() {
         // Two failure modes were hit while building this, and both are caught here:
         // a shadow map that is never consulted (no shadow at all) and a bias pointing
@@ -2861,6 +3039,7 @@ fn render_framebuffer(
             // lines and the occlusion pass both write 8-bit pixels, so a resolve after
             // them would erase their work - which is exactly what happened the first
             // time round: every dark panel seam silently disappeared.
+            fb.apply_bloom_vp(ssao_vp);
             fb.resolve_hdr_vp(ssao_vp);
 
             // Crisp dark feature edges on opaque geometry
