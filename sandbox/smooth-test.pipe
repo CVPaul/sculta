@@ -1,0 +1,8 @@
+# Does smooth() do anything at all?
+# A 32x24 sphere is coarse enough that flat shading is obvious: every quad is visible as a
+# facet. If smooth(35) and flat() render to identical bytes, the smooth-shading path is
+# dead and every curved surface in the project has been faking it with geometry density.
+
+ball = sphere(1.0, segs=24, rings=16)
+  | smooth(35)
+  | mat("steel", color=(0.72, 0.72, 0.75), metallic=0.30, roughness=0.35)
