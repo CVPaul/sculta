@@ -18,7 +18,7 @@ ARMOUR = 'color=(0.47, 0.50, 0.57), metallic=0.70, roughness=0.46, texture="sand
 ARMOUR_DARK = 'color=(0.31, 0.33, 0.38), metallic=0.62, roughness=0.52, texture="sandbox/panel.png"'
 JOINT = 'color=(0.17, 0.18, 0.21), metallic=0.70, roughness=0.55'
 GOLD = 'color=(0.62, 0.52, 0.34), metallic=0.92, roughness=0.22'
-GLOW = 'color=(0.60, 0.28, 0.10), metallic=0.0, roughness=0.40, emissive=(1.0, 0.55, 0.20), emissive_strength=3.2'
+GLOW = 'color=(0.60, 0.28, 0.10), metallic=0.0, roughness=0.40, emissive=(1.0, 0.55, 0.20), emissive_strength=2.45'
 
 
 def bevel_box(name, size, at, bevel_w, mat, beveled=True, tag=None, uv=False):
@@ -118,7 +118,7 @@ def build():
     add(bevel_box("chest", (0.92, 0.16, 0.62), (0, -0.44, 2.70), 0.05, GOLD))
     add(bevel_box("chest_low", (0.70, 0.12, 0.24), (0, -0.46, 2.30), 0.03, ARMOUR_DARK, uv=1.7))
     # Emissive core between the plates.
-    add(bevel_box("core", (0.13, 0.10, 0.18), (0, -0.50, 2.52), 0.02, GLOW, beveled=False))
+    add(bevel_box("core", (0.112, 0.09, 0.16), (0, -0.50, 2.52), 0.02, GLOW, beveled=False))
     # Spine vents.
     add(bevel_box("vent_l", (0.18, 0.10, 0.34), (-0.38, 0.40, 2.62), 0.02, JOINT, beveled=False))
     add(bevel_box("vent_r", (0.18, 0.10, 0.34), (0.38, 0.40, 2.62), 0.02, JOINT, beveled=False))
@@ -126,7 +126,7 @@ def build():
 
     # ---- head
     add(bevel_box("head", (0.44, 0.50, 0.40), (0, 0, 3.44), 0.05, ARMOUR, uv=1.7))
-    add(bevel_box("visor", (0.26, 0.06, 0.055), (0, -0.26, 3.48), 0.01, GLOW, beveled=False))
+    add(bevel_box("visor", (0.24, 0.055, 0.042), (0, -0.26, 3.48), 0.01, GLOW, beveled=False))
     add(bevel_box("crest", (0.06, 0.34, 0.16), (0, 0.02, 3.68), 0.02, GOLD, beveled=False))
 
     # ---- arms (mirrored by sign)
@@ -174,11 +174,11 @@ def rig():
       "carries": ["elbow_l", "hand_l"] }
   ],
   "channels": [
-    { "joint": "head",    "easing": "smooth", "keys": [[0, 0], [2.0, -12], [4.0, 6]] },
-    { "joint": "upper_r", "easing": "smooth", "keys": [[0, 0], [1.6, -16], [3.0, -16], [4.5, 0]] },
-    { "joint": "fore_r",  "easing": "smooth", "keys": [[0, 0], [1.8, 62], [3.2, 40], [4.5, 0]] },
-    { "joint": "upper_l", "easing": "smooth", "keys": [[0, 0], [2.0, 14], [4.0, 0]] },
-    { "joint": "fore_l",  "easing": "smooth", "keys": [[0, 0], [2.2, 48], [4.2, 10]] }
+    { "joint": "head",    "easing": "smooth", "keys": [[0, 0], [3.2, -12], [7.4, 6], [11.0, 0]] },
+    { "joint": "upper_r", "easing": "smooth", "keys": [[0, 0], [2.6, -16], [6.0, -16], [9.6, 0]] },
+    { "joint": "fore_r",  "easing": "smooth", "keys": [[0, 0], [3.0, 62], [6.4, 40], [9.6, 0]] },
+    { "joint": "upper_l", "easing": "smooth", "keys": [[0, 0], [3.4, 14], [8.2, 0]] },
+    { "joint": "fore_l",  "easing": "smooth", "keys": [[0, 0], [3.6, 48], [8.6, 10], [11.4, 0]] }
   ]
 }
 """

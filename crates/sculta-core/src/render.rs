@@ -345,6 +345,90 @@ pub fn light_gain() -> (f32, f32, f32) {
     LIGHT_GAIN.with(std::cell::Cell::get)
 }
 
+/// How far a softbox spreads in a reflection of the given roughness, in degrees.
+///
+/// Without this a softbox is a mirror image at every roughness: the environment term was
+/// sampled with one mirror ray, so a polished steel plate and a sandblasted one reflected the
+/// identical patch. That is the difference between a material looking like metal and looking
+/// like a sticker of metal, and it is worth being crude about rather than absent.
+fn softbox_blur_deg(roughness: f32) -> f32 {
+    // GGX's lobe width grows roughly linearly in roughness at these values; a few tens of
+    // degrees at the rough end reads as a sheen rather than as a second, blurrier mirror.
+    (roughness.clamp(0.0, 1.0) * 55.0).to_radians() as f32
+}
+
+/// A two-colour studio environment, used both as the ambient term and as the
+/// thing metal reflects. Without this a metallic surface has nothing to reflect
+/// and renders black, which is why the old shader had to fake everything with
+/// diffuse light.
+#[inline]
+fn sky_radiance_rough(dir: Vec3, roughness: f32) -> [f32; 3] {
+    let blur = softbox_blur_deg(roughness);
+    if blur <= 1e-4 {
+        return sky_radiance(dir);
+    }
+    // Energy has to go somewhere: a wider patch is a dimmer patch. Scaling by the ratio of
+    // solid angles keeps the total roughly constant instead of making rough metal brighter.
+    let widen = |cos_v: f32, rad: f32| -> (f32, f32) {
+        let a = cos_v.clamp(-1.0, 1.0).acos() as f32;
+        let wider = (a + blur).min(std::f32::consts::PI);
+        let energy = ((1.0 - wider.cos()) / (1.0 - cos_v.max(-0.999_999))).max(1.0);
+        (wider.cos(), rad / energy.sqrt())
+    };
+    let base = sky_radiance(dir);
+    let mut extra = [0.0f32; 3];
+    let env_gain = light_gain().2;
+    ENV_SOURCES.with(|sources| {
+        let sources = sources.borrow();
+        if sources.is_empty() {
+            return;
+        }
+        let d = dir.normalized();
+        for s in sources.iter() {
+            let (cos_inner, dim_in) = widen(s.cos_inner, 1.0);
+            let (cos_outer, dim_out) = widen(s.cos_outer, 1.0);
+            let c = d.dot(s.dir) as f32;
+            if c <= cos_outer {
+                continue;
+            }
+            let w = if c >= cos_inner {
+                1.0
+            } else {
+                let u = ((c - cos_outer) / (cos_inner - cos_outer)).clamp(0.0, 1.0);
+                u * u * (3.0 - 2.0 * u)
+            };
+            let dim = dim_in.min(dim_out);
+            for i in 0..3 {
+                extra[i] += s.radiance[i] * w * env_gain * dim;
+            }
+        }
+    });
+    // The sharp version already contains the unwidened patch, so subtract it before adding
+    // the widened one - otherwise the blurry reflection would be a sharp patch plus a halo.
+    let mut out = base;
+    ENV_SOURCES.with(|sources| {
+        for s in sources.borrow().iter() {
+            let c = dir.normalized().dot(s.dir) as f32;
+            if c <= s.cos_outer {
+                continue;
+            }
+            let w = if c >= s.cos_inner {
+                1.0
+            } else {
+                let u = ((c - s.cos_outer) / (s.cos_inner - s.cos_outer)).clamp(0.0, 1.0);
+                u * u * (3.0 - 2.0 * u)
+            };
+            for i in 0..3 {
+                out[i] -= s.radiance[i] * w * env_gain;
+            }
+        }
+    });
+    for i in 0..3 {
+        out[i] = (out[i] + extra[i]).max(0.0);
+    }
+    out
+}
+
 /// A two-colour studio environment, used both as the ambient term and as the
 /// thing metal reflects. Without this a metallic surface has nothing to reflect
 /// and renders black, which is why the old shader had to fake everything with
@@ -539,7 +623,7 @@ fn shade_pbr(
     // reflection for metals.
     let ndv = n.dot(view).max(1e-3);
     let r = n * (2.0 * ndv) - view;
-    let mut env = sky_radiance(r);
+    let mut env = sky_radiance_rough(r, rough);
     // A small bright disc in the environment, aligned with the key light. Without
     // it a polished metal only mirrors the soft sky gradient, every roughness looks
     // the same, and nothing reads as "metal" - the highlight is the whole tell.
@@ -3225,6 +3309,81 @@ mod look_at_camera_tests {
         assert!(!add_point_light(0.0, 0.0, 0.0, 0.0, 5.0), "zero intensity");
         assert!(!add_point_light(0.0, 0.0, 0.0, 10.0, 0.0), "zero range");
         assert_eq!(point_light_count(), 0, "a rejected lamp was still added");
+    }
+
+    #[test]
+    fn a_polished_metal_and_a_rougher_one_do_not_look_the_same() {
+        // GOAL.md's second criterion is that a material looks believable: the same tint at two
+        // roughnesses must not read as the same surface. The measurable difference is the
+        // highlight - polished metal concentrates the lamp into a small bright spot, a rough
+        // one spreads it into a broad sheen. So: the peak is higher *and* the bright patch is
+        // smaller. Either alone can be faked by a brightness change; together they cannot.
+        let shoot = |rough: f32| {
+            let mut mesh = crate::primitives::make_sphere(1.2, 64, 40, 0);
+            let mat = mesh.add_material(crate::mesh::Material {
+                name: "steel".into(),
+                color: [0.58, 0.60, 0.63, 1.0],
+                metallic: 1.0,
+                roughness: rough,
+                ..crate::mesh::Material::default()
+            });
+            for f in &mut mesh.faces {
+                f.mat_id = mat;
+            }
+            let c = Camera {
+                eye: [0.0, -6.0, 0.9],
+                target: [0.0, 0.0, 0.0],
+                up: [0., 0., 1.],
+                width: 220,
+                height: 220,
+                ortho_height: None,
+                fov_y_degrees: Some(36.0),
+            };
+            render_camera_png_bytes(&mesh, &c).unwrap();
+            RENDER_POOL.with(|pool| {
+                pool.borrow()
+                    .rgb
+                    .chunks_exact(3)
+                    .map(|p| p[0])
+                    .collect::<Vec<u8>>()
+            })
+        };
+
+        clear_env_sources();
+        let plain_polished = shoot(0.12);
+        let plain_rough = shoot(0.62);
+        add_env_source(-90.0, 18.0, 2.0, 14.0);
+        let polished = shoot(0.12);
+        let rough = shoot(0.62);
+        clear_env_sources();
+
+        // Measure what the softbox *added*, not the absolute brightness of the sphere. The
+        // sphere is large in frame and the sky already fills most of it, so an absolute
+        // threshold counts the whole ball and both roughnesses come out the same - which is
+        // exactly what the first version of this test measured.
+        let added = |lit: &[u8], plain: &[u8]| -> Vec<i32> {
+            lit.iter()
+                .zip(plain.iter())
+                .map(|(a, b)| i32::from(*a) - i32::from(*b))
+                .collect()
+        };
+        let d_polished = added(&polished, &plain_polished);
+        let d_rough = added(&rough, &plain_rough);
+        let gain = |v: &[i32]| v.iter().copied().max().unwrap_or(0);
+        let spread = |v: &[i32]| v.iter().filter(|d| **d > 1).count();
+
+        assert!(
+            gain(&d_polished) > gain(&d_rough) + 10,
+            "the polished sphere gained no more than the rough one: {} vs {}",
+            gain(&d_polished),
+            gain(&d_rough)
+        );
+        assert!(
+            spread(&d_rough) > spread(&d_polished),
+            "roughness did not widen the reflection: {} pixels gained rough, {} polished",
+            spread(&d_rough),
+            spread(&d_polished)
+        );
     }
 
     #[test]

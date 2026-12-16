@@ -1,94 +1,156 @@
-"""Render the first mecha shot: one camera move, one arm gesture, one pass of n frames.
+"""Render a mecha shot: one continuous camera move, a rigged gesture, N frames.
 
-    python tools/shot.py [frames] [width] [height]
+    python tools/shot.py [--frames N] [--width W] [--height H]
 
-Why a script and not a shell loop: the camera has to move *smoothly*, and a shell loop can
-only step it. The easing lives here, so frame 23 is the same frame 23 every time it is
-rendered - which is the property the whole project rests on.
+Why a script and not a shell loop: the camera has to move on a chosen curve, and a shell loop
+can only step it. Frame 137 has to be the same frame 137 every time.
+
+The move is a Hermite spline through the keys, tangents taken from the neighbours so the curve
+is C1 everywhere. The earlier version eased each segment separately with a smoothstep, which is
+a common mistake: it looks fine in a plot of position, but a smoothstep has zero velocity at
+both ends, so the camera *stops* at every key. Four keys meant four stops. That is not a dolly,
+it is four dollies with the brakes on, and it shows up in the frame-to-frame change as a
+sawtooth.
+
+Easing belongs to the whole shot instead: one smoothstep on time, so the move starts from rest,
+carries through, and settles at the end - one acceleration, one deceleration.
 """
+import argparse
 import json
 import math
 import os
-import subprocess
-import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "sandbox", "shot")
+SHOT = os.path.join(ROOT, "sandbox", "shot")
 FPS = 24
-SECONDS = 2.0
+SECONDS = 12.0
 
-# Camera: a slow push-in from the left, easing at both ends so it does not start or stop
-# like a machine. The mecha stands still; only its right arm moves.
-EYE_FROM = (5.10, -7.40, 1.55)
-EYE_TO = (3.60, -5.30, 1.85)
-TARGET = (0.0, 0.0, 1.92)
-FOV_FROM = 34.0
-FOV_TO = 30.0
+# (time, eye, target, vertical fov). Two beats: a slow push in from the left while the right
+# arm comes up, then a low swing around to the front-right as it comes down. The last key is a
+# low three-quarter angle: a level, centred frame of a standing figure is a character sheet,
+# not a shot.
+KEYS = [
+    (0.0, (5.10, -7.40, 1.55), (0.00, 0.0, 1.92), 34.0),
+    (4.2, (3.95, -5.95, 1.70), (0.00, 0.0, 2.05), 31.0),
+    (6.6, (3.55, -5.50, 1.76), (0.06, 0.0, 2.12), 30.0),
+    (9.4, (2.40, -5.90, 1.72), (0.00, 0.0, 2.20), 28.5),
+    (12.0, (1.85, -6.00, 1.45), (-0.10, 0.0, 2.30), 27.0),
+]
+
+LAMP = (0.9, -3.2, 7.2, 110.0, 11.0)
 
 
 def ease(u: float) -> float:
-    """Smoothstep. Slow out, slow in - a camera on a dolly, not a camera on rails."""
+    """Smoothstep. Applied once to the whole shot, never per segment."""
+    u = min(1.0, max(0.0, u))
     return u * u * (3.0 - 2.0 * u)
 
 
-def lerp(a, b, t):
-    return tuple(x + (y - x) * t for x, y in zip(a, b))
+def dist(a, b):
+    """math.dist is 3.8+, and this repo's interpreter is older than that."""
+    return math.sqrt(sum((y - x) * (y - x) for x, y in zip(a, b)))
 
 
-def camera_at(u: float, width: int, height: int) -> dict:
-    t = ease(u)
-    eye = lerp(EYE_FROM, EYE_TO, t)
+def hermite(ts, vs, t):
+    """C1 interpolation through (ts, vs) with Catmull-Rom tangents.
+
+    The tangent at an interior key is shared by both sides, so velocity does not fall to zero
+    there - which is the whole difference between this and a smoothstep per segment.
+    """
+    if t <= ts[0]:
+        return vs[0]
+    if t >= ts[-1]:
+        return vs[-1]
+    i = 0
+    while i + 1 < len(ts) - 1 and t > ts[i + 1]:
+        i += 1
+    t0, t1 = ts[i], ts[i + 1]
+    v0, v1 = vs[i], vs[i + 1]
+    h = t1 - t0
+    u = (t - t0) / h
+    m0 = (vs[i + 1] - vs[i - 1]) / (ts[i + 1] - ts[i - 1]) if i > 0 else (v1 - v0) / h
+    m1 = (vs[i + 2] - vs[i]) / (ts[i + 2] - ts[i]) if i + 2 < len(ts) else (v1 - v0) / h
+    h00 = 2 * u**3 - 3 * u**2 + 1
+    h10 = u**3 - 2 * u**2 + u
+    h01 = -2 * u**3 + 3 * u**2
+    h11 = u**3 - u**2
+    return h00 * v0 + h10 * h * m0 + h01 * v1 + h11 * h * m1
+
+
+def sample(t: float):
+    """Camera at path time `t`."""
+    ts = [k[0] for k in KEYS]
+    eye = tuple(hermite(ts, [k[1][i] for k in KEYS], t) for i in range(3))
+    target = tuple(hermite(ts, [k[2][i] for k in KEYS], t) for i in range(3))
+    fov = hermite(ts, [k[3] for k in KEYS], t)
+    return eye, target, fov
+
+
+def camera(t: float, width: int, height: int) -> dict:
+    eye, target, fov = sample(t)
     return {
         "eye": [round(v, 5) for v in eye],
-        "target": list(TARGET),
+        "target": [round(v, 5) for v in target],
         "up": [0, 0, 1],
         "width": width,
         "height": height,
-        "fov_y_degrees": round(FOV_FROM + (FOV_TO - FOV_FROM) * t, 4),
+        "fov_y_degrees": round(fov, 4),
     }
 
 
-def main():
-    frames = int(sys.argv[1]) if len(sys.argv) > 1 else 48
-    width = int(sys.argv[2]) if len(sys.argv) > 2 else 480
-    height = int(sys.argv[3]) if len(sys.argv) > 3 else 600
-    os.makedirs(OUT, exist_ok=True)
+def shot_time(i: int, frames: int) -> float:
+    """Frame index to path time: one ease for the whole shot, not one per segment."""
+    if frames <= 1:
+        return 0.0
+    return SECONDS * ease(i / (frames - 1))
 
-    script = [
+
+def build(frames: int, width: int, height: int) -> str:
+    os.makedirs(SHOT, exist_ok=True)
+    lines = [
         "#!/usr/bin/env bash",
         "set -u",
-        # Three levels up: this script lives in sandbox/shot/, the project root is above it.
         'cd "$(dirname "$(dirname "$(dirname "$0")")")" || exit 1',
         "B=./target/release/sculta",
-        "mkdir -p sandbox/shot",
     ]
+    prev_eye = None
     for i in range(frames):
-        u = i / max(1, frames - 1)
-        cam = camera_at(u, width, height)
-        cam_path = os.path.join(OUT, f"cam{i:03d}.json")
-        with open(cam_path, "w", encoding="utf-8") as f:
+        t = shot_time(i, frames)
+        cam = camera(t, width, height)
+        with open(os.path.join(SHOT, f"cam{i:04d}.json"), "w", encoding="utf-8") as f:
             json.dump(cam, f)
-        rel = f"sandbox/shot/cam{i:03d}.json"
-        t = SECONDS * u
-        script.append(
-            f"\"$B\" render --scene --camera {rel} --rig sandbox/mech.json --frame {t:.4f} "
-            f"--focus 7.6 --focal 40 --fstop 2.0 --sensor 36 --dof 1 --fog 0.03 "
-            # The key light is the lamp: a directional key gives the whole frame the same
-            # irradiance, so the floor is as bright at the edge of frame as under the mecha
-            # and the shot has no black in it. The directional key drops to a rim, the fill
-            # keeps the shadow side readable, and the environment only has to be dim enough
-            # for the corners to fall away.
-            f"--exposure -1.45 --key 1.2 --fill 0.35 --env 0.060 "
-            f"--lamp 0.9,-3.2,7.2,110,11 "
+        eye = cam["eye"]
+        # Shutter travel is the distance the camera actually moved this frame, so the fast part
+        # of the move blurs more than the slow part. A constant travel is the tell that motion
+        # blur is decorative rather than physical.
+        travel = 0.0 if prev_eye is None else dist(prev_eye, eye)
+        prev_eye = eye
+        focus = dist(cam["eye"], cam["target"])
+        lines.append(
+            f"\"$B\" render --scene --camera sandbox/shot/cam{i:04d}.json "
+            f"--rig sandbox/mech.json --frame {t:.4f} "
+            f"--focus {focus:.3f} --focal 40 --fstop 2.0 --sensor 36 --dof 1 "
+            f"--fog 0.03 --exposure -1.45 --key 1.2 --fill 0.35 --env 0.060 "
+            f"--lamp {LAMP[0]},{LAMP[1]},{LAMP[2]},{LAMP[3]},{LAMP[4]} "
             f"--softbox 40,16,18,22 --softbox -150,10,14,10 "
-            f"--shutter 8 --travel {0.012 * (1.0 - u) + 0.004:.4f} "
-            f"--out sandbox/shot/f{i:03d}.png < sandbox/mech.pipe > /dev/null 2>&1"
+            f"--shutter 8 --travel {travel:.4f} "
+            f"--out sandbox/shot/f{i:04d}.png < sandbox/mech.pipe > /dev/null 2>&1"
         )
-    script.append('echo "frames: $(ls sandbox/shot/f*.png | wc -l)"')
-    path = os.path.join(ROOT, "sandbox", "shot", "render.sh")
+    lines.append('echo "frames: $(ls sandbox/shot/f*.png | wc -l)"')
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--frames", type=int, default=int(SECONDS * FPS))
+    ap.add_argument("--width", type=int, default=480)
+    ap.add_argument("--height", type=int, default=600)
+    args = ap.parse_args()
+    text = build(args.frames, args.width, args.height)
+    path = os.path.join(SHOT, "render.sh")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(script) + "\n")
-    print(f"wrote {frames} cameras and {path}")
+        f.write(text)
+    print(f"{args.frames} frames ({args.frames / FPS:.1f} s at {FPS} fps) on a Hermite move")
 
 
 if __name__ == "__main__":

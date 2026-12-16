@@ -12,10 +12,10 @@
       "carries": ["elbow_l", "hand_l"] }
   ],
   "channels": [
-    { "joint": "head",    "easing": "smooth", "keys": [[0, 0], [2.0, -12], [4.0, 6]] },
-    { "joint": "upper_r", "easing": "smooth", "keys": [[0, 0], [1.6, -16], [3.0, -16], [4.5, 0]] },
-    { "joint": "fore_r",  "easing": "smooth", "keys": [[0, 0], [1.8, 62], [3.2, 40], [4.5, 0]] },
-    { "joint": "upper_l", "easing": "smooth", "keys": [[0, 0], [2.0, 14], [4.0, 0]] },
-    { "joint": "fore_l",  "easing": "smooth", "keys": [[0, 0], [2.2, 48], [4.2, 10]] }
+    { "joint": "head",    "easing": "smooth", "keys": [[0, 0], [3.2, -12], [7.4, 6], [11.0, 0]] },
+    { "joint": "upper_r", "easing": "smooth", "keys": [[0, 0], [2.6, -16], [6.0, -16], [9.6, 0]] },
+    { "joint": "fore_r",  "easing": "smooth", "keys": [[0, 0], [3.0, 62], [6.4, 40], [9.6, 0]] },
+    { "joint": "upper_l", "easing": "smooth", "keys": [[0, 0], [3.4, 14], [8.2, 0]] },
+    { "joint": "fore_l",  "easing": "smooth", "keys": [[0, 0], [3.6, 48], [8.6, 10], [11.4, 0]] }
   ]
 }
