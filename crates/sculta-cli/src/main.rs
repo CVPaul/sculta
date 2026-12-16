@@ -371,6 +371,7 @@ fn main() {
         let mut shutter_steps: u32 = 1;
         let mut shutter_travel: f32 = 0.0;
     // Rig animation: a pose file and a time. Frame 0 with no rig is the still render.
+    let mut softboxes: Vec<(f64, f64, f64, f32)> = Vec::new();
     let mut key_gain: f32 = 1.0;
     let mut fill_gain: f32 = 1.0;
     let mut env_gain: f32 = 1.0;
@@ -481,6 +482,30 @@ fn main() {
                     process::exit(2);
                 }
                 render_view = args[i + 1].clone();
+                i += 2;
+            }
+            // A softbox in the environment. Repeatable. AZ,EL,RADIUS,INTENSITY in
+            // degrees and radiance: a metal mirrors the environment, so this is the only
+            // way to give polished armour a highlight that has a shape.
+            "--softbox" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --softbox needs AZ,EL,RADIUS,INTENSITY, e.g. --softbox -35,42,14,6");
+                    process::exit(2);
+                };
+                let parts: Vec<&str> = v.split(',').map(str::trim).collect();
+                if parts.len() != 4 {
+                    eprintln!("ERR: --softbox needs four comma-separated values, got '{v}'");
+                    process::exit(2);
+                }
+                let nums: Vec<f64> = parts
+                    .iter()
+                    .filter_map(|p| p.parse::<f64>().ok())
+                    .collect();
+                if nums.len() != 4 {
+                    eprintln!("ERR: --softbox values must all be numbers, got '{v}'");
+                    process::exit(2);
+                }
+                softboxes.push((nums[0], nums[1], nums[2], nums[3] as f32));
                 i += 2;
             }
             // Light gains. The key/fill/environment balance is a look, not a fixed
@@ -915,6 +940,10 @@ fn main() {
                     // Image effects belong to the frame, not to one render entry point: the
                 // free-camera path used to skip these and silently ignore --dof.
                 sculta_core::render::set_light_gain(key_gain, fill_gain, env_gain);
+                sculta_core::render::clear_env_sources();
+                for (az, el, radius, intensity) in &softboxes {
+                    sculta_core::render::add_env_source(*az, *el, *radius, *intensity);
+                }
                 sculta_core::render::set_fog_density(render_fog);
                 sculta_core::render::set_lens(lens);
                 sculta_core::render::set_shutter(shutter_steps, shutter_travel);

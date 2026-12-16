@@ -209,12 +209,79 @@ fn aces_filmic(x: f32) -> f32 {
     (x * (2.51 * x + 0.03) / (x * (2.43 * x + 0.59) + 0.14)).clamp(0.0, 1.0)
 }
 
+/// One bright patch in the environment: a softbox.
+///
+/// A metal has no diffuse term, so its whole appearance is the environment it mirrors. With
+/// only a smooth gradient to mirror, polished armour reads as a dark blob no matter how the
+/// key light is set - the only way to get a highlight that has a *shape* is to put a bright
+/// thing in the environment for it to reflect. This is that thing.
+#[derive(Clone, Copy, Debug)]
+pub struct EnvSource {
+    /// Unit direction from the surface towards the source.
+    pub dir: Vec3,
+    /// Cosine of the angular radius: inside this the source is at full strength.
+    pub cos_inner: f32,
+    /// Cosine of the fade-out radius, so the patch has a soft edge instead of a hard rim.
+    pub cos_outer: f32,
+    /// Radiance of the patch, in scene-linear units.
+    pub radiance: [f32; 3],
+}
+
 thread_local! {
     /// (key, fill, environment) gains. All 1.0 by default, so every render made before
     /// this existed comes out byte-identical - the same rule the fog, lens and shutter
     /// knobs follow.
     static LIGHT_GAIN: std::cell::Cell<(f32, f32, f32)> =
         const { std::cell::Cell::new((1.0, 1.0, 1.0)) };
+
+    /// Softboxes in the environment. Empty by default: no earlier render changes.
+    static ENV_SOURCES: std::cell::RefCell<Vec<EnvSource>> =
+        const { std::cell::RefCell::new(Vec::new()) };
+}
+
+/// Add a softbox by azimuth and elevation in degrees (Z-up: elevation is above the horizon,
+/// azimuth is measured from +X towards +Y), an angular radius, and a radiance.
+///
+/// A source with radius 0 is rejected rather than silently producing a zero-width spike:
+/// a spike is invisible to a rough surface and just aliases on a smooth one.
+pub fn add_env_source(az_deg: f64, el_deg: f64, radius_deg: f64, radiance: f32) {
+    if !(az_deg.is_finite() && el_deg.is_finite() && radius_deg.is_finite())
+        || radius_deg <= 0.0
+        || radius_deg > 89.0
+        || !radiance.is_finite()
+        || radiance <= 0.0
+    {
+        return;
+    }
+    let az = az_deg.to_radians();
+    let el = el_deg.to_radians();
+    let dir = Vec3::new(
+        (el.cos() * az.cos()) as f64,
+        (el.cos() * az.sin()) as f64,
+        el.sin() as f64,
+    )
+    .normalized();
+    let inner = radius_deg.to_radians();
+    let outer = (inner * 1.9).min(std::f64::consts::FRAC_PI_2);
+    ENV_SOURCES.with(|s| {
+        s.borrow_mut().push(EnvSource {
+            dir,
+            cos_inner: inner.cos() as f32,
+            cos_outer: outer.cos() as f32,
+            radiance: [radiance, radiance, radiance],
+        })
+    });
+}
+
+/// Remove every softbox, so one shot's lighting cannot leak into the next render in the
+/// same process - which is exactly what a test running two shots in a row would do.
+pub fn clear_env_sources() {
+    ENV_SOURCES.with(|s| s.borrow_mut().clear());
+}
+
+#[must_use]
+pub fn env_source_count() -> usize {
+    ENV_SOURCES.with(|s| s.borrow().len())
 }
 
 /// Scale the key light, the fill light and the environment. A shot that wants an
@@ -257,6 +324,31 @@ fn sky_radiance(dir: Vec3) -> [f32; 3] {
         };
         out[i] *= env_gain;
     }
+    // Softboxes. A smooth gradient can light a rough surface but cannot give a polished one
+    // a highlight with a shape; a bright patch can. The soft edge matters: a hard rim on a
+    // mirrored surface aliases into a staircase where the ray direction crosses it.
+    ENV_SOURCES.with(|sources| {
+        let sources = sources.borrow();
+        if sources.is_empty() {
+            return;
+        }
+        let d = dir.normalized();
+        for s in sources.iter() {
+            let c = d.dot(s.dir) as f32;
+            if c <= s.cos_outer {
+                continue;
+            }
+            let w = if c >= s.cos_inner {
+                1.0
+            } else {
+                let u = (c - s.cos_outer) / (s.cos_inner - s.cos_outer);
+                u * u * (3.0 - 2.0 * u)
+            };
+            for i in 0..3 {
+                out[i] += s.radiance[i] * w * env_gain;
+            }
+        }
+    });
     out
 }
 
@@ -2111,7 +2203,11 @@ mod look_at_camera_tests {
         };
 
         let mip = |b: bool| {
-            let mut mesh = make_box(2.0, 2.0, 2.0, 0);
+            // A sphere, not a box: a box has six flat faces and the winding of the one
+            // facing the camera decides which way its normal points, which made the first
+            // version of this test measure a face lit from behind. A sphere has no such
+            // ambiguity - it always has a surface pointing at the softbox.
+            let mut mesh = crate::primitives::make_sphere(1.2, 48, 32, 0);
             let mat = mesh.add_material(crate::mesh::Material {
                 color: [0.8, 0.8, 0.8, 1.0],
                 roughness: 0.5,
@@ -2261,7 +2357,11 @@ mod look_at_camera_tests {
             out
         };
         let build = |mapped: bool| {
-            let mut mesh = make_box(2.0, 2.0, 2.0, 0);
+            // A sphere, not a box: a box has six flat faces and the winding of the one
+            // facing the camera decides which way its normal points, which made the first
+            // version of this test measure a face lit from behind. A sphere has no such
+            // ambiguity - it always has a surface pointing at the softbox.
+            let mut mesh = crate::primitives::make_sphere(1.2, 48, 32, 0);
             let mat = mesh.add_material(crate::mesh::Material {
                 color: [0.70, 0.70, 0.72, 1.0],
                 metallic: 0.0,
@@ -2405,7 +2505,11 @@ mod look_at_camera_tests {
         let img = crate::texture::decode_png(&png).expect("fixture decodes");
         assert_eq!(img.sample(0.25, 0.25)[3], 0.0, "fixture alpha should be 0");
         let build = |cutout: bool| {
-            let mut mesh = make_box(2.0, 2.0, 2.0, 0);
+            // A sphere, not a box: a box has six flat faces and the winding of the one
+            // facing the camera decides which way its normal points, which made the first
+            // version of this test measure a face lit from behind. A sphere has no such
+            // ambiguity - it always has a surface pointing at the softbox.
+            let mut mesh = crate::primitives::make_sphere(1.2, 48, 32, 0);
             let mat = mesh.add_material(crate::mesh::Material {
                 color: [1.0, 1.0, 1.0, 1.0],
                 base_color_tex: Some(crate::mesh::Texture {
@@ -2974,6 +3078,101 @@ mod look_at_camera_tests {
         assert!(
             changed * 100 / total < 45,
             "the whole plate darkened, which means it is shadowing itself: {changed} of {total}"
+        );
+    }
+
+    #[test]
+    fn the_environment_reports_a_softbox_where_it_was_placed() {
+        clear_env_sources();
+        let toward = Vec3::new(0.0, -1.0, 0.0);
+        let before = sky_radiance(toward)[0];
+        add_env_source(-90.0, 0.0, 20.0, 8.0);
+        let after = sky_radiance(toward)[0];
+        let away = sky_radiance(Vec3::new(0.0, 1.0, 0.0))[0];
+        clear_env_sources();
+        assert!(
+            after > before + 4.0,
+            "softbox did not appear in the environment: {before} -> {after}"
+        );
+        assert!(
+            away < after * 0.5,
+            "the softbox brightened the opposite direction too: {away} vs {after}"
+        );
+    }
+
+    #[test]
+    fn a_softbox_gives_metal_a_highlight_the_gradient_cannot() {
+        // The point of a softbox is not "brighter". It is that a metal has no diffuse term,
+        // so its entire appearance is the environment it mirrors: with only a smooth
+        // gradient to reflect, polished armour is a dark blob whatever the key light does.
+        // So the test has to show a *localised* gain - a bright patch on the surface - and
+        // not just a raised mean, which a slightly stronger ambient would also produce.
+        let metal = || {
+            // A sphere, not a box: a box has six flat faces and the winding of the one
+            // facing the camera decides which way its normal points, which made the first
+            // version of this test measure a face lit from behind. A sphere has no such
+            // ambiguity - it always has a surface pointing at the softbox.
+            let mut mesh = crate::primitives::make_sphere(1.2, 48, 32, 0);
+            // Bind by face, not by swapping the materials table: the renderer reads
+            // faces.mat_id, and clearing the table leaves every face pointing at a slot
+            // that no longer exists - which renders as a grey dielectric and made this
+            // test pass on the wrong image the first time.
+            let mat = mesh.add_material(crate::mesh::Material {
+                name: "steel".into(),
+                color: [0.55, 0.57, 0.60, 1.0],
+                metallic: 1.0,
+                roughness: 0.22,
+                ..crate::mesh::Material::default()
+            });
+            for f in &mut mesh.faces {
+                f.mat_id = mat;
+            }
+            mesh
+        };
+        let shoot = || {
+            let c = Camera {
+                eye: [0.0, -6.0, 0.6],
+                target: [0.0, 0.0, 0.0],
+                up: [0., 0., 1.],
+                width: 200,
+                height: 200,
+                ortho_height: None,
+                fov_y_degrees: Some(38.0),
+            };
+            render_camera_png_bytes(&metal(), &c).unwrap();
+            RENDER_POOL.with(|pool| {
+                let fb = pool.borrow();
+                fb.rgb.chunks_exact(3).map(|p| p[0]).collect::<Vec<u8>>()
+            })
+        };
+
+        clear_env_sources();
+        assert_eq!(env_source_count(), 0, "sources must start empty");
+        let plain = shoot();
+
+        // Straight down -Y: the face the camera is looking at. Azimuth -90 degrees puts it
+        // there in a Z-up frame.
+        // Down -Y and slightly up: the face the camera is looking at, in a Z-up frame.
+        add_env_source(-90.0, 12.0, 12.0, 9.0);
+        assert_eq!(env_source_count(), 1);
+        let lit = shoot();
+        clear_env_sources();
+        assert_eq!(env_source_count(), 0, "clearing must actually clear");
+
+        let brighter = plain.iter().zip(&lit).filter(|(a, b)| **b > **a + 12).count();
+        let total = plain.len();
+        assert!(
+            brighter > total / 100,
+            "the softbox lit only {brighter} of {total} pixels; a mirror should show a patch, \
+             not a uniform nudge"
+        );
+        // And it must be a patch: the dark part of the frame stays dark, which is what
+        // separates a softbox from turning the ambient up.
+        let unchanged = plain.iter().zip(&lit).filter(|(a, b)| a.abs_diff(**b) <= 2).count();
+        assert!(
+            unchanged > total / 5,
+            "the whole frame moved ({unchanged} of {total} pixels unchanged); that is an \
+             ambient lift, not a softbox"
         );
     }
 
