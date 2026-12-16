@@ -2190,8 +2190,7 @@ mod look_at_camera_tests {
             f.mat_id = mat;
         }
         let ground = make_box(8.0, 8.0, 0.1, 0);
-        let ground_mat = ground.materials.len() as u32;
-        let mut scene = ground.clone();
+        let mut scene = ground;
         let dark = scene.add_material(crate::mesh::Material {
             color: [0.02, 0.02, 0.02, 1.0],
             roughness: 0.9,
@@ -2200,8 +2199,22 @@ mod look_at_camera_tests {
         for f in &mut scene.faces {
             f.mat_id = dark;
         }
-        let _ = ground_mat;
-        scene.append(&mesh, [0.0, 0.0, 0.35]);
+        let mut lifted = mesh;
+        lifted.translate(Vec3::new(0.0, 0.0, 0.35));
+        // Material ids are per-mesh, so the box's own id means something else once it is
+        // merged into the scene. The first version of this test silently gave the emitter
+        // the ground's dark material and then measured a picture with no light in it.
+        let first_new = scene.faces.len();
+        scene.append_mesh(&lifted);
+        let emitter = scene.add_material(crate::mesh::Material {
+            color: [0.05, 0.05, 0.06, 1.0],
+            emissive: [1.0, 0.9, 0.7],
+            emissive_strength: 40.0,
+            ..crate::mesh::Material::default()
+        });
+        for f in &mut scene.faces[first_new..] {
+            f.mat_id = emitter;
+        }
         let cam = Camera {
             eye: [0., 0., 6.],
             target: [0., 0., 0.],
@@ -2218,11 +2231,14 @@ mod look_at_camera_tests {
                 let hi = (y * fb.w + x) * 3;
                 (fb.hdr[hi] + fb.hdr[hi + 1] + fb.hdr[hi + 2]) / 3.0
             };
-            let near = lum(64, 40); // just outside the block
-            let far = lum(64, 12); // far from it
+            // The block spans y 56..72 at 32 px/m, so 52 is a few pixels above its
+            // top edge - inside the blur radius - and 16 is well outside it.
+            let near = lum(64, 52);
+            let far = lum(64, 16);
             assert!(
                 near > far * 1.5 + 0.002,
-                "no bloom falloff: near {near:.4} far {far:.4}"
+                "no bloom falloff: near {near:.4} far {far:.4}; emitter {:.3}"
+                , lum(64, 64)
             );
         });
     }
