@@ -16,8 +16,10 @@ OUT_RIG = "sandbox/mech.json"
 # ---------------------------------------------------------------- materials
 ARMOUR = 'color=(0.47, 0.50, 0.57), metallic=0.70, roughness=0.46, texture="sandbox/panel.png"'
 ARMOUR_DARK = 'color=(0.31, 0.33, 0.38), metallic=0.62, roughness=0.52, texture="sandbox/panel.png"'
+# Trim is brass, not gold: gold on a 0.9 m plate reads as a sticker outline, brass catches a
+# thin highlight and stays metal.
+BRASS = 'color=(0.44, 0.34, 0.17), metallic=0.88, roughness=0.34'
 JOINT = 'color=(0.17, 0.18, 0.21), metallic=0.70, roughness=0.55'
-GOLD = 'color=(0.62, 0.52, 0.34), metallic=0.92, roughness=0.22'
 GLOW = 'color=(0.60, 0.28, 0.10), metallic=0.0, roughness=0.40, emissive=(1.0, 0.55, 0.20), emissive_strength=1.85'
 
 
@@ -114,20 +116,57 @@ def build():
     add(bevel_box("pelvis", (0.86, 0.62, 0.42), (0, 0, 1.86), 0.06, ARMOUR_DARK, uv=1.7))
     add(bevel_box("waist", (0.52, 0.44, 0.26), (0, 0, 2.12), 0.04, JOINT))
     add(bevel_box("torso", (1.34, 0.78, 0.86), (0, 0, 2.62), 0.09, ARMOUR, uv=1.7))
-    # Layered breastplate: two plates, the inner one gold, sitting proud of the torso.
-    add(bevel_box("chest", (0.92, 0.16, 0.62), (0, -0.44, 2.70), 0.05, GOLD))
-    add(bevel_box("chest_low", (0.70, 0.12, 0.24), (0, -0.46, 2.30), 0.03, ARMOUR_DARK, uv=1.7))
-    # Emissive core between the plates.
-    add(bevel_box("core", (0.112, 0.09, 0.16), (0, -0.50, 2.52), 0.02, GLOW, beveled=False))
+    # Layered breastplate. The plate itself is armour, not gold: a 0.9 m slab of gold in a dark
+    # hangar reads as a sheet of cardboard, which is exactly what the close-ups were showing.
+    # Gold is trim and a frame, so it catches a highlight instead of being one flat tone.
+    add(bevel_box("chest", (0.94, 0.15, 0.58), (0, -0.45, 2.68), 0.05, ARMOUR, uv=1.7))
+    add(bevel_box("chest_trim_t", (0.90, 0.045, 0.05), (0, -0.53, 2.94), 0.012, BRASS, beveled=False))
+    add(bevel_box("chest_trim_l", (0.05, 0.045, 0.50), (-0.44, -0.53, 2.66), 0.012, BRASS, beveled=False))
+    add(bevel_box("chest_trim_r", (0.05, 0.045, 0.50), (0.44, -0.53, 2.66), 0.012, BRASS, beveled=False))
+    # The core sits inside a recessed housing rather than floating on the plate.
+    add(bevel_box("core_frame", (0.30, 0.11, 0.36), (0, -0.50, 2.56), 0.03, JOINT))
+    add(bevel_box("core", (0.125, 0.09, 0.185), (0, -0.555, 2.56), 0.02, GLOW, beveled=False))
+    # Louvres either side of the core: the plate is 0.9 m across and a flat face that size is
+    # what makes a mecha look like a toy. Real armour is never one uninterrupted surface.
+    for i, z in enumerate((2.86, 2.77, 2.36)):
+        for side, tag in ((1, "r"), (-1, "l")):
+            add(
+                bevel_box(
+                    f"chest_louvre_{tag}{i}",
+                    (0.24, 0.055, 0.030),
+                    (0.27 * side, -0.525, z),
+                    0.008,
+                    JOINT,
+                    beveled=False,
+                )
+            )
+    add(bevel_box("chest_low", (0.72, 0.13, 0.22), (0, -0.46, 2.28), 0.03, ARMOUR_DARK, uv=1.7))
     # Spine vents.
     add(bevel_box("vent_l", (0.18, 0.10, 0.34), (-0.38, 0.40, 2.62), 0.02, JOINT, beveled=False))
     add(bevel_box("vent_r", (0.18, 0.10, 0.34), (0.38, 0.40, 2.62), 0.02, JOINT, beveled=False))
     add(bevel_box("collar", (0.44, 0.40, 0.18), (0, 0, 3.12), 0.04, JOINT))
 
+    # Two hot status pips tucked under the shoulder housings, and the reason they exist at all
+    # is measured: from eight metres the visor is about twenty pixels wide and does not clip, so
+    # a wide frame had no pixel anywhere near the top of the range and read as a photo of grey
+    # shapes. They sit where they sit for the same reason: moved up beside the head they read as
+    # eyes, which is a different and worse design, so they stay low and mostly hidden behind the
+    # pauldrons and do their job as a couple of clipped specks on the silhouette.
+    PIPS = (
+        'color=(0.9, 0.95, 1.0), metallic=0.0, roughness=0.30, '
+        'emissive=(0.75, 0.90, 1.0), emissive_strength=40.0'
+    )
+    for side, tag in ((1, "r"), (-1, "l")):
+        add(
+            bevel_box(
+                f"pip_{tag}", (0.05, 0.05, 0.05), (0.72 * side, -0.375, 3.00), 0.008, PIPS, beveled=False
+            )
+        )
+
     # ---- head
     add(bevel_box("head", (0.44, 0.50, 0.40), (0, 0, 3.44), 0.05, ARMOUR, uv=1.7))
     add(bevel_box("visor", (0.24, 0.055, 0.042), (0, -0.26, 3.48), 0.01, GLOW, beveled=False))
-    add(bevel_box("crest", (0.06, 0.34, 0.16), (0, 0.02, 3.68), 0.02, GOLD, beveled=False))
+    add(bevel_box("crest", (0.06, 0.34, 0.16), (0, 0.02, 3.68), 0.02, BRASS, beveled=False))
 
     # ---- arms (mirrored by sign)
     for side, tag in ((1, "r"), (-1, "l")):
@@ -142,6 +181,14 @@ def build():
             f"  | move({0.95 * side:.3f}, 0, 2.92)"
         )
         add(pauldron(tag, side))
+        # The socket bridges torso to shoulder. The torso ends at x = 0.67 and the shoulder
+        # cylinder starts at 0.75, and an 8 cm hole into a black background is the one defect
+        # that survives every lighting setting: it is a hole, not a shadow.
+        add(
+            bevel_box(
+                f"socket_{tag}", (0.24, 0.36, 0.36), (0.72 * side, 0, 2.90), 0.04, ARMOUR_DARK, uv=1.7
+            )
+        )
         add(bevel_box(f"upper_{tag}", (0.30, 0.32, 0.62), (1.02 * side, 0, 2.44), 0.04, ARMOUR, uv=1.7))
         add(cyl(f"elbow_{tag}", 0.15, 0.32, (1.02 * side, 0, 2.06), "x", JOINT))
         add(bevel_box(f"fore_{tag}", (0.26, 0.28, 0.60), (1.02 * side, 0, 1.72), 0.035, ARMOUR_DARK, uv=1.7))
