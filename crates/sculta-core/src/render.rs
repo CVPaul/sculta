@@ -2729,6 +2729,12 @@ fn render_framebuffer(
                 }
             }
 
+            // Tone-map before anything that paints in display space. The feature-edge
+            // lines and the occlusion pass both write 8-bit pixels, so a resolve after
+            // them would erase their work - which is exactly what happened the first
+            // time round: every dark panel seam silently disappeared.
+            fb.resolve_hdr_vp(ssao_vp);
+
             // Crisp dark feature edges on opaque geometry
             let infinity_depth = frame
                 .filter(|f| f.perspective)
@@ -2738,9 +2744,6 @@ fn render_framebuffer(
             }
 
             // Fast branchless 3x3 depth-discontinuity silhouette & screen-space cavity AO pass
-            // Tone-map first: ambient occlusion is a display-space darkening pass and
-            // must land on the resolved image, otherwise the next resolve overwrites it.
-            fb.resolve_hdr_vp(ssao_vp);
             apply_ssao_and_silhouettes(&mut fb, ssao_vp);
 
             // Back-to-front alpha-blended translucent pass (tested against opaque zbuf)
