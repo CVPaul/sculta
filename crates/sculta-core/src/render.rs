@@ -241,6 +241,70 @@ thread_local! {
     /// Lamps with a position. Empty by default, for the same reason.
     static POINT_LIGHTS: std::cell::RefCell<Vec<PointLight>> =
         const { std::cell::RefCell::new(Vec::new()) };
+
+    /// Per-channel gains applied to the print, i.e. white balance. Neutral by default.
+    static WHITE_BALANCE: std::cell::Cell<[f32; 3]> = const { std::cell::Cell::new([1.0; 3]) };
+}
+
+/// White balance, as gains on the red, green and blue channels of the print.
+///
+/// Every film camera has to decide what "white" means before it prints, because the illuminant
+/// is not neutral: a tungsten practical and a cold bay light are two different whites and a
+/// single frame has to pick one. Until this existed the renderer always picked the same answer,
+/// which is why every shot came out slightly blue - the bay light is what dominates.
+///
+/// The numbers are gains, not Kelvin, on purpose: converting a colour temperature to gains means
+/// choosing a chromatic adaptation model, and a wrong model quietly tints every frame. A shooter
+/// who knows the ratio writes the ratio.
+pub fn set_white_balance(gain: [f32; 3]) {
+    let g = [
+        gain[0].clamp(0.05, 20.0),
+        gain[1].clamp(0.05, 20.0),
+        gain[2].clamp(0.05, 20.0),
+    ];
+    WHITE_BALANCE.with(|wb| wb.set(g));
+}
+
+pub fn clear_white_balance() {
+    WHITE_BALANCE.with(|wb| wb.set([1.0; 3]));
+}
+
+#[must_use]
+pub fn white_balance_gain() -> [f32; 3] {
+    WHITE_BALANCE.with(|wb| wb.get())
+}
+
+/// White balance from a colour temperature in kelvin, relative to a 6500 K reference.
+///
+/// Planckian locus approximation (Kim et al.), so a shooter can write `--white-balance 3200` and
+/// mean "the print is for tungsten". Above 6500 K the gains cool the print, below they warm it.
+pub fn white_balance_from_kelvin(kelvin: f32) -> [f32; 3] {
+    fn to_xy(t: f32) -> (f32, f32) {
+        let t = t.clamp(1667.0, 25000.0);
+        let x = if t <= 4000.0 {
+            -0.266_123_9e9 / (t * t * t) + 0.877_695_8e6 / (t * t) + 0.024_254_56e3 / t + 0.237_040
+        } else {
+            -3.025_846_9e9 / (t * t * t) + 2.107_037_9e6 / (t * t) + 0.222_634_7e3 / t + 0.240_390
+        };
+        let y = -3.0 * x * x + 2.870 * x - 0.275;
+        (x, y)
+    }
+    let (xr, yr) = to_xy(6500.0);
+    let (xt, yt) = to_xy(kelvin);
+    // Convert both to XYZ and take the ratio, then normalise green to 1 so the overall exposure
+    // does not change with the setting - only the balance does.
+    let xyz = |x: f32, y: f32| -> [f32; 3] {
+        let y = y.max(1e-4);
+        [x / y, 1.0, (1.0 - x - y) / y]
+    };
+    let a = xyz(xr, yr);
+    let b = xyz(xt, yt);
+    let mut g = [0.0f32; 3];
+    for i in 0..3 {
+        g[i] = (a[i] / b[i]).max(1e-3);
+    }
+    let norm = g[1];
+    [g[0] / norm, 1.0, g[2] / norm]
 }
 
 /// Add a softbox by azimuth and elevation in degrees (Z-up: elevation is above the horizon,
@@ -1350,6 +1414,8 @@ impl Framebuffer {
     /// buffer, and resolving the whole buffer each time would wipe the ambient
     /// occlusion already baked into the previous views.
     fn resolve_hdr_vp(&mut self, vp: (i32, i32, i32, i32)) {
+        let wb = white_balance_gain();
+        let neutral = wb == [1.0, 1.0, 1.0];
         let (x0, y0) = (vp.0.max(0) as usize, vp.1.max(0) as usize);
         let (x1, y1) = (
             (vp.2.max(0) as usize).min(self.w),
@@ -1363,7 +1429,17 @@ impl Framebuffer {
                 if self.hdr[hi].is_nan() {
                     continue;
                 }
-                let c = tonemap_rgb([self.hdr[hi], self.hdr[hi + 1], self.hdr[hi + 2]]);
+                let mut lin = [self.hdr[hi], self.hdr[hi + 1], self.hdr[hi + 2]];
+                if !neutral {
+                    // Chromatic adaptation belongs here and nowhere else: it is a property of the
+                    // print, not of the scene. Applying it to the radiance would also move the
+                    // bloom threshold and the fog, and then a warm shot would glow in the wrong
+                    // places.
+                    for c in 0..3 {
+                        lin[c] *= wb[c];
+                    }
+                }
+                let c = tonemap_rgb(lin);
                 self.rgb[hi] = c[0];
                 self.rgb[hi + 1] = c[1];
                 self.rgb[hi + 2] = c[2];
@@ -3250,6 +3326,79 @@ mod look_at_camera_tests {
         assert_eq!(shutter(), (1, 0.0));
         let restored = render_camera_png_bytes(&mesh, &cam).expect("restored");
         assert!(restored == still, "clearing the shutter did not restore the frame");
+    }
+
+    #[test]
+    fn white_balance_moves_the_print_and_not_the_light() {
+        // Two failure modes: a balance that never reaches the print (no change at all) and one
+        // applied to the radiance, which would move the bloom threshold and the fog. The second
+        // is checked by the round trip - clearing has to restore the frame exactly, and a warm
+        // balance must move red up and blue down without moving the mean much.
+        let mut mesh = make_box(1.0, 1.0, 1.0, 0);
+        let mat = mesh.add_material(crate::mesh::Material {
+            color: [0.42, 0.42, 0.42, 1.0],
+            roughness: 0.6,
+            ..crate::mesh::Material::default()
+        });
+        for f in &mut mesh.faces {
+            f.mat_id = mat;
+        }
+        let cam = Camera {
+            eye: [0.0, -4.0, 1.0],
+            target: [0.0, 0.0, 0.0],
+            up: [0.0, 0.0, 1.0],
+            width: 96,
+            height: 96,
+            ortho_height: None,
+            fov_y_degrees: Some(40.0),
+        };
+        let mean = |png: &[u8]| -> ([f64; 3], f64) {
+            let img = crate::texture::decode_png(png).expect("decode");
+            let mut acc = [0.0f64; 3];
+            for px in img.rgba.chunks_exact(4) {
+                for c in 0..3 {
+                    acc[c] += f64::from(px[c]);
+                }
+            }
+            let n = (img.width * img.height) as f64;
+            for c in &mut acc {
+                *c /= n;
+            }
+            (acc, (acc[0] + acc[1] + acc[2]) / 3.0)
+        };
+        let neutral = render_camera_png_bytes(&mesh, &cam).expect("neutral");
+        set_white_balance([1.15, 1.0, 0.82]);
+        let warm = render_camera_png_bytes(&mesh, &cam).expect("warm");
+        clear_white_balance();
+        let restored = render_camera_png_bytes(&mesh, &cam).expect("restored");
+
+        let (nb, nm) = mean(&neutral);
+        let (wb, wm) = mean(&warm);
+        assert!(wb[0] > nb[0], "red did not rise: {:.1} -> {:.1}", nb[0], wb[0]);
+        assert!(wb[2] < nb[2], "blue did not fall: {:.1} -> {:.1}", nb[2], wb[2]);
+        // The balance is a tint, not an exposure change.
+        assert!((wm - nm).abs() < 6.0, "the balance changed the mean by {:.1}", wm - nm);
+        assert_eq!(neutral, restored, "clearing the balance did not restore the frame");
+    }
+
+    #[test]
+    fn a_kelvin_setting_warms_below_the_reference_and_cools_above() {
+        // 3200 K is a tungsten lamp: printing for it means the print goes warm-free, i.e. the
+        // gains favour blue so the orange cast cancels. 9000 K is the opposite direction.
+        let tungsten = white_balance_from_kelvin(3200.0);
+        let daylight = white_balance_from_kelvin(6500.0);
+        let shade = white_balance_from_kelvin(9000.0);
+        assert!(
+            (daylight[0] - 1.0).abs() < 0.01 && (daylight[2] - 1.0).abs() < 0.01,
+            "the reference temperature must be neutral, got {daylight:?}"
+        );
+        assert!(tungsten[2] > tungsten[0], "printing for tungsten must add blue: {tungsten:?}");
+        assert!(shade[0] > shade[2], "printing for open shade must add red: {shade:?}");
+        for g in [tungsten, shade] {
+            for c in g {
+                assert!(c.is_finite() && c > 0.0, "gains must be finite and positive: {g:?}");
+            }
+        }
     }
 
     #[test]

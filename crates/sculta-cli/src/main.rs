@@ -628,6 +628,48 @@ fn main() {
                 }
                 i += 2;
             }
+            // White balance. `--white-balance 3200` means "print for a 3200 K illuminant";
+            // `--wb-gain 1.10,1.0,0.92` writes the ratio directly when the shooter knows it.
+            "--white-balance" | "--wb" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --white-balance requires a kelvin value, e.g. --white-balance 3200");
+                    process::exit(2);
+                };
+                match v.parse::<f32>() {
+                    Ok(k) if k.is_finite() && k >= 1000.0 && k <= 25000.0 => {
+                        let g = sculta_core::render::white_balance_from_kelvin(k);
+                        sculta_core::render::set_white_balance(g);
+                    }
+                    _ => {
+                        eprintln!("ERR: --white-balance expects kelvin in 1000..25000, got '{v}'");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
+            "--wb-gain" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --wb-gain requires R,G,B, e.g. --wb-gain 1.1,1.0,0.9");
+                    process::exit(2);
+                };
+                let parts: Vec<&str> = v.split(',').collect();
+                if parts.len() != 3 {
+                    eprintln!("ERR: --wb-gain expects three comma-separated gains");
+                    process::exit(2);
+                }
+                let mut g = [1.0f32; 3];
+                for (slot, p) in g.iter_mut().zip(&parts) {
+                    match p.trim().parse::<f32>() {
+                        Ok(x) if x.is_finite() && x > 0.0 => *slot = x,
+                        _ => {
+                            eprintln!("ERR: --wb-gain expects positive numbers, got '{p}'");
+                            process::exit(2);
+                        }
+                    }
+                }
+                sculta_core::render::set_white_balance(g);
+                i += 2;
+            }
             // Aerial perspective density, per metre. Zero (the default) keeps the
             // previews comparable with everything rendered before it existed.
             "--fog" => {
