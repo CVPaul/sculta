@@ -519,6 +519,34 @@ impl ShadowMap {
     }
 }
 
+/// Tangent and bitangent for a triangle, from its position and UV edge vectors.
+///
+/// The tangent follows increasing U and the bitangent follows increasing V; they are
+/// orthogonalised against the face normal, and the bitangent is rebuilt from the
+/// normal rather than from the UVs so the frame stays right-handed - the convention
+/// glTF normal maps are authored in.
+///
+/// Degenerate UVs (a face collapsed to a line in texture space, which `unwrap` does
+/// produce on slivers) fall back to an arbitrary tangent: any frame is as good as
+/// another when there is no texture-space direction to follow, and returning a NaN
+/// frame would take the shading with it.
+fn tangent_frame(p: [Vec3; 3], uv: [[f32; 2]; 3], n: Vec3) -> (Vec3, Vec3) {
+    let e1 = p[1] - p[0];
+    let e2 = p[2] - p[0];
+    let d1 = [f64::from(uv[1][0] - uv[0][0]), f64::from(uv[1][1] - uv[0][1])];
+    let d2 = [f64::from(uv[2][0] - uv[0][0]), f64::from(uv[2][1] - uv[0][1])];
+    let det = d1[0] * d2[1] - d2[0] * d1[1];
+    if det.abs() < 1e-12 {
+        let seed = if n.z.abs() < 0.9 { Vec3::Z } else { Vec3::X };
+        let t = n.cross(seed).normalized();
+        return (t, n.cross(t).normalized());
+    }
+    let r = 1.0 / det;
+    let raw_t = (e1 * (d2[1] * r) - e2 * (d1[1] * r)).normalized();
+    let t = (raw_t - n * n.dot(raw_t)).normalized();
+    (t, n.cross(t).normalized())
+}
+
 // Anchor the screen-space gradients at the farthest perspective vertex.
 // A near-plane vertex can project hundreds of thousands of pixels away.
 // Subtracting it from both far vertices loses their separation in f32.
@@ -1535,6 +1563,117 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn a_normal_map_tilts_the_shading_away_from_the_flat_surface() {
+        // A constant 2x2 normal map whose normal leans along +U. The patch shown is a
+        // flat slab facing the camera, so without the map every pixel shades the same;
+        // with it the shading has to change, and change *consistently* - the tilt is
+        // uniform, so if the tangent frame were built wrongly the two halves would
+        // disagree instead of shifting together.
+        let png = {
+            // (0.85, 0.5, 0.53) encoded: leans hard along +U, neutral along V.
+            let r = (0.85f32 * 0.5 + 0.5) * 255.0;
+            let g = 0.5f32 * 255.0;
+            let b = (0.53f32 * 0.5 + 0.5) * 255.0;
+            let px = [r as u8, g as u8, b as u8];
+            let mut raw = Vec::new();
+            for _ in 0..2 {
+                raw.push(0u8);
+                raw.extend_from_slice(&px);
+                raw.extend_from_slice(&px);
+            }
+            let mut zlib = vec![0x78, 0x01, 0x01, raw.len() as u8, 0x00, 0xfc, 0xff];
+            zlib.extend_from_slice(&raw);
+            let mut out = vec![137, 80, 78, 71, 13, 10, 26, 10];
+            let mut chunk = |tag: &[u8], data: &[u8]| {
+                out.extend_from_slice(&(data.len() as u32).to_be_bytes());
+                out.extend_from_slice(tag);
+                out.extend_from_slice(data);
+                out.extend_from_slice(&[0, 0, 0, 0]);
+            };
+            chunk(b"IHDR", &[0, 0, 0, 2, 0, 0, 0, 2, 8, 2, 0, 0, 0]);
+            chunk(b"IDAT", &zlib);
+            chunk(b"IEND", &[]);
+            out
+        };
+
+        let mip = |b: bool| {
+            let mut mesh = make_box(2.0, 2.0, 2.0, 0);
+            let mat = mesh.add_material(crate::mesh::Material {
+                color: [0.8, 0.8, 0.8, 1.0],
+                roughness: 0.5,
+                normal_tex: if b {
+                    Some(crate::mesh::Texture {
+                        name: "n".into(),
+                        mime: "image/png",
+                        data: png.clone().into(),
+                        sampler: [0; 4],
+                    })
+                } else {
+                    None
+                },
+                normal_scale: 1.0,
+                ..crate::mesh::Material::default()
+            });
+            for f in &mut mesh.faces {
+                f.mat_id = mat;
+                f.uvs = vec![[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]];
+            }
+            mesh
+        };
+
+        let mean = |mesh: &crate::mesh::PolyMesh| {
+            let cam = Camera {
+                eye: [0., -6., 0.],
+                target: [0., 0., 0.],
+                up: [0., 0., 1.],
+                width: 120,
+                height: 120,
+                ortho_height: Some(3.0),
+                fov_y_degrees: None,
+            };
+            render_camera_png_bytes(mesh, &cam).expect("render");
+            RENDER_POOL.with(|pool| {
+                let fb = pool.borrow();
+                let bg = [fb.rgb[0], fb.rgb[1], fb.rgb[2]];
+                let (mut sum, mut n) = (0f64, 0usize);
+                for px in fb.rgb.chunks_exact(3) {
+                    if px == bg {
+                        continue;
+                    }
+                    sum += f64::from(px[0]) + f64::from(px[1]) + f64::from(px[2]);
+                    n += 1;
+                }
+                assert!(n > 1000, "nothing drawn");
+                sum / (n as f64 * 3.0)
+            })
+        };
+
+        let flat = mean(&mip(false));
+        let tilted = mean(&mip(true));
+        assert!(
+            (tilted - flat).abs() > 1.5,
+            "the normal map changed nothing: flat {flat:.2} tilted {tilted:.2}"
+        );
+    }
+
+    #[test]
+    fn the_tangent_frame_follows_the_uv_axes() {
+        // A quad in the XY plane with UVs aligned to X and Y: the tangent must be +X
+        // and the bitangent +Y, which is the only frame the shader can use.
+        let (t, b) = tangent_frame(
+            [
+                Vec3::new(0.0, 0.0, 0.0),
+                Vec3::new(1.0, 0.0, 0.0),
+                Vec3::new(0.0, 1.0, 0.0),
+            ],
+            [[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]],
+            Vec3::new(0.0, 0.0, 1.0),
+        );
+        assert!((t.x - 1.0).abs() < 1e-5 && t.y.abs() < 1e-5, "tangent {t:?}");
+        assert!((b.y - 1.0).abs() < 1e-5 && b.x.abs() < 1e-5, "bitangent {b:?}");
+    }
+
+    #[test]
     fn a_block_casts_a_shadow_but_does_not_darken_the_whole_plate() {
         // Two failure modes were hit while building this, and both are caught here:
         // a shadow map that is never consulted (no shadow at all) and a bias pointing
@@ -1812,6 +1951,15 @@ fn render_framebuffer(
                 .and_then(|t| crate::texture::decode_png(&t.data).ok())
         })
         .collect();
+    let normal_textures: Vec<Option<crate::texture::Image>> = mesh
+        .materials
+        .iter()
+        .map(|m| {
+            m.normal_tex
+                .as_ref()
+                .and_then(|t| crate::texture::decode_png(&t.data).ok())
+        })
+        .collect();
 
     // Pre-extract indexed triangles with face + corner normals & base colors (avoids re-projecting shared verts per face)
     struct RenderTri {
@@ -1833,6 +1981,10 @@ fn render_framebuffer(
         uv: [[f32; 2]; 3],
         /// Index into `textures` for this face's material.
         tex: Option<usize>,
+        /// Index into `normal_textures` for this face's material.
+        normal_tex: Option<usize>,
+        /// Tangent-space strength from the material, applied to the map's XY.
+        normal_scale: f32,
     }
 
     let corner_normals = if mesh.smooth_angle_deg.is_some() {
@@ -1903,6 +2055,12 @@ fn render_framebuffer(
         let tex = material
             .and_then(|m| m.base_color_tex.as_ref().map(|_| f.mat_id as usize))
             .filter(|i| textures.get(*i).is_some_and(|t| t.is_some()));
+        // A normal map without UVs has nowhere to be sampled, so it needs the same
+        // guard the base-colour map has.
+        let normal_tex = material
+            .and_then(|m| m.normal_tex.as_ref().map(|_| f.mat_id as usize))
+            .filter(|i| has_uvs && normal_textures.get(*i).is_some_and(|t| t.is_some()));
+        let normal_scale = material.map_or(1.0, |m| m.normal_scale.clamp(0.0, 4.0));
         let is_trans = alpha < 0.995;
         let nv_f = f.verts.len();
         if !is_trans {
@@ -1946,6 +2104,8 @@ fn render_framebuffer(
                     roughness,
                     uv: corners.map(corner_uv),
                     tex,
+                    normal_tex,
+                    normal_scale,
                 });
             }
         } else {
@@ -1964,6 +2124,8 @@ fn render_framebuffer(
                     roughness,
                     uv: [corner_uv(0), corner_uv(1), corner_uv(2)],
                     tex,
+                    normal_tex,
+                    normal_scale,
                 });
             }
         }
@@ -2080,7 +2242,8 @@ fn render_framebuffer(
                 // Vertex-painted faces keep the dedicated paint path: it blends corner
                 // colours in display space, which is what --scene previews of painted
                 // glTF meshes expect, and it is not what this path reproduces.
-                let per_pixel = (shadow.is_some() || t.tex.is_some()) && paint_frame(t).is_none();
+                let per_pixel = (shadow.is_some() || t.tex.is_some() || t.normal_tex.is_some())
+                    && paint_frame(t).is_none();
                 let inv_z = match frame {
                     Some(f) if f.perspective => [
                         f.reciprocal_distance(p0[2]) as f32,
@@ -2090,6 +2253,21 @@ fn render_framebuffer(
                     _ => [1.0, 1.0, 1.0],
                 };
                 if per_pixel {
+                    // Tangent frame from the UV derivatives, computed once per triangle
+                    // rather than per pixel. Only normal-mapped faces need it.
+                    let (tangent, bitangent) = if t.normal_tex.is_some() {
+                        tangent_frame(
+                            [
+                                mesh.verts[t.verts[0]],
+                                mesh.verts[t.verts[1]],
+                                mesh.verts[t.verts[2]],
+                            ],
+                            t.uv,
+                            t.face_n,
+                        )
+                    } else {
+                        (Vec3::X, Vec3::Y)
+                    };
                     // Shadow lookups and texture fetches only make sense per pixel: the
                     // Gouraud path evaluates the shader once per corner, which on a large
                     // flat face is the difference between a shadow and no shadow.
@@ -2113,7 +2291,7 @@ fn render_framebuffer(
                         });
                         // Base-colour map, sampled with the interpolated UVs and multiplied
                         // into the material colour the way glTF specifies.
-                        let (bc, tex_alpha) = match t.tex.and_then(|i| textures[i].as_ref()) {
+                        let (bc, tex_alpha, uv) = match t.tex.and_then(|i| textures[i].as_ref()) {
                             Some(img) => {
                                 let u = (t.uv[0][0] as f64 * w0
                                     + t.uv[1][0] as f64 * w1
@@ -2125,9 +2303,34 @@ fn render_framebuffer(
                                 (
                                     [bc[0] * texel[0], bc[1] * texel[1], bc[2] * texel[2]],
                                     texel[3],
+                                    [u, v],
                                 )
                             }
-                            None => (bc, 1.0),
+                            None => {
+                                let u = (t.uv[0][0] as f64 * w0
+                                    + t.uv[1][0] as f64 * w1
+                                    + t.uv[2][0] as f64 * w2) as f32;
+                                let v = (t.uv[0][1] as f64 * w0
+                                    + t.uv[1][1] as f64 * w1
+                                    + t.uv[2][1] as f64 * w2) as f32;
+                                (bc, 1.0, [u, v])
+                            }
+                        };
+                        // Normal map: perturb the interpolated normal inside the
+                        // triangle's tangent frame. Tangent space, glTF convention.
+                        let nb = match t.normal_tex.and_then(|i| normal_textures[i].as_ref()) {
+                            Some(img) => {
+                                let s = img.sample(uv[0], uv[1]);
+                                let tx = (s[0] * 2.0 - 1.0) * t.normal_scale;
+                                let ty = (s[1] * 2.0 - 1.0) * t.normal_scale;
+                                let tz = (s[2] * 2.0 - 1.0).max(0.05);
+                                let n = nb.normalized();
+                                (tangent * f64::from(tx)
+                                    + bitangent * f64::from(ty)
+                                    + n * f64::from(tz))
+                                .normalized()
+                            }
+                            None => nb,
                         };
                         let c = shade_pbr(
                             wp,

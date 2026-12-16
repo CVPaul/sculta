@@ -1012,6 +1012,9 @@ fn allowed_pipe_kwargs(op_name: &str) -> Option<&'static [&'static str]> {
             "texture",
             "map",
             "albedo",
+            "normal_map",
+            "normal",
+            "normal_scale",
             "faces",
             "tag",
         ],
@@ -3878,6 +3881,25 @@ impl<'a> Parser<'a> {    fn enter(&mut self) -> Result<(), String> {
                     }
                     None => None,
                 };
+                let normal_tex = match kw
+                    .get("normal_map")
+                    .or_else(|| kw.get("normal"))
+                {
+                    Some(tv) => {
+                        let path = tv.as_str(&ctx)?.to_string();
+                        Some(load_texture(
+                            self.scene.allow_fs_import,
+                            self.scene.fs_import_root.as_deref(),
+                            &path,
+                        )?)
+                    }
+                    None => None,
+                };
+                let normal_scale = kw
+                    .get("normal_scale")
+                    .map(|v| v.as_num(&ctx))
+                    .transpose()?
+                    .unwrap_or(1.0) as f32;
                 let mat = sculta_core::Material {
                     name: mname,
                     color: rgba,
@@ -3889,6 +3911,8 @@ impl<'a> Parser<'a> {    fn enter(&mut self) -> Result<(), String> {
                     ior: ior.clamp(1.0, 3.0),
                     double_sided,
                     base_color_tex,
+                    normal_tex,
+                    normal_scale: normal_scale.clamp(0.0, 4.0),
                     ..Default::default()
                 };
                 if (pos.len() == 1 || (pos.is_empty() && kw.contains_key("name")))

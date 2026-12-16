@@ -157,6 +157,15 @@ pub struct Material {
     /// glTF `emissiveTexture`, sampled with the faces' `uvs` (`TEXCOORD_0`).
     #[serde(skip)]
     pub emissive_tex: Option<Texture>,
+    /// glTF `normalTexture`, sampled with the faces' `uvs` (`TEXCOORD_0`).
+    ///
+    /// Tangent space, glTF convention: the red channel is +U, green is +V, and the
+    /// blue channel is the surface normal, so a neutral texel is `(0.5, 0.5, 1.0)`.
+    /// `normal_scale` multiplies the tangent-space XY the way glTF's `scale` does.
+    #[serde(skip)]
+    pub normal_tex: Option<Texture>,
+    #[serde(default = "default_normal_scale")]
+    pub normal_scale: f32,
 }
 
 impl Default for Material {
@@ -173,8 +182,14 @@ impl Default for Material {
             double_sided: false,
             base_color_tex: None,
             emissive_tex: None,
+            normal_tex: None,
+            normal_scale: 1.0,
         }
     }
+}
+
+fn default_normal_scale() -> f32 {
+    1.0
 }
 
 /// Where a part's exported glTF node origin (pivot) sits. Geometry is written relative to the
