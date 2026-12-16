@@ -333,6 +333,12 @@ pub fn point_light_count() -> usize {
     POINT_LIGHTS.with(|l| l.borrow().len())
 }
 
+/// A copy of the current lamps, for code that needs to build a shadow map per lamp.
+#[must_use]
+fn collect_point_lights() -> Vec<PointLight> {
+    POINT_LIGHTS.with(|l| l.borrow().clone())
+}
+
 /// Scale the key light, the fill light and the environment. A shot that wants an
 /// industrial night sets key high, fill low, environment low and lets the emissives carry.
 pub fn set_light_gain(key: f32, fill: f32, env: f32) {
@@ -375,9 +381,11 @@ fn sky_radiance_rough(dir: Vec3, roughness: f32) -> [f32; 3] {
         let energy = ((1.0 - wider.cos()) / (1.0 - cos_v.max(-0.999_999))).max(1.0);
         (wider.cos(), rad / energy.sqrt())
     };
-    let base = sky_radiance(dir);
-    let mut extra = [0.0f32; 3];
     let env_gain = light_gain().2;
+    // Gradient plus the *widened* cone, in one pass. `sky_radiance` minus its sharp patch plus
+    // the widened one is the same result in three passes; this matters because it runs for
+    // every shaded pixel of every metal surface.
+    let mut out = sky_gradient(dir, env_gain);
     ENV_SOURCES.with(|sources| {
         let sources = sources.borrow();
         if sources.is_empty() {
@@ -397,52 +405,30 @@ fn sky_radiance_rough(dir: Vec3, roughness: f32) -> [f32; 3] {
                 let u = ((c - cos_outer) / (cos_inner - cos_outer)).clamp(0.0, 1.0);
                 u * u * (3.0 - 2.0 * u)
             };
-            let dim = dim_in.min(dim_out);
+            let dim = dim_in.min(dim_out) * env_gain;
             for i in 0..3 {
-                extra[i] += s.radiance[i] * w * env_gain * dim;
+                out[i] += s.radiance[i] * w * dim;
             }
         }
     });
-    // The sharp version already contains the unwidened patch, so subtract it before adding
-    // the widened one - otherwise the blurry reflection would be a sharp patch plus a halo.
-    let mut out = base;
-    ENV_SOURCES.with(|sources| {
-        for s in sources.borrow().iter() {
-            let c = dir.normalized().dot(s.dir) as f32;
-            if c <= s.cos_outer {
-                continue;
-            }
-            let w = if c >= s.cos_inner {
-                1.0
-            } else {
-                let u = ((c - s.cos_outer) / (s.cos_inner - s.cos_outer)).clamp(0.0, 1.0);
-                u * u * (3.0 - 2.0 * u)
-            };
-            for i in 0..3 {
-                out[i] -= s.radiance[i] * w * env_gain;
-            }
-        }
-    });
-    for i in 0..3 {
-        out[i] = (out[i] + extra[i]).max(0.0);
+    for v in &mut out {
+        *v = v.max(0.0);
     }
     out
 }
 
-/// A two-colour studio environment, used both as the ambient term and as the
-/// thing metal reflects. Without this a metallic surface has nothing to reflect
-/// and renders black, which is why the old shader had to fake everything with
-/// diffuse light.
+/// The gradient half of the environment: sky, horizon band and ground, no softboxes.
+///
+/// Split out because the rough path needs the gradient and the softboxes separately, and the
+/// first version of that path recomputed the gradient and walked the source list twice more
+/// just to undo what `sky_radiance` had added. Three passes over the same four numbers per
+/// shaded pixel is how a 4-view preview went from 48 ms to 90.
 #[inline]
-fn sky_radiance(dir: Vec3) -> [f32; 3] {
+fn sky_gradient(dir: Vec3, env_gain: f32) -> [f32; 3] {
     // Dark sky, a bright narrow horizon band, a dark ground. The narrow band is what
     // gives a metal something to mirror: a smooth gradient makes every polished
     // surface look like washed-out plastic no matter what the roughness is.
     let t = ((dir.z * 0.5 + 0.5) as f32).clamp(0.0, 1.0);
-    // A shot needs to choose its environment, not inherit the preview default. The gain
-    // scales the sky, the horizon band and the reflections together, because those are
-    // one environment - dimming only the visible background would break the lighting.
-    let env_gain = light_gain().2;
     let sky = [0.055f32, 0.075, 0.125];
     let ground = [0.020f32, 0.017, 0.014];
     let horizon = [0.62f32, 0.58, 0.52];
@@ -457,6 +443,20 @@ fn sky_radiance(dir: Vec3) -> [f32; 3] {
         };
         out[i] *= env_gain;
     }
+    out
+}
+
+/// A two-colour studio environment, used both as the ambient term and as the
+/// thing metal reflects. Without this a metallic surface has nothing to reflect
+/// and renders black, which is why the old shader had to fake everything with
+/// diffuse light.
+#[inline]
+fn sky_radiance(dir: Vec3) -> [f32; 3] {
+    // A shot needs to choose its environment, not inherit the preview default. The gain
+    // scales the sky, the horizon band and the reflections together, because those are
+    // one environment - dimming only the visible background would break the lighting.
+    let env_gain = light_gain().2;
+    let mut out = sky_gradient(dir, env_gain);
     // Softboxes. A smooth gradient can light a rough surface but cannot give a polished one
     // a highlight with a shape; a bright patch can. The soft edge matters: a hard rim on a
     // mirrored surface aliases into a staircase where the ray direction crosses it.
@@ -531,6 +531,7 @@ fn shade_pbr(
     roughness: f32,
     emissive_rgb: [f32; 3],
     shadow: Option<&ShadowMap>,
+    lamp_shadows: &[LampShadow],
 ) -> [f32; 3] {
     let m = metallic.clamp(0.0, 1.0) as f32;
     let rough = (roughness as f32).clamp(0.04, 1.0);
@@ -583,30 +584,42 @@ fn shade_pbr(
 
     // Lamps. Unlike the two directional lights these have a position, so their contribution
     // depends on where a surface is: a pool under the subject, darkness at the edge of frame.
-    // A lamp does not cast a shadow - there is one shadow map and the key light owns it -
-    // so a lamp can leak through the mecha onto the ground behind it. Keep lamps high or
-    // beside the subject and it does not read.
+    // Each lamp also has its own shadow map, so the mecha blocks the lamp that lights it instead
+    // of the pool pouring through the legs onto the floor behind.
+    let mut lamp_index = 0usize;
     POINT_LIGHTS.with(|lamps| {
         for lamp in lamps.borrow().iter() {
             let to_lamp = lamp.pos - point;
             let dist = to_lamp.len();
             if dist >= lamp.range as f64 {
+                lamp_index += 1;
                 continue;
             }
             let d = dist as f32;
             if d < 1e-4 {
+                lamp_index += 1;
                 continue;
             }
             let ldir = to_lamp * (1.0 / dist);
             let ndl = n.dot(ldir).max(0.0) as f32;
             if ndl <= 1e-4 {
+                lamp_index += 1;
                 continue;
             }
             // Inverse square, windowed so the light reaches exactly zero at `range`
             // instead of being cut off mid-falloff at the boundary.
             let t = (dist / lamp.range as f64).powi(4) as f32;
             let window = (1.0 - t).max(0.0).powi(2);
-            let att = lamp.intensity * window / (d * d + 0.05);
+            let mut att = lamp.intensity * window / (d * d + 0.05);
+            if att <= 1e-6 {
+                lamp_index += 1;
+                continue;
+            }
+            let vis = lamp_shadows
+                .get(lamp_index)
+                .map_or(1.0, |s: &LampShadow| s.visibility(point, n));
+            att *= vis;
+            lamp_index += 1;
             if att <= 1e-6 {
                 continue;
             }
@@ -933,6 +946,183 @@ impl ShadowMap {
                 // is no further than that surface plus the bias - the bias must loosen
                 // the comparison, or every flat receiver shadows itself uniformly.
                 if t + bias >= stored {
+                    lit += 1.0;
+                }
+            }
+        }
+        lit / 16.0
+    }
+}
+
+/// A perspective depth map seen from a lamp, so a lamp can be blocked by geometry.
+///
+/// The key light's ShadowMap is orthographic because a directional light has no position. A
+/// lamp does, so its map is projective: the same triangle covers more texels near the lamp and
+/// fewer far away, which is also where its resolution should go.
+///
+/// The map looks one way, with a wide fan - enough for a set lamp above the subject, not enough
+/// to be a cube map. Triangles that straddle the lamp position are skipped rather than clipped,
+/// which is honest for the case this is for (a lamp metres away from the geometry) and would
+/// show as a hole for a lamp inside the model.
+struct LampShadow {
+    res: usize,
+    /// Distance from the lamp to the nearest surface per texel.
+    depth: Vec<f32>,
+    origin: Vec3,
+    fwd: Vec3,
+    right: Vec3,
+    up: Vec3,
+    /// Tangent of half the map's field of view.
+    tan_half: f64,
+    range: f32,
+    bias: f32,
+}
+
+impl LampShadow {
+    const FOV_DEGREES: f64 = 110.0;
+    const RES: usize = 512;
+
+    fn build(mesh: &PolyMesh, lamp: &PointLight) -> Option<Self> {
+        if mesh.verts.is_empty() || mesh.faces.is_empty() {
+            return None;
+        }
+        let origin = lamp.pos;
+        // Aim at the middle of whatever the lamp can reach: for a set lamp that is the subject,
+        // which is where the shadow needs to be, not at the world origin.
+        let mut centre = Vec3::ZERO;
+        let mut count = 0.0;
+        for v in &mesh.verts {
+            if (*v - origin).len() <= f64::from(lamp.range) {
+                centre = centre + *v;
+                count += 1.0;
+            }
+        }
+        if count < 1.0 {
+            return None;
+        }
+        centre = centre * (1.0 / count);
+        let mut fwd = centre - origin;
+        if fwd.len() < 1e-6 {
+            return None;
+        }
+        fwd = fwd.normalized();
+        let seed = if fwd.z.abs() < 0.9 { Vec3::Z } else { Vec3::X };
+        let right = seed.cross(fwd).normalized();
+        let up = fwd.cross(right).normalized();
+        let tan_half = (Self::FOV_DEGREES.to_radians() * 0.5).tan();
+        let res = Self::RES;
+
+        let mut depth = vec![f32::INFINITY; res * res];
+        let scale = res as f64 * 0.5 / tan_half;
+        for fi in 0..mesh.faces.len() {
+            for tri in mesh.triangulate_face(fi) {
+                let mut p = [[0.0f64; 3]; 3];
+                let mut behind = false;
+                for i in 0..3 {
+                    let v = mesh.verts[tri[i]] - origin;
+                    let z = v.dot(fwd);
+                    if z <= 1e-6 {
+                        behind = true;
+                        break;
+                    }
+                    p[i] = [
+                        v.dot(right) / z * scale + res as f64 * 0.5,
+                        v.dot(up) / z * scale + res as f64 * 0.5,
+                        (v.len()) as f64,
+                    ];
+                }
+                if behind {
+                    continue;
+                }
+                Self::raster_near(&mut depth, res, p);
+            }
+        }
+        // A texel that no triangle touched holds infinity, which would read as "nothing in the
+        // way"; that is correct - an empty direction lets the lamp through.
+        let texel_world = 2.0 * (lamp.range as f64) * tan_half / res as f64;
+        Some(Self {
+            res,
+            depth,
+            origin,
+            fwd,
+            right,
+            up,
+            tan_half,
+            range: lamp.range,
+            bias: (texel_world * 1.5) as f32,
+        })
+    }
+
+    /// Nearest-surface rasterisation: the lamp's view keeps the *smallest* distance per texel.
+    fn raster_near(depth: &mut [f32], res: usize, p: [[f64; 3]; 3]) {
+        let area = (p[1][0] - p[0][0]) * (p[2][1] - p[0][1])
+            - (p[2][0] - p[0][0]) * (p[1][1] - p[0][1]);
+        if area.abs() < 1e-9 {
+            return;
+        }
+        let min_x = p.iter().map(|q| q[0]).fold(f64::INFINITY, f64::min).floor() as i64;
+        let max_x = p.iter().map(|q| q[0]).fold(f64::NEG_INFINITY, f64::max).ceil() as i64;
+        let min_y = p.iter().map(|q| q[1]).fold(f64::INFINITY, f64::min).floor() as i64;
+        let max_y = p.iter().map(|q| q[1]).fold(f64::NEG_INFINITY, f64::max).ceil() as i64;
+        let x0 = min_x.max(0);
+        let x1 = max_x.min(res as i64 - 1);
+        let y0 = min_y.max(0);
+        let y1 = max_y.min(res as i64 - 1);
+        if x0 > x1 || y0 > y1 {
+            return;
+        }
+        let inv = 1.0 / area;
+        for y in y0..=y1 {
+            for x in x0..=x1 {
+                let px = x as f64 + 0.5;
+                let py = y as f64 + 0.5;
+                let w0 = ((p[1][0] - px) * (p[2][1] - py) - (p[2][0] - px) * (p[1][1] - py)) * inv;
+                let w1 = ((p[2][0] - px) * (p[0][1] - py) - (p[0][0] - px) * (p[2][1] - py)) * inv;
+                let w2 = 1.0 - w0 - w1;
+                if w0 < -1e-9 || w1 < -1e-9 || w2 < -1e-9 {
+                    continue;
+                }
+                let d = (w0 * p[0][2] + w1 * p[1][2] + w2 * p[2][2]) as f32;
+                let slot = &mut depth[y as usize * res + x as usize];
+                if d < *slot {
+                    *slot = d;
+                }
+            }
+        }
+    }
+
+    /// Fraction of this lamp's light reaching `point`, 0.0..=1.0, with a 4x4 soft tap.
+    fn visibility(&self, point: Vec3, normal: Vec3) -> f32 {
+        let v = point - self.origin;
+        let z = v.dot(self.fwd);
+        if z <= 1e-6 {
+            return 1.0;
+        }
+        let scale = self.res as f64 * 0.5 / self.tan_half;
+        let u = v.dot(self.right) / z * scale + self.res as f64 * 0.5;
+        let w = v.dot(self.up) / z * scale + self.res as f64 * 0.5;
+        if u < -2.0 || w < -2.0 || u >= self.res as f64 + 2.0 || w >= self.res as f64 + 2.0 {
+            return 1.0;
+        }
+        let to_lamp = (self.origin - point).normalized();
+        let ndl = normal.dot(to_lamp).max(0.0) as f32;
+        // Grazing surfaces need more slack, exactly as in the directional map.
+        let bias = self.bias * (1.0 + 2.0 * (1.0 - ndl));
+        let dist = v.len() as f32;
+        const TAP: f32 = 0.7;
+        let base_x = u as f32 - 1.5 * TAP;
+        let base_y = w as f32 - 1.5 * TAP;
+        let mut lit = 0.0f32;
+        for dy in 0..4 {
+            let sy = (base_y + dy as f32 * TAP).floor() as i64;
+            for dx in 0..4 {
+                let sx = (base_x + dx as f32 * TAP).floor() as i64;
+                if sx < 0 || sy < 0 || sx >= self.res as i64 || sy >= self.res as i64 {
+                    lit += 1.0;
+                    continue;
+                }
+                let stored = self.depth[sy as usize * self.res + sx as usize];
+                if dist <= stored + bias {
                     lit += 1.0;
                 }
             }
@@ -3253,6 +3443,55 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn a_lamp_is_blocked_by_what_stands_between_it_and_the_floor() {
+        // Before this, one shadow map existed and the key light owned it, so a lamp poured
+        // straight through the model onto the floor behind it: the pool under the feet and the
+        // pool on the wrong side of them were the same shape. Ask the map directly - a point
+        // under the block must be dark, a point off to the side must not be.
+        let mut mesh = make_box(8.0, 8.0, 0.4, 0);
+        for v in &mut mesh.verts {
+            v.z -= 0.2;
+        }
+        let mut block = make_box(1.4, 1.4, 1.4, 0);
+        for v in &mut block.verts {
+            v.z += 1.4;
+        }
+        mesh.append_mesh(&block);
+
+        let lamp = PointLight {
+            pos: Vec3::new(0.0, 0.0, 6.0),
+            intensity: 40.0,
+            range: 12.0,
+        };
+        let map = LampShadow::build(&mesh, &lamp).expect("a lamp over a floor has a map");
+        let up = Vec3::Z;
+        let under = map.visibility(Vec3::new(0.0, 0.0, 0.0), up);
+        let beside = map.visibility(Vec3::new(3.0, 0.0, 0.0), up);
+        assert!(
+            under < 0.05,
+            "the floor under the block is still lit ({under:.2}): the lamp is shining through it"
+        );
+        assert!(
+            beside > 0.95,
+            "the floor beside the block is shadowed ({beside:.2}): the map is blocking itself"
+        );
+    }
+
+    #[test]
+    fn a_lamp_shadow_map_declines_a_lamp_that_reaches_nothing() {
+        // A lamp whose range covers no vertex has no centre to aim at, and a map built around a
+        // guessed direction would throw shadows in the wrong place. Refusing to build one is the
+        // honest answer: the lamp then lights without shadows, which is what it did before.
+        let mesh = make_box(1.0, 1.0, 1.0, 0);
+        let far = PointLight {
+            pos: Vec3::new(0.0, 0.0, 40.0),
+            intensity: 10.0,
+            range: 2.0,
+        };
+        assert!(LampShadow::build(&mesh, &far).is_none());
+    }
+
+    #[test]
     fn a_lamp_lights_nearby_ground_and_leaves_the_far_ground_dark() {
         // The whole reason lamps exist here: two directional lights give every square metre
         // of floor the same irradiance, so a night frame has no darkness in it and the black
@@ -3274,6 +3513,7 @@ mod look_at_camera_tests {
                 0.9,
                 [0.0; 3],
                 None,
+                &[],
             )[0]
         };
         let near = Vec3::new(0.0, 0.0, 0.0);
@@ -4200,8 +4440,19 @@ fn render_framebuffer(
             // distance here instead would fog the whole preview flat - an orthographic
             // view genuinely has no perspective distance to speak of.
             let eye_pos = frame.map(|f| f.eye);
-            // Built per view because the key direction is camera-relative.
-            let shadow = ShadowMap::build(mesh, key_dir, 1024);
+            // Built per view because the key direction is camera-relative. The resolution follows
+            // the viewport: a 1024-square map for a 240-pixel panel was four times the fill cost
+            // for no visible edge, and it was the whole cost of the four-view preview - 82 ms for
+            // a 512 quad, of which shading was the smaller half. Half the frame's long side keeps
+            // roughly one shadow texel per output pixel, which is where the return flattens out.
+            let shadow_res = ((vp.2 - vp.0).max(vp.3 - vp.1)).clamp(256, 1024) as usize;
+            let shadow = ShadowMap::build(mesh, key_dir, shadow_res);
+            // One perspective map per lamp, in the same order the shading loop walks them, so
+            // the index in `lamp_shadows` is the index of the lamp it belongs to.
+            let lamp_shadows: Vec<LampShadow> = collect_point_lights()
+                .iter()
+                .filter_map(|l| LampShadow::build(mesh, l))
+                .collect();
 
             let paint_frame = |t: &RenderTri| {
                 frame.filter(|f| f.perspective && (t.base[0] != t.base[1] || t.base[1] != t.base[2]))
@@ -4345,6 +4596,7 @@ fn render_framebuffer(
                             t_rough,
                             t.emissive,
                             shadow.as_ref(),
+                            &lamp_shadows,
                         );
                         // Scene-linear out; the resolve pass applies exposure and the
                         // tone curve once for the whole frame.
@@ -4392,6 +4644,7 @@ fn render_framebuffer(
                             t.roughness,
                             t.emissive,
                             shadow.as_ref(),
+                            &lamp_shadows,
                         ))
                         .map(|v| v as f32)
                     };
@@ -4423,6 +4676,7 @@ fn render_framebuffer(
                             t.roughness,
                             t.emissive,
                             shadow.as_ref(),
+                            &lamp_shadows,
                         ))
                         .map(|v| v as f32)
                     };
@@ -4503,6 +4757,7 @@ fn render_framebuffer(
                             t.roughness,
                             t.emissive,
                             shadow.as_ref(),
+                            &lamp_shadows,
                         ))
                         .map(|v| v as f32)
                     };

@@ -37,7 +37,14 @@ KEYS = [
     (12.0, (1.85, -6.00, 1.45), (-0.10, 0.0, 2.30), 27.0),
 ]
 
-LAMP = (0.9, -3.2, 7.2, 110.0, 11.0)
+# Two lamps, because one could not do both jobs. The key lamp is above and in front; now that
+# lamps cast shadows, it puts the subject's pool underneath the subject and almost nowhere else,
+# which is correct and left the floor featureless. The low practical gives the floor shape again,
+# and the legs cast real contact shadows into it - both are things a single lamp cannot fake.
+LAMPS = [
+    (0.9, -3.2, 7.2, 150.0, 11.0),
+    (2.2, -4.6, 1.2, 45.0, 9.0),
+]
 
 
 def ease(u: float) -> float:
@@ -131,7 +138,8 @@ def build(frames: int, width: int, height: int) -> str:
             f"--rig sandbox/mech.json --frame {t:.4f} "
             f"--focus {focus:.3f} --focal 40 --fstop 2.0 --sensor 36 --dof 1 "
             f"--fog 0.03 --exposure -1.45 --key 1.2 --fill 0.35 --env 0.060 "
-            f"--lamp {LAMP[0]},{LAMP[1]},{LAMP[2]},{LAMP[3]},{LAMP[4]} "
+            f"--lamp {LAMPS[0][0]},{LAMPS[0][1]},{LAMPS[0][2]},{LAMPS[0][3]},{LAMPS[0][4]} "
+            f"--lamp {LAMPS[1][0]},{LAMPS[1][1]},{LAMPS[1][2]},{LAMPS[1][3]},{LAMPS[1][4]} "
             f"--softbox 40,16,18,22 --softbox -150,10,14,10 "
             f"--shutter 8 --travel {travel:.4f} "
             f"--out sandbox/shot/f{i:04d}.png < sandbox/mech.pipe > /dev/null 2>&1"
