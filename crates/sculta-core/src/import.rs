@@ -1192,6 +1192,7 @@ pub(crate) fn read_glb_geometry(
                         emissive_tex,
                         normal_tex: None,
                         normal_scale: 1.0,
+                        orm_tex: None,
                     });
                     mat_map.insert(mi, (slot, uv_xf));
                     Some((slot, uv_xf))

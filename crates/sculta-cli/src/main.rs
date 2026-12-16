@@ -465,6 +465,23 @@ fn main() {
                 render_view = args[i + 1].clone();
                 i += 2;
             }
+            // Exposure in stops. It changes the image, not the geometry, so it stays a
+            // view option next to --view rather than a scene statement.
+            "--exposure" | "--ev" => {
+                preset_option = true;
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --exposure requires a value in stops, e.g. --exposure 0.5");
+                    process::exit(2);
+                };
+                match v.parse::<f32>() {
+                    Ok(ev) if ev.is_finite() => sculta_core::render::set_exposure_ev(ev),
+                    _ => {
+                        eprintln!("ERR: --exposure expects a number in stops, got '{v}'");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
             "--strict" => {
                 strict = true;
                 i += 1;

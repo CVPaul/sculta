@@ -349,10 +349,37 @@ fn shade_pbr(
     }
 
     [
-        (linear_to_srgb(aces_filmic(acc[0])) * 255.0).clamp(0.0, 255.0),
-        (linear_to_srgb(aces_filmic(acc[1])) * 255.0).clamp(0.0, 255.0),
-        (linear_to_srgb(aces_filmic(acc[2])) * 255.0).clamp(0.0, 255.0),
+        (linear_to_srgb(aces_filmic(acc[0] * exposure_gain())) * 255.0).clamp(0.0, 255.0),
+        (linear_to_srgb(aces_filmic(acc[1] * exposure_gain())) * 255.0).clamp(0.0, 255.0),
+        (linear_to_srgb(aces_filmic(acc[2] * exposure_gain())) * 255.0).clamp(0.0, 255.0),
     ]
+}
+
+thread_local! {
+    /// Exposure in stops, applied to linear radiance before the tone curve.
+    static EXPOSURE_EV: std::cell::Cell<f32> = const { std::cell::Cell::new(0.0) };
+}
+
+/// Set the exposure compensation in stops (EV). `0.0` is the tuned default; positive
+/// values brighten, negative darken. Clamped to +-8 stops, which is wider than any
+/// scene here needs and keeps `2^ev` finite.
+///
+/// Exposure belongs to the shot, not the geometry: the same mecha has to read
+/// correctly under a dim interior key and a blown-out exterior one. Applying it to
+/// the linear radiance before the tone curve is what makes it an exposure control
+/// rather than a brightness slider - the curve compresses rather than clipping.
+pub fn set_exposure_ev(ev: f32) {
+    EXPOSURE_EV.with(|e| e.set(ev.clamp(-8.0, 8.0)));
+}
+
+/// Current exposure compensation in stops.
+pub fn exposure_ev() -> f32 {
+    EXPOSURE_EV.with(|e| e.get())
+}
+
+#[inline]
+fn exposure_gain() -> f32 {
+    (2.0f32).powf(exposure_ev())
 }
 
 // ---------------------------------------------------------------------------
@@ -1674,6 +1701,140 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn exposure_moves_the_image_without_touching_geometry() {
+        // Exposure has to behave like a camera control: more stops, brighter picture,
+        // same silhouette. If it were applied after the tone curve the highlights would
+        // clip instead of being compressed, so both directions are checked.
+        let mesh = make_box(2.0, 2.0, 2.0, 0);
+        let cam = Camera {
+            eye: [0., -6., 0.],
+            target: [0., 0., 0.],
+            up: [0., 0., 1.],
+            width: 96,
+            height: 96,
+            ortho_height: Some(3.0),
+            fov_y_degrees: None,
+        };
+        let sample = |ev: f32| {
+            set_exposure_ev(ev);
+            render_camera_png_bytes(&mesh, &cam).expect("render");
+            RENDER_POOL.with(|pool| {
+                let fb = pool.borrow();
+                let bg = [fb.rgb[0], fb.rgb[1], fb.rgb[2]];
+                let (mut sum, mut n) = (0f64, 0usize);
+                for px in fb.rgb.chunks_exact(3) {
+                    if px == bg {
+                        continue;
+                    }
+                    sum += (f64::from(px[0]) + f64::from(px[1]) + f64::from(px[2])) / 3.0;
+                    n += 1;
+                }
+                assert!(n > 500, "nothing drawn");
+                sum / n as f64
+            })
+        };
+        let dark = sample(-2.0);
+        let mid = sample(0.0);
+        let bright = sample(2.0);
+        set_exposure_ev(0.0);
+        assert!(
+            dark < mid && mid < bright,
+            "exposure is not monotonic: {dark:.1} -> {mid:.1} -> {bright:.1}"
+        );
+        // Two stops is a factor of four in linear light; after the curve that is a
+        // large but bounded jump, not a clip to white.
+        assert!(bright < 255.0, "the bright end clipped to pure white");
+    }
+
+    #[test]
+    fn an_orm_map_overrides_the_material_scalars_per_pixel() {
+        // glTF packs roughness in green and metallic in blue. The material here is a
+        // matte dielectric; the map says polished metal, so the picture must change.
+        let png = {
+            // (R=255, G=0.05 rough, B=1.0 metal)
+            let px = [255u8, 13u8, 255u8];
+            let mut raw = Vec::new();
+            for _ in 0..2 {
+                raw.push(0u8);
+                raw.extend_from_slice(&px);
+                raw.extend_from_slice(&px);
+            }
+            let mut zlib = vec![0x78, 0x01, 0x01, raw.len() as u8, 0x00, 0xfc, 0xff];
+            zlib.extend_from_slice(&raw);
+            let mut out = vec![137, 80, 78, 71, 13, 10, 26, 10];
+            let mut chunk = |tag: &[u8], data: &[u8]| {
+                out.extend_from_slice(&(data.len() as u32).to_be_bytes());
+                out.extend_from_slice(tag);
+                out.extend_from_slice(data);
+                out.extend_from_slice(&[0, 0, 0, 0]);
+            };
+            chunk(b"IHDR", &[0, 0, 0, 2, 0, 0, 0, 2, 8, 2, 0, 0, 0]);
+            chunk(b"IDAT", &zlib);
+            chunk(b"IEND", &[]);
+            out
+        };
+        let build = |mapped: bool| {
+            let mut mesh = make_box(2.0, 2.0, 2.0, 0);
+            let mat = mesh.add_material(crate::mesh::Material {
+                color: [0.70, 0.70, 0.72, 1.0],
+                metallic: 0.0,
+                roughness: 0.85,
+                orm_tex: if mapped {
+                    Some(crate::mesh::Texture {
+                        name: "orm".into(),
+                        mime: "image/png",
+                        data: png.clone().into(),
+                        sampler: [0; 4],
+                    })
+                } else {
+                    None
+                },
+                ..crate::mesh::Material::default()
+            });
+            for f in &mut mesh.faces {
+                f.mat_id = mat;
+                f.uvs = vec![[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]];
+            }
+            mesh
+        };
+        let mean = |mapped: bool| {
+            let mesh = build(mapped);
+            let cam = Camera {
+                eye: [0., -6., 0.],
+                target: [0., 0., 0.],
+                up: [0., 0., 1.],
+                width: 96,
+                height: 96,
+                ortho_height: Some(3.0),
+                fov_y_degrees: None,
+            };
+            render_camera_png_bytes(&mesh, &cam).expect("render");
+            RENDER_POOL.with(|pool| {
+                let fb = pool.borrow();
+                let bg = [fb.rgb[0], fb.rgb[1], fb.rgb[2]];
+                let (mut sum, mut n) = (0f64, 0usize);
+                for px in fb.rgb.chunks_exact(3) {
+                    if px == bg {
+                        continue;
+                    }
+                    sum += (f64::from(px[0]) + f64::from(px[1]) + f64::from(px[2])) / 3.0;
+                    n += 1;
+                }
+                assert!(n > 500, "nothing drawn");
+                sum / n as f64
+            })
+        };
+        let scalar = mean(false);
+        let mapped = mean(true);
+        // Polished metal reflects a bright environment where a matte surface would show
+        // dark diffuse, so the mapped version is markedly different.
+        assert!(
+            (mapped - scalar).abs() > 3.0,
+            "the ORM map did nothing: scalar {scalar:.1} mapped {mapped:.1}"
+        );
+    }
+
+    #[test]
     fn a_block_casts_a_shadow_but_does_not_darken_the_whole_plate() {
         // Two failure modes were hit while building this, and both are caught here:
         // a shadow map that is never consulted (no shadow at all) and a bias pointing
@@ -1960,6 +2121,15 @@ fn render_framebuffer(
                 .and_then(|t| crate::texture::decode_png(&t.data).ok())
         })
         .collect();
+    let orm_textures: Vec<Option<crate::texture::Image>> = mesh
+        .materials
+        .iter()
+        .map(|m| {
+            m.orm_tex
+                .as_ref()
+                .and_then(|t| crate::texture::decode_png(&t.data).ok())
+        })
+        .collect();
 
     // Pre-extract indexed triangles with face + corner normals & base colors (avoids re-projecting shared verts per face)
     struct RenderTri {
@@ -1985,6 +2155,8 @@ fn render_framebuffer(
         normal_tex: Option<usize>,
         /// Tangent-space strength from the material, applied to the map's XY.
         normal_scale: f32,
+        /// Index into `orm_textures`: green channel is roughness, blue is metallic.
+        orm_tex: Option<usize>,
     }
 
     let corner_normals = if mesh.smooth_angle_deg.is_some() {
@@ -2061,6 +2233,9 @@ fn render_framebuffer(
             .and_then(|m| m.normal_tex.as_ref().map(|_| f.mat_id as usize))
             .filter(|i| has_uvs && normal_textures.get(*i).is_some_and(|t| t.is_some()));
         let normal_scale = material.map_or(1.0, |m| m.normal_scale.clamp(0.0, 4.0));
+        let orm_tex = material
+            .and_then(|m| m.orm_tex.as_ref().map(|_| f.mat_id as usize))
+            .filter(|i| has_uvs && orm_textures.get(*i).is_some_and(|t| t.is_some()));
         let is_trans = alpha < 0.995;
         let nv_f = f.verts.len();
         if !is_trans {
@@ -2106,6 +2281,7 @@ fn render_framebuffer(
                     tex,
                     normal_tex,
                     normal_scale,
+                    orm_tex,
                 });
             }
         } else {
@@ -2126,6 +2302,7 @@ fn render_framebuffer(
                     tex,
                     normal_tex,
                     normal_scale,
+                    orm_tex,
                 });
             }
         }
@@ -2242,7 +2419,7 @@ fn render_framebuffer(
                 // Vertex-painted faces keep the dedicated paint path: it blends corner
                 // colours in display space, which is what --scene previews of painted
                 // glTF meshes expect, and it is not what this path reproduces.
-                let per_pixel = (shadow.is_some() || t.tex.is_some() || t.normal_tex.is_some())
+                let per_pixel = (shadow.is_some() || t.tex.is_some() || t.normal_tex.is_some() || t.orm_tex.is_some())
                     && paint_frame(t).is_none();
                 let inv_z = match frame {
                     Some(f) if f.perspective => [
@@ -2332,6 +2509,18 @@ fn render_framebuffer(
                             }
                             None => nb,
                         };
+                        // Metallic/roughness map (glTF packs roughness in green and
+                        // metallic in blue). Where it exists it replaces the material
+                        // scalars, which is how one plate reads polished at the edges
+                        // and sand-blasted in the middle.
+                        let (t_rough, t_metal) =
+                            match t.orm_tex.and_then(|i| orm_textures[i].as_ref()) {
+                                Some(img) => {
+                                    let s = img.sample(uv[0], uv[1]);
+                                    (s[1].clamp(0.02, 1.0), s[2].clamp(0.0, 1.0))
+                                }
+                                None => (t.roughness, t.metallic),
+                            };
                         let c = shade_pbr(
                             wp,
                             nb.normalized() * flip,
@@ -2339,8 +2528,8 @@ fn render_framebuffer(
                             key_dir,
                             fill_dir,
                             bc,
-                            t.metallic,
-                            t.roughness,
+                            t_metal,
+                            t_rough,
                             t.emissive,
                             shadow.as_ref(),
                         );

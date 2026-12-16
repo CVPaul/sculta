@@ -1,6 +1,6 @@
-# Left plate: base-colour map only. Right plate: the same map plus the normal
-# map. The pair isolates what the normal map does - rivets and panel grooves
-# should catch the light instead of being printed on a flat surface.
+# Left: colour map only. Right: colour + normal + ORM (roughness/metallic) maps.
+# The pair is the whole material story in one image - the right plate should read as
+# assembled hardware, with polished seam edges and metal rivet caps.
 
 flat = box(3.4, 4.6, 0.35)
   | bevel(vertical, 0.06, 1)
@@ -9,12 +9,13 @@ flat = box(3.4, 4.6, 0.35)
         texture="sandbox/tex/panel.png")
   | move(-2.0, 0, 0.18)
 
-bumped = box(3.4, 4.6, 0.35)
+full = box(3.4, 4.6, 0.35)
   | bevel(vertical, 0.06, 1)
   | unwrap()
-  | mat("armor-bumped", color=(1, 1, 1, 1), metallic=0.35, roughness=0.45,
+  | mat("armor-full", color=(1, 1, 1, 1), metallic=0.35, roughness=0.45,
         texture="sandbox/tex/panel.png",
-        normal_map="sandbox/tex/panel-normal.png", normal_scale=1.0)
+        normal_map="sandbox/tex/panel-normal.png",
+        orm="sandbox/tex/panel-orm.png")
   | move(2.0, 0, 0.18)
 
 ground = box(9.5, 9.5, 0.25)

@@ -1015,6 +1015,9 @@ fn allowed_pipe_kwargs(op_name: &str) -> Option<&'static [&'static str]> {
             "normal_map",
             "normal",
             "normal_scale",
+            "orm",
+            "roughness_map",
+            "metal_map",
             "faces",
             "tag",
         ],
@@ -3895,6 +3898,21 @@ impl<'a> Parser<'a> {    fn enter(&mut self) -> Result<(), String> {
                     }
                     None => None,
                 };
+                let orm_tex = match kw
+                    .get("orm")
+                    .or_else(|| kw.get("roughness_map"))
+                    .or_else(|| kw.get("metal_map"))
+                {
+                    Some(tv) => {
+                        let path = tv.as_str(&ctx)?.to_string();
+                        Some(load_texture(
+                            self.scene.allow_fs_import,
+                            self.scene.fs_import_root.as_deref(),
+                            &path,
+                        )?)
+                    }
+                    None => None,
+                };
                 let normal_scale = kw
                     .get("normal_scale")
                     .map(|v| v.as_num(&ctx))
@@ -3913,6 +3931,7 @@ impl<'a> Parser<'a> {    fn enter(&mut self) -> Result<(), String> {
                     base_color_tex,
                     normal_tex,
                     normal_scale: normal_scale.clamp(0.0, 4.0),
+                    orm_tex,
                     ..Default::default()
                 };
                 if (pos.len() == 1 || (pos.is_empty() && kw.contains_key("name")))

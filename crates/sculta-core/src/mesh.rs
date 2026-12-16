@@ -166,6 +166,12 @@ pub struct Material {
     pub normal_tex: Option<Texture>,
     #[serde(default = "default_normal_scale")]
     pub normal_scale: f32,
+    /// glTF `metallicRoughnessTexture`: green is roughness, blue is metallic, red is
+    /// occlusion (unused here). Per-pixel values replace the material scalars where
+    /// the map is present, which is what lets one plate be polished in places and
+    /// sand-blasted in others.
+    #[serde(skip)]
+    pub orm_tex: Option<Texture>,
 }
 
 impl Default for Material {
@@ -184,6 +190,7 @@ impl Default for Material {
             emissive_tex: None,
             normal_tex: None,
             normal_scale: 1.0,
+            orm_tex: None,
         }
     }
 }
