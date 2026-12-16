@@ -14,11 +14,11 @@ OUT_PIPE = "sandbox/mech.pipe"
 OUT_RIG = "sandbox/mech.json"
 
 # ---------------------------------------------------------------- materials
-ARMOUR = 'color=(0.40, 0.43, 0.50), metallic=0.85, roughness=0.34'
-ARMOUR_DARK = 'color=(0.26, 0.28, 0.33), metallic=0.80, roughness=0.42'
+ARMOUR = 'color=(0.47, 0.50, 0.57), metallic=0.70, roughness=0.46'
+ARMOUR_DARK = 'color=(0.31, 0.33, 0.38), metallic=0.62, roughness=0.52'
 JOINT = 'color=(0.17, 0.18, 0.21), metallic=0.70, roughness=0.55'
 GOLD = 'color=(0.62, 0.52, 0.34), metallic=0.92, roughness=0.22'
-GLOW = 'color=(0.60, 0.28, 0.10), metallic=0.0, roughness=0.40, emissive=(1.0, 0.55, 0.20), emissive_strength=2.2'
+GLOW = 'color=(0.60, 0.28, 0.10), metallic=0.0, roughness=0.40, emissive=(1.0, 0.55, 0.20), emissive_strength=3.2'
 
 
 def bevel_box(name, size, at, bevel_w, mat, beveled=True, tag=None):
@@ -91,7 +91,10 @@ def build():
     add = parts.append
 
     add("ground = box(9.0, 9.0, 0.2)\n"
-        '  | mat("ground", color=(0.24, 0.25, 0.28), metallic=0.0, roughness=0.94)\n'
+        # A night exterior has a dark ground and a lit subject. A mid-grey ground lit by the
+        # fill sits above the black level everywhere, and then no exposure setting gets the
+        # black level into the band: the frame has no dark area left to have any.
+        '  | mat("ground", color=(0.085, 0.090, 0.105), metallic=0.0, roughness=0.94)\n'
         "  | move(0, 0, -0.10)")
 
     # ---- core
@@ -102,7 +105,7 @@ def build():
     add(bevel_box("chest", (0.92, 0.16, 0.62), (0, -0.44, 2.70), 0.05, GOLD))
     add(bevel_box("chest_low", (0.70, 0.12, 0.24), (0, -0.46, 2.30), 0.03, ARMOUR_DARK))
     # Emissive core between the plates.
-    add(bevel_box("core", (0.22, 0.10, 0.30), (0, -0.50, 2.52), 0.02, GLOW, beveled=False))
+    add(bevel_box("core", (0.13, 0.10, 0.18), (0, -0.50, 2.52), 0.02, GLOW, beveled=False))
     # Spine vents.
     add(bevel_box("vent_l", (0.18, 0.10, 0.34), (-0.38, 0.40, 2.62), 0.02, JOINT, beveled=False))
     add(bevel_box("vent_r", (0.18, 0.10, 0.34), (0.38, 0.40, 2.62), 0.02, JOINT, beveled=False))
@@ -110,7 +113,7 @@ def build():
 
     # ---- head
     add(bevel_box("head", (0.44, 0.50, 0.40), (0, 0, 3.44), 0.05, ARMOUR))
-    add(bevel_box("visor", (0.34, 0.06, 0.10), (0, -0.26, 3.48), 0.01, GLOW, beveled=False))
+    add(bevel_box("visor", (0.26, 0.06, 0.055), (0, -0.26, 3.48), 0.01, GLOW, beveled=False))
     add(bevel_box("crest", (0.06, 0.34, 0.16), (0, 0.02, 3.68), 0.02, GOLD, beveled=False))
 
     # ---- arms (mirrored by sign)

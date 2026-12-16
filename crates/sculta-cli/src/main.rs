@@ -372,6 +372,8 @@ fn main() {
         let mut shutter_travel: f32 = 0.0;
     // Rig animation: a pose file and a time. Frame 0 with no rig is the still render.
     let mut softboxes: Vec<(f64, f64, f64, f32)> = Vec::new();
+    // Lamps: position, intensity, range. Empty means the two directional lights only.
+    let mut lamps: Vec<(f64, f64, f64, f32, f32)> = Vec::new();
     let mut key_gain: f32 = 1.0;
     let mut fill_gain: f32 = 1.0;
     let mut env_gain: f32 = 1.0;
@@ -506,6 +508,29 @@ fn main() {
                     process::exit(2);
                 }
                 softboxes.push((nums[0], nums[1], nums[2], nums[3] as f32));
+                i += 2;
+            }
+            // A lamp with a position, so its light falls off and leaves darkness around it.
+            // Repeatable: --lamp 0,-1.5,6.5,140,9
+            "--lamp" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --lamp needs X,Y,Z,INTENSITY,RANGE, e.g. --lamp 0,-1.5,6.5,140,9");
+                    process::exit(2);
+                };
+                let parts: Vec<&str> = v.split(',').map(str::trim).collect();
+                if parts.len() != 5 {
+                    eprintln!("ERR: --lamp needs five comma-separated values, got '{v}'");
+                    process::exit(2);
+                }
+                let nums: Vec<f64> = parts
+                    .iter()
+                    .filter_map(|p| p.parse::<f64>().ok())
+                    .collect();
+                if nums.len() != 5 {
+                    eprintln!("ERR: --lamp values must all be numbers, got '{v}'");
+                    process::exit(2);
+                }
+                lamps.push((nums[0], nums[1], nums[2], nums[3] as f32, nums[4] as f32));
                 i += 2;
             }
             // Light gains. The key/fill/environment balance is a look, not a fixed
@@ -943,6 +968,10 @@ fn main() {
                 sculta_core::render::clear_env_sources();
                 for (az, el, radius, intensity) in &softboxes {
                     sculta_core::render::add_env_source(*az, *el, *radius, *intensity);
+                }
+                sculta_core::render::clear_point_lights();
+                for (x, y, z, intensity, range) in &lamps {
+                    sculta_core::render::add_point_light(*x, *y, *z, *intensity, *range);
                 }
                 sculta_core::render::set_fog_density(render_fog);
                 sculta_core::render::set_lens(lens);

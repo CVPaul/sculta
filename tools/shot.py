@@ -73,7 +73,13 @@ def main():
         script.append(
             f"\"$B\" render --scene --camera {rel} --rig sandbox/mech.json --frame {t:.4f} "
             f"--focus 7.6 --focal 40 --fstop 2.0 --sensor 36 --dof 1 --fog 0.03 "
-            f"--exposure -2.2 --key 2.2 --fill 0.25 --env 0.16 "
+            # The key light is the lamp: a directional key gives the whole frame the same
+            # irradiance, so the floor is as bright at the edge of frame as under the mecha
+            # and the shot has no black in it. The directional key drops to a rim, the fill
+            # keeps the shadow side readable, and the environment only has to be dim enough
+            # for the corners to fall away.
+            f"--exposure -1.45 --key 1.2 --fill 0.35 --env 0.060 "
+            f"--lamp 0.9,-3.2,7.2,110,11 "
             f"--softbox 40,16,18,22 --softbox -150,10,14,10 "
             f"--shutter 8 --travel {0.012 * (1.0 - u) + 0.004:.4f} "
             f"--out sandbox/shot/f{i:03d}.png < sandbox/mech.pipe > /dev/null 2>&1"

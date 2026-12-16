@@ -237,6 +237,10 @@ thread_local! {
     /// Softboxes in the environment. Empty by default: no earlier render changes.
     static ENV_SOURCES: std::cell::RefCell<Vec<EnvSource>> =
         const { std::cell::RefCell::new(Vec::new()) };
+
+    /// Lamps with a position. Empty by default, for the same reason.
+    static POINT_LIGHTS: std::cell::RefCell<Vec<PointLight>> =
+        const { std::cell::RefCell::new(Vec::new()) };
 }
 
 /// Add a softbox by azimuth and elevation in degrees (Z-up: elevation is above the horizon,
@@ -282,6 +286,51 @@ pub fn clear_env_sources() {
 #[must_use]
 pub fn env_source_count() -> usize {
     ENV_SOURCES.with(|s| s.borrow().len())
+}
+
+/// A lamp with a position, so its light falls off with distance.
+///
+/// Two directional lights and an analytic sky cannot make darkness: every surface in the
+/// frame receives the same irradiance wherever it is, so the floor is as bright at the edge
+/// of frame as under the subject, no area is left dark, and a night shot has no black in it
+/// no matter where the exposure is set. A lamp that falls off is what puts a pool of light
+/// under the mecha and lets the rest of the ground go to black.
+#[derive(Clone, Copy, Debug)]
+pub struct PointLight {
+    pub pos: Vec3,
+    /// Candela-ish: the value that reaches one metre, before the falloff term.
+    pub intensity: f32,
+    /// Distance at which the lamp's contribution reaches zero, so it does not have to
+    /// fade asymptotically across the whole set.
+    pub range: f32,
+}
+
+/// Add a lamp. Returns false and changes nothing when the arguments cannot describe one.
+pub fn add_point_light(x: f64, y: f64, z: f64, intensity: f32, range: f32) -> bool {
+    if !x.is_finite() || !y.is_finite() || !z.is_finite() {
+        return false;
+    }
+    if !intensity.is_finite() || intensity <= 0.0 || !range.is_finite() || range <= 0.0 {
+        return false;
+    }
+    POINT_LIGHTS.with(|l| {
+        l.borrow_mut().push(PointLight {
+            pos: Vec3::new(x, y, z),
+            intensity,
+            range,
+        })
+    });
+    true
+}
+
+/// Drop every lamp, for the same reason `clear_env_sources` exists.
+pub fn clear_point_lights() {
+    POINT_LIGHTS.with(|l| l.borrow_mut().clear());
+}
+
+#[must_use]
+pub fn point_light_count() -> usize {
+    POINT_LIGHTS.with(|l| l.borrow().len())
 }
 
 /// Scale the key light, the fill light and the environment. A shot that wants an
@@ -447,6 +496,44 @@ fn shade_pbr(
             acc[i] += diffuse + spec[i] * scale * tint[i];
         }
     }
+
+    // Lamps. Unlike the two directional lights these have a position, so their contribution
+    // depends on where a surface is: a pool under the subject, darkness at the edge of frame.
+    // A lamp does not cast a shadow - there is one shadow map and the key light owns it -
+    // so a lamp can leak through the mecha onto the ground behind it. Keep lamps high or
+    // beside the subject and it does not read.
+    POINT_LIGHTS.with(|lamps| {
+        for lamp in lamps.borrow().iter() {
+            let to_lamp = lamp.pos - point;
+            let dist = to_lamp.len();
+            if dist >= lamp.range as f64 {
+                continue;
+            }
+            let d = dist as f32;
+            if d < 1e-4 {
+                continue;
+            }
+            let ldir = to_lamp * (1.0 / dist);
+            let ndl = n.dot(ldir).max(0.0) as f32;
+            if ndl <= 1e-4 {
+                continue;
+            }
+            // Inverse square, windowed so the light reaches exactly zero at `range`
+            // instead of being cut off mid-falloff at the boundary.
+            let t = (dist / lamp.range as f64).powi(4) as f32;
+            let window = (1.0 - t).max(0.0).powi(2);
+            let att = lamp.intensity * window / (d * d + 0.05);
+            if att <= 1e-6 {
+                continue;
+            }
+            let spec = ggx_specular(n, view, ldir, f0, rough);
+            let kd = 1.0 - m;
+            for i in 0..3 {
+                let diffuse = base[i] * kd * ndl * att * std::f32::consts::FRAC_1_PI;
+                acc[i] += diffuse + spec[i] * att;
+            }
+        }
+    });
 
     // Ambient: diffuse irradiance from the sky for dielectrics, a real mirror
     // reflection for metals.
@@ -3079,6 +3166,65 @@ mod look_at_camera_tests {
             changed * 100 / total < 45,
             "the whole plate darkened, which means it is shadowing itself: {changed} of {total}"
         );
+    }
+
+    #[test]
+    fn a_lamp_lights_nearby_ground_and_leaves_the_far_ground_dark() {
+        // The whole reason lamps exist here: two directional lights give every square metre
+        // of floor the same irradiance, so a night frame has no darkness in it and the black
+        // level cannot be brought into the band by any exposure setting. The test is the
+        // property that fixes that - the floor under the lamp is lit, the floor past its
+        // range is not, and beyond the range the lamp adds exactly nothing.
+        clear_point_lights();
+        let floor = Vec3::new(0.0, 0.0, 1.0);
+        let eye = Vec3::new(0.0, -3.0, 2.0).normalized();
+        let shade = |p: Vec3| {
+            shade_pbr(
+                p,
+                floor,
+                eye,
+                Vec3::new(0.0, 0.0, 1.0),
+                Vec3::new(0.0, -1.0, 0.4).normalized(),
+                [0.5; 3],
+                0.0,
+                0.9,
+                [0.0; 3],
+                None,
+            )[0]
+        };
+        let near = Vec3::new(0.0, 0.0, 0.0);
+        let far = Vec3::new(8.0, 0.0, 0.0);
+        let (near_before, far_before) = (shade(near), shade(far));
+
+        assert!(add_point_light(0.0, 0.0, 3.0, 60.0, 6.0), "lamp rejected");
+        assert_eq!(point_light_count(), 1);
+        let (near_after, far_after) = (shade(near), shade(far));
+        clear_point_lights();
+        assert_eq!(point_light_count(), 0);
+
+        assert!(
+            near_after > near_before * 2.0,
+            "the lamp did not light the ground under it: {near_before} -> {near_after}"
+        );
+        assert!(
+            far_after <= far_before + 1e-6,
+            "the lamp lit ground past its range {far_before} -> {far_after}"
+        );
+        // Not a mean-brightness claim: a lamp must fall off, so lighting everything is a
+        // failure even when the frame got brighter.
+        assert!(
+            near_after - near_before > (far_after - far_before) * 10.0,
+            "the lamp brightened near and far alike, so it has no falloff"
+        );
+    }
+
+    #[test]
+    fn a_lamp_needs_a_position_and_a_range() {
+        clear_point_lights();
+        assert!(!add_point_light(f64::NAN, 0.0, 0.0, 10.0, 5.0));
+        assert!(!add_point_light(0.0, 0.0, 0.0, 0.0, 5.0), "zero intensity");
+        assert!(!add_point_light(0.0, 0.0, 0.0, 10.0, 0.0), "zero range");
+        assert_eq!(point_light_count(), 0, "a rejected lamp was still added");
     }
 
     #[test]
