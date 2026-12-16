@@ -86,6 +86,21 @@ impl Frame {
         -(f64::from(depth) * self.depth_span + self.depth_origin)
     }
 
+    /// World-space direction of the ray through the centre of pixel `(x, y)`.
+    ///
+    /// Needed to put the environment behind the geometry: a background painted with a flat
+    /// colour is not the environment that lights the scene, and it gives the lie away the
+    /// moment the exposure changes - the subject darkens and the sky does not.
+    pub fn ray_dir(&self, x: usize, y: usize) -> Vec3 {
+        let u = (x as f64 + 0.5 - self.center[0]) / self.scale;
+        let v = (y as f64 + 0.5 - self.center[1]) / self.scale;
+        if self.perspective {
+            (self.axes.fwd + self.axes.right * u - self.axes.up * v).normalized()
+        } else {
+            self.axes.fwd
+        }
+    }
+
     pub fn buffer_depth(&self, d: f64) -> f64 {
         let z = if self.perspective { -1.0 / d } else { d };
         (z - self.depth_origin) / self.depth_span

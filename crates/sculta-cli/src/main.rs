@@ -371,6 +371,9 @@ fn main() {
         let mut shutter_steps: u32 = 1;
         let mut shutter_travel: f32 = 0.0;
     // Rig animation: a pose file and a time. Frame 0 with no rig is the still render.
+    let mut key_gain: f32 = 1.0;
+    let mut fill_gain: f32 = 1.0;
+    let mut env_gain: f32 = 1.0;
     let mut rig_path: Option<String> = None;
     let mut frame_time: f64 = 0.0;
     let mut camera_path = None;
@@ -480,10 +483,56 @@ fn main() {
                 render_view = args[i + 1].clone();
                 i += 2;
             }
+            // Light gains. The key/fill/environment balance is a look, not a fixed
+            // property of the renderer, so a shot sets it.
+            "--key" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --key requires a gain, e.g. --key 3.5");
+                    process::exit(2);
+                };
+                match v.parse::<f32>() {
+                    Ok(g) if g.is_finite() && g >= 0.0 => key_gain = g,
+                    _ => {
+                        eprintln!("ERR: --key expects a non-negative gain, got '{v}'");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
+            "--fill" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --fill requires a gain, e.g. --fill 0.3");
+                    process::exit(2);
+                };
+                match v.parse::<f32>() {
+                    Ok(g) if g.is_finite() && g >= 0.0 => fill_gain = g,
+                    _ => {
+                        eprintln!("ERR: --fill expects a non-negative gain, got '{v}'");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
+            "--env" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --env requires a gain, e.g. --env 0.4");
+                    process::exit(2);
+                };
+                match v.parse::<f32>() {
+                    Ok(g) if g.is_finite() && g >= 0.0 => env_gain = g,
+                    _ => {
+                        eprintln!("ERR: --env expects a non-negative gain, got '{v}'");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
             // Exposure in stops. It changes the image, not the geometry, so it stays a
-            // view option next to --view rather than a scene statement.
+            // view option next to --view rather than a scene statement. It must not mark
+            // preset_option: like --focus and --dof, exposure is exactly what a camera
+            // shot wants to pass, and setting that flag made --exposure unusable with
+            // --camera ("camera supplies both view and image dimensions").
             "--exposure" | "--ev" => {
-                preset_option = true;
                 let Some(v) = option_value(&args, i) else {
                     eprintln!("ERR: --exposure requires a value in stops, e.g. --exposure 0.5");
                     process::exit(2);
@@ -865,6 +914,7 @@ fn main() {
                 if out.extension().is_some_and(|e| e.eq_ignore_ascii_case("png")) {
                     // Image effects belong to the frame, not to one render entry point: the
                 // free-camera path used to skip these and silently ignore --dof.
+                sculta_core::render::set_light_gain(key_gain, fill_gain, env_gain);
                 sculta_core::render::set_fog_density(render_fog);
                 sculta_core::render::set_lens(lens);
                 sculta_core::render::set_shutter(shutter_steps, shutter_travel);

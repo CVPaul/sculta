@@ -209,6 +209,26 @@ fn aces_filmic(x: f32) -> f32 {
     (x * (2.51 * x + 0.03) / (x * (2.43 * x + 0.59) + 0.14)).clamp(0.0, 1.0)
 }
 
+thread_local! {
+    /// (key, fill, environment) gains. All 1.0 by default, so every render made before
+    /// this existed comes out byte-identical - the same rule the fog, lens and shutter
+    /// knobs follow.
+    static LIGHT_GAIN: std::cell::Cell<(f32, f32, f32)> =
+        const { std::cell::Cell::new((1.0, 1.0, 1.0)) };
+}
+
+/// Scale the key light, the fill light and the environment. A shot that wants an
+/// industrial night sets key high, fill low, environment low and lets the emissives carry.
+pub fn set_light_gain(key: f32, fill: f32, env: f32) {
+    let sane = |v: f32| if v.is_finite() { v.max(0.0) } else { 1.0 };
+    LIGHT_GAIN.with(|g| g.set((sane(key), sane(fill), sane(env))));
+}
+
+#[must_use]
+pub fn light_gain() -> (f32, f32, f32) {
+    LIGHT_GAIN.with(std::cell::Cell::get)
+}
+
 /// A two-colour studio environment, used both as the ambient term and as the
 /// thing metal reflects. Without this a metallic surface has nothing to reflect
 /// and renders black, which is why the old shader had to fake everything with
@@ -219,6 +239,10 @@ fn sky_radiance(dir: Vec3) -> [f32; 3] {
     // gives a metal something to mirror: a smooth gradient makes every polished
     // surface look like washed-out plastic no matter what the roughness is.
     let t = ((dir.z * 0.5 + 0.5) as f32).clamp(0.0, 1.0);
+    // A shot needs to choose its environment, not inherit the preview default. The gain
+    // scales the sky, the horizon band and the reflections together, because those are
+    // one environment - dimming only the visible background would break the lighting.
+    let env_gain = light_gain().2;
     let sky = [0.055f32, 0.075, 0.125];
     let ground = [0.020f32, 0.017, 0.014];
     let horizon = [0.62f32, 0.58, 0.52];
@@ -231,6 +255,7 @@ fn sky_radiance(dir: Vec3) -> [f32; 3] {
         } else {
             horizon[i] + (sky[i] - horizon[i]) * ((t - 0.54) / 0.46).powf(0.6)
         };
+        out[i] *= env_gain;
     }
     out
 }
@@ -301,9 +326,10 @@ fn shade_pbr(
 
     // Key and fill. Intensities are tuned so a mid-grey dielectric lands near the
     // same exposure as the old shader, so switching does not shift every preview.
+    let (key_gain, fill_gain, _) = light_gain();
     for (li, (ldir, intensity, tint)) in [
-        (key_dir, 2.3f32, [1.00f32, 0.97, 0.92]),
-        (fill_dir, 0.85f32, [0.70f32, 0.81, 1.00]),
+        (key_dir, 2.3f32 * key_gain, [1.00f32, 0.97, 0.92]),
+        (fill_dir, 0.85f32 * fill_gain, [0.70f32, 0.81, 1.00]),
     ]
     .into_iter()
     .enumerate()
@@ -762,6 +788,32 @@ pub fn circle_of_confusion(dist: f32, focus: f32, lens: Lens, frame_height: usiz
 }
 
 impl Framebuffer {
+    /// Put the studio environment behind anything the scene did not cover.
+    ///
+    /// Pixels the scene-linear path never wrote still hold NaN, which is also how the
+    /// tone-mapper knows to leave them alone. For a camera render they must not be left
+    /// alone: the canvas gradient is a preview colour, and painting it behind a lit scene
+    /// means the background ignores exposure entirely. Measured: holding the whole frame
+    /// at 42% of pixels above 0.75 no matter whether --exposure was 0 or -3 stops, because
+    /// the sky was a constant. The environment a metal surface mirrors and the environment
+    /// you see behind it have to be the same environment.
+    fn fill_sky_background(&mut self, frame: &crate::render::camera::Frame) {
+        for y in 0..self.h {
+            for x in 0..self.w {
+                let hi = (y * self.w + x) * 3;
+                if !self.hdr[hi].is_nan() {
+                    continue;
+                }
+                let sky = sky_radiance(frame.ray_dir(x, y));
+                // Exposure and bloom both act on the stored radiance, so store radiance.
+                // Fill with a value the HDR path can carry, not with a display byte.
+                self.hdr[hi] = sky[0];
+                self.hdr[hi + 1] = sky[1];
+                self.hdr[hi + 2] = sky[2];
+            }
+        }
+    }
+
     /// Tone-map every pixel the scene-linear path wrote into display bytes.
     ///
     /// Pixels still holding NaN were never touched by that path - a preview label, the
@@ -3889,6 +3941,12 @@ fn render_framebuffer(
                 }
             }
 
+            // The environment goes in before any effect, because it is radiance like
+            // everything else: it has to be exposed, toned and (optionally) blurred along
+            // with the scene, or the background stops agreeing with the lighting.
+            if let Some(f) = frame {
+                fb.fill_sky_background(f);
+            }
             // Tone-map before anything that paints in display space. The feature-edge
             // lines and the occlusion pass both write 8-bit pixels, so a resolve after
             // them would erase their work - which is exactly what happened the first

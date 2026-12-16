@@ -1,0 +1,168 @@
+"""Emit sandbox/mech.pipe and sandbox/mech.json: a rigged mecha.
+
+The pipe language has no loops, no functions and no way to place a part eight times without
+copying it eight times, so the assembly lives here. Every part is named after the joint that
+will drive it, because that is the whole contract between the modeller and the rig.
+
+Proportions are deliberate: roughly seven heads tall with a heavy upper body, which is what
+makes a machine read as a machine and not as a man in armour.
+"""
+import math
+import sys
+
+OUT_PIPE = "sandbox/mech.pipe"
+OUT_RIG = "sandbox/mech.json"
+
+# ---------------------------------------------------------------- materials
+ARMOUR = 'color=(0.40, 0.43, 0.50), metallic=0.85, roughness=0.34'
+ARMOUR_DARK = 'color=(0.26, 0.28, 0.33), metallic=0.80, roughness=0.42'
+JOINT = 'color=(0.17, 0.18, 0.21), metallic=0.70, roughness=0.55'
+GOLD = 'color=(0.62, 0.52, 0.34), metallic=0.92, roughness=0.22'
+GLOW = 'color=(0.60, 0.28, 0.10), metallic=0.0, roughness=0.40, emissive=(1.0, 0.55, 0.20), emissive_strength=2.2'
+
+
+def bevel_box(name, size, at, bevel_w, mat, beveled=True, tag=None):
+    """One beveled box part, moved into place."""
+    sx, sy, sz = size
+    x, y, z = at
+    head = f"{name} = box({sx}, {sy}, {sz})"
+    body = []
+    if beveled:
+        body.append(f"  | bevel(all, {bevel_w}, 2)")
+    body.append(f'  | mat("{tag or name}", {mat})')
+    body.append(f"  | move({x}, {y}, {z})")
+    return head + "\n" + "\n".join(body)
+
+
+def cyl(name, r, h, at, axis, mat, tag=None):
+    """A cylinder laid along `axis` ('x' or 'y' or 'z')."""
+    x, y, z = at
+    rot = {"x": "rot(0, 90, 0)", "y": "rot(90, 0, 0)", "z": ""}[axis]
+    lines = [f"{name} = cylinder({r}, {h})", f'  | mat("{tag or name}", {mat})']
+    if rot:
+        lines.append(f"  | {rot}")
+    lines.append(f"  | move({x}, {y}, {z})")
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------- pauldron
+PN = 22
+
+
+def pauldron_sections():
+    secs = []
+    for i in range(9):
+        u = i / 8.0
+        rise = 0.46 * math.sin(u * math.pi / 2.0)
+        r_out = 0.62 - 0.20 * (1.0 - math.cos(u * math.pi / 2.0))
+        r_in = r_out - (0.16 - 0.05 * u)
+        spread = math.radians(96.0 - 26.0 * u)
+        outer = [(r_out * math.sin(-spread + 2 * spread * k / (PN - 1)),
+                  r_out * math.cos(-spread + 2 * spread * k / (PN - 1))) for k in range(PN)]
+        inner = [(r_in * math.sin(spread - 2 * spread * k / (PN - 1)),
+                  r_in * math.cos(spread - 2 * spread * k / (PN - 1))) for k in range(PN)]
+        secs.append((rise, outer + inner))
+    return secs
+
+
+def fmt(pts):
+    return ", ".join(f"({x:.4f},{y:.4f})" for x, y in pts)
+
+
+def pauldron(name, side):
+    """`side` is +1 for the right shoulder, -1 for the left."""
+    secs = pauldron_sections()
+    body = ",\n  ".join(f"({z:.4f}, [{fmt(p)}])" for z, p in secs)
+    # The arch opens along +Y; turn it so it opens outward from the shoulder, then drop it
+    # onto the joint. Mirroring is a rotation about Z rather than a scale, so the winding
+    # stays outward-facing and the mesh stays watertight.
+    yaw = 90.0 * side
+    return (
+        f"pad_{name} = loft([\n  {body}\n], segs=96)\n"
+        f"  | smooth(38)\n"
+        f'  | mat("armour", {ARMOUR})\n'
+        f"  | rot(0, 0, {yaw})\n"
+        f"  | move({0.95 * side}, 0, 2.92)"
+    )
+
+
+def build():
+    parts = []
+    add = parts.append
+
+    add("ground = box(9.0, 9.0, 0.2)\n"
+        '  | mat("ground", color=(0.24, 0.25, 0.28), metallic=0.0, roughness=0.94)\n'
+        "  | move(0, 0, -0.10)")
+
+    # ---- core
+    add(bevel_box("pelvis", (0.86, 0.62, 0.42), (0, 0, 1.86), 0.06, ARMOUR_DARK))
+    add(bevel_box("waist", (0.52, 0.44, 0.26), (0, 0, 2.12), 0.04, JOINT))
+    add(bevel_box("torso", (1.34, 0.78, 0.86), (0, 0, 2.62), 0.09, ARMOUR))
+    # Layered breastplate: two plates, the inner one gold, sitting proud of the torso.
+    add(bevel_box("chest", (0.92, 0.16, 0.62), (0, -0.44, 2.70), 0.05, GOLD))
+    add(bevel_box("chest_low", (0.70, 0.12, 0.24), (0, -0.46, 2.30), 0.03, ARMOUR_DARK))
+    # Emissive core between the plates.
+    add(bevel_box("core", (0.22, 0.10, 0.30), (0, -0.50, 2.52), 0.02, GLOW, beveled=False))
+    # Spine vents.
+    add(bevel_box("vent_l", (0.18, 0.10, 0.34), (-0.38, 0.40, 2.62), 0.02, JOINT, beveled=False))
+    add(bevel_box("vent_r", (0.18, 0.10, 0.34), (0.38, 0.40, 2.62), 0.02, JOINT, beveled=False))
+    add(bevel_box("collar", (0.44, 0.40, 0.18), (0, 0, 3.12), 0.04, JOINT))
+
+    # ---- head
+    add(bevel_box("head", (0.44, 0.50, 0.40), (0, 0, 3.44), 0.05, ARMOUR))
+    add(bevel_box("visor", (0.34, 0.06, 0.10), (0, -0.26, 3.48), 0.01, GLOW, beveled=False))
+    add(bevel_box("crest", (0.06, 0.34, 0.16), (0, 0.02, 3.68), 0.02, GOLD, beveled=False))
+
+    # ---- arms (mirrored by sign)
+    for side, tag in ((1, "r"), (-1, "l")):
+        add(cyl(f"shoulder_{tag}", 0.24, 0.40, (0.95 * side, 0, 2.92), "x", JOINT))
+        add(pauldron(tag, side))
+        add(bevel_box(f"upper_{tag}", (0.30, 0.32, 0.62), (1.02 * side, 0, 2.44), 0.04, ARMOUR))
+        add(cyl(f"elbow_{tag}", 0.15, 0.32, (1.02 * side, 0, 2.06), "x", JOINT))
+        add(bevel_box(f"fore_{tag}", (0.26, 0.28, 0.60), (1.02 * side, 0, 1.72), 0.035, ARMOUR_DARK))
+        add(bevel_box(f"hand_{tag}", (0.22, 0.26, 0.26), (1.02 * side, 0, 1.30), 0.03, JOINT))
+
+    # ---- legs
+    for side, tag in ((1, "r"), (-1, "l")):
+        add(cyl(f"hip_{tag}", 0.18, 0.30, (0.34 * side, 0, 1.78), "x", JOINT))
+        add(bevel_box(f"thigh_{tag}", (0.34, 0.38, 0.72), (0.36 * side, 0, 1.30), 0.045, ARMOUR))
+        add(cyl(f"knee_{tag}", 0.17, 0.36, (0.36 * side, 0, 0.90), "x", JOINT))
+        add(bevel_box(f"shin_{tag}", (0.30, 0.34, 0.66), (0.36 * side, -0.02, 0.52), 0.04, ARMOUR_DARK))
+        add(bevel_box(f"foot_{tag}", (0.34, 0.68, 0.22), (0.36 * side, -0.10, 0.11), 0.03, JOINT))
+
+    return "\n\n".join(parts) + "\n"
+
+
+def rig():
+    """Joints for the head and both arms; legs stay planted for the first shot."""
+    return """{
+  "degrees": true,
+  "joints": [
+    { "name": "head",     "axis": [0, 0, 1], "pivot": [0, 0, 3.24], "limits": [-40, 40] },
+    { "name": "upper_r",  "parent": "head",  "axis": [0, 1, 0], "pivot": [0.95, 0, 2.92], "limits": [-70, 30] },
+    { "name": "fore_r",   "parent": "upper_r", "axis": [0, 1, 0], "pivot": [1.02, 0, 2.06], "limits": [0, 115] },
+    { "name": "upper_l",  "parent": "head",  "axis": [0, 1, 0], "pivot": [-0.95, 0, 2.92], "limits": [-70, 30] },
+    { "name": "fore_l",   "parent": "upper_l", "axis": [0, 1, 0], "pivot": [-1.02, 0, 2.06], "limits": [0, 115] }
+  ],
+  "channels": [
+    { "joint": "head",    "easing": "smooth", "keys": [[0, 0], [2.0, -12], [4.0, 6]] },
+    { "joint": "upper_r", "easing": "smooth", "keys": [[0, 0], [1.6, -28], [3.0, -28], [4.5, 0]] },
+    { "joint": "fore_r",  "easing": "smooth", "keys": [[0, 0], [1.8, 62], [3.2, 40], [4.5, 0]] },
+    { "joint": "upper_l", "easing": "smooth", "keys": [[0, 0], [2.0, 14], [4.0, 0]] },
+    { "joint": "fore_l",  "easing": "smooth", "keys": [[0, 0], [2.2, 48], [4.2, 10]] }
+  ]
+}
+"""
+
+
+def main():
+    with open(OUT_PIPE, "w", encoding="utf-8") as f:
+        f.write("# Generated by tools/mech.py - do not hand-edit.\n\n")
+        f.write(build())
+    with open(OUT_RIG, "w", encoding="utf-8") as f:
+        f.write(rig())
+    print(f"wrote {OUT_PIPE} and {OUT_RIG}")
+
+
+if __name__ == "__main__":
+    main()
