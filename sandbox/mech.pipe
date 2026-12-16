@@ -294,6 +294,10 @@ hip_r = cylinder(0.18, 0.3)
   | rot(0, 90, 0)
   | move(0.34, 0, 1.78)
 
+hip_ball_r = sphere(0.185, segs=24)
+  | mat("hip_ball_r", color=(0.17, 0.18, 0.21), metallic=0.70, roughness=0.55)
+  | move(0.36, 0, 1.78)
+
 hip_collar_r = box(0.42, 0.44, 0.14)
   | bevel(all, 0.03, 2)
   | mat("hip_collar_r", color=(0.44, 0.34, 0.17), metallic=0.88, roughness=0.34)
@@ -316,10 +320,14 @@ thigh_trim_r = box(0.07, 0.03, 0.44)
   | mat("thigh_trim_r", color=(0.31, 0.33, 0.38), metallic=0.62, roughness=0.52, texture="sandbox/panel.png")
   | move(0.36, -0.245, 1.28)
 
-knee_r = cylinder(0.19, 0.4)
+knee_r = cylinder(0.19, 0.3)
   | mat("knee_r", color=(0.17, 0.18, 0.21), metallic=0.70, roughness=0.55)
   | rot(0, 90, 0)
   | move(0.36, 0, 0.9)
+
+knee_ball_r = sphere(0.20, segs=28)
+  | mat("knee_ball_r", color=(0.17, 0.18, 0.21), metallic=0.70, roughness=0.55)
+  | move(0.36, 0, 0.90)
 
 knee_guard_r = box(0.34, 0.19, 0.38)
   | bevel(all, 0.05, 2)
@@ -376,6 +384,10 @@ hip_l = cylinder(0.18, 0.3)
   | rot(0, 90, 0)
   | move(-0.34, 0, 1.78)
 
+hip_ball_l = sphere(0.185, segs=24)
+  | mat("hip_ball_l", color=(0.17, 0.18, 0.21), metallic=0.70, roughness=0.55)
+  | move(-0.36, 0, 1.78)
+
 hip_collar_l = box(0.42, 0.44, 0.14)
   | bevel(all, 0.03, 2)
   | mat("hip_collar_l", color=(0.44, 0.34, 0.17), metallic=0.88, roughness=0.34)
@@ -398,10 +410,14 @@ thigh_trim_l = box(0.07, 0.03, 0.44)
   | mat("thigh_trim_l", color=(0.31, 0.33, 0.38), metallic=0.62, roughness=0.52, texture="sandbox/panel.png")
   | move(-0.36, -0.245, 1.28)
 
-knee_l = cylinder(0.19, 0.4)
+knee_l = cylinder(0.19, 0.3)
   | mat("knee_l", color=(0.17, 0.18, 0.21), metallic=0.70, roughness=0.55)
   | rot(0, 90, 0)
   | move(-0.36, 0, 0.9)
+
+knee_ball_l = sphere(0.20, segs=28)
+  | mat("knee_ball_l", color=(0.17, 0.18, 0.21), metallic=0.70, roughness=0.55)
+  | move(-0.36, 0, 0.90)
 
 knee_guard_l = box(0.34, 0.19, 0.38)
   | bevel(all, 0.05, 2)

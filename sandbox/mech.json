@@ -10,7 +10,24 @@
     { "name": "upper_l",  "parent": "head",  "axis": [0, 1, 0], "pivot": [-0.95, 0, 2.92], "limits": [-70, 30],
       "carries": ["shoulder_l", "pad_l", "ball_l", "socket_l"] },
     { "name": "fore_l",   "parent": "upper_l", "axis": [0, 1, 0], "pivot": [-1.02, 0, 2.06], "limits": [0, 115],
-      "carries": ["elbow_l", "elbow_guard_l", "wrist_l", "hand_l"] }
+      "carries": ["elbow_l", "elbow_guard_l", "wrist_l", "hand_l"] },
+
+    { "name": "thigh_r",  "axis": [1, 0, 0], "pivot": [0.36, 0, 1.78], "limits": [-40, 70],
+      "carries": ["thigh_r", "thigh_plate_r", "thigh_trim_r", "knee_r", "knee_ball_r", "knee_guard_r", "knee_cap_r",
+                  "shin_r", "calf_r", "shin_plate_r", "ankle_r", "ankle_collar_r", "heel_r", "toe_r"] },
+    { "name": "shin_r",   "parent": "thigh_r", "axis": [1, 0, 0], "pivot": [0.36, 0, 0.90], "limits": [0, 115],
+      "carries": ["knee_guard_r", "knee_cap_r", "shin_r", "calf_r", "shin_plate_r",
+                  "ankle_r", "ankle_collar_r", "heel_r", "toe_r"] },
+    { "name": "ankle_r",  "parent": "shin_r", "axis": [1, 0, 0], "pivot": [0.36, 0, 0.20], "limits": [-45, 45],
+      "carries": ["heel_r", "toe_r"] },
+    { "name": "thigh_l",  "axis": [1, 0, 0], "pivot": [-0.36, 0, 1.78], "limits": [-40, 70],
+      "carries": ["thigh_l", "thigh_plate_l", "thigh_trim_l", "knee_l", "knee_ball_l", "knee_guard_l", "knee_cap_l",
+                  "shin_l", "calf_l", "shin_plate_l", "ankle_l", "ankle_collar_l", "heel_l", "toe_l"] },
+    { "name": "shin_l",   "parent": "thigh_l", "axis": [1, 0, 0], "pivot": [-0.36, 0, 0.90], "limits": [0, 115],
+      "carries": ["knee_guard_l", "knee_cap_l", "shin_l", "calf_l", "shin_plate_l",
+                  "ankle_l", "ankle_collar_l", "heel_l", "toe_l"] },
+    { "name": "ankle_l",  "parent": "shin_l", "axis": [1, 0, 0], "pivot": [-0.36, 0, 0.20], "limits": [-45, 45],
+      "carries": ["heel_l", "toe_l"] }
   ],
   "channels": [
     { "joint": "head",    "easing": "smooth", "keys": [[0, 0], [3.2, -12], [7.4, 6], [11.0, 0]] },

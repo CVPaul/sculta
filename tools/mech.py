@@ -13,6 +13,15 @@ import sys
 OUT_PIPE = "sandbox/mech.pipe"
 OUT_RIG = "sandbox/mech.json"
 
+# Both knees bent, weight on the right leg. Linear keys at t=0 so the whole clip is the pose.
+BEND_CHANNELS = """    { "joint": "thigh_r", "easing": "linear", "keys": [[0, -16]] },
+    { "joint": "shin_r",  "easing": "linear", "keys": [[0, 54]] },
+    { "joint": "ankle_r", "easing": "linear", "keys": [[0, -38]] },
+    { "joint": "thigh_l", "easing": "linear", "keys": [[0, 10]] },
+    { "joint": "shin_l",  "easing": "linear", "keys": [[0, 28]] },
+    { "joint": "ankle_l", "easing": "linear", "keys": [[0, -38]] },
+"""
+
 # ---------------------------------------------------------------- materials
 ARMOUR = 'color=(0.47, 0.50, 0.57), metallic=0.70, roughness=0.46, texture="sandbox/panel.png"'
 ARMOUR_DARK = 'color=(0.31, 0.33, 0.38), metallic=0.62, roughness=0.52, texture="sandbox/panel.png"'
@@ -223,13 +232,22 @@ def build():
     for side, tag in ((1, "r"), (-1, "l")):
         x = 0.36 * side
         add(cyl(f"hip_{tag}", 0.18, 0.30, (0.34 * side, 0, 1.78), "x", JOINT))
+        # A ball inside the hip ring, left with the pelvis when the leg rotates. Without it a lifted
+        # thigh uncovers the ring as a flat disc and the socket reads as a cut in the model.
+        add(f'hip_ball_{tag} = sphere(0.185, segs=24)\n  | mat("hip_ball_{tag}", {JOINT})\n'
+            f"  | move({x}, 0, 1.78)")
         add(bevel_box(f"hip_collar_{tag}", (0.42, 0.44, 0.14), (x, 0, 1.83), 0.03, BRASS))
         add(bevel_box(f"thigh_{tag}", (0.38, 0.40, 0.72), (x, 0, 1.30), 0.045, ARMOUR, uv=1.7))
         # A plate across the front of the thigh, overlapping the hip above and the knee guard below,
         # so no single edge runs unbroken from hip to knee.
         add(bevel_box(f"thigh_plate_{tag}", (0.34, 0.09, 0.60), (x, -0.20, 1.28), 0.04, ARMOUR, uv=1.7))
         add(bevel_box(f"thigh_trim_{tag}", (0.07, 0.03, 0.44), (x, -0.245, 1.28), 0.012, ARMOUR_DARK))
-        add(cyl(f"knee_{tag}", 0.19, 0.40, (x, 0, 0.90), "x", JOINT))
+        add(cyl(f"knee_{tag}", 0.19, 0.30, (x, 0, 0.90), "x", JOINT))
+        # Same argument as the hip ball, and the bend test is what found it: at 54 degrees the knee
+        # cylinder's own end cap turned to face the camera as a bare flat disc. The ball rides with
+        # the thigh, so the joint stays a sphere from every angle the shin leaves open.
+        add(f'knee_ball_{tag} = sphere(0.20, segs=28)\n  | mat("knee_ball_{tag}", {JOINT})\n'
+            f"  | move({x}, 0, 0.90)")
         # The patella: the piece that hides the hinge. It reaches above and below the knee axis, so
         # however the leg bends later there is armour in front of the joint instead of a gap.
         add(bevel_box(f"knee_guard_{tag}", (0.34, 0.19, 0.38), (x, -0.20, 0.89), 0.05, ARMOUR, uv=1.7))
@@ -250,7 +268,12 @@ def build():
 
 
 def rig():
-    """Joints for the head and both arms; legs stay planted for the first shot."""
+    """Joints for the head, both arms and both legs.
+
+    The legs are jointed but their channels are absent from this rig: they are planted for the shot.
+    `BEND_CHANNELS` below is the variant used to *look* at the knee under load, because a patella
+    placed on a straightened leg is a guess until somebody bends it.
+    """
     return """{
   "degrees": true,
   "joints": [
@@ -263,7 +286,24 @@ def rig():
     { "name": "upper_l",  "parent": "head",  "axis": [0, 1, 0], "pivot": [-0.95, 0, 2.92], "limits": [-70, 30],
       "carries": ["shoulder_l", "pad_l", "ball_l", "socket_l"] },
     { "name": "fore_l",   "parent": "upper_l", "axis": [0, 1, 0], "pivot": [-1.02, 0, 2.06], "limits": [0, 115],
-      "carries": ["elbow_l", "elbow_guard_l", "wrist_l", "hand_l"] }
+      "carries": ["elbow_l", "elbow_guard_l", "wrist_l", "hand_l"] },
+
+    { "name": "thigh_r",  "axis": [1, 0, 0], "pivot": [0.36, 0, 1.78], "limits": [-40, 70],
+      "carries": ["thigh_r", "thigh_plate_r", "thigh_trim_r", "knee_r", "knee_ball_r", "knee_guard_r", "knee_cap_r",
+                  "shin_r", "calf_r", "shin_plate_r", "ankle_r", "ankle_collar_r", "heel_r", "toe_r"] },
+    { "name": "shin_r",   "parent": "thigh_r", "axis": [1, 0, 0], "pivot": [0.36, 0, 0.90], "limits": [0, 115],
+      "carries": ["knee_guard_r", "knee_cap_r", "shin_r", "calf_r", "shin_plate_r",
+                  "ankle_r", "ankle_collar_r", "heel_r", "toe_r"] },
+    { "name": "ankle_r",  "parent": "shin_r", "axis": [1, 0, 0], "pivot": [0.36, 0, 0.20], "limits": [-45, 45],
+      "carries": ["heel_r", "toe_r"] },
+    { "name": "thigh_l",  "axis": [1, 0, 0], "pivot": [-0.36, 0, 1.78], "limits": [-40, 70],
+      "carries": ["thigh_l", "thigh_plate_l", "thigh_trim_l", "knee_l", "knee_ball_l", "knee_guard_l", "knee_cap_l",
+                  "shin_l", "calf_l", "shin_plate_l", "ankle_l", "ankle_collar_l", "heel_l", "toe_l"] },
+    { "name": "shin_l",   "parent": "thigh_l", "axis": [1, 0, 0], "pivot": [-0.36, 0, 0.90], "limits": [0, 115],
+      "carries": ["knee_guard_l", "knee_cap_l", "shin_l", "calf_l", "shin_plate_l",
+                  "ankle_l", "ankle_collar_l", "heel_l", "toe_l"] },
+    { "name": "ankle_l",  "parent": "shin_l", "axis": [1, 0, 0], "pivot": [-0.36, 0, 0.20], "limits": [-45, 45],
+      "carries": ["heel_l", "toe_l"] }
   ],
   "channels": [
     { "joint": "head",    "easing": "smooth", "keys": [[0, 0], [3.2, -12], [7.4, 6], [11.0, 0]] },
@@ -305,7 +345,17 @@ def main():
         f.write(build())
     with open(OUT_RIG, "w", encoding="utf-8") as f:
         f.write(rig())
-    print(f"wrote {OUT_PIPE} and {OUT_RIG}")
+    # The same rig with both knees bent, for looking at the joint rather than for shooting. A
+    # patella that only ever gets seen on a straight leg is an assumption with a mesh on it.
+    bent = rig().replace(
+        '  "channels": [\n',
+        '  "channels": [\n'
+        + BEND_CHANNELS,
+        1,
+    )
+    with open(OUT_RIG.replace(".json", "-bend.json"), "w", encoding="utf-8") as f:
+        f.write(bent)
+    print(f"wrote {OUT_PIPE}, {OUT_RIG} and the bent-knee variant")
 
 
 if __name__ == "__main__":
