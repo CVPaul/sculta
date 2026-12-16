@@ -75,7 +75,8 @@ fn print_help() {
            --fog DENSITY         Aerial haze per metre (0 = off)\n\
            --shutter N           Motion blur samples across the shutter (default 1 = off)\n\
            --white-balance K     Print for a K-kelvin illuminant (default 6500 = neutral)\n\
-           --wb-gain R,G,B       The same balance written as gains\n\
+           --wb-gain R,G,B       The same balance written as gains
+           --env-flat R          A uniform environment of radiance R (white furnace / light tent)\n\
            --travel METRES       How far the camera slides during the shutter\n\
            --pan DEGREES         How far the camera pans during the shutter (rotation, not a slide)\n\
            --draw SVG            Emit 3-view orthographic blueprint SVG (combine with --scene for full assembly)\n\
@@ -646,6 +647,26 @@ fn main() {
                     }
                     _ => {
                         eprintln!("ERR: --white-balance expects kelvin in 1000..25000, got '{v}'");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
+            // A uniform environment of one radiance in every direction. This is the white furnace
+            // and also a photographer's light tent: the only environment with no direction in it,
+            // which makes it the only one where "did the surface come back at its own albedo" is
+            // a question with an answer.
+            "--env-flat" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --env-flat requires a radiance, e.g. --env-flat 1.0");
+                    process::exit(2);
+                };
+                match v.parse::<f32>() {
+                    Ok(x) if x.is_finite() && x >= 0.0 && x <= 1.0e4 => {
+                        sculta_core::render::set_env_map(sculta_core::env::EnvMap::uniform([x, x, x]));
+                    }
+                    _ => {
+                        eprintln!("ERR: --env-flat expects a non-negative radiance, got '{v}'");
                         process::exit(2);
                     }
                 }

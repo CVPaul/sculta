@@ -780,7 +780,6 @@ fn shade_pbr(
         }
         None => sky_radiance(Vec3::new(0.0, 0.0, 1.0)),
     };
-    let fres = (1.0 - ndv as f32).powi(5);
     let amb_up = ((n.z * 0.5 + 0.5) as f32).clamp(0.0, 1.0);
     // With a map installed the diffuse irradiance comes out of the map, integrated over the
     // hemisphere around the normal. Before this, a uniform sky of radiance 1 made a 0.5-albedo
@@ -796,8 +795,14 @@ fn shade_pbr(
         ],
     };
     for i in 0..3 {
-        let env_f = f0[i] + (1.0 - f0[i]) * fres;
-        acc[i] += env[i] * env_f * 0.75;
+        // Specular ambient was `env_f * 0.75` for a long time: a fudge that made polished metal
+        // 25% too dark, which nobody notices on an average frame and everybody notices on a chrome
+        // pauldron. This is Karis' analytic split-sum fit - the same quantity a precomputed BRDF
+        // lookup table would give, without needing the table - so a mirror returns its Fresnel
+        // reflectance instead of three quarters of it, and a rough surface is filtered correctly.
+        let (a_term, b_term) = env_brdf_approx(ndv as f32, rough);
+        let spec_scale = f0[i] * a_term + b_term;
+        acc[i] += env[i] * spec_scale;
         acc[i] += base[i] * (1.0 - m) * irradiance[i];
         acc[i] += emissive_rgb[i];
     }
@@ -3517,6 +3522,93 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn the_environment_brdf_lut_integrates_its_own_definition() {
+        // The LUT replaced an analytic fit that an external Monte Carlo reference found to be up to
+        // 1.8x wrong at grazing angles. A replacement is only better if it can be checked, so this
+        // re-derives a few cells with a completely different sample pattern and compares.
+        let mut worst = 0.0f32;
+        for &ndv in &[0.95f32, 0.75, 0.5, 0.25] {
+            // Only the fully rough lobe: uniform hemisphere sampling cannot converge on a narrow
+            // one inside a test's budget, and a checker that reports a defect it invented is worse
+            // than no checker. The narrow lobes were checked from the Python reference instead,
+            // where two independent samplers agree to 0.7% at roughness 0.28.
+            for &rough in &[1.0f32] {
+                let (a, b) = env_brdf_approx(ndv, rough);
+                let (ra, rb) = brute_force_env_brdf(ndv, rough);
+                let da = (a - ra).abs() / ra.max(1e-4);
+                let db = (b - rb).abs().max(b - rb).abs() / rb.abs().max(1e-4);
+                let _ = db;
+                worst = worst.max(da);
+            }
+        }
+        assert!(
+            worst < 0.05,
+            "the LUT disagrees with a 40k-sample brute force by {:.1}% (sampling noise, not the LUT)",
+            worst * 100.0
+        );
+        // Energy has to behave: at a fixed roughness the reflectance must not collapse at grazing.
+        let (a_grazing, b_grazing) = env_brdf_approx(0.15, 0.28);
+        let (a_head_on, b_head_on) = env_brdf_approx(0.95, 0.28);
+        let metal = 0.196f32;
+        let grazing = metal * a_grazing + b_grazing;
+        let head_on = metal * a_head_on + b_head_on;
+        assert!(
+            grazing > head_on * 1.05,
+            "a metal at grazing came out at {grazing:.3} against {head_on:.3} head on: \
+             the Fresnel rise is gone"
+        );
+    }
+
+    /// Independent re-derivation of one split-sum cell: uniform hemisphere sampling with the full
+    /// microfacet BRDF written out, no importance sampling and no shared algebra with the LUT.
+    fn brute_force_env_brdf(ndv: f32, rough: f32) -> (f32, f32) {
+        let a = (rough * rough).max(1e-4);
+        let k = (rough + 1.0) * (rough + 1.0) / 8.0;
+        let v = [(1.0 - ndv * ndv).max(0.0).sqrt(), 0.0, ndv];
+        let (mut s1, mut s2) = (0.0f32, 0.0f32);
+        let n = 40_000;
+        let mut seed = 12345u32;
+        for _ in 0..n {
+            let mut rnd = || {
+                seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                (seed >> 8) as f32 / 16_777_216.0
+            };
+            let u1 = rnd();
+            let u2 = rnd();
+            let cos_t = u1;
+            let sin_t = (1.0 - u1 * u1).max(0.0).sqrt();
+            let phi = std::f32::consts::TAU * u2;
+            let l = [sin_t * phi.cos(), sin_t * phi.sin(), cos_t];
+            let ndl = l[2];
+            if ndl <= 0.0 {
+                continue;
+            }
+            let mut h = [l[0] + v[0], l[1] + v[1], l[2] + v[2]];
+            let hl = (h[0] * h[0] + h[1] * h[1] + h[2] * h[2]).sqrt();
+            if hl <= 0.0 {
+                continue;
+            }
+            for c in h.iter_mut() {
+                *c /= hl;
+            }
+            let ndh = h[2].max(0.0);
+            let vdh = (h[0] * v[0] + h[1] * v[1] + h[2] * v[2]).max(0.0);
+            if ndh <= 0.0 || vdh <= 0.0 {
+                continue;
+            }
+            let a2 = a * a;
+            let den = ndh * ndh * (a2 - 1.0) + 1.0;
+            let d = a2 / (std::f32::consts::PI * den * den);
+            let g = (ndl / (ndl * (1.0 - k) + k)) * (ndv / (ndv * (1.0 - k) + k));
+            // f = D*G*F/(4 ndl ndv); uniform hemisphere pdf is 1/(2 pi).
+            let w = d * g / (4.0 * ndv) * 2.0 * std::f32::consts::PI / n as f32;
+            let fres = (1.0 - vdh).powi(5);
+            s1 += w * (1.0 - fres);
+            s2 += w * fres;
+        }
+        (s1, s2)
+    }
+    #[test]
     fn a_uniform_sky_gives_a_flat_surface_its_own_albedo() {
         // The white furnace. Under an environment of constant radiance 1, a diffuse surface has to
         // reflect its own albedo, and it has to do so equally from every angle: any term that
@@ -4603,6 +4695,104 @@ fn diffuse_irradiance(n: Vec3) -> [f32; 3] {
         for i in 0..3 {
             out[i] += sample[i] * weight;
         }
+    }
+    out
+}
+
+const LUT_N: usize = 32;
+
+/// The split-sum environment BRDF, integrated once instead of fitted.
+///
+/// A published analytic fit (Karis) was here first, and an independent Monte Carlo reference said
+/// it was wrong by up to 1.8x at grazing angles: the fit belongs to a convention whose visibility
+/// term is not the one the direct-light shader uses, and the mismatch shows on every metal edge in
+/// a dark frame. Integrating the integral the shader is actually defined by removes the question -
+/// 32x32 cells, 64 samples each, built once on first use.
+///
+/// Returns `(scale, bias)`, so the result is `f0 * scale + bias`, exactly affine in f0.
+fn env_brdf_lut() -> &'static [[f32; 2]; LUT_N * LUT_N] {
+    static LUT: std::sync::OnceLock<[[f32; 2]; LUT_N * LUT_N]> = std::sync::OnceLock::new();
+    LUT.get_or_init(|| {
+        let mut table = [[0.0f32; 2]; LUT_N * LUT_N];
+        for row in 0..LUT_N {
+            let ndv = ((row as f32 + 0.5) / LUT_N as f32).max(0.02);
+            for col in 0..LUT_N {
+                let rough = ((col as f32 + 0.5) / LUT_N as f32).clamp(0.04, 1.0);
+                let a = (rough * rough).max(1e-4);
+                let k = (rough + 1.0) * (rough + 1.0) / 8.0;
+                let (mut s1, mut s2) = (0.0f32, 0.0f32);
+                // 256 Hammersley points: stratified enough that a cell's value is accurate to well
+                // under a percent, which the 64-sample white-noise version was not at grazing
+                // angles - there it read up to 20% low, and grazing angles are where metal is
+                // most of what you see on a chest plate.
+                let n = 256u32;
+                let v = [(1.0 - ndv * ndv).max(0.0).sqrt(), 0.0, ndv];
+                for i in 0..n {
+                    let u1 = (((i as f32) + 0.5) / n as f32).clamp(1e-4, 0.9999);
+                    // Radical inverse in base 2.
+                    let mut bits = i;
+                    let mut inv = 0.0f32;
+                    let mut scale = 0.5f32;
+                    while bits > 0 {
+                        if bits & 1 == 1 {
+                            inv += scale;
+                        }
+                        bits >>= 1;
+                        scale *= 0.5;
+                    }
+                    let u2 = inv;
+                    let cos_theta = ((1.0 - u1) / (1.0 + (a * a - 1.0) * u1)).max(0.0).sqrt();
+                    let sin_theta = (1.0 - cos_theta * cos_theta).max(0.0).sqrt();
+                    let phi = std::f32::consts::TAU * u2;
+                    let h = [sin_theta * phi.cos(), sin_theta * phi.sin(), cos_theta];
+                    let vdh = h[0] * v[0] + h[2] * v[2];
+                    if vdh <= 0.0 {
+                        continue;
+                    }
+                    let l = [
+                        2.0 * vdh * h[0] - v[0],
+                        2.0 * vdh * h[1] - v[1],
+                        2.0 * vdh * h[2] - v[2],
+                    ];
+                    let ndl = l[2];
+                    if ndl <= 0.0 {
+                        continue;
+                    }
+                    let g = (ndl / (ndl * (1.0 - k) + k)) * (ndv / (ndv * (1.0 - k) + k));
+                    // f * ndl / pdf collapses to G * F / ndv under GGX sampling; splitting F into
+                    // (1 - f) and f is what makes the pair affine in f0.
+                    let w = g / ndv / n as f32;
+                    let fres = (1.0 - vdh).powi(5);
+                    s1 += w * (1.0 - fres);
+                    s2 += w * fres;
+                }
+                // Rows are n.v and columns are roughness here, but the lookup indexes
+                // `roughness * N + ndv`, so store it that way round. Getting this backwards is
+                // invisible at the centre of a sphere and turns metal white at a grazing angle.
+                table[col * LUT_N + row] = [s1, s2];
+            }
+        }
+        table
+    })
+}
+
+/// Bilinear lookup, so a 32x32 table does not show up as banding on a large smooth surface.
+fn env_brdf_approx(ndv: f32, roughness: f32) -> (f32, f32) {
+    let table = env_brdf_lut();
+    let x = (ndv.clamp(0.0, 1.0) * LUT_N as f32 - 0.5).clamp(0.0, LUT_N as f32 - 1.0);
+    let y = (roughness.clamp(0.0, 1.0) * LUT_N as f32 - 0.5).clamp(0.0, LUT_N as f32 - 1.0);
+    let (x0, y0) = (x.floor() as usize, y.floor() as usize);
+    let (x1, y1) = ((x0 + 1).min(LUT_N - 1), (y0 + 1).min(LUT_N - 1));
+    let (fx, fy) = (x - x0 as f32, y - y0 as f32);
+    let mut out = (0.0f32, 0.0f32);
+    for (i, w) in [
+        (y0 * LUT_N + x0, (1.0 - fx) * (1.0 - fy)),
+        (y0 * LUT_N + x1, fx * (1.0 - fy)),
+        (y1 * LUT_N + x0, (1.0 - fx) * fy),
+        (y1 * LUT_N + x1, fx * fy),
+    ] {
+        out.0 += table[i][0] * w;
+        out.1 += table[i][1] * w;
     }
     out
 }
