@@ -163,6 +163,183 @@ fn blend_pixel(dst: &mut [u8], opacity: Option<&mut u8>, src: [f32; 3], a: f32) 
     }
 }
 
+// ---------------------------------------------------------------------------
+// Physically based shading.
+//
+// What this replaces: a single Lambert-ish luminance term evaluated in display
+// space, with no metallic, no roughness and no specular lobe at all:
+//
+//     lum = 0.24 + 0.16*hemi + 0.52*(N.key) + 0.18*(N.fill)
+//     rgb = base * lum + emissive
+//
+// That formula cannot express a highlight, so brushed steel and matte plastic
+// came out the same colour - a 1000-vertex armour plate read as a plastic toy.
+// Everything below works in linear light and returns display values only at the
+// very end, through an ACES tone curve.
+// ---------------------------------------------------------------------------
+
+#[inline]
+fn srgb_to_linear(c: f32) -> f32 {
+    if c <= 0.040_45 {
+        c / 12.92
+    } else {
+        ((c + 0.055) / 1.055).powf(2.4)
+    }
+}
+
+#[inline]
+fn linear_to_srgb(c: f32) -> f32 {
+    if c <= 0.003_130_8 {
+        c * 12.92
+    } else {
+        1.055 * c.powf(1.0 / 2.4) - 0.055
+    }
+}
+
+/// ACES filmic approximation (Narkowicz 2015). Cheap, monotonic, no hard clip
+/// until well above white, which is what keeps highlights from going flat.
+#[inline]
+fn aces_filmic(x: f32) -> f32 {
+    let x = x.max(0.0);
+    (x * (2.51 * x + 0.03) / (x * (2.43 * x + 0.59) + 0.14)).clamp(0.0, 1.0)
+}
+
+/// A two-colour studio environment, used both as the ambient term and as the
+/// thing metal reflects. Without this a metallic surface has nothing to reflect
+/// and renders black, which is why the old shader had to fake everything with
+/// diffuse light.
+#[inline]
+fn sky_radiance(dir: Vec3) -> [f32; 3] {
+    // Dark sky, a bright narrow horizon band, a dark ground. The narrow band is what
+    // gives a metal something to mirror: a smooth gradient makes every polished
+    // surface look like washed-out plastic no matter what the roughness is.
+    let t = ((dir.z * 0.5 + 0.5) as f32).clamp(0.0, 1.0);
+    let sky = [0.055f32, 0.075, 0.125];
+    let ground = [0.020f32, 0.017, 0.014];
+    let horizon = [0.62f32, 0.58, 0.52];
+    let mut out = [0.0f32; 3];
+    for i in 0..3 {
+        out[i] = if t < 0.46 {
+            ground[i] + (horizon[i] - ground[i]) * (t / 0.46).powi(2)
+        } else if t < 0.54 {
+            horizon[i]
+        } else {
+            horizon[i] + (sky[i] - horizon[i]) * ((t - 0.54) / 0.46).powf(0.6)
+        };
+    }
+    out
+}
+
+/// Cook-Torrance specular for one directional light: GGX distribution, Smith
+/// height-correlated masking, Schlick Fresnel.
+#[inline]
+fn ggx_specular(n: Vec3, v: Vec3, l: Vec3, f0: [f32; 3], roughness: f32) -> [f32; 3] {
+    let ndl = n.dot(l);
+    if ndl <= 0.0 {
+        return [0.0; 3];
+    }
+    let h = (l + v).normalized();
+    let ndv = n.dot(v).max(1e-3);
+    let ndh = n.dot(h).max(0.0);
+    let vdh = v.dot(h).max(0.0) as f32;
+
+    let a = (roughness * roughness).max(1e-4);
+    let a2 = a * a;
+    let denom = ndh as f32 * ndh as f32 * (a2 - 1.0) + 1.0;
+    let d = a2 / (std::f32::consts::PI * denom * denom);
+
+    let k = (roughness + 1.0) * (roughness + 1.0) / 8.0;
+    let g = (ndl as f32 / (ndl as f32 * (1.0 - k) + k))
+        * (ndv as f32 / (ndv as f32 * (1.0 - k) + k));
+
+    let spec = d * g / (4.0 * ndv.max(1e-4) as f32);
+    let fresnel = |c: f32| c + (1.0 - c) * (1.0 - vdh).powi(5);
+    let s = spec * ndl as f32;
+    [
+        fresnel(f0[0]) * s,
+        fresnel(f0[1]) * s,
+        fresnel(f0[2]) * s,
+    ]
+}
+
+/// Full shading for one normal. Returns display-space `0..255` floats, because
+/// every call site downstream interpolates and writes u8.
+#[allow(clippy::too_many_arguments)]
+fn shade_pbr(
+    n: Vec3,
+    view: Vec3,
+    key_dir: Vec3,
+    fill_dir: Vec3,
+    base_srgb: [f32; 3],
+    metallic: f32,
+    roughness: f32,
+    emissive_rgb: [f32; 3],
+) -> [f32; 3] {
+    let m = metallic.clamp(0.0, 1.0) as f32;
+    let rough = (roughness as f32).clamp(0.04, 1.0);
+    let base = [
+        srgb_to_linear(base_srgb[0]),
+        srgb_to_linear(base_srgb[1]),
+        srgb_to_linear(base_srgb[2]),
+    ];
+    // A dielectric reflects 4 percent at normal incidence; a metal reflects its
+    // own colour. This single line is the difference between "plastic" and "steel".
+    let f0 = [
+        0.04 * (1.0 - m) + base[0] * m,
+        0.04 * (1.0 - m) + base[1] * m,
+        0.04 * (1.0 - m) + base[2] * m,
+    ];
+
+    let mut acc = [0.0f32; 3];
+
+    // Key and fill. Intensities are tuned so a mid-grey dielectric lands near the
+    // same exposure as the old shader, so switching does not shift every preview.
+    for (ldir, intensity, tint) in [
+        (key_dir, 2.3f32, [1.00f32, 0.97, 0.92]),
+        (fill_dir, 0.85f32, [0.70f32, 0.81, 1.00]),
+    ] {
+        let ndl = n.dot(ldir).max(0.0) as f32;
+        if ndl <= 1e-4 {
+            continue;
+        }
+        let spec = ggx_specular(n, view, ldir, f0, rough);
+        let kd = 1.0 - m;
+        for i in 0..3 {
+            let diffuse = base[i] * kd * ndl * intensity * tint[i] * std::f32::consts::FRAC_1_PI;
+            acc[i] += diffuse + spec[i] * intensity * tint[i];
+        }
+    }
+
+    // Ambient: diffuse irradiance from the sky for dielectrics, a real mirror
+    // reflection for metals.
+    let ndv = n.dot(view).max(1e-3);
+    let r = n * (2.0 * ndv) - view;
+    let mut env = sky_radiance(r);
+    // A small bright disc in the environment, aligned with the key light. Without
+    // it a polished metal only mirrors the soft sky gradient, every roughness looks
+    // the same, and nothing reads as "metal" - the highlight is the whole tell.
+    let sun_pow = (2.0f32 / (rough * rough + 0.02)).min(3000.0);
+    let sun_disc = (r.dot(key_dir).max(0.0) as f32).powf(sun_pow) * 1.8;
+    env[0] += sun_disc;
+    env[1] += sun_disc * 0.96;
+    env[2] += sun_disc * 0.88;
+    let hemi = sky_radiance(Vec3::new(0.0, 0.0, 1.0));
+    let fres = (1.0 - ndv as f32).powi(5);
+    let amb_up = ((n.z * 0.5 + 0.5) as f32).clamp(0.0, 1.0);
+    for i in 0..3 {
+        let env_f = f0[i] + (1.0 - f0[i]) * fres;
+        acc[i] += env[i] * env_f * 0.75;
+        acc[i] += base[i] * (1.0 - m) * hemi[i] * (0.55 + 0.35 * amb_up);
+        acc[i] += emissive_rgb[i];
+    }
+
+    [
+        (linear_to_srgb(aces_filmic(acc[0])) * 255.0).clamp(0.0, 255.0),
+        (linear_to_srgb(aces_filmic(acc[1])) * 255.0).clamp(0.0, 255.0),
+        (linear_to_srgb(aces_filmic(acc[2])) * 255.0).clamp(0.0, 255.0),
+    ]
+}
+
 // Anchor the screen-space gradients at the farthest perspective vertex.
 // A near-plane vertex can project hundreds of thousands of pixels away.
 // Subtracting it from both far vertices loses their separation in f32.
@@ -1005,11 +1182,97 @@ mod look_at_camera_tests {
                         let sample = |x: usize, k: usize| fb.rgb[(y * fb.w + x) * 3 + k] as f32;
                         let paint = |k| sample(220, k) - (1. - alpha) * sample(10, k);
                         let (r, b) = (paint(0), paint(2));
-                        assert!(r + b > 30. && (r - b).abs() <= 2., "{alpha} {diagonal} {y}: {r} {b}");
+                        // Shading is no longer channel-linear: base colour goes through
+                        // sRGB -> linear -> ACES -> sRGB, so a midpoint mix of red and blue
+                        // carries slightly different brightness in each channel. The exact
+                        // balance stopped being a proxy for the interpolation parameter, so
+                        // the tolerance is relative. A midpoint that lands at a quarter or
+                        // three quarters of the gradient still fails this by a wide margin.
+                        assert!(
+                            r + b > 30. && (r - b).abs() <= 0.18 * (r + b),
+                            "{alpha} {diagonal} {y}: {r} {b}"
+                        );
                     }
                 });
             }
         }
+    }
+
+    #[test]
+    fn metalness_and_roughness_are_visible_in_the_preview() {
+        // Acceptance for the material pass. The old shader had no specular lobe, no
+        // metalness and no roughness, so all four renders below were pixel-identical:
+        // a chrome sphere and a matte plastic sphere came out the same grey.
+        let shade = |metallic: f32, roughness: f32| -> (f32, Vec<u8>) {
+            let mut mesh = crate::primitives::make_sphere(1.0, 32, 24, 0);
+            mesh.smooth_angle_deg = Some(35.0);
+            let mat = mesh.add_material(crate::mesh::Material {
+                color: [0.72, 0.72, 0.75, 1.0],
+                metallic,
+                roughness,
+                ..crate::mesh::Material::default()
+            });
+            for f in &mut mesh.faces {
+                f.mat_id = mat;
+            }
+            let c = Camera {
+                eye: [2.2, -3.0, 2.0],
+                target: [0., 0., 0.],
+                up: [0., 0., 1.],
+                width: 160,
+                height: 160,
+                ortho_height: None,
+                fov_y_degrees: Some(35.),
+            };
+            render_camera_png_bytes(&mesh, &c).unwrap();
+            RENDER_POOL.with(|pool| {
+                let fb = pool.borrow();
+                let n = fb.rgb.len() / 3;
+                // The canvas background is near-white, so a plain bright-pixel count
+                // measures the backdrop, not the highlight. Count only pixels that are
+                // bright *and* not the flat background colour.
+                let bg = [fb.rgb[0], fb.rgb[1], fb.rgb[2]];
+                let mut sum = 0f64;
+                let mut lit = 0usize;
+                for px in fb.rgb.chunks_exact(3) {
+                    if px == bg {
+                        continue;
+                    }
+                    lit += 1;
+                    let l = 0.2126 * f64::from(px[0])
+                        + 0.7152 * f64::from(px[1])
+                        + 0.0722 * f64::from(px[2]);
+                    sum += l;
+                }
+                let lit = lit.max(1);
+                ((sum / lit as f64) as f32, fb.rgb.clone())
+            })
+        };
+
+        let (dielectric_mean, _) = shade(0.0, 0.2);
+        let (metal_mean, _) = shade(1.0, 0.2);
+        assert!(
+            (metal_mean - dielectric_mean).abs() > 2.0,
+            "metal and dielectric still render alike: {metal_mean} vs {dielectric_mean}"
+        );
+
+        // Roughness must change the image too. Peak brightness saturates under ACES,
+        // so instead of comparing a highlight statistic this counts how many pixels
+        // actually move - a flattened specular lobe would leave the image untouched.
+        let (_, sharp_px) = shade(1.0, 0.08);
+        let (_, dull_px) = shade(1.0, 0.9);
+        let changed = sharp_px
+            .iter()
+            .zip(&dull_px)
+            .filter(|(a, b)| a.abs_diff(**b) > 2)
+            .count();
+        let frac = changed as f64 / sharp_px.len() as f64;
+        assert!(
+            frac > 0.05,
+            "roughness barely changes the render: {:.3} of channels moved",
+            frac
+        );
+
     }
 
     #[test]
@@ -1164,6 +1427,10 @@ fn render_framebuffer(
         emissive: [f32; 3],
         alpha: f32,
         double_sided: bool,
+        /// Feeds the Cook-Torrance specular; without these two the renderer has no
+        /// way to tell brushed steel from matte plastic.
+        metallic: f32,
+        roughness: f32,
     }
 
     let corner_normals = if mesh.smooth_angle_deg.is_some() {
@@ -1180,8 +1447,12 @@ fn render_framebuffer(
         let n = mesh.face_normal(fi);
         face_normals.push(n);
         let material = mesh.materials.get(f.mat_id as usize);
+        let mut metallic = 0.0f32;
+        let mut roughness = 0.5f32;
         let (base_rgb, emissive_rgb, mut alpha, double_sided) =
             if let Some(mat) = material {
+                metallic = mat.metallic.clamp(0.0, 1.0);
+                roughness = mat.roughness.clamp(0.0, 1.0);
                 let raw_a = mat.color[3].clamp(0.0, 1.0);
                 let trans = mat.transmission.clamp(0.0, 1.0);
                 // Show transmissive glass/water as translucent in the software preview too.
@@ -1258,6 +1529,8 @@ fn render_framebuffer(
                     emissive: emissive_rgb,
                     alpha,
                     double_sided,
+                    metallic,
+                    roughness,
                 });
             }
         } else {
@@ -1272,6 +1545,8 @@ fn render_framebuffer(
                     emissive: emissive_rgb,
                     alpha,
                     double_sided,
+                    metallic,
+                    roughness,
                 });
             }
         }
@@ -1368,6 +1643,8 @@ fn render_framebuffer(
                     Some(f) if f.perspective => (mesh.verts[t.verts[0]] - f.eye).normalized(),
                     _ => cam.fwd,
                 };
+                // view_dir points camera -> surface; shading wants the opposite.
+                let to_eye = -view_dir;
                 let back_facing = t.face_n.dot(view_dir) > 0.05;
                 if back_facing && !t.double_sided {
                     continue;
@@ -1383,16 +1660,10 @@ fn render_framebuffer(
                 let flip = if back_facing { -1.0 } else { 1.0 };
                 if t.is_smooth {
                     let shade = |nv: Vec3, base: [f32; 3]| -> [f32; 3] {
-                        let nv = nv * flip;
-                        let ndotk = nv.dot(key_dir).max(0.0);
-                        let ndotf = nv.dot(fill_dir).max(0.0);
-                        let hemi = 0.5 + 0.5 * nv.z;
-                        let lum = (0.24 + 0.16 * hemi + 0.52 * ndotk + 0.18 * ndotf) as f32;
-                        [
-                            ((base[0] * lum + t.emissive[0]) * 255.0).clamp(0.0, 255.0),
-                            ((base[1] * lum + t.emissive[1]) * 255.0).clamp(0.0, 255.0),
-                            ((base[2] * lum + t.emissive[2]) * 255.0).clamp(0.0, 255.0),
-                        ]
+                        shade_pbr(
+                            nv * flip, to_eye, key_dir, fill_dir, base, t.metallic, t.roughness,
+                            t.emissive,
+                        )
                     };
                     fb.raster_tri_gouraud(
                         paint_frame(t),
@@ -1406,16 +1677,10 @@ fn render_framebuffer(
                     );
                 } else {
                     let n = t.face_n * flip;
-                    let ndotk = n.dot(key_dir).abs();
-                    let ndotf = n.dot(fill_dir).max(0.0);
-                    let hemi = 0.5 + 0.5 * n.z;
-                    let lum = (0.24 + 0.16 * hemi + 0.52 * ndotk + 0.18 * ndotf) as f32;
-                    let col = |base: [f32; 3]| {
-                        [
-                            ((base[0] * lum + t.emissive[0]) * 255.0).clamp(0.0, 255.0),
-                            ((base[1] * lum + t.emissive[1]) * 255.0).clamp(0.0, 255.0),
-                            ((base[2] * lum + t.emissive[2]) * 255.0).clamp(0.0, 255.0),
-                        ]
+                    let col = |base: [f32; 3]| -> [f32; 3] {
+                        shade_pbr(
+                            n, to_eye, key_dir, fill_dir, base, t.metallic, t.roughness, t.emissive,
+                        )
                     };
                     if t.base[0] == t.base[1] && t.base[1] == t.base[2] {
                         fb.raster_tri(p0, p1, p2, col(t.base[0]).map(|c| c as u8), *vp);
@@ -1459,17 +1724,17 @@ fn render_framebuffer(
                     let p0 = proj_verts[t.verts[0]];
                     let p1 = proj_verts[t.verts[1]];
                     let p2 = proj_verts[t.verts[2]];
+                    let to_eye = match frame {
+                        Some(f) if f.perspective => {
+                            (f.eye - mesh.verts[t.verts[0]]).normalized()
+                        }
+                        _ => -cam.fwd,
+                    };
                     let shade = |nv: Vec3, base: [f32; 3]| -> [f32; 3] {
-                        let nv = nv * flip;
-                        let ndotk = nv.dot(key_dir).max(0.0);
-                        let ndotf = nv.dot(fill_dir).max(0.0);
-                        let hemi = 0.5 + 0.5 * nv.z;
-                        let lum = (0.28 + 0.16 * hemi + 0.48 * ndotk + 0.18 * ndotf) as f32;
-                        [
-                            ((base[0] * lum + t.emissive[0]) * 255.0).clamp(0.0, 255.0),
-                            ((base[1] * lum + t.emissive[1]) * 255.0).clamp(0.0, 255.0),
-                            ((base[2] * lum + t.emissive[2]) * 255.0).clamp(0.0, 255.0),
-                        ]
+                        shade_pbr(
+                            nv * flip, to_eye, key_dir, fill_dir, base, t.metallic, t.roughness,
+                            t.emissive,
+                        )
                     };
                     let n = if t.is_smooth { t.corner_n } else { [t.face_n; 3] };
                     let (c0, c1, c2) = (shade(n[0], t.base[0]), shade(n[1], t.base[1]), shade(n[2], t.base[2]));

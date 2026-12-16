@@ -1,0 +1,36 @@
+# PBR probe: the same sphere at four metalness values, to check that the shading
+# model can actually tell them apart. Before the shading rewrite every one of
+# these rendered as an identical flat disc.
+
+m0 = sphere(1.0, segs=48, rings=32) | smooth(35)
+  | mat("dielectric", color=(0.62, 0.62, 0.64), metallic=0.0, roughness=0.18)
+  | move(-4.2, 0, 0)
+
+m1 = sphere(1.0, segs=48, rings=32) | smooth(35)
+  | mat("semi", color=(0.80, 0.62, 0.40), metallic=0.35, roughness=0.18)
+  | move(-1.4, 0, 0)
+
+m2 = sphere(1.0, segs=48, rings=32) | smooth(35)
+  | mat("steel", color=(0.70, 0.72, 0.75), metallic=0.70, roughness=0.18)
+  | move(1.4, 0, 0)
+
+m3 = sphere(1.0, segs=48, rings=32) | smooth(35)
+  | mat("chrome", color=(0.92, 0.93, 0.95), metallic=1.00, roughness=0.18)
+  | move(4.2, 0, 0)
+
+# roughness sweep at full metal: highlight size should visibly change
+r0 = sphere(1.0, segs=48, rings=32) | smooth(35)
+  | mat("r0", color=(0.80, 0.80, 0.82), metallic=1.0, roughness=0.06)
+  | move(-4.2, 0, 3.2)
+
+r1 = sphere(1.0, segs=48, rings=32) | smooth(35)
+  | mat("r1", color=(0.80, 0.80, 0.82), metallic=1.0, roughness=0.28)
+  | move(-1.4, 0, 3.2)
+
+r2 = sphere(1.0, segs=48, rings=32) | smooth(35)
+  | mat("r2", color=(0.80, 0.80, 0.82), metallic=1.0, roughness=0.55)
+  | move(1.4, 0, 3.2)
+
+r3 = sphere(1.0, segs=48, rings=32) | smooth(35)
+  | mat("r3", color=(0.80, 0.80, 0.82), metallic=1.0, roughness=0.92)
+  | move(4.2, 0, 3.2)
