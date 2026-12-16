@@ -1446,6 +1446,95 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn a_base_colour_map_reaches_the_pixels() {
+        // End to end through the new pieces: a PNG produced by this renderer's own
+        // encoder is decoded by texture::decode_png, sampled through the interpolated
+        // UVs, and multiplied into the material colour.
+        let cam = Camera {
+            eye: [0., -6., 0.],
+            target: [0., 0., 0.],
+            up: [0., 0., 1.],
+            width: 120,
+            height: 120,
+            ortho_height: Some(3.0),
+            fov_y_degrees: None,
+        };
+        // A 2x2 solid-red PNG, built here rather than rendered: the encoder would
+        // produce an image mostly filled with canvas background, and a texture that is
+        // 90% white makes this test measure the backdrop instead of the map. Stored
+        // (uncompressed) deflate blocks also exercise that branch of the decoder.
+        let png = {
+            let mut raw = Vec::new();
+            for _ in 0..2 {
+                raw.extend_from_slice(&[0u8, 255, 0, 0]); // filter 0 + one red pixel
+                raw.extend_from_slice(&[255, 0, 0]);
+            }
+            let mut zlib = vec![0x78, 0x01, 0x01, raw.len() as u8, 0x00, 0xfc, 0xff];
+            zlib.extend_from_slice(&raw);
+            let mut out = vec![137, 80, 78, 71, 13, 10, 26, 10];
+            let mut chunk = |tag: &[u8], data: &[u8]| {
+                out.extend_from_slice(&(data.len() as u32).to_be_bytes());
+                out.extend_from_slice(tag);
+                out.extend_from_slice(data);
+                out.extend_from_slice(&[0, 0, 0, 0]); // CRC, not checked by the decoder
+            };
+            chunk(b"IHDR", &[0, 0, 0, 2, 0, 0, 0, 2, 8, 2, 0, 0, 0]);
+            chunk(b"IDAT", &zlib);
+            chunk(b"IEND", &[]);
+            out
+        };
+        assert!(png.len() > 40, "fixture is {} bytes", png.len());
+
+        // The receiver is a white slab that carries the red map across its UVs.
+        let mut mesh = make_box(2.0, 2.0, 2.0, 0);
+        let mat = mesh.add_material(crate::mesh::Material {
+            color: [1.0, 1.0, 1.0, 1.0],
+            base_color_tex: Some(crate::mesh::Texture {
+                name: "red".into(),
+                mime: "image/png",
+                data: png.into(),
+                sampler: [0; 4],
+            }),
+            ..crate::mesh::Material::default()
+        });
+        for f in &mut mesh.faces {
+            f.mat_id = mat;
+            f.uvs = vec![[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]];
+        }
+        render_camera_png_bytes(&mesh, &cam).expect("textured render");
+
+        RENDER_POOL.with(|pool| {
+            let fb = pool.borrow();
+            // The canvas background is near-white, so count only pixels that are not it.
+            let bg = [fb.rgb[0], fb.rgb[1], fb.rgb[2]];
+            let (mut sum_r, mut sum_b, mut lit) = (0f64, 0f64, 0usize);
+            let (mut reddish, mut bluish) = (0usize, 0usize);
+            for px in fb.rgb.chunks_exact(3) {
+                if px == bg {
+                    continue;
+                }
+                lit += 1;
+                sum_r += f64::from(px[0]);
+                sum_b += f64::from(px[2]);
+                if px[0] > px[2] {
+                    reddish += 1;
+                } else {
+                    bluish += 1;
+                }
+            }
+            assert!(lit > 1000, "nothing was drawn: {lit} lit pixels");
+            let mean_gap = (sum_r - sum_b) / lit as f64;
+            assert!(
+                mean_gap > 25.0,
+                "the map never reached the surface: mean red-blue gap {mean_gap:.1}"
+            );
+            // Ambient-only shadow side reads blue, so the ratio is not asserted; the
+            // mean channel gap above is what says the map arrived.
+            let _ = (reddish, bluish);
+        });
+    }
+
+    #[test]
     fn a_block_casts_a_shadow_but_does_not_darken_the_whole_plate() {
         // Two failure modes were hit while building this, and both are caught here:
         // a shadow map that is never consulted (no shadow at all) and a bias pointing
@@ -1712,6 +1801,18 @@ fn render_framebuffer(
         return Err("cannot render empty mesh".into());
     }
 
+    // Decode each material's base-colour map once per render. Materials without a
+    // map, and maps that fail to decode, leave `tex` as None on their faces.
+    let textures: Vec<Option<crate::texture::Image>> = mesh
+        .materials
+        .iter()
+        .map(|m| {
+            m.base_color_tex
+                .as_ref()
+                .and_then(|t| crate::texture::decode_png(&t.data).ok())
+        })
+        .collect();
+
     // Pre-extract indexed triangles with face + corner normals & base colors (avoids re-projecting shared verts per face)
     struct RenderTri {
         verts: [usize; 3],
@@ -1728,6 +1829,10 @@ fn render_framebuffer(
         /// way to tell brushed steel from matte plastic.
         metallic: f32,
         roughness: f32,
+        /// Per-corner texture coordinates; zeroed when the face carries no UVs.
+        uv: [[f32; 2]; 3],
+        /// Index into `textures` for this face's material.
+        tex: Option<usize>,
     }
 
     let corner_normals = if mesh.smooth_angle_deg.is_some() {
@@ -1787,6 +1892,17 @@ fn render_framebuffer(
                 [c[0], c[1], c[2]]
             }
         };
+        let has_uvs = f.uvs.len() == f.verts.len() && !f.uvs.is_empty();
+        let corner_uv = |ci: usize| -> [f32; 2] {
+            if has_uvs {
+                f.uvs[ci]
+            } else {
+                [0.0, 0.0]
+            }
+        };
+        let tex = material
+            .and_then(|m| m.base_color_tex.as_ref().map(|_| f.mat_id as usize))
+            .filter(|i| textures.get(*i).is_some_and(|t| t.is_some()));
         let is_trans = alpha < 0.995;
         let nv_f = f.verts.len();
         if !is_trans {
@@ -1828,6 +1944,8 @@ fn render_framebuffer(
                     double_sided,
                     metallic,
                     roughness,
+                    uv: corners.map(corner_uv),
+                    tex,
                 });
             }
         } else {
@@ -1844,6 +1962,8 @@ fn render_framebuffer(
                     double_sided,
                     metallic,
                     roughness,
+                    uv: [corner_uv(0), corner_uv(1), corner_uv(2)],
+                    tex,
                 });
             }
         }
@@ -1960,7 +2080,7 @@ fn render_framebuffer(
                 // Vertex-painted faces keep the dedicated paint path: it blends corner
                 // colours in display space, which is what --scene previews of painted
                 // glTF meshes expect, and it is not what this path reproduces.
-                let per_pixel = shadow.is_some() && paint_frame(t).is_none();
+                let per_pixel = (shadow.is_some() || t.tex.is_some()) && paint_frame(t).is_none();
                 let inv_z = match frame {
                     Some(f) if f.perspective => [
                         f.reciprocal_distance(p0[2]) as f32,
@@ -1991,6 +2111,24 @@ fn render_framebuffer(
                                 + t.base[1][i] as f64 * w1
                                 + t.base[2][i] as f64 * w2) as f32
                         });
+                        // Base-colour map, sampled with the interpolated UVs and multiplied
+                        // into the material colour the way glTF specifies.
+                        let (bc, tex_alpha) = match t.tex.and_then(|i| textures[i].as_ref()) {
+                            Some(img) => {
+                                let u = (t.uv[0][0] as f64 * w0
+                                    + t.uv[1][0] as f64 * w1
+                                    + t.uv[2][0] as f64 * w2) as f32;
+                                let v = (t.uv[0][1] as f64 * w0
+                                    + t.uv[1][1] as f64 * w1
+                                    + t.uv[2][1] as f64 * w2) as f32;
+                                let texel = img.sample(u, v);
+                                (
+                                    [bc[0] * texel[0], bc[1] * texel[1], bc[2] * texel[2]],
+                                    texel[3],
+                                )
+                            }
+                            None => (bc, 1.0),
+                        };
                         let c = shade_pbr(
                             wp,
                             nb.normalized() * flip,
@@ -2008,6 +2146,14 @@ fn render_framebuffer(
                             c[1].clamp(0.0, 255.0) as u8,
                             c[2].clamp(0.0, 255.0) as u8,
                         ]
+                        .map(|v| {
+                            // A map's alpha punches through the same way vertex alpha does.
+                            if tex_alpha >= 0.995 {
+                                v
+                            } else {
+                                (f32::from(v) * tex_alpha).clamp(0.0, 255.0) as u8
+                            }
+                        })
                     };
                     fb.raster_tri_shaded([p0, p1, p2], inv_z, &mut shade_at, *vp);
                 } else if t.is_smooth {
