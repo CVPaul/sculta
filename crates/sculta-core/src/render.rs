@@ -2755,8 +2755,13 @@ mod look_at_camera_tests {
             let png = render_camera_png_bytes(mesh, &cam).expect("render");
             let img = crate::texture::decode_png(&png).expect("decode");
             let y = img.height / 2;
+            // Sample only the middle half of the row. A silhouette carries a one-pixel
+            // feature-edge line that is drawn after the tone curve and therefore never
+            // blurs; including it made a perfectly blurred 24 m plate measure the same
+            // as a sharp one, which read as a depth-of-field failure and was not one.
+            let (x0, x1) = (img.width / 4, img.width * 3 / 4);
             let mut worst = 0.0f64;
-            for x in 1..img.width {
+            for x in (x0 + 1)..x1 {
                 let i = (y * img.width + x) * 4;
                 let a = f64::from(img.rgba[i]);
                 let b = f64::from(img.rgba[i - 4]);
