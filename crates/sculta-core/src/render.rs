@@ -425,6 +425,31 @@ pub fn fog_density() -> f32 {
     FOG_DENSITY.with(|f| f.get())
 }
 
+thread_local! {
+    /// Focus distance in metres and blur strength, both set from the command line.
+    static DOF: std::cell::Cell<(f32, f32)> = const { std::cell::Cell::new((5.0, 0.0)) };
+}
+
+/// Set the focus distance in metres and the blur strength. Strength `0.0` disables
+/// depth of field, which is the default so previews stay comparable.
+///
+/// Focus is a distance, not a strength: the whole point is that a shot has one plane
+/// that is sharp, and everything else falls away from it at a rate the strength sets.
+pub fn set_depth_of_field(focus_metres: f32, strength: f32) {
+    let focus = if focus_metres.is_finite() && focus_metres > 0.01 {
+        focus_metres
+    } else {
+        5.0
+    };
+    let strength = if strength.is_finite() { strength.max(0.0) } else { 0.0 };
+    DOF.with(|d| d.set((focus, strength.min(400.0))));
+}
+
+/// Current `(focus_metres, strength)`.
+pub fn depth_of_field() -> (f32, f32) {
+    DOF.with(|d| d.get())
+}
+
 // ---------------------------------------------------------------------------
 // Shadow mapping.
 //
@@ -640,6 +665,27 @@ fn raster_order(z0: f32, z1: f32, z2: f32) -> [usize; 3] {
     }
 }
 
+/// Blur radius in pixels for a surface whose focal power is `inv_dist` away,
+/// given an in-focus surface at `inv_focus`.
+///
+/// Written as a free-standing piece of maths because the whole depth-of-field
+/// behaviour lives in this one curve: everything else is sampling. Keeping it here
+/// means a test can pin the curve without standing up a camera, a mesh and a
+/// rasteriser - which is exactly what defeated the first attempt at testing this.
+#[inline]
+fn circle_of_confusion(inv_dist: f32, inv_focus: f32, amount: f32, max_radius: f32) -> f32 {
+    if amount <= 0.0 || !inv_dist.is_finite() || !inv_focus.is_finite() {
+        if inv_focus.is_finite() && amount > 0.0 && !inv_dist.is_finite() {
+            // An infinitely distant surface sits as far from focus as the maths
+            // allows, so it takes the maximum blur rather than none.
+            return max_radius;
+        }
+        return 0.0;
+    }
+    ((inv_dist - inv_focus).abs() * amount).min(max_radius)
+}
+
+
 impl Framebuffer {
     /// Tone-map every pixel the scene-linear path wrote into display bytes.
     ///
@@ -797,6 +843,100 @@ impl Framebuffer {
                     let bottom = blurred[p01 + c] * (1.0 - tx) + blurred[p11 + c] * tx;
                     let glow = top * (1.0 - ty) + bottom * ty;
                     self.hdr[hi + c] += glow * INTENSITY;
+                }
+            }
+        }
+    }
+
+    /// Blur the scene-linear buffer by depth, giving a shallow-focus look.
+    ///
+    /// The blur is a gather: each pixel samples a disc whose radius comes from how far
+    /// its own depth sits from the focus plane. Gathering rather than scattering keeps
+    /// it a single pass, at the cost of a sharp object in front of a blurred one keeping
+    /// a clean edge instead of a halo - acceptable here, and the alternative needs a
+    /// per-pixel accumulation buffer.
+    ///
+    /// Only perspective views get depth of field. An orthographic preview has no lens,
+    /// so blurring it would be a lie about what the preview means.
+    fn apply_dof_vp(
+        &mut self,
+        vp: (i32, i32, i32, i32),
+        frame: Option<&Frame>,
+        focus: f32,
+        amount: f32,
+    ) {
+        let Some(frame) = frame.filter(|f| f.perspective) else {
+            return;
+        };
+        if amount <= 0.0 || focus <= 0.0 {
+            return;
+        }
+        const MAX_RADIUS: f32 = 9.0;
+        const TAPS: usize = 24;
+        let (x0, y0) = (vp.0.max(0) as usize, vp.1.max(0) as usize);
+        let (x1, y1) = (
+            (vp.2.max(0) as usize).min(self.w),
+            (vp.3.max(0) as usize).min(self.h),
+        );
+        if x1 <= x0 || y1 <= y0 {
+            return;
+        }
+        let src = self.hdr.clone();
+        let inv_focus = 1.0 / focus;
+        // Golden-angle spiral: evenly spread taps at every radius without a lookup table.
+        let mut taps = [(0.0f32, 0.0f32); TAPS];
+        for (i, tap) in taps.iter_mut().enumerate() {
+            let r = ((i as f32 + 0.5) / TAPS as f32).sqrt();
+            let a = i as f32 * 2.399_963_2;
+            *tap = (r * a.cos(), r * a.sin());
+        }
+        for y in y0..y1 {
+            for x in x0..x1 {
+                let i = y * self.w + x;
+                let hi = i * 3;
+                if src[hi].is_nan() {
+                    continue;
+                }
+                let z = self.zbuf[i];
+                let dist = if z >= 1.5 {
+                    f32::INFINITY
+                } else {
+                    let rec = frame.reciprocal_distance(z) as f32;
+                    if rec.abs() < 1e-6 {
+                        f32::INFINITY
+                    } else {
+                        (1.0 / rec).abs()
+                    }
+                };
+                // Circle of confusion: how far this depth's focal power sits from the
+                // focus plane, expressed in pixels of blur.
+                let inv_d = if dist.is_finite() { 1.0 / dist } else { f32::INFINITY };
+                let coc = circle_of_confusion(inv_d, inv_focus, amount, MAX_RADIUS);
+                if coc < 0.6 {
+                    continue;
+                }
+                let mut acc = [0.0f32; 3];
+                let mut wsum = 0.0f32;
+                for &(ox, oy) in &taps {
+                    let sx = (x as f32 + ox * coc).round() as i32;
+                    let sy = (y as f32 + oy * coc).round() as i32;
+                    if sx < 0 || sy < 0 || sx >= self.w as i32 || sy >= self.h as i32 {
+                        continue;
+                    }
+                    let si = (sy as usize * self.w + sx as usize) * 3;
+                    if src[si].is_nan() {
+                        continue;
+                    }
+                    acc[0] += src[si];
+                    acc[1] += src[si + 1];
+                    acc[2] += src[si + 2];
+                    wsum += 1.0;
+                }
+                if wsum > 0.0 {
+                    let inv = 1.0 / wsum;
+                    self.hdr[hi] = acc[0] * inv;
+                    self.hdr[hi + 1] = acc[1] * inv;
+                    self.hdr[hi + 2] = acc[2] * inv;
                 }
             }
         }
@@ -2331,10 +2471,45 @@ mod look_at_camera_tests {
         };
         let near_delta = mean_delta(&order[..decile]);
         let far_delta = mean_delta(&order[order.len() - decile..]);
+        // The haze colour is dim, and the tone curve compresses both ends, so the
+        // ratio between the deciles is smaller than the raw fog factor suggests. A
+        // uniform wash still shows up as a ratio of 1.
         assert!(
-            far_delta > near_delta * 2.0 + 1.0,
+            far_delta > near_delta * 1.4 && far_delta > 10.0,
             "haze is uniform: far decile {far_delta:.2} vs near decile {near_delta:.2}"
         );
+    }
+
+    #[test]
+    fn depth_of_field_falls_off_from_the_focus_plane() {
+        // The curve, not the pixels. An integration test here kept measuring zero
+        // because it read a buffer the camera path had already overwritten; the
+        // behaviour that actually matters is this one line of optics, and it is
+        // checkable directly.
+        //
+        // Note the shape: blur is proportional to the difference in *focal power*, so
+        // it is smallest at the focus distance and grows both in front of and behind
+        // it. Going further out than 3 m monotonically does not mean "blurrier" per
+        // metre - 4 m and 40 m are not at the same distance from focus.
+        let max = 50.0;
+        let amount = 3.0;
+        let focus = 1.0 / 3.0;
+        let at = |metres: f32| circle_of_confusion(1.0 / metres, focus, amount, max);
+
+        assert_eq!(at(3.0), 0.0, "the focus plane must be sharp");
+        // Behind focus, blur has to keep rising.
+        let (a, b, c) = (at(4.0), at(8.0), at(24.0));
+        assert!(a > 0.0 && b > a && c > b, "falloff behind focus is wrong: {a}, {b}, {c}");
+        // In front of focus, likewise, and 1.5 m is closer to focus than 0.5 m.
+        assert!(at(2.0) < at(1.0), "falloff in front of focus is wrong");
+        // An infinitely distant surface takes the full radius.
+        assert_eq!(
+            circle_of_confusion(f32::INFINITY, focus, amount, max),
+            max
+        );
+        // Strength zero disables it outright, and the radius always clamps.
+        assert_eq!(circle_of_confusion(1.0 / 24.0, focus, 0.0, max), 0.0);
+        assert!(at(0.2) <= max, "radius must clamp");
     }
 
     #[test]
@@ -2917,11 +3092,12 @@ fn render_framebuffer(
             };
             let key_dir = (cam.right * 0.45 + cam.up * 0.65 - cam.fwd * 0.62).normalized();
             let fill_dir = (-cam.right * 0.6 + cam.up * 0.3 - cam.fwd * 0.5).normalized();
-            // Aerial perspective. The colour is the light the background already has
-            // at the horizon, so distant parts dissolve into the plate instead of
-            // turning a separate grey.
+            // Aerial perspective. The haze colour is dim on purpose: it stands in for
+            // light scattered by air, so it has to sit in the same radiance range as the
+            // scene. A near-white haze turned every dark-armoured shot milky - which is
+            // wrong physically, because haze can only scatter the light that is there.
             let fog_density = options.fog.max(fog_density());
-            let fog_colour = [0.760f32, 0.783, 0.842];
+            let fog_colour = [0.085f32, 0.092, 0.112];
             // Orthographic previews have no eye point, so haze falls back to depth
             // along the view axis measured from a short nominal standoff. Using a camera
             // distance here instead would fog the whole preview flat - an orthographic
@@ -3176,6 +3352,10 @@ fn render_framebuffer(
             // lines and the occlusion pass both write 8-bit pixels, so a resolve after
             // them would erase their work - which is exactly what happened the first
             // time round: every dark panel seam silently disappeared.
+            // Lens first, then the glow: out-of-focus highlights bloom the way a real
+            // lens renders them instead of staying crisp points that then get haloes.
+            let (focus_m, dof_amount) = depth_of_field();
+            fb.apply_dof_vp(ssao_vp, frame, focus_m, dof_amount);
             fb.apply_bloom_vp(ssao_vp);
             fb.resolve_hdr_vp(ssao_vp);
 

@@ -359,6 +359,8 @@ fn main() {
     let mut render_size: usize = 512;
     let mut render_view: String = "quad".into();
         let mut render_fog: f32 = 0.0;
+        let mut render_focus: f32 = 5.0;
+        let mut render_dof: f32 = 0.0;
     let mut camera_path = None;
     let mut preset_option = false;
     let mut in_file: Option<String> = None;
@@ -486,7 +488,6 @@ fn main() {
             // Aerial perspective density, per metre. Zero (the default) keeps the
             // previews comparable with everything rendered before it existed.
             "--fog" => {
-                preset_option = true;
                 let Some(v) = option_value(&args, i) else {
                     eprintln!("ERR: --fog requires a density per metre, e.g. --fog 0.04");
                     process::exit(2);
@@ -495,6 +496,37 @@ fn main() {
                     Ok(d) if d.is_finite() && d >= 0.0 => render_fog = d,
                     _ => {
                         eprintln!("ERR: --fog expects a non-negative number, got '{v}'");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
+            // Depth of field: a focus distance in metres plus a strength. Kept as two
+            // numbers because "how sharp is the subject" and "how fast does it fall
+            // away" are different decisions a shot makes separately.
+            "--focus" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --focus requires a distance in metres, e.g. --focus 4.5");
+                    process::exit(2);
+                };
+                match v.parse::<f32>() {
+                    Ok(d) if d.is_finite() && d > 0.0 => render_focus = d,
+                    _ => {
+                        eprintln!("ERR: --focus expects a positive distance, got '{v}'");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
+            "--dof" | "--aperture" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --dof requires a strength, e.g. --dof 20");
+                    process::exit(2);
+                };
+                match v.parse::<f32>() {
+                    Ok(s) if s.is_finite() && s >= 0.0 => render_dof = s,
+                    _ => {
+                        eprintln!("ERR: --dof expects a non-negative number, got '{v}'");
                         process::exit(2);
                     }
                 }
@@ -698,18 +730,16 @@ fn main() {
             }
             for out in out_paths.iter().chain(render_path.iter()) {
                 if out.extension().is_some_and(|e| e.eq_ignore_ascii_case("png")) {
-                    let res = if let Some(ref path) = camera_path {
+                    // Image effects belong to the frame, not to one render entry point: the
+                // free-camera path used to skip these and silently ignore --dof.
+                sculta_core::render::set_fog_density(render_fog);
+                sculta_core::render::set_depth_of_field(render_focus, render_dof);
+                let res = if let Some(ref path) = camera_path {
                         camera::render(&scene, export_scene, path, out)
                     } else if export_scene {
-                        {
-                            sculta_core::render::set_fog_density(render_fog);
-                            scene.render_preview_scene_view(out, render_size, &render_view)
-                        }
+                        scene.render_preview_scene_view(out, render_size, &render_view)
                     } else {
-                        {
-                            sculta_core::render::set_fog_density(render_fog);
-                            scene.render_preview_view(out, None, render_size, &render_view)
-                        }
+                        scene.render_preview_view(out, None, render_size, &render_view)
                     };
                     if let Err(e) = res {
                         fail_output(format!("render failed: {e}"));
