@@ -46,6 +46,13 @@ LAMPS = [
     (2.2, -4.6, 1.2, 45.0, 9.0),
 ]
 
+# A rim, from behind and to the left. The key and both lamps sit in front, so the far edge of each
+# pauldron fell straight into the background and the figure had no boundary against the dark on that
+# side. A wide, dim cone from behind carves that edge out - the difference between a lit figure and a
+# silhouette on a dark set. Wide at 50 degrees so it reads as a soft source rather than a stage
+# followspot; the range is long because it has to cross the whole set.
+SPOT = "--spot 4.6,3.0,3.4,-0.4,0.2,2.3,255.0,44,16.0"
+
 
 def ease(u: float) -> float:
     """Smoothstep. Applied once to the whole shot, never per segment."""
@@ -171,7 +178,7 @@ def build(frames: int, width: int, height: int) -> str:
             f"--fog 0.03 --exposure -1.50 --key 1.2 --fill 0.35 --env 0.55 --envmap sandbox/studio.hdr "
             f"--lamp {LAMPS[0][0]},{LAMPS[0][1]},{LAMPS[0][2]},{LAMPS[0][3]},{LAMPS[0][4]} "
             f"--lamp {LAMPS[1][0]},{LAMPS[1][1]},{LAMPS[1][2]},{LAMPS[1][3]},{LAMPS[1][4]} "
-            f""
+            f"{SPOT} "
             f"--shutter 8 --travel {travel:.4f} --pan {pan:.4f} "
             f"--out sandbox/shot/f{i:04d}.png < sandbox/mech.pipe > /dev/null 2>&1"
         )

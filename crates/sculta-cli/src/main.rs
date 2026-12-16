@@ -75,8 +75,11 @@ fn print_help() {
            --fog DENSITY         Aerial haze per metre (0 = off)\n\
            --shutter N           Motion blur samples across the shutter (default 1 = off)\n\
            --white-balance K     Print for a K-kelvin illuminant (default 6500 = neutral)\n\
-           --wb-gain R,G,B       The same balance written as gains
+           --wb-gain R,G,B       The same balance written as gains\n\
            --env-flat R          A uniform environment of radiance R (white furnace / light tent)\n\
+           --lamp X,Y,Z,I,RANGE  A lamp with a falloff: a pool of light and darkness around it\n\
+           --spot X,Y,Z,TX,TY,TZ,I,ANGLE[,RANGE]\n\
+                                 A cone light aimed at a point. ANGLE is the full cone in degrees\n\
            --travel METRES       How far the camera slides during the shutter\n\
            --pan DEGREES         How far the camera pans during the shutter (rotation, not a slide)\n\
            --draw SVG            Emit 3-view orthographic blueprint SVG (combine with --scene for full assembly)\n\
@@ -379,6 +382,9 @@ fn main() {
     let mut softboxes: Vec<(f64, f64, f64, f32)> = Vec::new();
     // Lamps: position, intensity, range. Empty means the two directional lights only.
     let mut lamps: Vec<(f64, f64, f64, f32, f32)> = Vec::new();
+    // Cone lights: origin, aim point, intensity, angle, range.
+    #[allow(clippy::type_complexity)]
+    let mut spots: Vec<(f64, f64, f64, f64, f64, f64, f32, f32, f32)> = Vec::new();
     let mut key_gain: f32 = 1.0;
     let mut fill_gain: f32 = 1.0;
     let mut env_gain: f32 = 1.0;
@@ -536,6 +542,35 @@ fn main() {
                     process::exit(2);
                 }
                 lamps.push((nums[0], nums[1], nums[2], nums[3] as f32, nums[4] as f32));
+                i += 2;
+            }
+            // A cone light: X,Y,Z, aim point X,Y,Z, intensity, cone angle in degrees, and an
+            // optional range. The angle is the full cone, so 30 means 15 degrees either side.
+            // Repeatable: --spot 4,-6,7,0,0,3,90,30
+            "--spot" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --spot needs X,Y,Z,TX,TY,TZ,INTENSITY,ANGLE[,RANGE]");
+                    process::exit(2);
+                };
+                let parts: Vec<&str> = v.split(',').map(str::trim).collect();
+                if parts.len() != 8 && parts.len() != 9 {
+                    eprintln!("ERR: --spot needs eight or nine comma-separated values, got '{v}'");
+                    process::exit(2);
+                }
+                let nums: Vec<f64> = parts
+                    .iter()
+                    .filter_map(|p| p.parse::<f64>().ok())
+                    .collect();
+                if nums.len() != parts.len() {
+                    eprintln!("ERR: --spot values must all be numbers, got '{v}'");
+                    process::exit(2);
+                }
+                let range = if nums.len() == 9 { nums[8] as f32 } else { 18.0 };
+                spots.push((
+                    nums[0], nums[1], nums[2],
+                    nums[3], nums[4], nums[5],
+                    nums[6] as f32, nums[7] as f32, range,
+                ));
                 i += 2;
             }
             // Light gains. The key/fill/environment balance is a look, not a fixed
@@ -1087,6 +1122,12 @@ fn main() {
                 sculta_core::render::clear_point_lights();
                 for (x, y, z, intensity, range) in &lamps {
                     sculta_core::render::add_point_light(*x, *y, *z, *intensity, *range);
+                }
+                sculta_core::render::clear_spot_lights();
+                for s in &spots {
+                    sculta_core::render::add_spot_light(
+                        s.0, s.1, s.2, s.3, s.4, s.5, s.6, s.8, s.7,
+                    );
                 }
                 sculta_core::render::set_fog_density(render_fog);
                 sculta_core::render::set_lens(lens);

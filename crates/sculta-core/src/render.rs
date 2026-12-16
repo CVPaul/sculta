@@ -242,6 +242,10 @@ thread_local! {
     static POINT_LIGHTS: std::cell::RefCell<Vec<PointLight>> =
         const { std::cell::RefCell::new(Vec::new()) };
 
+    /// Cone lights. Empty by default.
+    static SPOT_LIGHTS: std::cell::RefCell<Vec<SpotLight>> =
+        const { std::cell::RefCell::new(Vec::new()) };
+
     /// Per-channel gains applied to the print, i.e. white balance. Neutral by default.
     static WHITE_BALANCE: std::cell::Cell<[f32; 3]> = const { std::cell::Cell::new([1.0; 3]) };
 }
@@ -401,6 +405,76 @@ pub fn point_light_count() -> usize {
 #[must_use]
 fn collect_point_lights() -> Vec<PointLight> {
     POINT_LIGHTS.with(|l| l.borrow().clone())
+}
+
+/// A cone light. The reason to have one is that a mecha needs a light that comes from somewhere
+/// specific: a lamp under a pupil, a shaft from a gantry, a rim that carves the shoulder out of the
+/// background. A point light cannot do that - it lights everything it can see, and the difference
+/// between "a bright room" and "a lit figure in a dark room" is entirely in what the light refuses
+/// to touch.
+#[derive(Clone, Copy, Debug)]
+pub struct SpotLight {
+    pub pos: Vec3,
+    /// Unit vector, the axis of the cone.
+    pub dir: Vec3,
+    pub intensity: f32,
+    pub range: f32,
+    /// Cosine of the half-angle where the cone is at full strength, and where it reaches zero.
+    pub cos_inner: f32,
+    pub cos_outer: f32,
+}
+
+/// Add a cone light aimed from `(x, y, z)` at `(tx, ty, tz)`. `angle_deg` is the full cone angle,
+/// so a 30 degree spot is a 15 degree half-angle. Returns false and changes nothing on bad input.
+pub fn add_spot_light(
+    x: f64,
+    y: f64,
+    z: f64,
+    tx: f64,
+    ty: f64,
+    tz: f64,
+    intensity: f32,
+    range: f32,
+    angle_deg: f32,
+) -> bool {
+    if ![x, y, z, tx, ty, tz].iter().all(|v| v.is_finite()) {
+        return false;
+    }
+    if !intensity.is_finite() || intensity <= 0.0 || !range.is_finite() || range <= 0.0 {
+        return false;
+    }
+    if !angle_deg.is_finite() || angle_deg <= 0.0 || angle_deg >= 179.0 {
+        return false;
+    }
+    let d = Vec3::new(tx - x, ty - y, tz - z);
+    if d.len() < 1e-6 {
+        return false;
+    }
+    let half = (angle_deg as f64).to_radians() * 0.5;
+    // A soft edge of about a third of the cone, which is what a real fixture with a lens gives and
+    // what keeps a cone edge from reading as a cut-out shape on the floor.
+    let inner = half * 0.66;
+    SPOT_LIGHTS.with(|l| {
+        l.borrow_mut().push(SpotLight {
+            pos: Vec3::new(x, y, z),
+            dir: d.normalized(),
+            intensity,
+            range,
+            cos_inner: inner.cos() as f32,
+            cos_outer: half.cos() as f32,
+        })
+    });
+    true
+}
+
+/// Drop every cone light.
+pub fn clear_spot_lights() {
+    SPOT_LIGHTS.with(|l| l.borrow_mut().clear());
+}
+
+#[must_use]
+pub fn spot_light_count() -> usize {
+    SPOT_LIGHTS.with(|l| l.borrow().len())
 }
 
 /// Scale the key light, the fill light and the environment. A shot that wants an
@@ -731,6 +805,48 @@ fn shade_pbr(
                 .map_or(1.0, |s: &LampShadow| s.visibility(point, n));
             att *= vis;
             lamp_index += 1;
+            if att <= 1e-6 {
+                continue;
+            }
+            let spec = ggx_specular(n, view, ldir, f0, rough);
+            let kd = 1.0 - m;
+            for i in 0..3 {
+                let diffuse = base[i] * kd * ndl * att * std::f32::consts::FRAC_1_PI;
+                acc[i] += diffuse + spec[i] * att;
+            }
+        }
+    });
+
+    // Cone lights. Same falloff as a lamp, times a window over the cone angle, so the edge of the
+    // pool is soft instead of stamped.
+    SPOT_LIGHTS.with(|spots| {
+        for spot in spots.borrow().iter() {
+            let to_spot = spot.pos - point;
+            let dist = to_spot.len();
+            if dist >= spot.range as f64 || dist < 1e-4 {
+                continue;
+            }
+            let ldir = to_spot * (1.0 / dist);
+            let ndl = n.dot(ldir).max(0.0) as f32;
+            if ndl <= 1e-4 {
+                continue;
+            }
+            // How far off the axis this surface point sits, seen from the fixture.
+            let cosang = (-ldir).dot(spot.dir) as f32;
+            if cosang <= spot.cos_outer {
+                continue;
+            }
+            let cone = if cosang >= spot.cos_inner {
+                1.0
+            } else {
+                let t = (cosang - spot.cos_outer) / (spot.cos_inner - spot.cos_outer).max(1e-6);
+                // Smoothstep: no visible ring at the inner boundary either.
+                t * t * (3.0 - 2.0 * t)
+            };
+            let t = (dist / spot.range as f64).powi(4) as f32;
+            let window = (1.0 - t).max(0.0).powi(2);
+            let d = dist as f32;
+            let att = spot.intensity * cone * window / (d * d + 0.05);
             if att <= 1e-6 {
                 continue;
             }
@@ -4051,6 +4167,91 @@ mod look_at_camera_tests {
             sky_only, restored,
             "clearing the environment map did not restore the analytic sky"
         );
+    }
+
+    #[test]
+    fn a_cone_light_lights_the_middle_of_its_floor_and_nothing_outside_the_cone() {
+        // The whole point of a cone light is what it refuses to touch. A point light over the same
+        // floor lights it evenly; a narrow cone at the same intensity has to leave the corners of
+        // the ground dark, and the edge of the pool has to be soft rather than a stamped circle.
+        let mut mesh = make_box(10.0, 10.0, 0.4, 0);
+        for v in &mut mesh.verts {
+            v.z -= 0.2;
+        }
+        let cam = Camera {
+            eye: [0.0, 0.0, 9.0],
+            target: [0.0, 0.0, 0.0],
+            up: [0.0, 1.0, 0.0],
+            width: 128,
+            height: 128,
+            ortho_height: Some(10.0),
+            fov_y_degrees: None,
+        };
+        let frame = || -> Vec<f32> {
+            HDR_CAPTURE.with(|c| c.set(true));
+            render_camera_png_bytes(&mesh, &cam).expect("render");
+            let hdr = CAPTURED_HDR
+                .with(|c| c.borrow_mut().take())
+                .expect("linear buffer");
+            HDR_CAPTURE.with(|c| c.set(false));
+            hdr
+        };
+        let sample = |hdr: &[f32], x: usize, y: usize| -> f32 {
+            let i = (y * 128 + x) * 3;
+            hdr.get(i).copied().unwrap_or(0.0)
+        };
+
+        clear_point_lights();
+        clear_env_sources();
+        clear_spot_lights();
+        set_light_gain(0.0, 0.0, 0.0);
+        let nail = make_box(0.1, 0.1, 0.1, 0);
+        drop(nail); // keep the helper used; the floor alone is what is being measured
+
+        // Straight down, 30 degrees full cone, high enough that the pool fits in frame.
+        assert!(add_spot_light(0.0, 0.0, 5.0, 0.0, 0.0, 0.0, 260.0, 12.0, 30.0));
+        assert_eq!(spot_light_count(), 1);
+        let hdr = frame();
+        let middle = sample(&hdr, 64, 64);
+        // 24 pixels out is about 1.9 m on this floor: outside a 30 degree cone from 5 m up,
+        // inside a 90 degree one.
+        let corner = sample(&hdr, 64, 40);
+        assert!(
+            middle > 0.05,
+            "the cone did not light the middle of the floor ({middle:.4})"
+        );
+        assert!(
+            corner < middle * 0.02,
+            "the corner is {corner:.4} against {middle:.4} in the pool: the cone is lighting \\
+             everything, so it is a lamp, not a spot"
+        );
+
+        // A wider cone must reach further out, or the angle is not doing anything.
+        clear_spot_lights();
+        assert!(add_spot_light(0.0, 0.0, 5.0, 0.0, 0.0, 0.0, 260.0, 12.0, 90.0));
+        let wide = frame();
+        let corner_wide = sample(&wide, 64, 40);
+        assert!(
+            corner_wide > corner + 1e-4,
+            "opening the cone from 30 to 90 degrees left the corner unchanged \\
+             ({corner:.4} -> {corner_wide:.4})"
+        );
+        clear_spot_lights();
+        clear_light_gain();
+    }
+
+    #[test]
+    fn a_cone_light_declines_geometry_it_cannot_aim_at() {
+        clear_spot_lights();
+        // Origin equal to the aim point has no axis.
+        assert!(!add_spot_light(1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 10.0, 5.0, 30.0));
+        // Zero or negative intensity, zero range, and a cone that is a plane or a sphere.
+        assert!(!add_spot_light(0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 5.0, 30.0));
+        assert!(!add_spot_light(0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 10.0, 0.0, 30.0));
+        assert!(!add_spot_light(0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 10.0, 5.0, 0.0));
+        assert!(!add_spot_light(0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 10.0, 5.0, 180.0));
+        assert!(!add_spot_light(0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 10.0, 5.0, f32::NAN));
+        assert_eq!(spot_light_count(), 0, "a refused argument still added a light");
     }
 
     #[test]
