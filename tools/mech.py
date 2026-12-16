@@ -20,7 +20,7 @@ ARMOUR_DARK = 'color=(0.31, 0.33, 0.38), metallic=0.62, roughness=0.52, texture=
 # thin highlight and stays metal.
 BRASS = 'color=(0.44, 0.34, 0.17), metallic=0.88, roughness=0.34'
 JOINT = 'color=(0.17, 0.18, 0.21), metallic=0.70, roughness=0.55'
-GLOW = 'color=(0.60, 0.28, 0.10), metallic=0.0, roughness=0.40, emissive=(1.0, 0.55, 0.20), emissive_strength=1.85'
+GLOW = 'color=(0.60, 0.28, 0.10), metallic=0.0, roughness=0.40, emissive=(1.0, 0.55, 0.20), emissive_strength=1.70'
 
 
 def bevel_box(name, size, at, bevel_w, mat, beveled=True, tag=None, uv=False):
@@ -146,12 +146,32 @@ def build():
     add(bevel_box("vent_r", (0.18, 0.10, 0.34), (0.38, 0.40, 2.62), 0.02, JOINT, beveled=False))
     add(bevel_box("collar", (0.44, 0.40, 0.18), (0, 0, 3.12), 0.04, JOINT))
 
-    # Two hot status pips tucked under the shoulder housings, and the reason they exist at all
-    # is measured: from eight metres the visor is about twenty pixels wide and does not clip, so
-    # a wide frame had no pixel anywhere near the top of the range and read as a photo of grey
-    # shapes. They sit where they sit for the same reason: moved up beside the head they read as
-    # eyes, which is a different and worse design, so they stay low and mostly hidden behind the
-    # pauldrons and do their job as a couple of clipped specks on the silhouette.
+    # ---- neck: a column with rings, not a gap
+    # The head used to sit on top of the collar with nothing between, so in a wide shot the whole
+    # figure read as a box balanced on a stick. A neck is cheap - two cylinders - and it is the
+    # difference between a machine and a stack of boxes.
+    add(cyl("neck_low", 0.165, 0.055, (0, 0, 3.06), "z", ARMOUR_DARK))
+    add(cyl("neck", 0.115, 0.26, (0, 0, 3.17), "z", JOINT))
+    add(cyl("neck_top", 0.155, 0.05, (0, 0, 3.27), "z", ARMOUR_DARK))
+    add(bevel_box("yoke", (0.42, 0.36, 0.10), (0, 0, 2.99), 0.03, ARMOUR_DARK, uv=1.7))
+
+    # ---- head
+    add(bevel_box("head", (0.44, 0.50, 0.40), (0, 0, 3.44), 0.05, ARMOUR, uv=1.7))
+    # Jaw and cheek plates break the box's silhouette without touching its width.
+    add(bevel_box("jaw", (0.34, 0.44, 0.09), (0, -0.02, 3.245), 0.025, ARMOUR_DARK, uv=1.7))
+    for side, tag in ((1, "r"), (-1, "l")):
+        add(bevel_box(f"cheek_{tag}", (0.06, 0.13, 0.19), (0.205 * side, -0.20, 3.36), 0.015, ARMOUR, uv=1.7))
+        add(bevel_box(f"ear_{tag}", (0.05, 0.18, 0.15), (0.245 * side, 0.04, 3.45), 0.012, ARMOUR_DARK))
+    # The visor sits in a dark recess so its edges are defined by the frame, not by the glow.
+    add(bevel_box("visor_frame", (0.32, 0.06, 0.13), (0, -0.235, 3.48), 0.012, JOINT, beveled=False))
+    add(bevel_box("visor", (0.24, 0.055, 0.042), (0, -0.26, 3.48), 0.01, GLOW, beveled=False))
+    add(bevel_box("crest", (0.06, 0.34, 0.16), (0, 0.02, 3.68), 0.02, BRASS, beveled=False))
+
+    # Two hot status pips under the shoulder housings. They exist for a measured reason: from
+    # eight metres the visor is about twenty pixels wide and does not clip, so a wide frame had
+    # no pixel anywhere near the top of the range and read as a photo of grey shapes. Moved up
+    # beside the head they read as eyes, which is a worse design, so they stay low and mostly
+    # hidden behind the pauldrons and contribute two clipped specks on the silhouette.
     PIPS = (
         'color=(0.9, 0.95, 1.0), metallic=0.0, roughness=0.30, '
         'emissive=(0.75, 0.90, 1.0), emissive_strength=40.0'
@@ -162,11 +182,6 @@ def build():
                 f"pip_{tag}", (0.05, 0.05, 0.05), (0.72 * side, -0.375, 3.00), 0.008, PIPS, beveled=False
             )
         )
-
-    # ---- head
-    add(bevel_box("head", (0.44, 0.50, 0.40), (0, 0, 3.44), 0.05, ARMOUR, uv=1.7))
-    add(bevel_box("visor", (0.24, 0.055, 0.042), (0, -0.26, 3.48), 0.01, GLOW, beveled=False))
-    add(bevel_box("crest", (0.06, 0.34, 0.16), (0, 0.02, 3.68), 0.02, BRASS, beveled=False))
 
     # ---- arms (mirrored by sign)
     for side, tag in ((1, "r"), (-1, "l")):
@@ -191,7 +206,12 @@ def build():
         )
         add(bevel_box(f"upper_{tag}", (0.30, 0.32, 0.62), (1.02 * side, 0, 2.44), 0.04, ARMOUR, uv=1.7))
         add(cyl(f"elbow_{tag}", 0.15, 0.32, (1.02 * side, 0, 2.06), "x", JOINT))
+        # An elbow guard on the outside of the joint: the bare hinge cylinder reads as a lump
+        # stuck between two boxes, and the arm is the part of the silhouette a camera sees
+        # against the background most of the time.
+        add(bevel_box(f"elbow_guard_{tag}", (0.11, 0.30, 0.30), (1.21 * side, 0, 2.06), 0.03, ARMOUR, uv=1.7))
         add(bevel_box(f"fore_{tag}", (0.26, 0.28, 0.60), (1.02 * side, 0, 1.72), 0.035, ARMOUR_DARK, uv=1.7))
+        add(cyl(f"wrist_{tag}", 0.115, 0.07, (1.02 * side, 0, 1.43), "z", JOINT))
         add(bevel_box(f"hand_{tag}", (0.22, 0.26, 0.26), (1.02 * side, 0, 1.30), 0.03, JOINT))
 
     # ---- legs
@@ -210,15 +230,16 @@ def rig():
     return """{
   "degrees": true,
   "joints": [
-    { "name": "head",     "axis": [0, 0, 1], "pivot": [0, 0, 3.24], "limits": [-40, 40] },
+    { "name": "head",     "axis": [0, 0, 1], "pivot": [0, 0, 3.24], "limits": [-40, 40],
+      "carries": ["visor", "visor_frame", "crest", "jaw", "ear_r", "ear_l", "cheek_r", "cheek_l"] },
     { "name": "upper_r",  "parent": "head",  "axis": [0, 1, 0], "pivot": [0.95, 0, 2.92], "limits": [-70, 30],
-      "carries": ["shoulder_r", "pad_r", "ball_r"] },
+      "carries": ["shoulder_r", "pad_r", "ball_r", "socket_r"] },
     { "name": "fore_r",   "parent": "upper_r", "axis": [0, 1, 0], "pivot": [1.02, 0, 2.06], "limits": [0, 115],
-      "carries": ["elbow_r", "hand_r"] },
+      "carries": ["elbow_r", "elbow_guard_r", "wrist_r", "hand_r"] },
     { "name": "upper_l",  "parent": "head",  "axis": [0, 1, 0], "pivot": [-0.95, 0, 2.92], "limits": [-70, 30],
-      "carries": ["shoulder_l", "pad_l", "ball_l"] },
+      "carries": ["shoulder_l", "pad_l", "ball_l", "socket_l"] },
     { "name": "fore_l",   "parent": "upper_l", "axis": [0, 1, 0], "pivot": [-1.02, 0, 2.06], "limits": [0, 115],
-      "carries": ["elbow_l", "hand_l"] }
+      "carries": ["elbow_l", "elbow_guard_l", "wrist_l", "hand_l"] }
   ],
   "channels": [
     { "joint": "head",    "easing": "smooth", "keys": [[0, 0], [3.2, -12], [7.4, 6], [11.0, 0]] },

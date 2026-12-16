@@ -415,6 +415,11 @@ pub fn light_gain() -> (f32, f32, f32) {
     LIGHT_GAIN.with(std::cell::Cell::get)
 }
 
+/// Put the key, fill and environment gains back to 1.0.
+pub fn clear_light_gain() {
+    LIGHT_GAIN.with(|g| g.set((1.0, 1.0, 1.0)));
+}
+
 /// How far a softbox spreads in a reflection of the given roughness, in degrees.
 ///
 /// Without this a softbox is a mirror image at every roughness: the environment term was
@@ -777,10 +782,23 @@ fn shade_pbr(
     };
     let fres = (1.0 - ndv as f32).powi(5);
     let amb_up = ((n.z * 0.5 + 0.5) as f32).clamp(0.0, 1.0);
+    // With a map installed the diffuse irradiance comes out of the map, integrated over the
+    // hemisphere around the normal. Before this, a uniform sky of radiance 1 made a 0.5-albedo
+    // surface come out at 0.45 at the zenith and 0.28 at the horizon - a fabricated gradient that
+    // has nothing to do with the environment, which a white-furnace render exposes immediately:
+    // under a light with no direction, a flat surface must come out flat and at its own albedo.
+    let irradiance = match sample_environment(n, 1.0) {
+        Some(_) => diffuse_irradiance(n),
+        None => [
+            hemi[0] * (0.55 + 0.35 * amb_up),
+            hemi[1] * (0.55 + 0.35 * amb_up),
+            hemi[2] * (0.55 + 0.35 * amb_up),
+        ],
+    };
     for i in 0..3 {
         let env_f = f0[i] + (1.0 - f0[i]) * fres;
         acc[i] += env[i] * env_f * 0.75;
-        acc[i] += base[i] * (1.0 - m) * hemi[i] * (0.55 + 0.35 * amb_up);
+        acc[i] += base[i] * (1.0 - m) * irradiance[i];
         acc[i] += emissive_rgb[i];
     }
 
@@ -3499,6 +3517,92 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn a_uniform_sky_gives_a_flat_surface_its_own_albedo() {
+        // The white furnace. Under an environment of constant radiance 1, a diffuse surface has to
+        // reflect its own albedo, and it has to do so equally from every angle: any term that
+        // depends on the view or the normal direction shows up as a gradient across a flat object
+        // that is lit by a light with no direction at all.
+        let albedo = 0.50f32;
+        let mut mesh = make_box(1.0, 1.0, 1.0, 0);
+        let mat = mesh.add_material(crate::mesh::Material {
+            color: [albedo, albedo, albedo, 1.0],
+            metallic: 0.0,
+            roughness: 1.0,
+            ..crate::mesh::Material::default()
+        });
+        for f in &mut mesh.faces {
+            f.mat_id = mat;
+        }
+        let mean_face = |eye: [f64; 3], up: [f64; 3]| -> [f32; 3] {
+            let cam = Camera {
+                eye,
+                target: [0.0, 0.0, 0.0],
+                up,
+                width: 96,
+                height: 96,
+                ortho_height: None,
+                fov_y_degrees: Some(30.0),
+            };
+            HDR_CAPTURE.with(|c| c.set(true));
+            render_camera_png_bytes(&mesh, &cam).expect("render");
+            let hdr = CAPTURED_HDR
+                .with(|c| c.borrow_mut().take())
+                .expect("linear buffer");
+            HDR_CAPTURE.with(|c| c.set(false));
+            let mut acc = [0.0f64; 3];
+            let mut n = 0.0f64;
+            for px in hdr.chunks_exact(3) {
+                // The sky is the same uniform environment, so it is exactly radiance 1 and would
+                // drown the box. This test is about surfaces, so the sky is excluded by value,
+                // not by geometry.
+                if px[0].is_nan() || px[0] > 0.98 {
+                    continue;
+                }
+                for c in 0..3 {
+                    acc[c] += f64::from(px[c]);
+                }
+                n += 1.0;
+            }
+            assert!(n > 100.0, "the box did not cover the frame");
+            [
+                (acc[0] / n) as f32,
+                (acc[1] / n) as f32,
+                (acc[2] / n) as f32,
+            ]
+        };
+        clear_point_lights();
+        clear_env_sources();
+        set_light_gain(0.0, 0.0, 1.0);
+        set_env_map(crate::env::EnvMap::uniform([1.0, 1.0, 1.0]));
+        let front = mean_face([0.0, -6.0, 0.0], [0.0, 0.0, 1.0]);
+        let side = mean_face([6.0, 0.0, 0.0], [0.0, 0.0, 1.0]);
+        let top = mean_face([0.0, 0.0, 6.0], [0.0, 1.0, 0.0]);
+        clear_env_map();
+        clear_light_gain();
+
+        // `color` is authored in sRGB and converted once, so the albedo this test has to expect is
+        // the linear one. Getting this wrong is why the first run of this test read 0.244 against
+        // a "0.5" expectation and looked like a defect in the renderer rather than in the test.
+        let linear_albedo = f64::from(albedo).powf(2.2) as f32;
+        for (name, v) in [("front", front), ("side", side), ("top", top)] {
+            // Diffuse shares the energy with a small specular lobe, so the expectation is the
+            // albedo plus a little, not the albedo exactly. Below it would mean lost energy, which
+            // is the worse failure of the two.
+            assert!(
+                v[0] > linear_albedo * 0.99 && v[0] < linear_albedo + 0.06,
+                "{name} face came out at {:.4}, expected about {linear_albedo:.4}",
+                v[0]
+            );
+        }
+        // No gradient: the three faces see the same uniform sky from different angles.
+        let spread = (front[0] - top[0]).abs().max((front[0] - side[0]).abs());
+        assert!(
+            spread < 0.012,
+            "a uniform sky produced different values per face: {front:?} {side:?} {top:?}"
+        );
+    }
+
+    #[test]
     fn the_shutter_integrates_light_not_printed_pixels() {
         // Averaging after the tone curve is not averaging light. Two bright samples that overlap
         // nowhere sum in radiance and then get printed; printed separately and averaged, the
@@ -4470,6 +4574,37 @@ thread_local! {
     /// sight: the gather happens once, on the integrated image, not once per sub-frame.
     static CAPTURED_ZBUF: std::cell::RefCell<Option<Vec<f32>>> =
         const { std::cell::RefCell::new(None) };
+}
+
+/// Diffuse irradiance from the installed environment map, integrated over the hemisphere around
+/// `n` with a cosine lobe.
+///
+/// Five taps on the roughest mip: the centre at 36% and four tapered directions at 16% each. The
+/// weights sum to one, so a uniform environment returns exactly its own radiance - which is the
+/// property the white-furnace test measures - while a real HDRI still gives a gradient, because
+/// the taps land in different parts of the map.
+fn diffuse_irradiance(n: Vec3) -> [f32; 3] {
+    let helper = if n.z.abs() < 0.9 {
+        Vec3::new(0.0, 0.0, 1.0)
+    } else {
+        Vec3::new(1.0, 0.0, 0.0)
+    };
+    let t = n.cross(helper).normalized();
+    let b = n.cross(t);
+    let mut dirs = [(n, 0.36f32); 5];
+    let (s, c) = 70f64.to_radians().sin_cos();
+    for k in 0..4 {
+        let (sa, ca) = (std::f64::consts::FRAC_PI_2 * (k as f64)).sin_cos();
+        dirs[k + 1] = ((n * c + (t * ca + b * sa) * s).normalized(), 0.16);
+    }
+    let mut out = [0.0f32; 3];
+    for (dir, weight) in dirs {
+        let sample = sample_environment(dir, 1.0).unwrap_or([0.0; 3]);
+        for i in 0..3 {
+            out[i] += sample[i] * weight;
+        }
+    }
+    out
 }
 
 /// Rodrigues rotation of `v` about unit `axis` by `angle`. Used by the shutter's pan.

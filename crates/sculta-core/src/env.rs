@@ -153,6 +153,18 @@ impl EnvMap {
         Ok(Self::with_mips(width, height, px))
     }
 
+    /// An environment of one constant radiance in every direction.
+    ///
+    /// This is the white furnace: under a uniform sky a diffuse surface has to come out at its own
+    /// albedo, from every angle, with no variation - any shading term that depends on direction
+    /// shows up immediately as a gradient across a flat object. It is the cheapest honest test of
+    /// an ambient path that exists, and it is also usable: a photographer's light tent is exactly
+    /// this.
+    pub fn uniform(radiance: [f32; 3]) -> Self {
+        let (w, h) = (16, 8);
+        Self::with_mips(w, h, vec![radiance; w * h])
+    }
+
     /// Build the mip chain from a full-resolution image.
     pub fn with_mips(width: usize, height: usize, px: Vec<[f32; 3]>) -> Self {
         let mut levels = vec![Level { width, height, px }];
