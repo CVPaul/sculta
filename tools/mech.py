@@ -215,12 +215,36 @@ def build():
         add(bevel_box(f"hand_{tag}", (0.22, 0.26, 0.26), (1.02 * side, 0, 1.30), 0.03, JOINT))
 
     # ---- legs
+    #
+    # The legs were the last part of the figure still shaped like the primitives it is made of: a
+    # thigh box, a bare knee cylinder, a shin box, and a foot. Nothing overlapped, so the knee read
+    # as a hinge with two crates hanging off it, and the foot read as a brick because it was one.
+    # A leg reads as a leg when the pieces overlap and when each joint has something in front of it.
     for side, tag in ((1, "r"), (-1, "l")):
+        x = 0.36 * side
         add(cyl(f"hip_{tag}", 0.18, 0.30, (0.34 * side, 0, 1.78), "x", JOINT))
-        add(bevel_box(f"thigh_{tag}", (0.34, 0.38, 0.72), (0.36 * side, 0, 1.30), 0.045, ARMOUR, uv=1.7))
-        add(cyl(f"knee_{tag}", 0.17, 0.36, (0.36 * side, 0, 0.90), "x", JOINT))
-        add(bevel_box(f"shin_{tag}", (0.30, 0.34, 0.66), (0.36 * side, -0.02, 0.52), 0.04, ARMOUR_DARK, uv=1.7))
-        add(bevel_box(f"foot_{tag}", (0.34, 0.68, 0.22), (0.36 * side, -0.10, 0.11), 0.03, JOINT))
+        add(bevel_box(f"hip_collar_{tag}", (0.42, 0.44, 0.14), (x, 0, 1.83), 0.03, BRASS))
+        add(bevel_box(f"thigh_{tag}", (0.38, 0.40, 0.72), (x, 0, 1.30), 0.045, ARMOUR, uv=1.7))
+        # A plate across the front of the thigh, overlapping the hip above and the knee guard below,
+        # so no single edge runs unbroken from hip to knee.
+        add(bevel_box(f"thigh_plate_{tag}", (0.34, 0.09, 0.60), (x, -0.20, 1.28), 0.04, ARMOUR, uv=1.7))
+        add(bevel_box(f"thigh_trim_{tag}", (0.07, 0.03, 0.44), (x, -0.245, 1.28), 0.012, ARMOUR_DARK))
+        add(cyl(f"knee_{tag}", 0.19, 0.40, (x, 0, 0.90), "x", JOINT))
+        # The patella: the piece that hides the hinge. It reaches above and below the knee axis, so
+        # however the leg bends later there is armour in front of the joint instead of a gap.
+        add(bevel_box(f"knee_guard_{tag}", (0.34, 0.19, 0.38), (x, -0.20, 0.89), 0.05, ARMOUR, uv=1.7))
+        add(bevel_box(f"knee_cap_{tag}", (0.14, 0.06, 0.15), (x, -0.28, 0.90), 0.025, BRASS))
+        add(bevel_box(f"shin_{tag}", (0.34, 0.36, 0.70), (x, -0.02, 0.54), 0.04, ARMOUR_DARK, uv=1.7))
+        # A calf at the back: the leg is a wedge, not a column, and from a low angle the back of the
+        # shin is what the camera sees against the floor.
+        add(bevel_box(f"calf_{tag}", (0.28, 0.17, 0.46), (x, 0.16, 0.55), 0.04, ARMOUR_DARK, uv=1.7))
+        add(bevel_box(f"shin_plate_{tag}", (0.28, 0.07, 0.52), (x, -0.21, 0.56), 0.035, ARMOUR, uv=1.7))
+        add(cyl(f"ankle_{tag}", 0.10, 0.26, (x, 0, 0.20), "x", JOINT))
+        add(bevel_box(f"ankle_collar_{tag}", (0.31, 0.33, 0.09), (x, 0, 0.24), 0.025, BRASS))
+        # Heel and toe instead of one brick: a foot has a break in it, and that break is most of what
+        # makes a foot read as a foot in a wide shot.
+        add(bevel_box(f"heel_{tag}", (0.34, 0.28, 0.20), (x, 0.10, 0.10), 0.03, JOINT))
+        add(bevel_box(f"toe_{tag}", (0.34, 0.36, 0.16), (x, -0.26, 0.08), 0.03, ARMOUR_DARK, uv=1.7))
 
     return "\n\n".join(parts) + "\n"
 
