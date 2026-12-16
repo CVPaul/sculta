@@ -1,0 +1,4 @@
+# Rendered output. Regenerate with tools/mech.py and the command in docs/fork/MILESTONES.md;
+# committing every probe made the history unreadable and taught me nothing.
+*.png
+!fin-d.png
