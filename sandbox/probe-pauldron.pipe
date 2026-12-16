@@ -1,0 +1,45 @@
+# Mecha capability probe: a shoulder pauldron.
+# Not about the model - about finding where Sculta fights back on hard-surface mecha work.
+# Helpers are prefixed with _ so --scene does not export them as parts.
+
+# --- armour shell ---------------------------------------------------------------------
+plate = box(4.2, 2.9, 0.62)
+  | bevel(vertical, 0.42, 1)
+  | bevel(top_rim, 0.10, 1)
+  | bevel(bottom_rim, 0.07, 1)
+  | mat("armor", color=(0.34, 0.36, 0.40), metallic=0.62, roughness=0.38)
+
+# --- panel lines by engraving: thin boxes cut 0.05 into the top face -------------------
+# Nested inset() calls fail on the groove walls (a second inset must fit a 0.15 border),
+# so grooves are cut instead of inset. This works on any surface, which matters for mecha.
+_groove_x = box(3.30, 0.035, 0.30) | mat("groove", color=(0.06, 0.06, 0.07), roughness=0.9)
+_groove_y = box(0.035, 2.10, 0.30) | mat("groove", color=(0.06, 0.06, 0.07), roughness=0.9)
+plate = plate | cut(_groove_x, at=(0, 0.62, 0.31))
+plate = plate | cut(_groove_y, at=(-1.10, 0.00, 0.31))
+plate = plate | cut(_groove_y, at=(1.10, 0.00, 0.31))
+
+# --- raised central spine -------------------------------------------------------------
+_spine = box(0.46, 3.05, 0.22)
+  | bevel(vertical, 0.10, 1)
+  | mat("spine", color=(0.46, 0.48, 0.52), metallic=0.70, roughness=0.30)
+plate = plate | add(_spine, at=(0, 0, 0.40))
+
+# --- vent slots: five through-cuts on the -X flank ------------------------------------
+_vent = box(0.10, 0.30, 0.40)
+  | mat("vent", color=(0.10, 0.10, 0.12), metallic=0.3, roughness=0.7)
+_vents = _vent | array(5, step=(0, 0.42, 0))
+plate = plate | cut(_vents, at=(-2.05, -0.90, 0.30))
+
+# --- rivet rows along the rim ---------------------------------------------------------
+_rivet = cyl(0.055, 0.10, 12)
+  | mat("rivet", color=(0.58, 0.58, 0.60), metallic=0.85, roughness=0.22)
+_row = _rivet | array(9, step=(0, 0.30, 0))
+plate = plate | add(_row, at=(-1.72, -1.20, 0.33))
+plate = plate | add(_row, at=(1.72, -1.20, 0.33))
+
+# --- warning light strip ---------------------------------------------------------------
+_slit = box(2.4, 0.10, 0.06)
+  | mat("slit", color=(1.0, 0.45, 0.16), emissive=(1.0, 0.38, 0.10), roughness=0.3)
+plate = plate | add(_slit, at=(0, -1.42, 0.30))
+
+section(plate, 0.0)
