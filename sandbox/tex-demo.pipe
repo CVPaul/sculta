@@ -1,0 +1,19 @@
+# Textured armour plate against a bare one of the same material, so the map is
+# the only difference between the two.
+
+textured = box(3.4, 4.6, 0.35)
+  | bevel(vertical, 0.06, 1)
+  | unwrap()
+  | mat("armor", color=(1, 1, 1, 1), metallic=0.35, roughness=0.45,
+        texture="sandbox/tex/panel.png")
+  | move(-2.0, 0, 0.18)
+
+bare = box(3.4, 4.6, 0.35)
+  | bevel(vertical, 0.06, 1)
+  | unwrap()
+  | mat("armor-bare", color=(0.46, 0.48, 0.52), metallic=0.35, roughness=0.45)
+  | move(2.0, 0, 0.18)
+
+ground = box(9.5, 9.5, 0.25)
+  | mat("ground", color=(0.38, 0.39, 0.42), metallic=0.05, roughness=0.85)
+  | move(0, 0, -0.13)

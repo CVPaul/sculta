@@ -1009,6 +1009,9 @@ fn allowed_pipe_kwargs(op_name: &str) -> Option<&'static [&'static str]> {
             "transmission",
             "ior",
             "double_sided",
+            "texture",
+            "map",
+            "albedo",
             "faces",
             "tag",
         ],
@@ -1110,8 +1113,57 @@ fn is_inplace_refinement_op(name: &str) -> bool {
     )
 }
 
-impl<'a> Parser<'a> {
-    fn enter(&mut self) -> Result<(), String> {
+/// Read a base-colour map for `mat(texture=...)`.
+///
+/// Relative paths resolve against the scene's import root, which is what
+/// `--fs-root` sets, and fall back to the process working directory. `Scene::allow_fs_import`
+/// gates the read: a script evaluated with filesystem imports disabled must not be able
+/// to pull a file in through a material.
+///
+/// Only PNG and JPEG are accepted, because those are the two image formats glTF 2.0 core
+/// allows and the encoder side never produces anything else. Detection is by magic bytes
+/// rather than by extension, so a mislabelled file fails here instead of deep inside the
+/// decoder with a confusing message.
+fn load_texture(
+    allow: bool,
+    root: Option<&std::path::Path>,
+    raw: &str,
+) -> Result<sculta_core::mesh::Texture, String> {
+    if !allow {
+        return Err(format!(
+            "mat(texture=\"{raw}\"): filesystem imports are disabled for this evaluation"
+        ));
+    }
+    let mut path = std::path::PathBuf::from(raw);
+    if path.is_relative() {
+        if let Some(root) = root {
+            path = root.join(path);
+        }
+    }
+    let data = std::fs::read(&path).map_err(|e| format!("mat(texture): cannot read '{raw}': {e}"))?;
+    let mime = if data.starts_with(&[0x89, b'P', b'N', b'G', 0x0d, 0x0a, 0x1a, 0x0a]) {
+        "image/png"
+    } else if data.starts_with(&[0xff, 0xd8]) {
+        "image/jpeg"
+    } else {
+        return Err(format!(
+            "mat(texture=\"{raw}\"): not a PNG or JPEG ({} bytes)",
+            data.len()
+        ));
+    };
+    let name = path
+        .file_name()
+        .map(|n| n.to_string_lossy().to_string())
+        .unwrap_or_else(|| raw.to_string());
+    Ok(sculta_core::mesh::Texture {
+        name,
+        mime,
+        data: data.into(),
+        sampler: [0; 4],
+    })
+}
+
+impl<'a> Parser<'a> {    fn enter(&mut self) -> Result<(), String> {
         self.depth += 1;
         if self.depth > MAX_PARSE_DEPTH {
             // A bracket or call enters two parser levels (pipe, then unary), and the
@@ -3811,6 +3863,21 @@ impl<'a> Parser<'a> {
                     .or_else(|| kw.get("tag"))
                     .map(|v| v.as_str(&ctx))
                     .transpose()?;
+                let base_color_tex = match kw
+                    .get("texture")
+                    .or_else(|| kw.get("map"))
+                    .or_else(|| kw.get("albedo"))
+                {
+                    Some(tv) => {
+                        let path = tv.as_str(&ctx)?.to_string();
+                        Some(load_texture(
+                            self.scene.allow_fs_import,
+                            self.scene.fs_import_root.as_deref(),
+                            &path,
+                        )?)
+                    }
+                    None => None,
+                };
                 let mat = sculta_core::Material {
                     name: mname,
                     color: rgba,
@@ -3821,6 +3888,7 @@ impl<'a> Parser<'a> {
                     transmission: transmission.clamp(0.0, 1.0),
                     ior: ior.clamp(1.0, 3.0),
                     double_sided,
+                    base_color_tex,
                     ..Default::default()
                 };
                 if (pos.len() == 1 || (pos.is_empty() && kw.contains_key("name")))
