@@ -95,6 +95,13 @@ pub struct Joint {
     /// Hard stops, in radians or metres. A mecha's elbow does not bend backwards, and
     /// a driven curve that asks for it should be stopped rather than trusted.
     pub limits: Option<(f64, f64)>,
+    /// Parts this joint carries, beyond the one it is named after.
+    ///
+    /// A forearm is not one solid: it is a shell, an elbow cylinder and a hand, and only
+    /// the first is named after the joint. Without this list the other two stay where they
+    /// were and the arm comes apart the moment it bends - which is exactly what the first
+    /// rendered shot did. Empty means "just the joint's own name".
+    pub carries: Vec<String>,
 }
 
 impl Joint {
@@ -107,6 +114,7 @@ impl Joint {
             axis,
             kind: JointKind::Revolute,
             limits: None,
+            carries: Vec::new(),
         }
     }
 
@@ -123,12 +131,20 @@ impl Joint {
             axis,
             kind: JointKind::Prismatic,
             limits: None,
+            carries: Vec::new(),
         }
     }
 
     #[must_use]
     pub fn child_of(mut self, parent: usize) -> Self {
         self.parent = Some(parent);
+        self
+    }
+
+    /// Name extra parts this joint carries along with it.
+    #[must_use]
+    pub fn carrying(mut self, parts: &[&str]) -> Self {
+        self.carries = parts.iter().map(|p| (*p).to_string()).collect();
         self
     }
 
@@ -470,6 +486,23 @@ impl Rig {
                 }
                 Some(_) => return Err(format!("joint '{name}' limits must be [lo, hi]")),
             };
+            let carries = match j.get("carries").and_then(serde_json::Value::as_array) {
+                None => Vec::new(),
+                Some(list) => {
+                    let mut out = Vec::with_capacity(list.len());
+                    for item in list {
+                        match item.as_str() {
+                            Some(s) if !s.is_empty() => out.push(s.to_string()),
+                            _ => {
+                                return Err(format!(
+                                    "joint '{name}' carries must be a list of part names"
+                                ))
+                            }
+                        }
+                    }
+                    out
+                }
+            };
             joints.push(Joint {
                 name,
                 parent,
@@ -477,6 +510,7 @@ impl Rig {
                 axis,
                 kind,
                 limits,
+                carries,
             });
         }
 

@@ -1492,13 +1492,24 @@ impl Scene {
         let poses = rig.poses(t);
         let mut applied = 0usize;
         for (joint, pose) in rig.joints.iter().zip(poses.iter()) {
-            let Some(part) = self.parts.get(&joint.name) else {
-                continue;
-            };
-            let mut mesh = (*part.mesh).clone();
-            mesh.transform_rigid(&pose.rot, pose.trans);
-            self.set_part(joint.name.clone(), mesh)?;
-            applied += 1;
+            // The joint's own name first, then anything it carries. A forearm is a shell
+            // plus an elbow cylinder plus a hand, and only the shell is named after the
+            // joint: moving just that one leaves the hand behind in mid-air, which is what
+            // the first rendered shot showed.
+            let names = std::iter::once(&joint.name).chain(joint.carries.iter());
+            for name in names {
+                let Some(part) = self.parts.get(name) else {
+                    if std::ptr::eq(name, &joint.name) {
+                        // A joint with no part of its own is a pivot for its children.
+                        break;
+                    }
+                    continue;
+                };
+                let mut mesh = (*part.mesh).clone();
+                mesh.transform_rigid(&pose.rot, pose.trans);
+                self.set_part(name.clone(), mesh)?;
+                applied += 1;
+            }
         }
         Ok(applied)
     }
@@ -2230,20 +2241,32 @@ impl Scene {
     }
 
     /// Combine ALL named scene parts into a single `PolyMesh`, preserving every part's materials and colors.
+    ///
+    /// Parts are merged in **name order**, not in hash order. This is not tidiness: a HashMap
+    /// iterates in a different order in every process, so the same scene twice produced a
+    /// different triangle order, and the same command twice produced a different image. A
+    /// shot cannot be compared to a previous take, or assembled into a sequence, if take two
+    /// is not take one. Found the hard way: a 48-frame sequence re-rendered frame 12 and it
+    /// came out 8f2d81a1 against 9acb1ad1.
     pub fn merged_scene_mesh(&self) -> Result<PolyMesh, SceneError> {
         self.require_unperturbed_session()?;
         if self.parts.is_empty() && self.instances.is_empty() {
             return Err(SceneError::EmptyScene);
         }
         let mut out: Option<PolyMesh> = None;
-        for p in self.parts.values() {
+        let mut names: Vec<&String> = self.parts.keys().collect();
+        names.sort();
+        for name in names {
+            let p = &self.parts[name];
             match &mut out {
                 None => out = Some((*p.mesh).clone()),
                 Some(acc) => acc.append_mesh(&p.mesh),
             }
         }
-        for inst_list in self.instances.values() {
-            for inst in inst_list {
+        let mut sets: Vec<&String> = self.instances.keys().collect();
+        sets.sort();
+        for set in sets {
+            for inst in &self.instances[set] {
                 let transformed = inst.trs.transform_mesh(&inst.mesh);
                 match &mut out {
                     None => out = Some(transformed),
@@ -2812,6 +2835,101 @@ impl Scene {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_joint_carries_the_parts_it_is_not_named_after() {
+        use crate::rig::{Joint, Rig};
+
+        // The first rendered shot had the hands hanging in mid-air: a forearm is a shell,
+        // an elbow cylinder and a hand, and only the shell is named after the joint, so the
+        // other two stayed where they were while the joint turned. This is that shot,
+        // reduced to two parts 1 m apart that must stay 1 m apart.
+        let mut scene = Scene::new();
+        let mut shell = crate::primitives::make_box(0.4, 0.4, 0.4, 0);
+        for v in &mut shell.verts {
+            v.x += 2.0;
+        }
+        scene.set_part("fore", shell).unwrap();
+        let mut hand = crate::primitives::make_box(0.2, 0.2, 0.2, 0);
+        for v in &mut hand.verts {
+            v.x += 3.0;
+        }
+        scene.set_part("hand", hand).unwrap();
+
+        let rig = Rig::new(vec![Joint::revolute(
+            "fore",
+            Vec3 {
+                x: 0.0,
+                y: 0.0,
+                z: 1.0,
+            },
+            Vec3 {
+                x: 1.0,
+                y: 0.0,
+                z: 0.0,
+            },
+        )
+        .carrying(&["hand"])])
+        .with_channel(crate::rig::Channel {
+            joint: 0,
+            keys: vec![(0.0, 0.0), (1.0, std::f64::consts::FRAC_PI_2)],
+            easing: crate::rig::Easing::Linear,
+        });
+
+        let applied = scene.pose_in_place(&rig, 1.0).unwrap();
+        assert_eq!(applied, 2, "the joint and the part it carries");
+
+        let centre = |part: &str| {
+            let m = scene.get_part(part).unwrap();
+            let n = m.verts.len() as f64;
+            m.verts
+                .iter()
+                .fold(Vec3 { x: 0.0, y: 0.0, z: 0.0 }, |a, v| a + *v)
+                * (1.0 / n)
+        };
+        let fore = centre("fore");
+        let hand = centre("hand");
+        // (2,0,0) and (3,0,0) turn a quarter about Z through (1,0,0): (1,1,0) and (1,2,0).
+        assert!(
+            (fore - Vec3 { x: 1.0, y: 1.0, z: 0.0 }).len() < 1e-9,
+            "forearm landed at {fore:?}"
+        );
+        assert!(
+            (hand - Vec3 { x: 1.0, y: 2.0, z: 0.0 }).len() < 1e-9,
+            "the hand did not follow its forearm: {hand:?}"
+        );
+    }
+
+    #[test]
+    fn parts_merge_in_name_order_not_hash_order() {
+        // A HashMap iterates differently in every process, so merging in map order made the
+        // same scene render differently on two runs of the same command. The five parts here
+        // are inserted in reverse alphabetical order, so an implementation that follows
+        // insertion order and one that follows hash order both fail: only sorting passes.
+        let mut scene = Scene::new();
+        for (name, size) in [("e", 1.0), ("d", 2.0), ("c", 3.0), ("b", 4.0), ("a", 5.0)] {
+            let mut m = crate::primitives::make_box(size, size, size, 0);
+            // Tag each part by moving it, so the merged order can be read back from vertex 0.
+            for v in &mut m.verts {
+                v.x += size * 10.0;
+            }
+            scene.set_part(name, m).unwrap();
+        }
+        let merged = scene.merged_scene_mesh().unwrap();
+        // "a" is the 5 m box centred at x+50, so the first vertex of the merge is its
+        // corner at 47.5, -2.5.
+        let first = merged.verts[0];
+        assert!(
+            (first.x - 47.5).abs() < 1e-9 && (first.y + 2.5).abs() < 1e-9,
+            "merge did not start with part 'a': first vertex {first:?}"
+        );
+        // And the whole merge has to be stable across calls, not just sorted once.
+        let again = scene.merged_scene_mesh().unwrap();
+        assert_eq!(merged.verts.len(), again.verts.len());
+        for (x, y) in merged.verts.iter().zip(again.verts.iter()) {
+            assert_eq!(x, y, "the merge is not repeatable");
+        }
+    }
 
     #[test]
     fn posing_a_rig_moves_the_part_the_joint_is_named_after() {

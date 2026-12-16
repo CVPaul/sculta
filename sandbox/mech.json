@@ -2,10 +2,14 @@
   "degrees": true,
   "joints": [
     { "name": "head",     "axis": [0, 0, 1], "pivot": [0, 0, 3.24], "limits": [-40, 40] },
-    { "name": "upper_r",  "parent": "head",  "axis": [0, 1, 0], "pivot": [0.95, 0, 2.92], "limits": [-70, 30] },
-    { "name": "fore_r",   "parent": "upper_r", "axis": [0, 1, 0], "pivot": [1.02, 0, 2.06], "limits": [0, 115] },
-    { "name": "upper_l",  "parent": "head",  "axis": [0, 1, 0], "pivot": [-0.95, 0, 2.92], "limits": [-70, 30] },
-    { "name": "fore_l",   "parent": "upper_l", "axis": [0, 1, 0], "pivot": [-1.02, 0, 2.06], "limits": [0, 115] }
+    { "name": "upper_r",  "parent": "head",  "axis": [0, 1, 0], "pivot": [0.95, 0, 2.92], "limits": [-70, 30],
+      "carries": ["shoulder_r", "pad_r"] },
+    { "name": "fore_r",   "parent": "upper_r", "axis": [0, 1, 0], "pivot": [1.02, 0, 2.06], "limits": [0, 115],
+      "carries": ["elbow_r", "hand_r"] },
+    { "name": "upper_l",  "parent": "head",  "axis": [0, 1, 0], "pivot": [-0.95, 0, 2.92], "limits": [-70, 30],
+      "carries": ["shoulder_l", "pad_l"] },
+    { "name": "fore_l",   "parent": "upper_l", "axis": [0, 1, 0], "pivot": [-1.02, 0, 2.06], "limits": [0, 115],
+      "carries": ["elbow_l", "hand_l"] }
   ],
   "channels": [
     { "joint": "head",    "easing": "smooth", "keys": [[0, 0], [2.0, -12], [4.0, 6]] },
