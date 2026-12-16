@@ -1,0 +1,20 @@
+# Shadow probe: things that must cast onto the ground for the shadow map to be
+# worth anything. Before this pass the ground was uniformly lit and every object
+# looked pasted onto the image rather than standing on it.
+
+ground = box(14, 14, 0.4)
+  | mat("ground", color=(0.40, 0.41, 0.44), metallic=0.05, roughness=0.85)
+  | move(0, 0, -0.2)
+
+block = box(1.8, 1.8, 1.8)
+  | bevel(vertical, 0.12, 1)
+  | mat("block", color=(0.55, 0.57, 0.60), metallic=0.70, roughness=0.32)
+  | move(-2.2, 0, 1.1)
+
+ball = sphere(1.0, segs=48, rings=32) | smooth(35)
+  | mat("ball", color=(0.80, 0.55, 0.30), metallic=0.25, roughness=0.28)
+  | move(0.4, 0.6, 1.0)
+
+post = cyl(0.25, 4.2, 24)
+  | mat("post", color=(0.62, 0.63, 0.66), metallic=0.85, roughness=0.20)
+  | move(3.0, -1.2, 2.1)

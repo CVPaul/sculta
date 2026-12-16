@@ -266,6 +266,7 @@ fn ggx_specular(n: Vec3, v: Vec3, l: Vec3, f0: [f32; 3], roughness: f32) -> [f32
 /// every call site downstream interpolates and writes u8.
 #[allow(clippy::too_many_arguments)]
 fn shade_pbr(
+    point: Vec3,
     n: Vec3,
     view: Vec3,
     key_dir: Vec3,
@@ -274,6 +275,7 @@ fn shade_pbr(
     metallic: f32,
     roughness: f32,
     emissive_rgb: [f32; 3],
+    shadow: Option<&ShadowMap>,
 ) -> [f32; 3] {
     let m = metallic.clamp(0.0, 1.0) as f32;
     let rough = (roughness as f32).clamp(0.04, 1.0);
@@ -294,19 +296,32 @@ fn shade_pbr(
 
     // Key and fill. Intensities are tuned so a mid-grey dielectric lands near the
     // same exposure as the old shader, so switching does not shift every preview.
-    for (ldir, intensity, tint) in [
+    for (li, (ldir, intensity, tint)) in [
         (key_dir, 2.3f32, [1.00f32, 0.97, 0.92]),
         (fill_dir, 0.85f32, [0.70f32, 0.81, 1.00]),
-    ] {
+    ]
+    .into_iter()
+    .enumerate()
+    {
         let ndl = n.dot(ldir).max(0.0) as f32;
         if ndl <= 1e-4 {
             continue;
         }
+        // Only the key light casts; the fill exists to keep the shadow side readable.
+        let vis = if li == 0 {
+            shadow.map_or(1.0, |s| s.visibility(point, n))
+        } else {
+            1.0
+        };
+        if vis <= 1e-4 {
+            continue;
+        }
+        let scale = intensity * vis;
         let spec = ggx_specular(n, view, ldir, f0, rough);
         let kd = 1.0 - m;
         for i in 0..3 {
-            let diffuse = base[i] * kd * ndl * intensity * tint[i] * std::f32::consts::FRAC_1_PI;
-            acc[i] += diffuse + spec[i] * intensity * tint[i];
+            let diffuse = base[i] * kd * ndl * scale * tint[i] * std::f32::consts::FRAC_1_PI;
+            acc[i] += diffuse + spec[i] * scale * tint[i];
         }
     }
 
@@ -338,6 +353,170 @@ fn shade_pbr(
         (linear_to_srgb(aces_filmic(acc[1])) * 255.0).clamp(0.0, 255.0),
         (linear_to_srgb(aces_filmic(acc[2])) * 255.0).clamp(0.0, 255.0),
     ]
+}
+
+// ---------------------------------------------------------------------------
+// Shadow mapping.
+//
+// One orthographic depth map per view, built from the same key direction the
+// shading uses (which is camera-relative, so each of the four preview panels gets
+// a light angle that reads well rather than three dark panels). Lookup is 3x3 PCF
+// with a slope-scaled bias; without shadows a mecha part floats over its own
+// ground and every panel seam reads as a drawn line instead of an occlusion.
+// ---------------------------------------------------------------------------
+
+struct ShadowMap {
+    res: usize,
+    /// Largest light-space depth per texel (nearer to the light wins).
+    depth: Vec<f32>,
+    right: Vec3,
+    up: Vec3,
+    /// Light direction, pointing from the surface toward the light.
+    to_light: Vec3,
+    u0: f64,
+    v0: f64,
+    u_span: f64,
+    v_span: f64,
+    bias_scale: f64,
+}
+
+impl ShadowMap {
+    fn build(mesh: &PolyMesh, to_light: Vec3, res: usize) -> Option<Self> {
+        if mesh.verts.is_empty() || mesh.faces.is_empty() || res == 0 {
+            return None;
+        }
+        let to_light = to_light.normalized();
+        // Any stable tangent will do; pick the world axis least aligned with the light.
+        let seed = if to_light.z.abs() < 0.9 { Vec3::Z } else { Vec3::X };
+        let right = seed.cross(to_light).normalized();
+        let up = to_light.cross(right).normalized();
+
+        let mut u_min = f64::INFINITY;
+        let mut u_max = f64::NEG_INFINITY;
+        let mut v_min = f64::INFINITY;
+        let mut v_max = f64::NEG_INFINITY;
+        for v in &mesh.verts {
+            let u = v.dot(right);
+            let w = v.dot(up);
+            u_min = u_min.min(u);
+            u_max = u_max.max(u);
+            v_min = v_min.min(w);
+            v_max = v_max.max(w);
+        }
+        if !(u_max > u_min && v_max > v_min) {
+            return None;
+        }
+        let pad_u = (u_max - u_min) * 0.02;
+        let pad_v = (v_max - v_min) * 0.02;
+        let u0 = u_min - pad_u;
+        let v0 = v_min - pad_v;
+        let u_span = (u_max - u_min) + 2.0 * pad_u;
+        let v_span = (v_max - v_min) + 2.0 * pad_v;
+
+        let mut depth = vec![f32::NEG_INFINITY; res * res];
+        let scale_u = res as f64 / u_span;
+        let scale_v = res as f64 / v_span;
+
+        for fi in 0..mesh.faces.len() {
+            for tri in mesh.triangulate_face(fi) {
+                let p: [[f64; 3]; 3] = std::array::from_fn(|i| {
+                    let v = mesh.verts[tri[i]];
+                    [
+                        (v.dot(right) - u0) * scale_u,
+                        (v.dot(up) - v0) * scale_v,
+                        v.dot(to_light),
+                    ]
+                });
+                Self::raster_depth(&mut depth, res, p);
+            }
+        }
+
+        let diag = (u_span * u_span + v_span * v_span).sqrt();
+        Some(Self {
+            res,
+            depth,
+            right,
+            up,
+            to_light,
+            u0,
+            v0,
+            u_span,
+            v_span,
+            // One texel of world size is enough to absorb the depth quantisation.
+            bias_scale: 1.5 * diag / res as f64,
+        })
+    }
+
+    fn raster_depth(depth: &mut [f32], res: usize, p: [[f64; 3]; 3]) {
+        let area = (p[1][0] - p[0][0]) * (p[2][1] - p[0][1])
+            - (p[2][0] - p[0][0]) * (p[1][1] - p[0][1]);
+        if area.abs() < 1e-9 {
+            return;
+        }
+        let min_x = p.iter().map(|q| q[0] as f64).fold(f64::INFINITY, f64::min).floor() as i64;
+        let max_x = p.iter().map(|q| q[0] as f64).fold(f64::NEG_INFINITY, f64::max).ceil() as i64;
+        let min_y = p.iter().map(|q| q[1] as f64).fold(f64::INFINITY, f64::min).floor() as i64;
+        let max_y = p.iter().map(|q| q[1] as f64).fold(f64::NEG_INFINITY, f64::max).ceil() as i64;
+        let x0 = min_x.max(0);
+        let x1 = max_x.min(res as i64 - 1);
+        let y0 = min_y.max(0);
+        let y1 = max_y.min(res as i64 - 1);
+        if x0 > x1 || y0 > y1 {
+            return;
+        }
+        let inv_area = 1.0 / area;
+        for y in y0..=y1 {
+            for x in x0..=x1 {
+                let px = x as f64 + 0.5;
+                let py = y as f64 + 0.5;
+                let w0 = ((p[1][0] - px) * (p[2][1] - py) - (p[2][0] - px) * (p[1][1] - py)) * inv_area;
+                let w1 = ((p[2][0] - px) * (p[0][1] - py) - (p[0][0] - px) * (p[2][1] - py)) * inv_area;
+                let w2 = 1.0 - w0 - w1;
+                if w0 < -1e-6 || w1 < -1e-6 || w2 < -1e-6 {
+                    continue;
+                }
+                let t = (w0 * p[0][2] + w1 * p[1][2] + w2 * p[2][2]) as f32;
+                let i = y as usize * res + x as usize;
+                if t > depth[i] {
+                    depth[i] = t;
+                }
+            }
+        }
+    }
+
+    /// Fraction of the light that reaches `point`, in `0.0..=1.0`.
+    fn visibility(&self, point: Vec3, normal: Vec3) -> f32 {
+        let u = (point.dot(self.right) - self.u0) / self.u_span * self.res as f64;
+        let v = (point.dot(self.up) - self.v0) / self.v_span * self.res as f64;
+        if u < 0.0 || v < 0.0 || u >= self.res as f64 || v >= self.res as f64 {
+            return 1.0;
+        }
+        let ndl = normal.dot(self.to_light).clamp(0.0, 1.0);
+        // Grazing surfaces need more slack or they shadow themselves in stripes.
+        let bias = (self.bias_scale * (1.0 + 2.0 * (1.0 - ndl))) as f32;
+        let t = point.dot(self.to_light) as f32;
+        let cx = u.floor() as i64;
+        let cy = v.floor() as i64;
+        let mut lit = 0u32;
+        for dy in -1i64..=1 {
+            for dx in -1i64..=1 {
+                let sx = cx + dx;
+                let sy = cy + dy;
+                if sx < 0 || sy < 0 || sx >= self.res as i64 || sy >= self.res as i64 {
+                    lit += 1;
+                    continue;
+                }
+                let stored = self.depth[sy as usize * self.res + sx as usize];
+                // `stored` is the surface nearest the light. A fragment is lit when it
+                // is no further than that surface plus the bias - the bias must loosen
+                // the comparison, or every flat receiver shadows itself uniformly.
+                if t + bias >= stored {
+                    lit += 1;
+                }
+            }
+        }
+        lit as f32 / 9.0
+    }
 }
 
 // Anchor the screen-space gradients at the farthest perspective vertex.
@@ -402,6 +581,74 @@ impl Framebuffer {
         self.rgb[idx + 2] = b;
         if !self.alpha.is_empty() {
             self.alpha[idx / 3] = 255;
+        }
+    }
+
+    /// Per-pixel shaded triangle. The closure is handed perspective-correct
+    /// barycentric weights and returns a display colour, so shading can depend on
+    /// world position and interpolated normals - which is what shadow lookups and
+    /// texture fetches need. The Gouraud path cannot express either: it evaluates
+    /// the shader once per corner, so a 14 m ground plane got exactly three samples.
+    fn raster_tri_shaded(
+        &mut self,
+        p_in: [[f32; 3]; 3],
+        inv_z: [f32; 3],
+        shade: &mut dyn FnMut([f32; 3]) -> [u8; 3],
+        vp: (i32, i32, i32, i32),
+    ) {
+        let p: [[f64; 3]; 3] = std::array::from_fn(|i| p_in[i].map(f64::from));
+        let area = (p[1][0] - p[0][0]) * (p[2][1] - p[0][1])
+            - (p[2][0] - p[0][0]) * (p[1][1] - p[0][1]);
+        if area.abs() < 1e-4 {
+            return;
+        }
+        let min_x = (p.iter().map(|q| q[0] as f64).fold(f64::INFINITY, f64::min).floor() as i32).max(vp.0);
+        let max_x = (p.iter().map(|q| q[0] as f64).fold(f64::NEG_INFINITY, f64::max).ceil() as i32)
+            .min(vp.2 - 1);
+        let min_y = (p.iter().map(|q| q[1] as f64).fold(f64::INFINITY, f64::min).floor() as i32).max(vp.1);
+        let max_y = (p.iter().map(|q| q[1] as f64).fold(f64::NEG_INFINITY, f64::max).ceil() as i32)
+            .min(vp.3 - 1);
+        if min_x > max_x || min_y > max_y {
+            return;
+        }
+        let inv_area = 1.0 / area;
+        for y in min_y..=max_y {
+            let py = y as f64 + 0.5;
+            let row = y as usize * self.w;
+            for x in min_x..=max_x {
+                let px = x as f64 + 0.5;
+                let w1 = ((p[2][0] - px) * (p[0][1] - py) - (p[0][0] - px) * (p[2][1] - py))
+                    * inv_area;
+                let w2 = ((p[0][0] - px) * (p[1][1] - py) - (p[1][0] - px) * (p[0][1] - py))
+                    * inv_area;
+                let w0 = 1.0 - w1 - w2;
+                if w0 < 0.0 || w1 < 0.0 || w2 < 0.0 {
+                    continue;
+                }
+                let (w0, w1, w2) = (w0 as f32, w1 as f32, w2 as f32);
+                // Perspective correction: divide each weight by its own depth.
+                let w = [w0, w1, w2];
+                let rz = w[0] * inv_z[0] + w[1] * inv_z[1] + w[2] * inv_z[2];
+                if rz <= 0.0 {
+                    continue;
+                }
+                let weights = [
+                    w[0] * inv_z[0] / rz,
+                    w[1] * inv_z[1] / rz,
+                    w[2] * inv_z[2] / rz,
+                ];
+                let z = (f64::from(w[0]) * p[0][2] + f64::from(w[1]) * p[1][2] + f64::from(w[2]) * p[2][2]) as f32;
+                let idx = row + x as usize;
+                if z >= self.zbuf[idx] {
+                    continue;
+                }
+                let c = shade(weights);
+                self.zbuf[idx] = z;
+                let ci = idx * 3;
+                self.rgb[ci] = c[0];
+                self.rgb[ci + 1] = c[1];
+                self.rgb[ci + 2] = c[2];
+            }
         }
     }
 
@@ -1199,6 +1446,56 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn a_block_casts_a_shadow_but_does_not_darken_the_whole_plate() {
+        // Two failure modes were hit while building this, and both are caught here:
+        // a shadow map that is never consulted (no shadow at all) and a bias pointing
+        // the wrong way (the plate shadows itself, so everything goes uniformly dark).
+        let plate = |extra: Option<crate::mesh::PolyMesh>| {
+            let mut mesh = make_box(8.0, 8.0, 0.4, 0);
+            for v in &mut mesh.verts {
+                v.z -= 0.2;
+            }
+            if let Some(block) = extra {
+                mesh.append_mesh(&block);
+            }
+            let c = Camera {
+                eye: [4.0, -6.0, 5.0],
+                target: [0., 0., 0.],
+                up: [0., 0., 1.],
+                width: 240,
+                height: 240,
+                ortho_height: Some(7.0),
+                fov_y_degrees: None,
+            };
+            render_camera_png_bytes(&mesh, &c).unwrap();
+            RENDER_POOL.with(|pool| {
+                let fb = pool.borrow();
+                fb.rgb.chunks_exact(3).map(|p| p[0]).collect::<Vec<u8>>()
+            })
+        };
+
+        let bare = plate(None);
+        let mut block = make_box(1.0, 1.0, 1.0, 0);
+        for v in &mut block.verts {
+            v.z += 1.2;
+        }
+        let blocked = plate(Some(block));
+
+        let darker = bare.iter().zip(&blocked).filter(|(a, b)| **b + 8 < **a).count();
+        let changed = bare.iter().zip(&blocked).filter(|(a, b)| a.abs_diff(**b) > 8).count();
+        let total = bare.len();
+
+        assert!(
+            darker > 150,
+            "the block casts no visible shadow: {darker} pixels darkened"
+        );
+        assert!(
+            changed * 100 / total < 45,
+            "the whole plate darkened, which means it is shadowing itself: {changed} of {total}"
+        );
+    }
+
+    #[test]
     fn metalness_and_roughness_are_visible_in_the_preview() {
         // Acceptance for the material pass. The old shader had no specular lobe, no
         // metalness and no roughness, so all four renders below were pixel-identical:
@@ -1631,6 +1928,8 @@ fn render_framebuffer(
             };
             let key_dir = (cam.right * 0.45 + cam.up * 0.65 - cam.fwd * 0.62).normalized();
             let fill_dir = (-cam.right * 0.6 + cam.up * 0.3 - cam.fwd * 0.5).normalized();
+            // Built per view because the key direction is camera-relative.
+            let shadow = ShadowMap::build(mesh, key_dir, 512);
 
             let paint_frame = |t: &RenderTri| {
                 frame.filter(|f| f.perspective && (t.base[0] != t.base[1] || t.base[1] != t.base[2]))
@@ -1658,11 +1957,72 @@ fn render_framebuffer(
                 let p1 = proj_verts[t.verts[1]];
                 let p2 = proj_verts[t.verts[2]];
                 let flip = if back_facing { -1.0 } else { 1.0 };
-                if t.is_smooth {
-                    let shade = |nv: Vec3, base: [f32; 3]| -> [f32; 3] {
-                        shade_pbr(
-                            nv * flip, to_eye, key_dir, fill_dir, base, t.metallic, t.roughness,
+                // Vertex-painted faces keep the dedicated paint path: it blends corner
+                // colours in display space, which is what --scene previews of painted
+                // glTF meshes expect, and it is not what this path reproduces.
+                let per_pixel = shadow.is_some() && paint_frame(t).is_none();
+                let inv_z = match frame {
+                    Some(f) if f.perspective => [
+                        f.reciprocal_distance(p0[2]) as f32,
+                        f.reciprocal_distance(p1[2]) as f32,
+                        f.reciprocal_distance(p2[2]) as f32,
+                    ],
+                    _ => [1.0, 1.0, 1.0],
+                };
+                if per_pixel {
+                    // Shadow lookups and texture fetches only make sense per pixel: the
+                    // Gouraud path evaluates the shader once per corner, which on a large
+                    // flat face is the difference between a shadow and no shadow.
+                    let mut shade_at = |w: [f32; 3]| -> [u8; 3] {
+                        let (w0, w1, w2) = (w[0] as f64, w[1] as f64, w[2] as f64);
+                        let wp = mesh.verts[t.verts[0]] * w0
+                            + mesh.verts[t.verts[1]] * w1
+                            + mesh.verts[t.verts[2]] * w2;
+                        let nb = if t.is_smooth {
+                            t.corner_n[0] * w0 + t.corner_n[1] * w1 + t.corner_n[2] * w2
+                        } else {
+                            t.face_n
+                        };
+                        // Always weight the corner colours: a flat-shaded face can still
+                        // carry a per-corner colour gradient, and taking just base[0]
+                        // flattens it to one end of the ramp.
+                        let bc: [f32; 3] = std::array::from_fn(|i| {
+                            (t.base[0][i] as f64 * w0
+                                + t.base[1][i] as f64 * w1
+                                + t.base[2][i] as f64 * w2) as f32
+                        });
+                        let c = shade_pbr(
+                            wp,
+                            nb.normalized() * flip,
+                            to_eye,
+                            key_dir,
+                            fill_dir,
+                            bc,
+                            t.metallic,
+                            t.roughness,
                             t.emissive,
+                            shadow.as_ref(),
+                        );
+                        [
+                            c[0].clamp(0.0, 255.0) as u8,
+                            c[1].clamp(0.0, 255.0) as u8,
+                            c[2].clamp(0.0, 255.0) as u8,
+                        ]
+                    };
+                    fb.raster_tri_shaded([p0, p1, p2], inv_z, &mut shade_at, *vp);
+                } else if t.is_smooth {
+                    let shade = |corner: usize, nv: Vec3, base: [f32; 3]| -> [f32; 3] {
+                        shade_pbr(
+                            mesh.verts[t.verts[corner]],
+                            nv * flip,
+                            to_eye,
+                            key_dir,
+                            fill_dir,
+                            base,
+                            t.metallic,
+                            t.roughness,
+                            t.emissive,
+                            shadow.as_ref(),
                         )
                     };
                     fb.raster_tri_gouraud(
@@ -1670,16 +2030,29 @@ fn render_framebuffer(
                         p0,
                         p1,
                         p2,
-                        shade(t.corner_n[0], t.base[0]),
-                        shade(t.corner_n[1], t.base[1]),
-                        shade(t.corner_n[2], t.base[2]),
+                        shade(0, t.corner_n[0], t.base[0]),
+                        shade(1, t.corner_n[1], t.base[1]),
+                        shade(2, t.corner_n[2], t.base[2]),
                         *vp,
                     );
                 } else {
                     let n = t.face_n * flip;
+                    let centroid = (mesh.verts[t.verts[0]]
+                        + mesh.verts[t.verts[1]]
+                        + mesh.verts[t.verts[2]])
+                        * (1.0 / 3.0);
                     let col = |base: [f32; 3]| -> [f32; 3] {
                         shade_pbr(
-                            n, to_eye, key_dir, fill_dir, base, t.metallic, t.roughness, t.emissive,
+                            centroid,
+                            n,
+                            to_eye,
+                            key_dir,
+                            fill_dir,
+                            base,
+                            t.metallic,
+                            t.roughness,
+                            t.emissive,
+                            shadow.as_ref(),
                         )
                     };
                     if t.base[0] == t.base[1] && t.base[1] == t.base[2] {
@@ -1730,14 +2103,26 @@ fn render_framebuffer(
                         }
                         _ => -cam.fwd,
                     };
-                    let shade = |nv: Vec3, base: [f32; 3]| -> [f32; 3] {
+                    let shade = |corner: usize, nv: Vec3, base: [f32; 3]| -> [f32; 3] {
                         shade_pbr(
-                            nv * flip, to_eye, key_dir, fill_dir, base, t.metallic, t.roughness,
+                            mesh.verts[t.verts[corner]],
+                            nv * flip,
+                            to_eye,
+                            key_dir,
+                            fill_dir,
+                            base,
+                            t.metallic,
+                            t.roughness,
                             t.emissive,
+                            shadow.as_ref(),
                         )
                     };
                     let n = if t.is_smooth { t.corner_n } else { [t.face_n; 3] };
-                    let (c0, c1, c2) = (shade(n[0], t.base[0]), shade(n[1], t.base[1]), shade(n[2], t.base[2]));
+                    let (c0, c1, c2) = (
+                        shade(0, n[0], t.base[0]),
+                        shade(1, n[1], t.base[1]),
+                        shade(2, n[2], t.base[2]),
+                    );
                     fb.raster_tri_blend(paint_frame(t), p0, p1, p2, c0, c1, c2, t.alpha, *vp);
                 }
             }
