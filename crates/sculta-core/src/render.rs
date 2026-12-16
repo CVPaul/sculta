@@ -727,8 +727,9 @@ impl Default for Lens {
     }
 }
 
-/// Blur radius in pixels for a surface `dist` metres away, given a lens focused at
-/// `focus`.
+/// Diameter in pixels of the blur circle for a surface `dist` metres away, given a lens
+/// focused at `focus`. Diameter, not radius: that is the convention for a circle of
+/// confusion, and the sampling pass halves it.
 ///
 /// The thin-lens result: the circle of confusion on the sensor is
 /// `f^2 / (N (S - f)) * |d - S| / d`, which grows without bound in front of focus,
@@ -976,18 +977,19 @@ impl Framebuffer {
                         (1.0 / rec).abs()
                     }
                 };
-                // Circle of confusion: how far this depth's focal power sits from the
-                // focus plane, expressed in pixels of blur.
-                let coc = circle_of_confusion(dist, lens.focus, lens, frame_height)
-                    .min(MAX_RADIUS);
-                if coc < 0.6 {
+                // The circle of confusion is a *diameter*; the gather needs a radius.
+                // Halving it here rather than inside the optics keeps one conventional
+                // definition in one place, and gets the sampling the right size.
+                let coc = circle_of_confusion(dist, lens.focus, lens, frame_height);
+                let radius = (coc * 0.5).min(MAX_RADIUS);
+                if radius < 0.3 {
                     continue;
                 }
                 let mut acc = [0.0f32; 3];
                 let mut wsum = 0.0f32;
                 for &(ox, oy) in &taps {
-                    let sx = (x as f32 + ox * coc).round() as i32;
-                    let sy = (y as f32 + oy * coc).round() as i32;
+                    let sx = (x as f32 + ox * radius).round() as i32;
+                    let sy = (y as f32 + oy * radius).round() as i32;
                     if sx < 0 || sy < 0 || sx >= self.w as i32 || sy >= self.h as i32 {
                         continue;
                     }
@@ -2663,6 +2665,130 @@ mod look_at_camera_tests {
         assert_eq!(shutter(), (1, 0.0));
         let restored = render_camera_png_bytes(&mesh, &cam).expect("restored");
         assert!(restored == still, "clearing the shutter did not restore the frame");
+    }
+
+    #[test]
+    fn a_stopped_down_lens_keeps_more_in_focus() {
+        // The acceptance criterion for P3, measured on finished pixels rather than on
+        // the formula: two apertures, same subject distance, and the sharpness has to
+        // follow the f-number. A checkerboard face is the subject, because a texture
+        // edge has no geometry for the feature-edge pass to re-sharpen.
+        let mut fb = Framebuffer {
+            w: 256,
+            h: 256,
+            rgb: vec![0; 256 * 256 * 3],
+            hdr: Vec::new(),
+            alpha: Vec::new(),
+            zbuf: Vec::new(),
+        };
+        // 64-pixel cells, hard black and white, no antialiasing. Big cells on purpose: a\n        // fine checker minifies down to grey before the lens ever gets to blur it, and\n        // then both apertures measure the same and the test proves nothing.
+        for y in 0..256 {
+            for x in 0..256 {
+                let on = ((x / 16) + (y / 16)) % 2 == 0;
+                let v = if on { 235 } else { 20 };
+                let i = (y * 256 + x) * 3;
+                fb.rgb[i] = v;
+                fb.rgb[i + 1] = v;
+                fb.rgb[i + 2] = v;
+            }
+        }
+        let checker_png = encode_png(&fb);
+        // The fixture has to decode, or the face renders flat and every measurement
+        // below compares a uniform grey against another uniform grey.
+        assert!(
+            crate::texture::decode_png(&checker_png).is_ok(),
+            "the checker fixture must decode"
+        );
+
+        let plate = |distance: f64| {
+            let mut mesh = make_box(10.0, 0.15, 10.0, 0);
+            let mat = mesh.add_material(crate::mesh::Material {
+                color: [0.8, 0.8, 0.8, 1.0],
+                roughness: 0.9,
+                base_color_tex: Some(crate::mesh::Texture {
+                    name: "checker".into(),
+                    mime: "image/png",
+                    data: checker_png.clone().into(),
+                    sampler: [0; 4],
+                }),
+                ..crate::mesh::Material::default()
+            });
+            // Planar UVs by hand: make_box carries none, and without them every texel
+            // sample lands on the same corner of the texture and the face reads flat -
+            // which is exactly how the first version of this test "measured" no blur.
+            let verts = mesh.verts.clone();
+            for f in &mut mesh.faces {
+                f.mat_id = mat;
+                f.uvs = f
+                    .verts
+                    .iter()
+                    .map(|&v| {
+                        let p = verts[v as usize];
+                        // Half a metre per checker cell once the texture repeats.
+                        [(p.x * 0.125) as f32, (p.z * 0.125) as f32]
+                    })
+                    .collect();
+            }
+            mesh.translate(Vec3::new(0.0, distance, 0.0));
+            mesh
+        };
+        let camera = |height: usize| Camera {
+            eye: [0., 0.0, 0.0],
+            target: [0., 1.0, 0.0],
+            up: [0., 0., 1.],
+            width: height,
+            height,
+            ortho_height: None,
+            fov_y_degrees: Some(30.0),
+        };
+        // The steepest step along the middle row: a sharp checker boundary is one big
+        // jump, a blurred one is spread across several pixels and the peak drops.
+        let sharpness = |mesh: &PolyMesh, fstop: f32| -> f64 {
+            let cam = camera(256);
+            set_lens(Lens {
+                focus: 6.0,
+                focal_mm: 85.0,
+                fstop,
+                sensor_mm: 24.0,
+                gain: 1.0,
+            });
+            let png = render_camera_png_bytes(mesh, &cam).expect("render");
+            let img = crate::texture::decode_png(&png).expect("decode");
+            let y = img.height / 2;
+            let mut worst = 0.0f64;
+            for x in 1..img.width {
+                let i = (y * img.width + x) * 4;
+                let a = f64::from(img.rgba[i]);
+                let b = f64::from(img.rgba[i - 4]);
+                worst = worst.max((a - b).abs());
+            }
+            worst
+        };
+
+        // Subject at the focus distance: both apertures are sharp, within a hair of
+        // each other. If stopping down changed this, the focus distance itself is wrong.
+        let at_focus = plate(6.0);
+        let wide_focus = sharpness(&at_focus, 1.4);
+        let stopped_focus = sharpness(&at_focus, 2.8);
+        assert!(
+            stopped_focus > wide_focus * 0.9 && stopped_focus < wide_focus * 1.1,
+            "the focus plane must be sharp at any aperture: {wide_focus:.0} vs {stopped_focus:.0}"
+        );
+
+        // Subject behind the focus plane: stopping down has to keep visibly more edge
+        // contrast, because the circle of confusion scales with 1/N.
+        let far = plate(12.0);
+        let wide = sharpness(&far, 1.4);
+        let stopped = sharpness(&far, 8.0);
+        set_lens(Lens::default());
+        assert!(
+            stopped > wide * 1.4,
+            "stopping down did not sharpen the background: f/1.4 {wide:.0} vs f/2.8 {stopped:.0}"
+        );
+        assert!(
+            wide < wide_focus * 0.75,
+            "the background was not blurred at all: {wide:.0} vs in-focus {wide_focus:.0}"
+        );
     }
 
     #[test]
