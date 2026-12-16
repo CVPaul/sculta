@@ -246,6 +246,14 @@ thread_local! {
     static SPOT_LIGHTS: std::cell::RefCell<Vec<SpotLight>> =
         const { std::cell::RefCell::new(Vec::new()) };
 
+    /// Lights derived from emissive surfaces, rebuilt from the geometry on every render.
+    ///
+    /// A glowing visor that lights nothing around it is the cheapest lie in the frame, and the
+    /// hardest to spot in code: the surface emits, the neighbours do not receive. These are the
+    /// emitters, gathered from the triangles that actually emit.
+    static EMITTERS: std::cell::RefCell<Vec<Emitter>> =
+        const { std::cell::RefCell::new(Vec::new()) };
+
     /// Per-channel gains applied to the print, i.e. white balance. Neutral by default.
     static WHITE_BALANCE: std::cell::Cell<[f32; 3]> = const { std::cell::Cell::new([1.0; 3]) };
 }
@@ -475,6 +483,118 @@ pub fn clear_spot_lights() {
 #[must_use]
 pub fn spot_light_count() -> usize {
     SPOT_LIGHTS.with(|l| l.borrow().len())
+}
+
+/// A light derived from an emissive surface. It carries its own colour, because the whole point of
+/// the visor is that it is orange: the cheek beside it should be orange too.
+#[derive(Clone, Copy, Debug)]
+pub struct Emitter {
+    pub pos: Vec3,
+    /// Emitted intensity per channel, candela-ish, before the falloff term.
+    pub rgb: [f32; 3],
+    pub range: f32,
+}
+
+/// How many emitters a frame will carry. Four is enough for a visor, a chest core and two
+/// practicals, and it is the number the shading loop can afford per pixel.
+const MAX_EMITTERS: usize = 4;
+
+/// Turn emissive triangles into lights.
+///
+/// A Lambertian emitter of luminance `L` and area `A` has intensity `L * A`, which is the whole
+/// model - no fudge factor, and it is why a small panel at 1.7 is dim enough to leave the frame
+/// alone while the practical at 26 actually lights its wall. Triangles are merged when they are
+/// close and the same colour, so a four-triangle visor does not become four lights.
+fn gather_emitters(tris: &[([[f32; 3]; 3], [f32; 3], [f32; 3])]) -> Vec<Emitter> {
+    struct Cluster {
+        pos: Vec3,
+        normal: Vec3,
+        color: Vec3,
+        area: f64,
+        weight: f64,
+    }
+    let mut clusters: Vec<Cluster> = Vec::new();
+    for (corners, emissive, face_n) in tris.iter() {
+        let lum = 0.2126 * emissive[0] + 0.7152 * emissive[1] + 0.0722 * emissive[2];
+        if !lum.is_finite() || lum < 0.35 {
+            continue;
+        }
+        let a = Vec3::new(corners[0][0] as f64, corners[0][1] as f64, corners[0][2] as f64);
+        let b = Vec3::new(corners[1][0] as f64, corners[1][1] as f64, corners[1][2] as f64);
+        let c = Vec3::new(corners[2][0] as f64, corners[2][1] as f64, corners[2][2] as f64);
+        let area = (b - a).cross(c - a).len() * 0.5;
+        if !area.is_finite() || area <= 1e-9 {
+            continue;
+        }
+        let centre = (a + b + c) * (1.0 / 3.0);
+        let n = Vec3::new(face_n[0] as f64, face_n[1] as f64, face_n[2] as f64);
+        let mut merged = false;
+        for cl in clusters.iter_mut() {
+            let close = (cl.pos * (1.0 / cl.weight) - centre).len() < 0.30;
+            let same = (cl.color * (1.0 / cl.weight) - Vec3::new(
+                emissive[0] as f64,
+                emissive[1] as f64,
+                emissive[2] as f64,
+            ))
+            .len()
+                < 0.35 * (1.0 + lum as f64);
+            if close && same {
+                cl.pos = cl.pos + centre * area;
+                cl.normal = cl.normal + n * area;
+                cl.color = cl.color
+                    + Vec3::new(emissive[0] as f64, emissive[1] as f64, emissive[2] as f64) * area;
+                cl.weight += area;
+                cl.area += area;
+                merged = true;
+                break;
+            }
+        }
+        if !merged {
+            clusters.push(Cluster {
+                pos: centre * area,
+                normal: n * area,
+                color: Vec3::new(emissive[0] as f64, emissive[1] as f64, emissive[2] as f64)
+                    * area,
+                area,
+                weight: area,
+            });
+        }
+    }
+
+    let mut lights: Vec<(f64, Emitter)> = Vec::new();
+    for cl in clusters {
+        let w = cl.weight.max(1e-9);
+        let pos = cl.pos * (1.0 / w);
+        let mut normal = cl.normal * (1.0 / w);
+        if normal.len() < 1e-6 {
+            continue;
+        }
+        normal = normal.normalized();
+        let color = cl.color * (1.0 / w);
+        // Stand the emitter just off its own surface so its own face cannot shadow it. This is the
+        // same trick a lamp needs when it sits in a recess.
+        let at = pos + normal * 0.02;
+        // A panel that emits with radiance L over A behaves, from far enough away, as a point of
+        // intensity L*A. Radiance here is `emissive`, already linear.
+        let intensity = color * (cl.area / std::f64::consts::PI);
+        let peak = intensity.len() as f32;
+        if !peak.is_finite() || peak <= 1e-6 {
+            continue;
+        }
+        // Range follows the emitted power: a dim sticker is allowed to touch one neighbouring plate,
+        // not the whole hangar, and the falloff is what makes it read as a small source.
+        let range = (1.2 + 2.2 * peak.sqrt()).clamp(1.2, 6.0);
+        lights.push((
+            peak as f64,
+            Emitter {
+                pos: at,
+                rgb: [intensity.x as f32, intensity.y as f32, intensity.z as f32],
+                range,
+            },
+        ));
+    }
+    lights.sort_by(|a, b| b.0.total_cmp(&a.0));
+    lights.into_iter().take(MAX_EMITTERS).map(|(_, l)| l).collect()
 }
 
 /// Scale the key light, the fill light and the environment. A shot that wants an
@@ -871,6 +991,40 @@ fn shade_pbr(
             for i in 0..3 {
                 let diffuse = base[i] * kd * ndl * att * std::f32::consts::FRAC_1_PI;
                 acc[i] += diffuse + spec[i] * att;
+            }
+        }
+    });
+
+    // Emissive surfaces light their neighbours. This is the cheapest half of global illumination
+    // and the half that shows: without it a visor at 1.7 glows and the plate beside it stays flat,
+    // which is the one thing in a frame of this mecha that no amount of material work can hide.
+    // They cast no shadow, so they have to stay small sources - a visor lighting a cheek from two
+    // centimetres is fine; an emitter asked to light a whole hangar would leak through everything.
+    EMITTERS.with(|e| {
+        for emit in e.borrow().iter() {
+            let to = emit.pos - point;
+            let dist = to.len();
+            if dist >= emit.range as f64 || dist < 1e-4 {
+                continue;
+            }
+            let ldir = to * (1.0 / dist);
+            let ndl = n.dot(ldir).max(0.0) as f32;
+            if ndl <= 1e-4 {
+                continue;
+            }
+            let t = (dist / emit.range as f64).powi(4) as f32;
+            let window = (1.0 - t).max(0.0).powi(2);
+            let d = dist as f32;
+            let att = window / (d * d + 0.05);
+            if att <= 1e-6 {
+                continue;
+            }
+            let spec = ggx_specular(n, view, ldir, f0, rough);
+            let kd = 1.0 - m;
+            for i in 0..3 {
+                let e = emit.rgb[i];
+                acc[i] +=
+                    base[i] * kd * ndl * e * att * std::f32::consts::FRAC_1_PI + spec[i] * e * att;
             }
         }
     });
@@ -4383,6 +4537,101 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn an_emissive_surface_becomes_a_light_of_its_own_colour() {
+        // The whole model: a Lambertian emitter of radiance L over area A is a source of intensity
+        // L*A/pi from far enough away. No tuning constant, so a visor at 1.7 stays subtle and the
+        // practical at 26 lights its wall - the difference comes out of the geometry.
+        EMITTERS.with(|e| e.borrow_mut().clear());
+        let a = [0.0, 0.0, 0.0];
+        let b = [1.0, 0.0, 0.0];
+        let c = [0.0, 0.0, 1.0];
+        // Normal -Y, so the emitter should stand off the face along -Y.
+        let found = gather_emitters(&[([a, b, c], [1.0, 0.55, 0.20], [0.0, -1.0, 0.0])]);
+        assert_eq!(found.len(), 1, "one emissive triangle, one emitter");
+        let e = found[0];
+        let expect = 0.5 / std::f32::consts::PI; // area 0.5, radiance 1.0 in red
+        assert!(
+            (e.rgb[0] - expect).abs() < 1e-5,
+            "red intensity {} should be L*A/pi = {expect}",
+            e.rgb[0]
+        );
+        assert!(
+            e.rgb[0] > e.rgb[2] * 4.0,
+            "the emitter lost its colour: {:?}",
+            e.rgb
+        );
+        assert!(
+            e.pos.y < -0.019 && e.pos.y > -0.021,
+            "the emitter should stand 0.02 off its own face, got y={}",
+            e.pos.y
+        );
+    }
+
+    #[test]
+    fn a_dim_surface_does_not_become_a_light() {
+        // Metallic paint has a tiny emissive term in some materials; turning every one of those into
+        // a lamp would flood the set with lights nobody asked for.
+        EMITTERS.with(|e| e.borrow_mut().clear());
+        let tri = [
+            [0.0, 0.0, 0.0],
+            [1.0, 0.0, 0.0],
+            [0.0, 4.0, 0.0],
+        ];
+        let found = gather_emitters(&[(tri, [0.05, 0.05, 0.05], [0.0, 0.0, 1.0])]);
+        assert!(found.is_empty(), "a 0.05 emitter became a light");
+    }
+
+    #[test]
+    fn an_emitter_lights_the_plate_that_faces_it() {
+        // The frame this is for: a visor at 1.7 glowing and the cheek beside it staying black. The
+        // cheek has to warm up, and it has to warm *orange* - a white glow would be a different lie.
+        let point = Vec3::new(0.0, 0.0, 0.0);
+        let n = Vec3::new(0.0, 0.0, 1.0);
+        let view = Vec3::new(0.0, 0.0, 1.0);
+        let key = Vec3::new(0.0, 0.0, 1.0);
+        let args = |em: &[(Vec3, [f32; 3], f32)]| {
+            EMITTERS.with(|e| {
+                *e.borrow_mut() = em
+                    .iter()
+                    .map(|(pos, rgb, range)| Emitter {
+                        pos: *pos,
+                        rgb: *rgb,
+                        range: *range,
+                    })
+                    .collect();
+            });
+            shade_pbr(
+                point,
+                n,
+                view,
+                key,
+                key,
+                [0.5; 3],
+                0.0,
+                0.6,
+                [0.0; 3],
+                None,
+                &[],
+                &[],
+            )
+        };
+        let dark = args(&[]);
+        // 0.12 m away, a visor of radiance 1.7 over 0.003 m^2.
+        let lit = args(&[(Vec3::new(0.0, 0.0, 0.12), [0.0163, 0.0090, 0.0033], 1.6)]);
+        EMITTERS.with(|e| e.borrow_mut().clear());
+        assert!(
+            lit[0] > dark[0] + 1e-4,
+            "the emitter did not light the plate: {:.6} -> {:.6}",
+            dark[0],
+            lit[0]
+        );
+        assert!(
+            lit[0] > lit[2],
+            "the plate warmed up but lost the emitter's colour: {lit:?}"
+        );
+    }
+
+    #[test]
     fn a_cone_light_maps_its_own_direction_and_its_own_width() {
         // The map has to be aimed down the cone, not at the centroid of whatever is in range the
         // way a lamp's is - otherwise a rim from behind throws its shadow as though it stood in
@@ -5638,6 +5887,27 @@ fn render_framebuffer(
                 .iter()
                 .map(|s| LampShadow::build_for_spot_with_res(mesh, s, shadow_res))
                 .collect();
+            // Emitters come from the triangles that actually emit, rebuilt per frame because the rig
+            // moves them. They are not in the lamp list on purpose: they carry colour, and they get
+            // no shadow map - a 3 cm visor lighting a cheek needs no depth map, and one map per
+            // emitter would cost more than the light is worth.
+            {
+                let mut emit_input: Vec<([[f32; 3]; 3], [f32; 3], [f32; 3])> =
+                    Vec::with_capacity(8);
+                for t in &tris {
+                    if t.emissive[0] <= 0.0 && t.emissive[1] <= 0.0 && t.emissive[2] <= 0.0 {
+                        continue;
+                    }
+                    let corners = [
+                        [mesh.verts[t.verts[0]].x as f32, mesh.verts[t.verts[0]].y as f32, mesh.verts[t.verts[0]].z as f32],
+                        [mesh.verts[t.verts[1]].x as f32, mesh.verts[t.verts[1]].y as f32, mesh.verts[t.verts[1]].z as f32],
+                        [mesh.verts[t.verts[2]].x as f32, mesh.verts[t.verts[2]].y as f32, mesh.verts[t.verts[2]].z as f32],
+                    ];
+                    emit_input.push((corners, t.emissive, [t.face_n.x as f32, t.face_n.y as f32, t.face_n.z as f32]));
+                }
+                let found = gather_emitters(&emit_input);
+                EMITTERS.with(|e| *e.borrow_mut() = found);
+            }
 
             let paint_frame = |t: &RenderTri| {
                 frame.filter(|f| f.perspective && (t.base[0] != t.base[1] || t.base[1] != t.base[2]))
