@@ -14,14 +14,14 @@ OUT_PIPE = "sandbox/mech.pipe"
 OUT_RIG = "sandbox/mech.json"
 
 # ---------------------------------------------------------------- materials
-ARMOUR = 'color=(0.47, 0.50, 0.57), metallic=0.70, roughness=0.46'
-ARMOUR_DARK = 'color=(0.31, 0.33, 0.38), metallic=0.62, roughness=0.52'
+ARMOUR = 'color=(0.47, 0.50, 0.57), metallic=0.70, roughness=0.46, texture="sandbox/panel.png"'
+ARMOUR_DARK = 'color=(0.31, 0.33, 0.38), metallic=0.62, roughness=0.52, texture="sandbox/panel.png"'
 JOINT = 'color=(0.17, 0.18, 0.21), metallic=0.70, roughness=0.55'
 GOLD = 'color=(0.62, 0.52, 0.34), metallic=0.92, roughness=0.22'
 GLOW = 'color=(0.60, 0.28, 0.10), metallic=0.0, roughness=0.40, emissive=(1.0, 0.55, 0.20), emissive_strength=3.2'
 
 
-def bevel_box(name, size, at, bevel_w, mat, beveled=True, tag=None):
+def bevel_box(name, size, at, bevel_w, mat, beveled=True, tag=None, uv=False):
     """One beveled box part, moved into place."""
     sx, sy, sz = size
     x, y, z = at
@@ -29,6 +29,10 @@ def bevel_box(name, size, at, bevel_w, mat, beveled=True, tag=None):
     body = []
     if beveled:
         body.append(f"  | bevel(all, {bevel_w}, 2)")
+    if uv:
+        # Charts have to exist before the material that samples them. Without UVs the
+        # renderer ignores the image without complaint and the plate is a flat colour again.
+        body.append("  | unwrap()")
     body.append(f'  | mat("{tag or name}", {mat})')
     body.append(f"  | move({x}, {y}, {z})")
     return head + "\n" + "\n".join(body)
@@ -98,12 +102,12 @@ def build():
         "  | move(0, 0, -0.10)")
 
     # ---- core
-    add(bevel_box("pelvis", (0.86, 0.62, 0.42), (0, 0, 1.86), 0.06, ARMOUR_DARK))
+    add(bevel_box("pelvis", (0.86, 0.62, 0.42), (0, 0, 1.86), 0.06, ARMOUR_DARK, uv=True))
     add(bevel_box("waist", (0.52, 0.44, 0.26), (0, 0, 2.12), 0.04, JOINT))
-    add(bevel_box("torso", (1.34, 0.78, 0.86), (0, 0, 2.62), 0.09, ARMOUR))
+    add(bevel_box("torso", (1.34, 0.78, 0.86), (0, 0, 2.62), 0.09, ARMOUR, uv=True))
     # Layered breastplate: two plates, the inner one gold, sitting proud of the torso.
     add(bevel_box("chest", (0.92, 0.16, 0.62), (0, -0.44, 2.70), 0.05, GOLD))
-    add(bevel_box("chest_low", (0.70, 0.12, 0.24), (0, -0.46, 2.30), 0.03, ARMOUR_DARK))
+    add(bevel_box("chest_low", (0.70, 0.12, 0.24), (0, -0.46, 2.30), 0.03, ARMOUR_DARK, uv=True))
     # Emissive core between the plates.
     add(bevel_box("core", (0.13, 0.10, 0.18), (0, -0.50, 2.52), 0.02, GLOW, beveled=False))
     # Spine vents.
@@ -112,7 +116,7 @@ def build():
     add(bevel_box("collar", (0.44, 0.40, 0.18), (0, 0, 3.12), 0.04, JOINT))
 
     # ---- head
-    add(bevel_box("head", (0.44, 0.50, 0.40), (0, 0, 3.44), 0.05, ARMOUR))
+    add(bevel_box("head", (0.44, 0.50, 0.40), (0, 0, 3.44), 0.05, ARMOUR, uv=True))
     add(bevel_box("visor", (0.26, 0.06, 0.055), (0, -0.26, 3.48), 0.01, GLOW, beveled=False))
     add(bevel_box("crest", (0.06, 0.34, 0.16), (0, 0.02, 3.68), 0.02, GOLD, beveled=False))
 
@@ -129,17 +133,17 @@ def build():
             f"  | move({0.95 * side:.3f}, 0, 2.92)"
         )
         add(pauldron(tag, side))
-        add(bevel_box(f"upper_{tag}", (0.30, 0.32, 0.62), (1.02 * side, 0, 2.44), 0.04, ARMOUR))
+        add(bevel_box(f"upper_{tag}", (0.30, 0.32, 0.62), (1.02 * side, 0, 2.44), 0.04, ARMOUR, uv=True))
         add(cyl(f"elbow_{tag}", 0.15, 0.32, (1.02 * side, 0, 2.06), "x", JOINT))
-        add(bevel_box(f"fore_{tag}", (0.26, 0.28, 0.60), (1.02 * side, 0, 1.72), 0.035, ARMOUR_DARK))
+        add(bevel_box(f"fore_{tag}", (0.26, 0.28, 0.60), (1.02 * side, 0, 1.72), 0.035, ARMOUR_DARK, uv=True))
         add(bevel_box(f"hand_{tag}", (0.22, 0.26, 0.26), (1.02 * side, 0, 1.30), 0.03, JOINT))
 
     # ---- legs
     for side, tag in ((1, "r"), (-1, "l")):
         add(cyl(f"hip_{tag}", 0.18, 0.30, (0.34 * side, 0, 1.78), "x", JOINT))
-        add(bevel_box(f"thigh_{tag}", (0.34, 0.38, 0.72), (0.36 * side, 0, 1.30), 0.045, ARMOUR))
+        add(bevel_box(f"thigh_{tag}", (0.34, 0.38, 0.72), (0.36 * side, 0, 1.30), 0.045, ARMOUR, uv=True))
         add(cyl(f"knee_{tag}", 0.17, 0.36, (0.36 * side, 0, 0.90), "x", JOINT))
-        add(bevel_box(f"shin_{tag}", (0.30, 0.34, 0.66), (0.36 * side, -0.02, 0.52), 0.04, ARMOUR_DARK))
+        add(bevel_box(f"shin_{tag}", (0.30, 0.34, 0.66), (0.36 * side, -0.02, 0.52), 0.04, ARMOUR_DARK, uv=True))
         add(bevel_box(f"foot_{tag}", (0.34, 0.68, 0.22), (0.36 * side, -0.10, 0.11), 0.03, JOINT))
 
     return "\n\n".join(parts) + "\n"
