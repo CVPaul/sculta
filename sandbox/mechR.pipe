@@ -7637,6 +7637,16 @@ heel_plate_r = box(0.2200, 0.0400, 0.1400)
   | rot(0.0000, 0.0000, 8.0000)
   | move(0.5500, 0.4200, 0.1200)
 
+heel_plate_bolt_a_r = cylinder(0.0120, 0.0120, segs=12)
+  | mat("heel_plate_bolt_a_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(0.4900, 0.4500, 0.1500)
+
+heel_plate_bolt_b_r = cylinder(0.0120, 0.0120, segs=12)
+  | mat("heel_plate_bolt_b_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(0.6100, 0.4500, 0.1500)
+
 heel_brace_r = tube([(0.7000,0.3800,0.1400), (0.6800,0.2800,0.2600), (0.6000,0.1000,0.3400)], r=0.0180)
   | mat("heel_brace_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
 
@@ -8411,6 +8421,16 @@ heel_plate_l = box(0.2200, 0.0400, 0.1400)
   | mat("heel_plate_l", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
   | rot(0.0000, 0.0000, -8.0000)
   | move(-0.5500, 0.4200, 0.1200)
+
+heel_plate_bolt_a_l = cylinder(0.0120, 0.0120, segs=12)
+  | mat("heel_plate_bolt_a_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(-0.6100, 0.4500, 0.1500)
+
+heel_plate_bolt_b_l = cylinder(0.0120, 0.0120, segs=12)
+  | mat("heel_plate_bolt_b_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(-0.4900, 0.4500, 0.1500)
 
 heel_brace_l = tube([(-0.7000,0.3800,0.1400), (-0.6800,0.2800,0.2600), (-0.6000,0.1000,0.3400)], r=0.0180)
   | mat("heel_brace_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)

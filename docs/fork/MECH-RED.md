@@ -2479,6 +2479,17 @@ unchanged.
 - The ankle guard now has fasteners, but the foot silhouette is still simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 184 — heel plate bolts (v0.200)
+
+- Added two steel bolts on each heel plate. All are in the ankle carries.
+- The model is now **1100 parts**; rig checks report **12 joints, 1099 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`1f5cd2e5…5eb05e18`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1128 parts** (1099 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the heel bolts.
+- The heel plate now has fasteners, but the foot silhouette is still simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
