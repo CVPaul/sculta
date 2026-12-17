@@ -2542,6 +2542,16 @@ unchanged.
 - The rear waist manifold now has fasteners, but it is partly hidden by the backpack/rear plates
   in the back view. Still a blockout, not 1:1.
 
+## Round 190 — backpack side panel bolts (v0.206)
+
+- Added two steel bolts on each backpack side grille panel. Static with the torso.
+- The model is now **1122 parts**; rig checks report **12 joints, 1121 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`ab0d4f49…3bfe0f45`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1150 parts** (1121 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The backpack side panels now have fasteners, but they are side-facing and only partly visible
+  in the back view. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

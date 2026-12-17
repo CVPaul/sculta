@@ -586,6 +586,8 @@ def build():
                       cutouts=[(0.10, 0.18, 0.03, 0.0, 0.0, 0.08),
                                (0.10, 0.18, 0.03, 0.0, 0.0, 0.0),
                                (0.10, 0.18, 0.03, 0.0, 0.0, -0.08)]))
+        add(cyl("backpack_side_bolt_a_" + tag, 0.014, 0.02, (0.47 * side, 0.48, 3.44), "x", "steel", segs=12))
+        add(cyl("backpack_side_bolt_b_" + tag, 0.014, 0.02, (0.47 * side, 0.48, 3.24), "x", "steel", segs=12))
         add(bevel_box("backpack_side_backing_" + tag, (0.03, 0.20, 0.28), (0.40 * side, 0.57, 3.34), 0.006, "frame"))
         for j, z in enumerate((3.42, 3.34, 3.26), start=1):
             add(bevel_box(f"backpack_side_bar_{tag}{j}", (0.015, 0.16, 0.02), (0.47 * side, 0.57, z), 0.004, "steel"))
