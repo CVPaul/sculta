@@ -518,9 +518,16 @@ def build():
                       cutouts=[(0.10, 0.12, 0.035, 0.0, -0.04, -0.02)]))
         add(bevel_box("temple_slot_backing_" + tag, (0.03, 0.14, 0.06), (0.22 * side, -0.04, 4.12), 0.006, "frame"))
         add(bevel_box("temple_slot_bar_" + tag, (0.012, 0.10, 0.02), (0.272 * side, -0.04, 4.12), 0.004, "steel"))
+        add(tube("ear_hose_" + tag, [
+            (0.24 * side, -0.08, 4.02), (0.21 * side, -0.18, 4.00), (0.18 * side, -0.26, 3.99),
+        ], 0.012, "steel"))
     add(bevel_box("nose_ridge", (0.075, 0.16, 0.16), (0, -0.245, 4.18), 0.025, "red"))
     add(bevel_box("forehead", (0.10, 0.16, 0.20), (0, -0.255, 4.20), 0.03, "red"))
     add(bevel_box("mouth_vent", (0.22, 0.06, 0.045), (0, -0.286, 4.00), 0.012, "black"))
+    add(bevel_box("mouth_frame_top", (0.26, 0.04, 0.025), (0, -0.312, 4.025), 0.008, "red_dark"))
+    add(bevel_box("mouth_frame_bottom", (0.24, 0.04, 0.025), (0, -0.312, 3.975), 0.008, "red_dark"))
+    for side, tag in ((1, "r"), (-1, "l")):
+        add(bevel_box("mouth_frame_side_" + tag, (0.025, 0.04, 0.06), (0.125 * side, -0.312, 4.00), 0.008, "red_dark"))
     for k, xo in enumerate((-0.06, 0.0, 0.06), start=1):
         add(bevel_box(f"mouth_slat_{k}", (0.035, 0.02, 0.018), (xo, -0.322, 4.00), 0.005, "steel"))
     add(bevel_box("crest_base", (0.15, 0.30, 0.10), (0, 0.0, 4.31), 0.03, "red_dark"))
@@ -1023,6 +1030,8 @@ def rig(part_names, pose_test=False):
         "visor_hood", "cheek_armor_r", "cheek_armor_l", "cheek_vent_backing_r", "cheek_vent_backing_l",
         "cheek_vent_bar_r", "cheek_vent_bar_l", "eye_rim_top_r", "eye_rim_top_l",
         "eye_rim_bottom_r", "eye_rim_bottom_l",
+        "mouth_frame_top", "mouth_frame_bottom", "mouth_frame_side_r", "mouth_frame_side_l",
+        "ear_hose_r", "ear_hose_l",
     ])
 
     for tag, side in (("r", 1), ("l", -1)):

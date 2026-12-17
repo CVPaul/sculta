@@ -1524,6 +1524,18 @@ unchanged.
 - The head now has eye rims and the collar a trim seam, but the overall shape is still simpler
   than the reference. Still a blockout, not 1:1.
 
+## Round 104 — mouth mask frame and ear-to-jaw hoses (v0.120)
+
+- Added red_dark top/bottom/side frames around the mouth vent (top/bottom 0.26/0.24 × 0.04 ×
+  0.025 m, side bars 0.025 × 0.04 × 0.06 m) and two steel hoses running from the ear to the
+  jaw; all are in the head carries.
+- The model is now **695 parts**; rig checks report **12 joints, 694 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`9dd58fb6…8f92b4c8`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **723 parts** (694 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The head has a mouth mask frame and jaw hoses now, but its overall shape is still simpler
+  than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

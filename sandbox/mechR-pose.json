@@ -258,7 +258,13 @@
         "eye_rim_top_r",
         "eye_rim_top_l",
         "eye_rim_bottom_r",
-        "eye_rim_bottom_l"
+        "eye_rim_bottom_l",
+        "mouth_frame_top",
+        "mouth_frame_bottom",
+        "mouth_frame_side_r",
+        "mouth_frame_side_l",
+        "ear_hose_r",
+        "ear_hose_l"
       ],
       "parent": "pelvis"
     },
