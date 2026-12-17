@@ -908,6 +908,7 @@ def build():
         add(cyl("wrist_hinge_out_" + tag, 0.07, 0.04, (1.10 * side + 0.16 * side, wrist_y, 1.92), "x", "frame", segs=20))
         add(cyl("wrist_hinge_in_" + tag, 0.07, 0.04, (1.10 * side - 0.16 * side, wrist_y, 1.92), "x", "frame", segs=20))
         add(cyl("wrist_hinge_bolt_" + tag, 0.022, 0.05, (1.10 * side + 0.19 * side, wrist_y, 1.92), "x", "steel", segs=14))
+        add(cyl("wrist_hinge_bolt_in_" + tag, 0.022, 0.05, (1.10 * side - 0.19 * side, wrist_y, 1.92), "x", "steel", segs=14))
         hand_size = (0.30, 0.34, 0.26) if side == 1 else (0.23, 0.28, 0.22)
         add(bevel_box("hand_" + tag, hand_size, (1.10 * side, hand_y, 1.80), 0.04, "frame"))
         if side == 1:
@@ -1388,6 +1389,7 @@ def rig(part_names, pose_test=False):
             f"forearm_lower_bolt_b_{tag}", f"forearm_inner_plate_{tag}", f"forearm_inner_backing_{tag}",
             f"forearm_inner_bar_{tag}", f"wrist_{tag}", f"wrist_guard_{tag}", f"wrist_ring_{tag}",
             f"wrist_hinge_out_{tag}", f"wrist_hinge_in_{tag}", f"wrist_hinge_bolt_{tag}",
+            f"wrist_hinge_bolt_in_{tag}",
             f"hand_vent_backing_{tag}", f"hand_vent_bar_{tag}",
             f"wrist_guard_bolt_{tag}", f"hand_{tag}", f"hand_plate_{tag}",
             f"knuckle_plate_{tag}", f"knuckle_bolt_a_{tag}", f"knuckle_bolt_b_{tag}",

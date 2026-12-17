@@ -2435,6 +2435,17 @@ unchanged.
 - The hands have more fasteners, but the overall hand silhouette is still simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 180 — inner wrist hinge bolts (v0.196)
+
+- Added a steel bolt on the inner wrist hinge of each arm, completing the pair with the existing
+  outer hinge bolt. Both are in the forearm carries.
+- The model is now **1084 parts**; rig checks report **12 joints, 1083 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`fdbf596b…af8c567b`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1112 parts** (1083 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- Both wrist hinges now have matching bolts, but the wrist assembly remains simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
