@@ -7188,6 +7188,18 @@ knee_guard_r = extrude2d([(-0.1600,-0.1700), (0.1600,-0.1700), (0.2000,0.0000), 
   | move(0.5200, -0.2400, 1.3000)
   | move(0, 0, 0.0600)
 
+knee_guard_bolt_a_r = cylinder(0.0140, 0.0140, segs=12)
+  | mat("knee_guard_bolt_a_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(0.3900, -0.3600, 1.3000)
+  | move(0, 0, 0.0600)
+
+knee_guard_bolt_b_r = cylinder(0.0140, 0.0140, segs=12)
+  | mat("knee_guard_bolt_b_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(0.6500, -0.3600, 1.3000)
+  | move(0, 0, 0.0600)
+
 knee_venting_backing_r = box(0.1200, 0.0600, 0.1400)
   | bevel(all, 0.0100, 2)
   | mat("knee_venting_backing_r", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
@@ -7939,6 +7951,18 @@ knee_guard_l = extrude2d([(-0.1600,-0.1700), (0.1600,-0.1700), (0.2000,0.0000), 
   | mat("knee_guard_l", color=(1.0, 1.0, 1.0), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png")
   | rot(90, 0, 0)
   | move(-0.5200, -0.2400, 1.3000)
+  | move(0, 0, 0.0600)
+
+knee_guard_bolt_a_l = cylinder(0.0140, 0.0140, segs=12)
+  | mat("knee_guard_bolt_a_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(-0.6500, -0.3600, 1.3000)
+  | move(0, 0, 0.0600)
+
+knee_guard_bolt_b_l = cylinder(0.0140, 0.0140, segs=12)
+  | mat("knee_guard_bolt_b_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(-0.3900, -0.3600, 1.3000)
   | move(0, 0, 0.0600)
 
 knee_venting_backing_l = box(0.1200, 0.0600, 0.1400)

@@ -832,6 +832,8 @@
       "carries": [
         "knee_ball_r",
         "knee_guard_r",
+        "knee_guard_bolt_a_r",
+        "knee_guard_bolt_b_r",
         "knee_venting_backing_r",
         "knee_inner_bar_r",
         "knee_side_plate_r",
@@ -1216,6 +1218,8 @@
       "carries": [
         "knee_ball_l",
         "knee_guard_l",
+        "knee_guard_bolt_a_l",
+        "knee_guard_bolt_b_l",
         "knee_venting_backing_l",
         "knee_inner_bar_l",
         "knee_side_plate_l",
