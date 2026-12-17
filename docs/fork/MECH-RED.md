@@ -579,6 +579,18 @@ unchanged.
 - The midriff is busier but still mostly a black ribbed shell with boxes and pipes attached;
   the reference's deeper mechanical layering remains open. Still a blockout, not 1:1.
 
+## Round 34 — rib loops and core brackets (v0.50)
+
+- Added a steel U-shaped loop pipe on each side of the abdomen in front of the black rib
+  housings (z 2.46..2.79 m), and a red_dark bracket with a steel bolt on each side of the chest
+  core (x ±0.29 m, y −0.655 m, z 3.40 m). Both groups are static root-carried parts.
+- The model is now **399 parts**; rig checks report **12 joints, 398 driven parts**. Rigged rest
+  render equals the unrigged preview SHA-256 (`720ebd46…e5f73cff`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` is regenerated at **427 parts** (398 mech + 29 env) and the 1024
+  hero plus local comparison were rebuilt; eval and render exit 0.
+- These are still tubes and small boxes attached to a simplified waist and core; the
+  reference's dense layered mechanical volume is not there yet. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

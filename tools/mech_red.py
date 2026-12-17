@@ -292,6 +292,9 @@ def build():
         add(bevel_box("ab_manifold_" + tag, (0.10, 0.08, 0.10), (0.37 * side, -0.39, 2.49), 0.02, "steel"))
         add(bevel_box("rib_mech_" + tag, (0.14, 0.32, 0.32), (0.56 * side, -0.06, 2.62), 0.04, "frame"))
         add(bolt("rib_mech_bolt_" + tag, 0.56 * side, -0.23, 2.65, r=0.022, h=0.02))
+        add(tube("rib_loop_" + tag, [
+            (0.50 * side, -0.25, 2.46), (0.60 * side, -0.27, 2.62), (0.52 * side, -0.25, 2.79),
+        ], 0.020, "steel"))
         add(tube("core_pipe_" + tag, [
             (0.10 * side, -0.63, 3.12), (0.14 * side, -0.57, 3.02), (0.12 * side, -0.48, 2.92),
         ], 0.018, "steel"))
@@ -352,6 +355,10 @@ def build():
         a = math.pi * 2.0 * k / 6.0 + math.pi / 6.0
         add(bolt(f"core_bolt_{k}", 0.235 * math.cos(a), -0.675, 3.40 + 0.235 * math.sin(a), r=0.018, h=0.018))
 
+    add(bevel_box("core_bracket_r", (0.07, 0.06, 0.22), (0.29, -0.655, 3.40), 0.02, "red_dark"))
+    add(bevel_box("core_bracket_l", (0.07, 0.06, 0.22), (-0.29, -0.655, 3.40), 0.02, "red_dark"))
+    add(bolt("core_bracket_bolt_r", 0.29, -0.69, 3.40, r=0.018, h=0.018))
+    add(bolt("core_bracket_bolt_l", -0.29, -0.69, 3.40, r=0.018, h=0.018))
     add(cyl("collar_ring", 0.29, 0.12, (0, -0.02, 3.84), "z", "frame"))
     add(bevel_box("collar_front", (0.58, 0.22, 0.12), (0, -0.29, 3.82), 0.04, "red"))
     for side, tag in ((1, "r"), (-1, "l")):
