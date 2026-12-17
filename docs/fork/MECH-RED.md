@@ -866,6 +866,20 @@ unchanged.
 - The keyway is a small top slot and is partly shadowed by the sternum; the chest core still
   lacks the reference's large broken socket and deep mechanical surround. Still a blockout.
 
+## Round 54 — wider top core keyway and a matching bottom one (v0.70)
+
+- Widened both the core bezel and outer-ring top cutters from 0.10 m to **0.14 m**, and added
+  a matching pair of bottom cutters at local y −0.24 (bezel) and −0.30 (outer ring), producing
+  a top and bottom keyway in the red_dark core seat. A second black backing and steel pin were
+  added inside the bottom keyway (root-carried).
+- The model is now **432 parts**; rig checks report **12 joints, 431 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`3056c299…eecb0b2c`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **460 parts** (431 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The top keyway is wider and the seat is broken top and bottom, but the lower notch is mostly
+  hidden behind the lower chest, and the core still lacks a deep, large mechanical surround.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
