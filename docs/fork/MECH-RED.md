@@ -2392,6 +2392,17 @@ unchanged.
 - The gun stock now has a proper butt plate, but the gun silhouette remains simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 176 — magazine ribs (v0.192)
+
+- Added three steel grip ribs on the outer face of the gun magazine (0.015 × 0.18 × 0.02 m,
+  rotated with the magazine). All are in `GUN_PARTS` and move with the gun hand.
+- The model is now **1072 parts**; rig checks report **12 joints, 1071 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`cf36b33d…be067ad3`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1100 parts** (1071 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The magazine has ribs now, but it is mostly hidden in the hero view. Still a blockout, not
+  1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
