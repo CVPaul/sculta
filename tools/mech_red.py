@@ -17,6 +17,7 @@ OUT_POSE = "sandbox/mechR-pose.json"
 HEAD_DROP = 0.08
 LEG_LIFT = 0.12
 SHIN_LIFT = 0.06
+TORSO_DROP = 0.06
 
 MATERIALS = {
     "red": 'color=(1.0, 1.0, 1.0), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png"',
@@ -729,6 +730,14 @@ def build():
         name = element.split("=", 1)[0].strip()
         if not name.startswith(stay_prefixes):
             parts[i] = element + f"\n  | move(0, 0, {v(LEG_LIFT)})"
+    torso_stay = (
+        "pelvis_", "hip_", "thigh_", "knee_", "shin_", "calf_", "ankle_",
+        "sole_", "foot_", "toe_", "heel_", "instep_", "ground",
+    )
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
+        if not name.startswith(torso_stay):
+            parts[i] = parts[i] + f"\n  | move(0, 0, {v(-TORSO_DROP)})"
     lower_stay = ("ankle_", "sole_", "foot_", "toe_", "heel_", "instep_", "ground")
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
@@ -823,7 +832,7 @@ def rig(part_names, pose_test=False):
             item["parent"] = parent
         joints.append(item)
 
-    joint("head", [0, 0, 1], [0, 0, 3.90 - HEAD_DROP + LEG_LIFT + SHIN_LIFT], [-40, 40], [
+    joint("head", [0, 0, 1], [0, 0, 3.90 - HEAD_DROP + LEG_LIFT + SHIN_LIFT - TORSO_DROP], [-40, 40], [
         "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "ear_r",
         "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
         "nose_ridge", "forehead", "mouth_vent", "mouth_slat_1", "mouth_slat_2",
@@ -874,8 +883,8 @@ def rig(part_names, pose_test=False):
             fore += [f"finger_grip_l{i}" for i in range(1, 5)]
             fore += [f"finger_grip_armor_l{i}" for i in range(1, 5)]
             fore += GUN_PARTS
-        joint(f"upper_arm_{tag}", [0, 1, 0], [1.03 * side, 0, 3.52 + LEG_LIFT + SHIN_LIFT], [-75, 35], upper)
-        joint(f"forearm_{tag}", [0, 1, 0], [1.08 * side, 0, 2.78 + LEG_LIFT + SHIN_LIFT], [0, 115], fore,
+        joint(f"upper_arm_{tag}", [0, 1, 0], [1.03 * side, 0, 3.52 + LEG_LIFT + SHIN_LIFT - TORSO_DROP], [-75, 35], upper)
+        joint(f"forearm_{tag}", [0, 1, 0], [1.08 * side, 0, 2.78 + LEG_LIFT + SHIN_LIFT - TORSO_DROP], [0, 115], fore,
               parent=f"upper_arm_{tag}")
 
         thigh = [

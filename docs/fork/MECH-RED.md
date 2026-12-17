@@ -1047,6 +1047,19 @@ unchanged.
 - Thigh and shin lengths now match, but the torso/head are still large and the proportions are
   only modestly closer to the reference. The lower ankles are more exposed. Still a blockout.
 
+## Round 67 — torso/head/arms lowered 0.06 m (v0.83)
+
+- Added `TORSO_DROP = 0.06`. A third post-build pass lowers every part outside the
+  pelvis/hip/thigh/knee/shin/calf/ankle/foot/toe/heel/instep/ground groups by 0.06 m, bringing
+  the chest, abdomen, head, arms and gun down relative to the pelvis. The head, upper-arm and
+  forearm pivots were lowered by the same amount; the stride is unchanged.
+- Part count stays **486**; rig checks report **12 joints, 485 driven parts**. A fresh unrigged
+  preview matches the rigged rest render (`162fde45…9d32436a`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` remains **514 parts** (485 mech + 29 env) and the 1024 hero plus
+  local comparison were rebuilt; eval and render exit 0.
+- The upper body now sits lower and the waist is more compressed, but the torso/head are still
+  large and the proportions only modestly closer to the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
