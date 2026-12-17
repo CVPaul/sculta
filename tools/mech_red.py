@@ -508,6 +508,9 @@ def build():
         add(tube("back_shoulder_hose_" + tag, [
             (0.45 * side, 0.60, 3.48), (0.55 * side, 0.56, 3.55), (0.68 * side, 0.52, 3.55),
         ], 0.018, "steel"))
+        add(bevel_box("back_shoulder_clamp_a_" + tag, (0.03, 0.06, 0.06), (0.51 * side, 0.575, 3.53), 0.008, "frame"))
+        add(bevel_box("back_shoulder_clamp_b_" + tag, (0.03, 0.06, 0.06), (0.62 * side, 0.54, 3.55), 0.008, "frame"))
+        add(cyl("back_shoulder_bolt_" + tag, 0.018, 0.02, (0.70 * side, 0.56, 3.55), "y", "steel", segs=14))
     add(bevel_box("backpack_top", (0.56, 0.24, 0.10), (0, 0.57, 3.67), 0.03, "red"))
     for side, tag in ((1, "r"), (-1, "l")):
         add(cyl("backpack_top_stack_" + tag, 0.055, 0.10, (0.20 * side, 0.60, 3.72), "z", "frame", segs=20))

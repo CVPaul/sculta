@@ -1811,6 +1811,18 @@ unchanged.
 - The back now has visible shoulder-side conduits, but the back silhouette is still simpler
   than the reference. Still a blockout, not 1:1.
 
+## Round 127 — hose clamps and mount bolts on the back shoulder conduits (v0.143)
+
+- Added two black clamp blocks along each back-shoulder hose (0.03 × 0.06 × 0.06 m at
+  x 0.51 and 0.62·side) and a steel bolt on each mount. Static with the torso.
+- The model is now **818 parts**; rig checks report **12 joints, 817 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`1a58dd12…201908db`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **846 parts** (817 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the clamps.
+- The back conduits now have clamps and bolts, but the back silhouette is still simpler than
+  the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
