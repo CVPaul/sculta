@@ -2171,6 +2171,17 @@ unchanged.
 - The core housing has more visible fasteners, but the chest still lacks deep sculpted layering.
   Still a blockout, not 1:1.
 
+## Round 157 — shin panel seams (v0.173)
+
+- Added a horizontal frame seam across each main shin plate at z 0.88 m with two steel rivets
+  at its ends. All are in the shin carries.
+- The model is now **988 parts**; rig checks report **12 joints, 987 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`3fb39ce5…f9893d15`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1016 parts** (987 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The shin now reads as multiple plates rather than one shell, but the leg proportions are still
+  different from the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
