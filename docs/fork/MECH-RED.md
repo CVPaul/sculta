@@ -1775,6 +1775,18 @@ unchanged.
 - The backpack now has real side grilles, but the back silhouette is still simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 124 — backpack top stacks and hoses (v0.140)
+
+- Added two short exhaust stacks on top of the backpack (r 0.055 m, length 0.10 m at
+  x ±0.20, y 0.60, z 3.72 m), steel rings at their upper ends, and a steel hose from each stack
+  up to the upper back plate. All are static with the torso.
+- The model is now **805 parts**; rig checks report **12 joints, 804 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`ff39b9fe…552be785`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **833 parts** (804 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The backpack top now has stacks and hoses, but much of the back hardware is still simple.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

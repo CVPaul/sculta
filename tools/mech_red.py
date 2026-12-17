@@ -501,6 +501,12 @@ def build():
     ], 0.018, "steel"))
     add(bevel_box("backpack_top", (0.56, 0.24, 0.10), (0, 0.57, 3.67), 0.03, "red"))
     for side, tag in ((1, "r"), (-1, "l")):
+        add(cyl("backpack_top_stack_" + tag, 0.055, 0.10, (0.20 * side, 0.60, 3.72), "z", "frame", segs=20))
+        add(torus("backpack_top_ring_" + tag, 0.064, 0.012, (0.20 * side, 0.60, 3.775), "steel", axis="z", segs=24, rings=12))
+        add(tube("backpack_top_hose_" + tag, [
+            (0.20 * side, 0.60, 3.78), (0.22 * side, 0.50, 3.85), (0.20 * side, 0.42, 3.88),
+        ], 0.016, "steel"))
+    for side, tag in ((1, "r"), (-1, "l")):
         add(bevel_box("backpack_side_" + tag, (0.04, 0.22, 0.30), (0.44 * side, 0.57, 3.34), 0.01, "frame",
                       cutouts=[(0.10, 0.18, 0.03, 0.0, 0.0, 0.08),
                                (0.10, 0.18, 0.03, 0.0, 0.0, 0.0),
