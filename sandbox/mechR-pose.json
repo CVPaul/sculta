@@ -179,7 +179,13 @@
         "face_bolt_r",
         "face_bolt_l",
         "face_vent_r",
-        "face_vent_l"
+        "face_vent_l",
+        "chin_vent",
+        "chin_slat_a",
+        "chin_slat_b",
+        "ear_ring_r",
+        "ear_ring_l",
+        "crest_edge"
       ],
       "parent": "pelvis"
     },

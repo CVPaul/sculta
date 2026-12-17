@@ -363,6 +363,9 @@ def build():
     add(bevel_box("faceplate", (0.33, 0.14, 0.26), (0, -0.215, 4.08), 0.045, "frame"))
     add(bevel_box("brow", (0.37, 0.16, 0.10), (0, -0.21, 4.23), 0.045, "red"))
     add(bevel_box("chin", (0.25, 0.12, 0.08), (0, -0.22, 3.94), 0.03, "red_dark"))
+    add(bevel_box("chin_vent", (0.12, 0.03, 0.04), (0, -0.285, 3.915), 0.008, "black"))
+    add(bevel_box("chin_slat_a", (0.07, 0.015, 0.012), (0, -0.305, 3.925), 0.004, "steel"))
+    add(bevel_box("chin_slat_b", (0.07, 0.015, 0.012), (0, -0.305, 3.905), 0.004, "steel"))
     jaw_pts = [(-0.035, -0.075), (0.045, -0.055), (0.065, 0.055), (0.005, 0.075), (-0.055, 0.02)]
     for side, tag in ((1, "r"), (-1, "l")):
         add(plate_xz("jaw_" + tag, mirrored(jaw_pts, side), 0.08, (0.17 * side, -0.27, 4.00), "red_dark", 0.02))
@@ -373,6 +376,7 @@ def build():
         add(bevel_box("eye_" + tag, (0.09, 0.028, 0.032), (0.082 * side, -0.303, 4.09), 0.008, "glow", rot=(0, -14 * side, 0)))
         add(cyl("ear_" + tag, 0.085, 0.075, (0.245 * side, 0.02, 4.06), "x", "frame"))
         add(cyl("ear_cap_" + tag, 0.05, 0.02, (0.288 * side, 0.02, 4.06), "x", "steel"))
+        add(torus("ear_ring_" + tag, 0.070, 0.012, (0.292 * side, 0.02, 4.06), "red_dark", axis="x", segs=32, rings=14))
         add(bevel_box("brow_wing_" + tag, (0.16, 0.10, 0.055), (0.10 * side, -0.265, 4.17), 0.02, "red", rot=(0, -10 * side, 0)))
         add(bevel_box("temple_" + tag, (0.06, 0.24, 0.16), (0.235 * side, 0.0, 4.14), 0.025, "red"))
         add(bevel_box("temple_slot_" + tag, (0.03, 0.12, 0.035), (0.268 * side, -0.04, 4.12), 0.008, "frame"))
@@ -390,6 +394,10 @@ def build():
         (4.53, 0.022, 0.08, 0.19),
         (4.57, 0.012, 0.035, 0.25),
     ], (0, 0, 0), "red", power=2.2, n=16, segs=32, smooth=40))
+    add(tube("crest_edge", [
+        (0, -0.17, 4.21), (0, -0.19, 4.31), (0, -0.12, 4.41),
+        (0, -0.01, 4.49), (0, 0.10, 4.54), (0, 0.21, 4.58),
+    ], 0.009, "steel"))
 
     # ---------------------------------------------------------------- arms
     for side, tag in ((1, "r"), (-1, "l")):
@@ -659,6 +667,7 @@ def rig(part_names, pose_test=False):
         "mouth_slat_3", "crest_base", "crest_fin", "brow_wing_r", "brow_wing_l",
         "temple_r", "temple_l", "temple_slot_r", "temple_slot_l",
         "jaw_r", "jaw_l", "face_bolt_r", "face_bolt_l", "face_vent_r", "face_vent_l",
+        "chin_vent", "chin_slat_a", "chin_slat_b", "ear_ring_r", "ear_ring_l", "crest_edge",
     ])
 
     for tag, side in (("r", 1), ("l", -1)):

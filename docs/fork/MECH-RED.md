@@ -416,6 +416,18 @@ unchanged.
 - These are still small cylinders, boxes and pins on a simplified abdomen/hand/gun; the
   overall blockout-level shapes are unchanged. Not 1:1.
 
+## Round 23 — ear rings, chin vent and crest edge (v0.40)
+
+- Head: added a red_dark torus ring around each steel ear cap, a small black chin vent with
+  two steel slats below the mouth, and a thin steel tube along the leading edge of the swept
+  crest fin. All six new pieces are in the head carry list.
+- The model is now **345 parts**; rig checks report **12 joints, 344 driven parts**. Rigged rest
+  render equals the unrigged preview SHA-256 (`f41212de…ecfef3`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` is regenerated at **372 parts** (344 mech + 28 env) and the
+  1024 hero was re-rendered; eval and render exit 0.
+- The face is still a single dark box with eye slits and a mouth grille; the new rings and
+  strips are fine details on an otherwise simple head. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
