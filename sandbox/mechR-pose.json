@@ -544,7 +544,11 @@
         "head_rear_backing",
         "head_rear_bar",
         "head_rear_bolt_a",
-        "head_rear_bolt_b"
+        "head_rear_bolt_b",
+        "head_rear_hose_l",
+        "head_rear_hose_r",
+        "head_rear_clamp_l",
+        "head_rear_clamp_r"
       ],
       "parent": "pelvis"
     },

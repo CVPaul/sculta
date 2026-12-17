@@ -596,6 +596,11 @@ def build():
     add(bevel_box("head_rear_bar", (0.10, 0.02, 0.02), (0, 0.24, 4.14), 0.004, "steel"))
     add(bolt("head_rear_bolt_a", -0.10, 0.25, 4.20, r=0.012, h=0.012))
     add(bolt("head_rear_bolt_b", 0.10, 0.25, 4.20, r=0.012, h=0.012))
+    for k, xo in ((-1, 0.09), (1, 0.09)):
+        add(tube(f"head_rear_hose_{'l' if k < 0 else 'r'}", [
+            (k * xo, 0.22, 4.10), (k * xo * 0.9, 0.17, 4.03), (k * xo * 0.8, 0.12, 3.97),
+        ], 0.012, "steel"))
+        add(bevel_box(f"head_rear_clamp_{'l' if k < 0 else 'r'}", (0.035, 0.05, 0.04), (k * xo * 0.95, 0.20, 4.06), 0.008, "frame"))
     add(bevel_box("brow", (0.37, 0.16, 0.10), (0, -0.21, 4.23), 0.045, "red"))
     add(bevel_box("visor_hood", (0.34, 0.10, 0.05), (0, -0.305, 4.18), 0.02, "red_dark"))
     add(bevel_box("chin", (0.25, 0.12, 0.08), (0, -0.22, 3.94), 0.03, "red_dark"))
@@ -1277,6 +1282,7 @@ def rig(part_names, pose_test=False):
         "ear_bracket_bolt_r", "ear_bracket_bolt_l",
         "head_rear_plate", "head_rear_backing", "head_rear_bar",
         "head_rear_bolt_a", "head_rear_bolt_b",
+        "head_rear_hose_l", "head_rear_hose_r", "head_rear_clamp_l", "head_rear_clamp_r",
     ])
 
     for tag, side in (("r", 1), ("l", -1)):

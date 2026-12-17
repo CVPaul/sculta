@@ -2298,6 +2298,18 @@ unchanged.
 - The back of the head now has a vent plate, but the head silhouette is still simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 168 — rear head hoses (v0.184)
+
+- Added two short steel hoses from under the rear head plate down toward the rear neck, each
+  with a black clamp. All are in the head carries.
+- The model is now **1037 parts**; rig checks report **12 joints, 1036 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`4edec371…1ca1d700`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1065 parts** (1036 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the hoses.
+- The rear head now has a vent plate and hoses, but the head silhouette is still simpler than
+  the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
