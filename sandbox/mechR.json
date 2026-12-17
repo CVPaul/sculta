@@ -74,6 +74,8 @@
         "chest",
         "chest_center",
         "chest_low",
+        "chest_side_backing_l",
+        "chest_side_backing_r",
         "chest_side_l",
         "chest_side_r",
         "chest_side_slat_l1",

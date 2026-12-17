@@ -1561,6 +1561,18 @@ unchanged.
 - The head now has ear brackets and a bellows neck, but the overall silhouette is still simpler
   than the reference. Still a blockout, not 1:1.
 
+## Round 107 — real vents in the chest side armor (v0.123)
+
+- Cut three real horizontal slots through each chest side shell (0.10 × 0.20 × 0.025 m at local
+  z +0.08/−0.02/−0.12), kept the steel slats as grille bars, and added a black backing plate at
+  y −0.25. The backing is static with the torso.
+- The model is now **706 parts**; rig checks report **12 joints, 705 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`ef1be5b8…99cb5d92`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **734 parts** (705 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The chest side now has real grille slots, but the chest-abdomen transition still lacks the
+  reference's organic shaping. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
