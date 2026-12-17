@@ -285,6 +285,27 @@ unchanged.
 - The face and outer shoulder now have more pieces, but they are still coarse compared to the
   reference's dense panel breaks. Still a blockout far from 1:1.
 
+## Round 15 — first desert hero still (v0.32 env)
+
+- New `tools/desert_sky.py` writes a 1024×512 procedural Radiance HDR
+  (`sandbox/desert_sky.hdr`, 2.10 MB): blue sky gradient, cumulus clouds from FFT-filtered
+  noise, a sand-coloured lower hemisphere for bounce light, and a warm soft sun placed along
+  the renderer's camera-relative key (elevation about 39° for the hero camera). Cloud
+  coverage is scattered over the whole sky rather than carved at a guessed azimuth, because
+  the renderer's equirect orientation did not match the preview mapping.
+- New `tools/desert_scene.py` strips the studio `ground` from `sandbox/mechR.pipe` and appends
+  28 environment parts: a 160 m sand plane, eight smooth lofted dunes, seven low-poly rocks
+  and four shrub clusters. `sandbox/desert.pipe` has **307 parts** (279 mech + 28 env);
+  `eval --strict --scene` exits 0. Environment parts are not in the rigid rig, so the pose
+  file still only moves the mecha.
+- Hero camera `sandbox/mechR-desert-cam.json`: 1024×1024, eye (−2, −8.4, 1.95),
+  target (0, 0, 2.2), FOV 34°. The final still `sandbox/mechR-desert.png` uses the round-10
+  stride (`mechR-pose.json`), `--envmap sandbox/desert_sky.hdr --env 0.55 --key 1.65
+  --fill 0.09 --exposure -0.90 --fog 0.003 --white-balance 5400`; both eval and render exit 0.
+- The sand is still an untextured plane and the dunes are smooth lofts, so the desert reads
+  as a stylised backdrop; clouds are softer and sparser than the reference, and the model is
+  still a blockout. This is a first look in target daylight, not the reference shot.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
