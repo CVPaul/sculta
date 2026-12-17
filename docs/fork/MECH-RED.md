@@ -401,6 +401,21 @@ unchanged.
 - The arms are chunkier but still boxes-on-lofts; there are no elbow pistons or flexible
   wrist mechanisms, and the side plates are flat slabs. Still a blockout, not 1:1.
 
+## Round 22 — abdomen hydraulics, finger joints and gun vents (v0.39)
+
+- Abdomen: added a small steel piston with two frame collars per side (x ±0.16 m, in front of
+  the ribs) and a steel manifold block at the lower end of each hose, beside the belt.
+- Open hand: added a steel hinge pin between the upper and lower segment of each of the four
+  fingers; the pins are in `forearm_r`'s carry list.
+- Gun: added three dark horizontal vents to the front of the red shroud; they are in
+  `GUN_PARTS` and move with the gun.
+- The model is now **339 parts**; rig checks report **12 joints, 338 driven parts**. Rigged rest
+  render equals the unrigged preview SHA-256 (`f28c4cf6…f4351e`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` is regenerated at **366 parts** (338 mech + 28 env) and the
+  1024 hero was re-rendered; eval and render exit 0.
+- These are still small cylinders, boxes and pins on a simplified abdomen/hand/gun; the
+  overall blockout-level shapes are unchanged. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
