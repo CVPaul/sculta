@@ -1031,6 +1031,22 @@ unchanged.
 - The thighs are now 0.12 m longer; the torso/head still dominate and the proportions are only
   modestly closer to the reference. Still a blockout, not 1:1.
 
+## Round 66 — shins lengthened 0.06 m; thighs and shins now equal (v0.82)
+
+- Added `SHIN_LIFT = 0.06`. A second post-build pass raises every part except the ankle, sole,
+  foot, toe, heel, instep and ground groups by 0.06 m, so the knee and all shin armor rise while
+  the feet stay planted. The final hip/knee/ankle heights are 2.38/1.35/0.32 m, making both the
+  thigh and shin about 1.03 m long.
+- Rig pivots: head/arms/thighs rise by LEG_LIFT + SHIN_LIFT, shin pivots by SHIN_LIFT. The stride
+  was re-solved: ankle rises 0.090312241 m, root_z −0.090312241, right shin 29.393985°.
+- Part count stays **486**; rig checks report **12 joints, 485 driven parts**. A fresh unrigged
+  preview matches the rigged rest render (`f35864ab…339c57c2`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` remains **514 parts** (485 mech + 29 env) and the 1024 hero
+  plus local comparison were rebuilt; eval and render exit 0. The taller figure still fits the
+  hero frame.
+- Thigh and shin lengths now match, but the torso/head are still large and the proportions are
+  only modestly closer to the reference. The lower ankles are more exposed. Still a blockout.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
