@@ -508,6 +508,21 @@ unchanged.
 - The hand is still built from boxes and pins, the fingers do not curl independently and the
   gun arm is still limited to a single shoulder/elbow axis pair. Still a blockout, not 1:1.
 
+## Round 29 — lower and embed the head (v0.45)
+
+- Shifted the entire neck/head geometry group down by **0.08 m** by appending a `move(0, 0,
+  -0.08)` to every part generated from the `neck / head` section; the head joint pivot moved from
+  3.90 m to 3.82 m. The neck cylinder and neck ring moved down with the head and stay buried in
+  the collar; the visible neck is effectively gone.
+- Part count is unchanged at **365**; rig checks report **12 joints, 364 driven parts**. Rigged
+  rest equals the unrigged preview SHA-256 (`1544c3f2…862ac8`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` remains **393 parts** (364 mech + 29 env) and the 1024 hero and
+  local comparison image were rebuilt; eval and render exit 0.
+- The head now sits between the shoulders like the reference, but the face is still a simple
+  dark box with red bars and the shoulders/chest still lack the reference's dense mechanical
+  detail. The gun arm is closer to the body and the open hand is larger from round 28. Still a
+  blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

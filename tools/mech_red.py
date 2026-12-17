@@ -14,6 +14,7 @@ import re
 OUT_PIPE = "sandbox/mechR.pipe"
 OUT_RIG = "sandbox/mechR.json"
 OUT_POSE = "sandbox/mechR-pose.json"
+HEAD_DROP = 0.08
 
 MATERIALS = {
     "red": 'color=(1.0, 1.0, 1.0), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png"',
@@ -353,6 +354,7 @@ def build():
         add(cyl("exhaust_cap_" + tag, 0.12, 0.06, (0.27 * side, 0.72, 3.60), "z", "steel"))
 
     # ---------------------------------------------------------------- neck / head
+    head_start = len(parts)
     add(cyl("neck", 0.14, 0.24, (0, 0, 3.96), "z", "frame"))
     add(cyl("neck_ring", 0.155, 0.04, (0, 0, 3.90), "z", "steel"))
     add(loft_round("head", [
@@ -390,6 +392,8 @@ def build():
     for k, xo in enumerate((-0.06, 0.0, 0.06), start=1):
         add(bevel_box(f"mouth_slat_{k}", (0.035, 0.02, 0.018), (xo, -0.322, 4.00), 0.005, "steel"))
     add(bevel_box("crest_base", (0.15, 0.30, 0.10), (0, 0.0, 4.31), 0.03, "red_dark"))
+    for i in range(head_start, len(parts)):
+        parts[i] += f"\n  | move(0, 0, {v(-HEAD_DROP)})"
 
     # ---------------------------------------------------------------- arms
     for side, tag in ((1, "r"), (-1, "l")):
@@ -660,7 +664,7 @@ def rig(part_names, pose_test=False):
             item["parent"] = parent
         joints.append(item)
 
-    joint("head", [0, 0, 1], [0, 0, 3.90], [-40, 40], [
+    joint("head", [0, 0, 1], [0, 0, 3.90 - HEAD_DROP], [-40, 40], [
         "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "ear_r",
         "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
         "nose_ridge", "forehead", "mouth_vent", "mouth_slat_1", "mouth_slat_2",
