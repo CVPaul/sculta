@@ -2160,6 +2160,17 @@ unchanged.
 - The inner upper arm now has a plate, but it is mostly hidden in the hero view. Still a
   blockout, not 1:1.
 
+## Round 156 — outer core ring bolts (v0.172)
+
+- Added eight steel bolts around the outer chest-core ring at radius 0.31 m, 45° apart. Static
+  with the torso; the core now has a second ring of fasteners outside the existing six.
+- The model is now **982 parts**; rig checks report **12 joints, 981 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`8e587e84…ff28530b`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1010 parts** (981 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The core housing has more visible fasteners, but the chest still lacks deep sculpted layering.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
