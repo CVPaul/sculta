@@ -18,6 +18,7 @@ HEAD_DROP = 0.08
 
 MATERIALS = {
     "red": 'color=(1.0, 1.0, 1.0), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png"',
+    "red_mid": 'color=(0.80, 0.80, 0.80), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png"',
     "red_dark": 'color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50',
     "frame": 'color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48',
     "black": 'color=(0.022, 0.022, 0.025), metallic=0.10, roughness=0.80',
@@ -34,7 +35,7 @@ def v(x):
 
 def mat(name, key, uv_tile=None):
     uv = ""
-    if key == "red" and uv_tile is not None:
+    if key in ("red", "red_mid") and uv_tile is not None:
         uv = f"  | unwrap(tile={round(max(uv_tile, 0.1), 3)})\n"
     return uv + f'  | mat("{name}", {MATERIALS[key]})'
 
@@ -321,6 +322,9 @@ def build():
             add(bevel_box(f"chest_side_slat_{tag}{j}", (0.12, 0.03, 0.025), (0.80 * side, -0.42, z), 0.006, "steel"))
         add(bolt("bolt_pec_a_" + tag, 0.62 * side, -0.578, 3.60))
         add(bolt("bolt_pec_b_" + tag, 0.20 * side, -0.578, 3.60))
+        add(bevel_box("pec_under_vent_" + tag, (0.14, 0.05, 0.08), (0.58 * side, -0.56, 3.22), 0.015, "frame"))
+        add(bevel_box("pec_under_slat_a_" + tag, (0.10, 0.015, 0.012), (0.58 * side, -0.595, 3.242), 0.004, "steel"))
+        add(bevel_box("pec_under_slat_b_" + tag, (0.10, 0.015, 0.012), (0.58 * side, -0.595, 3.200), 0.004, "steel"))
         add(bevel_box("flank_" + tag, (0.18, 0.42, 0.42), (0.73 * side, -0.04, 3.05), 0.06, "red"))
         add(bevel_box("flank_slot_" + tag, (0.055, 0.05, 0.24), (0.74 * side, -0.27, 3.04), 0.015, "frame"))
         add(bevel_box("chest_upper_" + tag, (0.28, 0.10, 0.10), (0.52 * side, -0.52, 3.82), 0.03, "red_dark", rot=(0, -10 * side, 0)))
@@ -409,7 +413,7 @@ def build():
                          b_base=0.36, b_bump=0.06, key="red_dark", power=2.4))
         add(pauldron_cap("pad_outer_shell_" + tag, side, 1.04, 3.56, x0=0.18, x1=0.44,
                          steps=10, n=24, h_base=0.36, h_bump=0.06,
-                         b_base=0.39, b_bump=0.06, key="red", power=2.6))
+                         b_base=0.39, b_bump=0.06, key="red_mid", power=2.6))
         pad_plate_pts = [
             (-0.16, -0.13), (0.14, -0.15), (0.19, -0.02), (0.14, 0.14),
             (-0.10, 0.15), (-0.18, 0.05),

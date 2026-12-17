@@ -347,6 +347,21 @@ bolt_pec_b_r = cylinder(0.0200, 0.0200, segs=12)
   | rot(90, 0, 0)
   | move(0.2000, -0.5780, 3.6000)
 
+pec_under_vent_r = box(0.1400, 0.0500, 0.0800)
+  | bevel(all, 0.0150, 2)
+  | mat("pec_under_vent_r", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+  | move(0.5800, -0.5600, 3.2200)
+
+pec_under_slat_a_r = box(0.1000, 0.0150, 0.0120)
+  | bevel(all, 0.0040, 2)
+  | mat("pec_under_slat_a_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(0.5800, -0.5950, 3.2420)
+
+pec_under_slat_b_r = box(0.1000, 0.0150, 0.0120)
+  | bevel(all, 0.0040, 2)
+  | mat("pec_under_slat_b_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(0.5800, -0.5950, 3.2000)
+
 flank_r = box(0.1800, 0.4200, 0.4200)
   | bevel(all, 0.0600, 2)
   | unwrap(tile=0.672)
@@ -458,6 +473,21 @@ bolt_pec_b_l = cylinder(0.0200, 0.0200, segs=12)
   | mat("bolt_pec_b_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
   | rot(90, 0, 0)
   | move(-0.2000, -0.5780, 3.6000)
+
+pec_under_vent_l = box(0.1400, 0.0500, 0.0800)
+  | bevel(all, 0.0150, 2)
+  | mat("pec_under_vent_l", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+  | move(-0.5800, -0.5600, 3.2200)
+
+pec_under_slat_a_l = box(0.1000, 0.0150, 0.0120)
+  | bevel(all, 0.0040, 2)
+  | mat("pec_under_slat_a_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(-0.5800, -0.5950, 3.2420)
+
+pec_under_slat_b_l = box(0.1000, 0.0150, 0.0120)
+  | bevel(all, 0.0040, 2)
+  | mat("pec_under_slat_b_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(-0.5800, -0.5950, 3.2000)
 
 flank_l = box(0.1800, 0.4200, 0.4200)
   | bevel(all, 0.0600, 2)
@@ -1008,7 +1038,7 @@ pad_outer_shell_r = loft([
 ], segs=72)
   | smooth(36)
   | unwrap(tile=1.44)
-  | mat("pad_outer_shell_r", color=(1.0, 1.0, 1.0), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png")
+  | mat("pad_outer_shell_r", color=(0.80, 0.80, 0.80), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png")
   | rot(0, 90, 0)
   | move(1.0400, 0, 3.5600)
 
@@ -1416,7 +1446,7 @@ pad_outer_shell_l = loft([
 ], segs=72)
   | smooth(36)
   | unwrap(tile=1.44)
-  | mat("pad_outer_shell_l", color=(1.0, 1.0, 1.0), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png")
+  | mat("pad_outer_shell_l", color=(0.80, 0.80, 0.80), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png")
   | rot(0, 90, 0)
   | move(-1.0400, 0, 3.5600)
 

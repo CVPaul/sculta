@@ -537,6 +537,21 @@ unchanged.
   a sculpted lens/housing; the face is more helmet-like but not reference-level. Still a
   blockout, not 1:1.
 
+## Round 31 — darker outer shoulder shells and lower-pec vents (v0.47)
+
+- Added a new `red_mid` material: the same worn red-paint base map and ORM, tinted 0.80 grey, so
+  the outer shoulder shell is a darker weathered red than the main cap. This creates a visible
+  tonal step between the two shoulder layers without changing their geometry; the UV/tone
+  condition in `mat` now covers both `red` and `red_mid`.
+- Added a black vent with two steel slats at the lower outer corner of each pec (near x ±0.58 m,
+  z 3.22 m), giving the chest more mechanical contrast below the chest plates.
+- The model is now **376 parts**; rig checks report **12 joints, 375 driven parts**. Rigged rest
+  render equals the unrigged preview SHA-256 (`41191b7e…b9ae95`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` is regenerated at **404 parts** (375 mech + 29 env) and the 1024
+  hero plus local comparison were rebuilt; eval and render exit 0.
+- The shoulder is still two closed shells with a tonal step, not actual overlapping plates with
+  cut-outs; the new vents are small boxes. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
