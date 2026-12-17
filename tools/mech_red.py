@@ -918,6 +918,10 @@ def build():
         add(bevel_box("ankle_guard_" + tag, (0.28, 0.22, 0.18), (0.54 * side, -0.10, 0.26), 0.04, "red",
                       cutouts=[(0.10, 0.20, 0.06, 0.0, 0.0, 0.0)]))
         add(bevel_box("ankle_window_bar_" + tag, (0.08, 0.02, 0.012), (0.54 * side, -0.22, 0.26), 0.004, "steel"))
+        add(bevel_box("ankle_guard_trim_" + tag, (0.30, 0.04, 0.025), (0.54 * side, -0.10, 0.36), 0.006, "red_dark"))
+        add(cyl("ankle_hinge_out_" + tag, 0.10, 0.05, (0.74 * side, 0.0, 0.32), "x", "frame", segs=20))
+        add(cyl("ankle_hinge_in_" + tag, 0.10, 0.05, (0.34 * side, 0.0, 0.32), "x", "frame", segs=20))
+        add(cyl("ankle_hinge_bolt_" + tag, 0.025, 0.05, (0.78 * side, 0.0, 0.32), "x", "steel", segs=14))
         foot_rot = (0, 0, 8.0 * side)
         add(bevel_box("sole_" + tag, (0.44, 0.82, 0.12), (0.55 * side, -0.14, 0.06), 0.03, "black", rot=foot_rot))
         add(bevel_box("foot_" + tag, (0.42, 0.60, 0.22), (0.55 * side, -0.10, 0.20), 0.08, "red", rot=foot_rot,
@@ -1177,7 +1181,9 @@ def rig(part_names, pose_test=False):
             f"knee_hinge_out_{tag}", f"knee_hinge_in_{tag}", f"knee_hinge_bolt_{tag}",            f"shin_bolt_b_{tag}",
         ]
         ankle = [
-            f"ankle_guard_{tag}", f"ankle_window_bar_{tag}", f"sole_{tag}", f"foot_{tag}", f"toe_{tag}",
+            f"ankle_guard_{tag}", f"ankle_window_bar_{tag}", f"ankle_guard_trim_{tag}",
+            f"ankle_hinge_out_{tag}", f"ankle_hinge_in_{tag}", f"ankle_hinge_bolt_{tag}",
+            f"sole_{tag}", f"foot_{tag}", f"toe_{tag}",
             f"toe_ridge_{tag}", f"heel_{tag}", f"heel_cap_{tag}", f"instep_{tag}",
             f"foot_vent_backing_{tag}", f"foot_vent_bar_{tag}", f"toe_side_{tag}",
             f"toe_foot_seam_{tag}", f"sole_side_plate_{tag}", f"toe_lip_{tag}",

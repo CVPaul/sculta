@@ -1662,6 +1662,19 @@ unchanged.
 - The feet now have heel and sole structure, but the foot silhouette remains simple. Still a
   blockout, not 1:1.
 
+## Round 115 — ankle hinge discs and guard trim (v0.131)
+
+- Added black ankle hinge discs on both sides (r 0.10 m, thickness 0.05 m at x 0.74/0.34·side,
+  z 0.32 m), an outer steel axle bolt (r 0.025 m, length 0.05 m) and a red_dark guard-top trim
+  (0.30 × 0.04 × 0.025 m at z 0.36 m). All are in the ankle carries.
+- The model is now **751 parts**; rig checks report **12 joints, 750 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`7178fde1…aef4122a`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **779 parts** (750 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A foot close crop
+  confirmed the side hinge discs.
+- The ankle now has visible hinges and guard trim, but the ankle/shin transition is still
+  simpler than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
