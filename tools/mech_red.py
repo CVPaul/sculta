@@ -142,6 +142,37 @@ def pauldron(name, side, at_x, at_z, rise=0.56, r0=0.64, r1=0.48,
     )
 
 
+def pauldron_cap(name, side, at_x, at_z, x0=-0.16, x1=0.40, steps=14, n=30):
+    """Solid shoulder cap lofted across the shoulder (X), arcing front-to-back.
+
+    Local z becomes world X after rot(0,90,0); local x becomes -world Z, local y
+    stays world Y. The bottom is the arch's closing chord, so the cap is solid and
+    has no open underside for a low camera to look into.
+    """
+    x_lo, x_hi = (x0, x1) if side > 0 else (-x1, -x0)
+    secs = []
+    for i in range(steps):
+        u = i / (steps - 1)
+        z_local = x_lo + (x_hi - x_lo) * u
+        bump = math.sin(math.pi * u) ** 2
+        h = 0.32 + 0.10 * bump
+        b = 0.34 + 0.12 * bump
+        theta0 = -0.14 * math.pi
+        theta1 = math.pi + 0.14 * math.pi
+        outer = []
+        for k in range(n):
+            th = theta0 + (theta1 - theta0) * k / (n - 1)
+            outer.append((-(h * math.sin(th)), b * math.cos(th)))
+        body = ", ".join(f"({v(x)},{v(y)})" for x, y in outer)
+        secs.append(f"  ({v(z_local)}, [{body}])")
+    return (
+        f"{name} = loft([\n" + ",\n".join(secs) + "\n], segs=72)\n"
+        "  | smooth(36)\n"
+        + mat(name, "red")
+        + f"\n  | rot(0, 90, 0)\n  | move({v(at_x * side)}, 0, {v(at_z)})"
+    )
+
+
 def build():
     parts = []
     add = parts.append
@@ -236,25 +267,24 @@ def build():
     add(bevel_box("chin", (0.25, 0.12, 0.08), (0, -0.22, 3.94), 0.03, "red_dark"))
     for side, tag in ((1, "r"), (-1, "l")):
         add(bevel_box("cheek_" + tag, (0.075, 0.16, 0.18), (0.20 * side, -0.12, 4.02), 0.03, "red"))
-        add(bevel_box("eye_socket_" + tag, (0.12, 0.04, 0.07), (0.078 * side, -0.282, 4.09), 0.012, "black", rot=(0, -10 * side, 0)))
-        add(bevel_box("eye_" + tag, (0.085, 0.03, 0.035), (0.078 * side, -0.302, 4.09), 0.008, "glow", rot=(0, -10 * side, 0)))
+        add(bevel_box("eye_socket_" + tag, (0.13, 0.04, 0.075), (0.082 * side, -0.282, 4.09), 0.012, "black", rot=(0, -14 * side, 0)))
+        add(bevel_box("eye_" + tag, (0.09, 0.028, 0.032), (0.082 * side, -0.303, 4.09), 0.008, "glow", rot=(0, -14 * side, 0)))
         add(cyl("ear_" + tag, 0.085, 0.075, (0.245 * side, 0.02, 4.06), "x", "frame"))
         add(cyl("ear_cap_" + tag, 0.05, 0.02, (0.288 * side, 0.02, 4.06), "x", "steel"))
     add(bevel_box("nose_ridge", (0.075, 0.16, 0.16), (0, -0.245, 4.18), 0.025, "red"))
+    add(bevel_box("forehead", (0.10, 0.16, 0.20), (0, -0.255, 4.20), 0.03, "red"))
     add(bevel_box("mouth_vent", (0.22, 0.06, 0.045), (0, -0.286, 4.00), 0.012, "black"))
     for k, xo in enumerate((-0.06, 0.0, 0.06), start=1):
         add(bevel_box(f"mouth_slat_{k}", (0.035, 0.02, 0.018), (xo, -0.322, 4.00), 0.005, "steel"))
-    add(bevel_box("crest", (0.08, 0.30, 0.22), (0, 0.03, 4.34), 0.035, "red", rot=(14, 0, 0)))
+    add(bevel_box("crest_base", (0.15, 0.30, 0.10), (0, 0.0, 4.31), 0.03, "red_dark"))
+    add(bevel_box("crest_fin", (0.08, 0.40, 0.12), (0, 0.12, 4.39), 0.03, "red", rot=(35, 0, 0)))
 
     # ---------------------------------------------------------------- arms
     for side, tag in ((1, "r"), (-1, "l")):
         add(sphere("shoulder_ball_" + tag, 0.26, (1.03 * side, 0, 3.52), "frame"))
         add(cyl("shoulder_axle_" + tag, 0.18, 0.34, (0.98 * side, 0, 3.52), "x", "frame"))
         add(bevel_box("socket_" + tag, (0.28, 0.42, 0.40), (0.86 * side, 0, 3.54), 0.05, "frame"))
-        add(pauldron("pauldron_" + tag, side, 1.03, 3.50,
-                     rise=0.34, r0=0.64, r1=0.53, thick0=0.20, thick1=0.15,
-                     spread0=100.0, spread1=84.0))
-        add(bevel_box("pad_ridge_" + tag, (0.08, 0.48, 0.06), (1.04 * side, 0.02, 3.80), 0.02, "red_dark"))
+        add(pauldron_cap("pauldron_" + tag, side, 1.04, 3.56))
         add(loft_round("upper_arm_" + tag, [
             (2.82, 0.18, 0.19, 0.00),
             (3.00, 0.24, 0.25, 0.00),

@@ -62,6 +62,21 @@ unchanged.
 - Materials are flat colors. Chipped red paint, dark recesses, edge wear and roughness variation
   are the next surface pass.
 
+## Round 1 toward the 1:1 goal (v0.7)
+
+- Shoulders: replaced the vertical arc slab with `pauldron_cap`, a **solid** dome lofted
+  across the shoulder (local Z becomes world X), with an arching front-to-back section and a
+  closing bottom chord. It spans roughly x=0.88..1.44 m at z=3.56..3.98 m. A first version
+  spanning x=0.81..1.55 m with an open underside was rejected: from the low camera it read as a
+  pair of red barrels with a dark slot. A later shoulder-top vent block was also removed because
+  it looked like black ears. The same 201-part count is kept.
+- Head: added a swept-back crest fin (`crest_fin`) over a base, a central forehead ridge, a
+  slightly taller brow, and more slanted eye slits. The old single box crest and the small
+  `pad_ridge` spikes are gone.
+- `eval --strict --scene` and the review render both exited 0 again. The preview shows the new
+  v0.7 silhouette; the head still reads as a simple helmet and the shoulder caps are smooth
+  domes, not yet the reference's layered shells.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
