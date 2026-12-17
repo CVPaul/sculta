@@ -963,6 +963,19 @@ unchanged.
 - The knees now have a real window and a side plate, but the leg armor remains blocky and the
   reference's layered knee mechanism is not there. Still a blockout, not 1:1.
 
+## Round 61 — layered outer shin armor (v0.77)
+
+- Added a red_dark base plate on the outer side of each shin (0.06 × 0.26 × 0.34 m at
+  x 0.84·side, z 0.84 m), a raised red outer plate (0.035 × 0.20 × 0.26 m at x 0.875·side),
+  and two steel side bolts (axis X) at y −0.09 m, z 0.93/0.79 m. All four parts per leg are
+  in the shin joint carries.
+- The model is now **460 parts**; rig checks report **12 joints, 459 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`5fe6a834…74930bfa`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **488 parts** (459 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The outer shins now have a layered armor stack, but the legs still lack the reference's
+  multi-plate knees, exposed joints and slender proportions. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

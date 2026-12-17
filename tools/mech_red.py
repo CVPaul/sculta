@@ -683,6 +683,10 @@ def build():
         add(bevel_box("shin_venting_backing_" + tag, (0.15, 0.06, 0.24), (0.54 * side, -0.32, 0.72), 0.01, "frame"))
         for j, xo in enumerate((-0.06, 0.06), start=1):
             add(bevel_box(f"shin_inner_bar_{tag}{j}", (0.012, 0.02, 0.18), (0.54 * side + xo, -0.395, 0.72), 0.003, "steel"))
+        add(bevel_box("shin_side_base_" + tag, (0.06, 0.26, 0.34), (0.54 * side + 0.30 * side, 0.0, 0.84), 0.02, "red_dark"))
+        add(bevel_box("shin_side_plate_" + tag, (0.035, 0.20, 0.26), (0.54 * side + 0.335 * side, -0.01, 0.86), 0.014, "red"))
+        add(cyl("shin_side_bolt_a_" + tag, 0.018, 0.02, (0.54 * side + 0.36 * side, -0.09, 0.93), "x", "steel", segs=12))
+        add(cyl("shin_side_bolt_b_" + tag, 0.018, 0.02, (0.54 * side + 0.36 * side, -0.09, 0.79), "x", "steel", segs=12))
         add(bevel_box("calf_" + tag, (0.30, 0.14, 0.38), (0.54 * side, 0.32, 0.82), 0.04, "frame"))
         add(sphere("ankle_" + tag, 0.17, (0.54 * side, 0, 0.32), "frame"))
         add(bevel_box("ankle_guard_" + tag, (0.28, 0.22, 0.18), (0.54 * side, -0.10, 0.26), 0.04, "red"))
@@ -853,7 +857,8 @@ def rig(part_names, pose_test=False):
             f"knee_ball_{tag}", f"knee_guard_{tag}",
             f"knee_venting_backing_{tag}", f"knee_inner_bar_{tag}", f"knee_side_plate_{tag}", f"knee_trim_{tag}",
             f"shin_plate_{tag}", f"shin_layer_{tag}", f"shin_venting_backing_{tag}",
-            f"shin_inner_bar_{tag}1", f"shin_inner_bar_{tag}2", f"calf_{tag}", f"shin_bolt_a_{tag}",            f"shin_bolt_b_{tag}",
+            f"shin_inner_bar_{tag}1", f"shin_inner_bar_{tag}2", f"calf_{tag}", f"shin_bolt_a_{tag}",
+            f"shin_side_base_{tag}", f"shin_side_plate_{tag}", f"shin_side_bolt_a_{tag}", f"shin_side_bolt_b_{tag}",            f"shin_bolt_b_{tag}",
         ]
         ankle = [
             f"ankle_guard_{tag}", f"sole_{tag}", f"foot_{tag}", f"toe_{tag}",

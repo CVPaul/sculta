@@ -423,6 +423,10 @@
         "shin_inner_bar_r2",
         "calf_r",
         "shin_bolt_a_r",
+        "shin_side_base_r",
+        "shin_side_plate_r",
+        "shin_side_bolt_a_r",
+        "shin_side_bolt_b_r",
         "shin_bolt_b_r"
       ],
       "parent": "thigh_r"
@@ -648,6 +652,10 @@
         "shin_inner_bar_l2",
         "calf_l",
         "shin_bolt_a_l",
+        "shin_side_base_l",
+        "shin_side_plate_l",
+        "shin_side_bolt_a_l",
+        "shin_side_bolt_b_l",
         "shin_bolt_b_l"
       ],
       "parent": "thigh_l"
