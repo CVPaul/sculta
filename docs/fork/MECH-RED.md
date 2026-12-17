@@ -2563,6 +2563,17 @@ unchanged.
 - The collar now reads as a paneled part, but the torso silhouette remains simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 192 — chest side upper trim bolts (v0.208)
+
+- Added two steel bolts on each chest side upper trim, framing the side vent. Static with the
+  torso.
+- The model is now **1130 parts**; rig checks report **12 joints, 1129 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`e8107a43…6483c9f9`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1158 parts** (1129 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The chest side vent now has upper fasteners, but the torso silhouette remains simpler than
+  the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
