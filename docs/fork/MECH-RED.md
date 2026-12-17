@@ -2596,6 +2596,17 @@ unchanged.
 - The knee and ankle hinges now have matching inner bolts, but the leg silhouette remains
   simpler than the reference. Still a blockout, not 1:1.
 
+## Round 195 — inner elbow bolts (v0.211)
+
+- Added a steel bolt on the inner side of each elbow joint, pairing with the outer elbow guard
+  bolts and the wrist hinge bolts. Both are in the forearm carries.
+- The model is now **1140 parts**; rig checks report **12 joints, 1139 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`d57af62a…afaca166`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1168 parts** (1139 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The elbow now has inner and outer fasteners, but the arm silhouette remains simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
