@@ -455,10 +455,10 @@ def build():
         add(pauldron_cap("pad_outer_shell_" + tag, side, 1.04, 3.56, x0=0.18, x1=0.44,
                          steps=10, n=24, h_base=0.36, h_bump=0.06,
                          b_base=0.39, b_bump=0.06, key="red_mid", power=2.6,
-                         cutouts=[(0.14, 0.14, 0.12, -0.04, -0.40, 0.345)]))
-        add(bevel_box("pad_cut_backing_" + tag, (0.11, 0.06, 0.12), (1.38 * side, -0.36, 3.60), 0.01, "frame"))
-        add(bevel_box("pad_cut_slat_a_" + tag, (0.09, 0.018, 0.012), (1.38 * side, -0.445, 3.57), 0.004, "steel"))
-        add(bevel_box("pad_cut_slat_b_" + tag, (0.09, 0.018, 0.012), (1.38 * side, -0.445, 3.63), 0.004, "steel"))
+                         cutouts=[(0.20, 0.16, 0.14, -0.03, -0.40, 0.345)]))
+        add(bevel_box("pad_cut_backing_" + tag, (0.12, 0.06, 0.18), (1.385 * side, -0.36, 3.59), 0.01, "frame"))
+        add(bevel_box("pad_cut_slat_a_" + tag, (0.11, 0.018, 0.014), (1.385 * side, -0.445, 3.54), 0.004, "steel"))
+        add(bevel_box("pad_cut_slat_b_" + tag, (0.11, 0.018, 0.014), (1.385 * side, -0.445, 3.64), 0.004, "steel"))
         add(bevel_box("pad_outer_plate_" + tag, (0.12, 0.10, 0.20), (1.38 * side, -0.35, 3.80), 0.03, "red"))
         add(bevel_box("pad_outer_plate_slot_" + tag, (0.025, 0.02, 0.12), (1.38 * side, -0.405, 3.82), 0.006, "frame"))
         add(bevel_box("pad_top_vent_" + tag, (0.20, 0.035, 0.06), (1.16 * side, -0.463, 3.84), 0.01, "frame"))

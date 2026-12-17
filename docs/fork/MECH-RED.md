@@ -714,6 +714,19 @@ unchanged.
 - The hatches are small rectangular openings; the chest still lacks the reference's large
   layered voids and dense mechanical inserts. Still a blockout, not 1:1.
 
+## Round 43 — enlarged shoulder Boolean cavities (v0.59)
+
+- Grew the local cutter in each red_mid outer shoulder shell from 0.14 × 0.14 × 0.12 m to
+  **0.20 × 0.16 × 0.14 m** at local (−0.03, −0.40, 0.345), so the front-outside opening is
+  roughly x 1.315..1.455 m and z 3.49..3.69 m. The black backing grew to 0.12 × 0.06 × 0.18 m
+  and the two steel grille slats were lengthened and moved to z 3.54/3.64 m.
+- The model remains **414 parts**; rig checks report **12 joints, 413 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`910bedce…57297c`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` remains **442 parts** (413 mech + 29 env) and the 1024
+  hero plus local comparison were rebuilt; eval and render exit 0.
+- The shoulder opening is now larger, but still far smaller than the reference's deep open
+  shoulder cavities; the interior is a simple backing plus two bars. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
