@@ -1895,6 +1895,20 @@ unchanged.
 - The rear pelvis now integrates with the hip skirts, but the back silhouette remains simpler
   than the reference. Still a blockout, not 1:1.
 
+## Round 134 — rear thigh plates (v0.150)
+
+- Added a red_dark rear thigh plate on each side (0.28 × 0.08 × 0.20 m at y 0.33, z 1.80 m)
+  with a real through-slot (0.12 × 0.16 × 0.06 m), black backing, steel bar and two steel
+  bolts. All are in the thigh carries (a first pass missed the carries list and was corrected
+  before verification).
+- The model is now **854 parts**; rig checks report **12 joints, 853 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`8e37a54a…96a4c60f`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **882 parts** (853 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the thigh plates.
+- The thigh now has a rear plate, but the leg silhouette is still simpler than the reference.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
