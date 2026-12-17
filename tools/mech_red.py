@@ -12,7 +12,7 @@ import math
 OUT_PIPE = "sandbox/mechR.pipe"
 
 MATERIALS = {
-    "red": 'color=(0.60, 0.11, 0.07), metallic=0.32, roughness=0.44',
+    "red": 'color=(1.0, 1.0, 1.0), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png"',
     "red_dark": 'color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50',
     "frame": 'color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48',
     "black": 'color=(0.022, 0.022, 0.025), metallic=0.10, roughness=0.80',
@@ -27,17 +27,21 @@ def v(x):
     return f"{x:.4f}"
 
 
-def mat(name, key):
-    return f'  | mat("{name}", {MATERIALS[key]})'
+def mat(name, key, uv_tile=None):
+    uv = ""
+    if key == "red" and uv_tile is not None:
+        uv = f"  | unwrap(tile={round(max(uv_tile, 0.1), 3)})\n"
+    return uv + f'  | mat("{name}", {MATERIALS[key]})'
 
 
 def bevel_box(name, size, at, bevel_w, key, rot=None, segs=2):
     sx, sy, sz = size
     x, y, z = at
+    span = max(sx, sy, sz)
     lines = [f"{name} = box({v(sx)}, {v(sy)}, {v(sz)})"]
     if bevel_w > 0:
         lines.append(f"  | bevel(all, {v(bevel_w)}, {segs})")
-    lines.append(mat(name, key))
+    lines.append(mat(name, key, 1.6 * span))
     if rot is not None:
         lines.append(f"  | rot({v(rot[0])}, {v(rot[1])}, {v(rot[2])})")
     lines.append(f"  | move({v(x)}, {v(y)}, {v(z)})")
@@ -46,7 +50,7 @@ def bevel_box(name, size, at, bevel_w, key, rot=None, segs=2):
 
 def cyl(name, r, h, at, axis, key, segs=32):
     x, y, z = at
-    lines = [f"{name} = cylinder({v(r)}, {v(h)}, segs={segs})", mat(name, key)]
+    lines = [f"{name} = cylinder({v(r)}, {v(h)}, segs={segs})", mat(name, key, 3.2 * r + 1.6 * h)]
     rot = {"x": "rot(0, 90, 0)", "y": "rot(90, 0, 0)", "z": None}[axis]
     if rot:
         lines.append(f"  | {rot}")
@@ -55,12 +59,12 @@ def cyl(name, r, h, at, axis, key, segs=32):
 
 
 def sphere(name, r, at, key, segs=24):
-    return f"{name} = sphere({v(r)}, segs={segs})\n{mat(name, key)}\n  | move({v(at[0])}, {v(at[1])}, {v(at[2])})"
+    return f"{name} = sphere({v(r)}, segs={segs})\n{mat(name, key, 3.2 * r)}\n  | move({v(at[0])}, {v(at[1])}, {v(at[2])})"
 
 
 def torus(name, big, small, at, key, axis="z", segs=40, rings=18):
     x, y, z = at
-    lines = [f"{name} = torus({v(big)}, {v(small)}, segs={segs}, rings={rings})", mat(name, key)]
+    lines = [f"{name} = torus({v(big)}, {v(small)}, segs={segs}, rings={rings})", mat(name, key, 3.2 * (big + small))]
     rot = {"x": "rot(0, 90, 0)", "y": "rot(90, 0, 0)", "z": None}[axis]
     if rot:
         lines.append(f"  | {rot}")
@@ -70,7 +74,13 @@ def torus(name, big, small, at, key, axis="z", segs=40, rings=18):
 
 def tube(name, pts, r, key):
     body = ", ".join(f"({v(x)},{v(y)},{v(z)})" for x, y, z in pts)
-    return f"{name} = tube([{body}], r={v(r)})\n" + mat(name, key)
+    span = max(
+        max(p[0] for p in pts) - min(p[0] for p in pts),
+        max(p[1] for p in pts) - min(p[1] for p in pts),
+        max(p[2] for p in pts) - min(p[2] for p in pts),
+        2.0 * r,
+    )
+    return f"{name} = tube([{body}], r={v(r)})\n" + mat(name, key, 1.6 * span)
 
 
 def bolt(name, x, y, z, key="steel", r=0.020, h=0.020):
@@ -99,10 +109,15 @@ def loft_round(name, profile, at, key, power=3.5, n=24, segs=64, smooth=38):
         body = ", ".join(f"({v(x)},{v(y)})" for x, y in pts)
         secs.append(f"  ({v(z)}, [{body}])")
     x, y, z = at
+    span = max(
+        max(2.0 * rx for _, rx, _, _ in profile),
+        max(2.0 * ry for _, _, ry, _ in profile),
+        max(row[0] for row in profile) - min(row[0] for row in profile),
+    )
     return (
         f"{name} = loft([\n" + ",\n".join(secs) + f"\n], segs={segs})\n"
         f"  | smooth({smooth})\n"
-        + mat(name, key)
+        + mat(name, key, 1.6 * span)
         + f"\n  | move({v(x)}, {v(y)}, {v(z)})"
     )
 
@@ -174,7 +189,7 @@ def pauldron_cap(name, side, at_x, at_z, x0=-0.16, x1=0.40, steps=14, n=30,
     return (
         f"{name} = loft([\n" + ",\n".join(secs) + "\n], segs=72)\n"
         "  | smooth(36)\n"
-        + mat(name, "red")
+        + mat(name, "red", 1.6 * max(2.0 * (b_base + b_bump), h_base + h_bump, abs(x1 - x0)))
         + f"\n  | rot(0, 90, 0)\n  | move({v(at_x * side)}, 0, {v(at_z)})"
     )
 
@@ -187,10 +202,11 @@ def plate_xz(name, pts, thickness, at, key, bevel_w=0.04, segs=2):
     """
     body = ", ".join(f"({v(x)},{v(y)})" for x, y in pts)
     x, y, z = at
+    span = max(2.0 * max(max(abs(px), abs(py)) for px, py in pts), thickness)
     return (
         f"{name} = extrude2d([{body}], {v(-thickness / 2.0)}, {v(thickness / 2.0)})\n"
         f"  | bevel(all, {v(bevel_w)}, {segs})\n"
-        + mat(name, key)
+        + mat(name, key, 1.6 * span)
         + f"\n  | rot(90, 0, 0)\n  | move({v(x)}, {v(y)}, {v(z)})"
     )
 

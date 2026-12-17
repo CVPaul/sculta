@@ -2,3 +2,5 @@
 # committing every probe made the history unreadable and taught me nothing.
 *.png
 !fin-d.png
+!red_wear.png
+!red_wear_orm.png

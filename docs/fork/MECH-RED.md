@@ -133,6 +133,25 @@ unchanged.
 - The model is now **243 parts**. Strict eval and the 900×1100 review render both exit 0.
   The shoulder shell, hand/finger detail, weathered materials and pose remain unfinished.
 
+## Round 6 — worn red paint (v0.21)
+
+- New `tools/red_wear.py` writes two 1024×1024 maps: `sandbox/red_wear.png` (sRGB base
+  colour) and `sandbox/red_wear_orm.png` (R unused, G roughness, B metallic). FFT-filtered
+  periodic noise supplies mottling; paint chips, scratches, gouges and speckles are drawn
+  wrapped on a 3×3 tile and cropped, so the maps repeat without hard seams. Chips are exposed
+  grey metal with higher metallic and lower roughness in the ORM map; dirt raises roughness
+  and darkens the base colour.
+- The `red` material now uses a white scalar colour with both maps. Every major red-part
+  helper (`bevel_box`, `loft_round`, `plate_xz`, `pauldron_cap`, plus the generic primitives)
+  emits `unwrap(tile≈1.6×span)` before material assignment, so the maps actually sample.
+  `red_dark` stays flat dark red as a clean contrast layer. The ground, joints, rifle, steel
+  and glow materials are unchanged.
+- The model is still 243 parts. Strict eval and the 900×1100 preview render exit 0; the only
+  evaluator warnings are the existing clamped-bevel notices, not UV or texture failures.
+  The old flat-red colour is replaced by mottled paint, chips and scratches; exposure was not
+  changed. Still a blockout: there is no new rig/pose, no fine greeble density, and the
+  shoulders remain smooth caps.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
