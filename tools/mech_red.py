@@ -801,6 +801,10 @@ def build():
         add(bevel_box("forearm_rear_bar_" + tag, (0.17, 0.02, 0.02), (1.10 * side, 0.42, 2.30), 0.004, "steel"))
         add(bevel_box("forearm_cuff_" + tag, (0.40, 0.38, 0.10), (1.10 * side, -0.02, 2.64), 0.04, "red"))
         add(bevel_box("forearm_lower_cuff_" + tag, (0.40, 0.40, 0.06), (1.10 * side, 0.0, 2.04), 0.02, "red_dark"))
+        add(bevel_box("forearm_inner_plate_" + tag, (0.05, 0.28, 0.32), (0.74 * side, -0.02, 2.30), 0.015, "red_dark",
+                      cutouts=[(0.12, 0.10, 0.12, 0.0, 0.0, 0.0)]))
+        add(bevel_box("forearm_inner_backing_" + tag, (0.03, 0.12, 0.14), (0.77 * side, -0.02, 2.30), 0.006, "frame"))
+        add(bevel_box("forearm_inner_bar_" + tag, (0.015, 0.08, 0.02), (0.70 * side, -0.02, 2.30), 0.004, "steel"))
         add(bolt("forearm_lower_bolt_a_" + tag, 1.10 * side - 0.10, -0.21, 2.04, r=0.014, h=0.014))
         add(bolt("forearm_lower_bolt_b_" + tag, 1.10 * side + 0.10, -0.21, 2.04, r=0.014, h=0.014))
         hand_y = -0.18 if side == -1 else -0.03
@@ -1240,7 +1244,8 @@ def rig(part_names, pose_test=False):
             f"forearm_side_plate_{tag}", f"forearm_side_backing_{tag}", f"forearm_side_bar_a_{tag}",
             f"forearm_side_bar_b_{tag}",
             f"forearm_cuff_{tag}", f"forearm_lower_cuff_{tag}", f"forearm_lower_bolt_a_{tag}",
-            f"forearm_lower_bolt_b_{tag}", f"wrist_{tag}", f"wrist_guard_{tag}",
+            f"forearm_lower_bolt_b_{tag}", f"forearm_inner_plate_{tag}", f"forearm_inner_backing_{tag}",
+            f"forearm_inner_bar_{tag}", f"wrist_{tag}", f"wrist_guard_{tag}",
             f"wrist_hinge_out_{tag}", f"wrist_hinge_in_{tag}", f"wrist_hinge_bolt_{tag}",
             f"hand_vent_backing_{tag}", f"hand_vent_bar_{tag}",
             f"wrist_guard_bolt_{tag}", f"hand_{tag}", f"hand_plate_{tag}",

@@ -1992,6 +1992,18 @@ unchanged.
 - The upper arm now has front, outer and rear layers, but the arm silhouette is still simpler
   than the reference. Still a blockout, not 1:1.
 
+## Round 142 — inner forearm plates (v0.158)
+
+- Added a red_dark inner forearm plate on each arm (0.05 × 0.28 × 0.32 m at 0.74 m lateral,
+  y −0.02, z 2.30 m) with a real through-slot (0.12 × 0.10 × 0.12 m), black backing and steel
+  bar. All are in the forearm carries.
+- The model is now **914 parts**; rig checks report **12 joints, 913 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`7359d32b…6c739a72`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **942 parts** (913 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The inner forearm now has a plate, though it is largely hidden in the hero view. Still a
+  blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
