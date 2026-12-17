@@ -683,6 +683,21 @@ unchanged.
 - The pockets are larger but still two small vents, not the reference's large dark shoulder
   interiors; the model is still a blockout far from 1:1.
 
+## Round 41 — real Boolean recesses in the chest flanks (v0.57)
+
+- `bevel_box` now accepts optional local `cutouts`, emitting `| cut(box(...), at=(...))` after
+  the bevel and before material/UV. Used it on both red flank plates: a 0.07 × 0.14 × 0.26 m
+  cutter at local (0.01, −0.17, −0.01) removes a vertical recess into the front of each flank.
+- Removed the surface-mounted `flank_slot` boxes and added (per side) a black backing plate
+  and a steel inner slat inside the recess. The flanks now have real cavities instead of black
+  stickers.
+- The model is now **414 parts**; rig checks report **12 joints, 413 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`ce1cf82f…c49b9a4`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **442 parts** (413 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The recesses are narrow slots; the reference's larger open mechanical shoulder/torso volumes
+  are still missing. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

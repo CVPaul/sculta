@@ -40,13 +40,19 @@ def mat(name, key, uv_tile=None):
     return uv + f'  | mat("{name}", {MATERIALS[key]})'
 
 
-def bevel_box(name, size, at, bevel_w, key, rot=None, segs=2):
+def bevel_box(name, size, at, bevel_w, key, rot=None, segs=2, cutouts=None):
     sx, sy, sz = size
     x, y, z = at
     span = max(sx, sy, sz)
     lines = [f"{name} = box({v(sx)}, {v(sy)}, {v(sz)})"]
     if bevel_w > 0:
         lines.append(f"  | bevel(all, {v(bevel_w)}, {segs})")
+    for item in cutouts or ():
+        csx, csy, csz, cx, cy, cz = item
+        lines.append(
+            f"  | cut(box({v(csx)}, {v(csy)}, {v(csz)}), "
+            f"at=({v(cx)}, {v(cy)}, {v(cz)}))"
+        )
     lines.append(mat(name, key, 1.6 * span))
     if rot is not None:
         lines.append(f"  | rot({v(rot[0])}, {v(rot[1])}, {v(rot[2])})")
@@ -344,8 +350,10 @@ def build():
         add(bevel_box("pec_under_vent_" + tag, (0.14, 0.05, 0.08), (0.58 * side, -0.56, 3.22), 0.015, "frame"))
         add(bevel_box("pec_under_slat_a_" + tag, (0.10, 0.015, 0.012), (0.58 * side, -0.595, 3.242), 0.004, "steel"))
         add(bevel_box("pec_under_slat_b_" + tag, (0.10, 0.015, 0.012), (0.58 * side, -0.595, 3.200), 0.004, "steel"))
-        add(bevel_box("flank_" + tag, (0.18, 0.42, 0.42), (0.73 * side, -0.04, 3.05), 0.06, "red"))
-        add(bevel_box("flank_slot_" + tag, (0.055, 0.05, 0.24), (0.74 * side, -0.27, 3.04), 0.015, "frame"))
+        add(bevel_box("flank_" + tag, (0.18, 0.42, 0.42), (0.73 * side, -0.04, 3.05), 0.06, "red",
+                      cutouts=[(0.07, 0.14, 0.26, 0.01, -0.17, -0.01)]))
+        add(bevel_box("flank_backing_" + tag, (0.06, 0.04, 0.24), (0.735 * side, -0.16, 3.04), 0.01, "frame"))
+        add(bevel_box("flank_inner_slat_" + tag, (0.018, 0.016, 0.19), (0.735 * side, -0.235, 3.04), 0.004, "steel"))
         add(bevel_box("chest_upper_" + tag, (0.28, 0.10, 0.10), (0.52 * side, -0.52, 3.82), 0.03, "red_dark", rot=(0, -10 * side, 0)))
         add(bolt("chest_upper_bolt_" + tag, 0.63 * side, -0.585, 3.82, r=0.018, h=0.02))
 
