@@ -912,6 +912,10 @@ def build():
                       cutouts=[(0.10, 0.16, 0.05, 0.0, 0.0, 0.0)]))
         add(bevel_box("shin_lower_backing_" + tag, (0.12, 0.04, 0.09), (0.54 * side, -0.30, 0.60), 0.008, "frame"))
         add(bevel_box("shin_lower_bar_" + tag, (0.08, 0.02, 0.02), (0.54 * side, -0.415, 0.60), 0.004, "steel"))
+        add(bevel_box("shin_lower_side_" + tag, (0.06, 0.22, 0.22), (0.54 * side + 0.29 * side, 0.0, 0.60), 0.015, "red_dark",
+                      cutouts=[(0.12, 0.10, 0.10, 0.0, 0.0, 0.0)]))
+        add(bevel_box("shin_lower_side_backing_" + tag, (0.04, 0.12, 0.12), (0.54 * side + 0.26 * side, 0.0, 0.60), 0.006, "frame"))
+        add(bevel_box("shin_lower_side_bar_" + tag, (0.015, 0.08, 0.02), (0.54 * side + 0.335 * side, 0.0, 0.60), 0.004, "steel"))
         add(torus("boot_cuff_" + tag, 0.22, 0.035, (0.54 * side, 0.0, 0.44), "red_dark", axis="z", segs=32, rings=14))
         add(bolt("shin_cuff_bolt_a_" + tag, 0.54 * side - 0.10, -0.465, 0.46, r=0.014, h=0.014))
         add(bolt("shin_cuff_bolt_b_" + tag, 0.54 * side + 0.10, -0.465, 0.46, r=0.014, h=0.014))
@@ -1184,7 +1188,8 @@ def rig(part_names, pose_test=False):
             f"shin_side_vent_backing_{tag}", f"shin_side_vent_bar_{tag}",
             f"shin_side_inner_base_{tag}", f"shin_side_inner_plate_{tag}",
             f"shin_cuff_lower_{tag}", f"shin_lower_plate_{tag}", f"shin_lower_backing_{tag}",
-            f"shin_lower_bar_{tag}", f"boot_cuff_{tag}", f"shin_cuff_bolt_a_{tag}", f"shin_cuff_bolt_b_{tag}",
+            f"shin_lower_bar_{tag}", f"shin_lower_side_{tag}", f"shin_lower_side_backing_{tag}",
+            f"shin_lower_side_bar_{tag}", f"boot_cuff_{tag}", f"shin_cuff_bolt_a_{tag}", f"shin_cuff_bolt_b_{tag}",
             f"knee_hinge_out_{tag}", f"knee_hinge_in_{tag}", f"knee_hinge_bolt_{tag}",            f"shin_bolt_b_{tag}",
         ]
         ankle = [

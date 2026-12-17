@@ -1700,6 +1700,18 @@ unchanged.
 - The lower shin now has a layered front plate, but the shin silhouette still remains simpler
   than the reference. Still a blockout, not 1:1.
 
+## Round 118 — lower shin side plates (v0.134)
+
+- Added a red_dark lower shin side plate on each outer side (0.06 × 0.22 × 0.22 m at
+  x 0.83·side, z 0.60 m) with a real through-slot (0.12 × 0.10 × 0.10 m), black backing and
+  steel bar. All are in the shin carries.
+- The model is now **767 parts**; rig checks report **12 joints, 766 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`7aa9967c…d74d7b6c`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **795 parts** (766 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The lower shin now has front and side layered plates, but the shin silhouette still remains
+  simpler than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
