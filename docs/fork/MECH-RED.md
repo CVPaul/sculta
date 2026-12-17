@@ -1332,6 +1332,19 @@ unchanged.
 - The gun now has real shroud vents and a trigger finger, but the fingers/trigger contact is
   still approximate and the rifle remains simpler than the reference. Still a blockout.
 
+## Round 89 — forearm stock brace and trigger-finger joint (v0.105)
+
+- Added a black forearm-to-stock brace (0.14 × 0.18 × 0.12 m at the left forearm, y −0.18,
+  z 1.92 m), a steel brace bolt, and a steel joint pin at the trigger finger base. All pieces
+  are in the left forearm carries.
+- The model is now **620 parts**; rig checks report **12 joints, 619 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`12c557f8…ef023d32`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **648 parts** (619 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A close crop of the
+  left hand confirmed the new brace and shroud vents sit together.
+- The rifle, hand and forearm now connect more mechanically, but the fingers are still blocky
+  and the stock/brace is largely hidden. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

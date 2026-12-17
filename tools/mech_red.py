@@ -687,6 +687,9 @@ def build():
                 add(cyl(f"grip_finger_joint_{tag}{j}", 0.022, 0.045, (1.17 * side, -0.41 + yo, 1.73), "x", "steel", segs=14))
             add(bevel_box("finger_trigger_" + tag, (0.08, 0.04, 0.04), (1.28 * side, -0.44, 1.68), 0.012, "frame"))
             add(bevel_box("finger_trigger_armor_" + tag, (0.06, 0.018, 0.025), (1.28 * side, -0.465, 1.68), 0.006, "red_dark"))
+            add(bevel_box("gun_forearm_mount_" + tag, (0.14, 0.18, 0.12), (1.20 * side, -0.18, 1.92), 0.02, "frame"))
+            add(cyl("gun_forearm_mount_bolt_" + tag, 0.022, 0.05, (1.20 * side, -0.28, 1.92), "y", "steel", segs=14))
+            add(cyl("trigger_finger_joint_" + tag, 0.022, 0.045, (1.22 * side, -0.44, 1.70), "x", "steel", segs=14))
             add(bevel_box("hand_plate_" + tag, (0.05, 0.20, 0.16), (1.225 * side, hand_y, 1.80), 0.02, "red",
                           cutouts=[(0.12, 0.08, 0.10, 0.0, 0.0, 0.0)]))
             add(bevel_box("hand_vent_backing_" + tag, (0.03, 0.10, 0.12), (1.195 * side, hand_y, 1.80), 0.006, "frame"))
@@ -1014,7 +1017,8 @@ def rig(part_names, pose_test=False):
             fore += [f"finger_grip_wrap_l{i}" for i in range(1, 5)]
             fore += [f"finger_grip_wrap_armor_l{i}" for i in range(1, 5)]
             fore += [f"grip_finger_joint_l{i}" for i in range(1, 5)]
-            fore += ["finger_trigger_l", "finger_trigger_armor_l"]
+            fore += ["finger_trigger_l", "finger_trigger_armor_l", "gun_forearm_mount_l",
+                     "gun_forearm_mount_bolt_l", "trigger_finger_joint_l"]
             fore += ["hand_grip_bridge_l"]
             fore += GUN_PARTS
         joint(f"upper_arm_{tag}", [0, 1, 0], [1.03 * side, 0, 3.52 + LEG_LIFT + SHIN_LIFT - TORSO_DROP], [-75, 35], upper)
