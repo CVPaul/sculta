@@ -1383,6 +1383,20 @@ unchanged.
 - The shoulder front vent is deeper now, but the shoulder remains a solid shell with shallow
   recesses, not the reference's large open mechanical cavity. Still a blockout, not 1:1.
 
+## Round 93 — shoulder front vent joined to the outer bay (v0.109)
+
+- Added a second main-cap cutout (0.12 × 0.28 × 0.17 m at local
+  (−0.10, −0.32, 0.205)) and an outer-shell cutout (0.12 × 0.28 × 0.13 m at local
+  (−0.10, −0.32, 0.235)) so the front-plate opening and the tall outer bay now connect through
+  the shoulder shell. Added a black bridge backing (0.12 × 0.04 × 0.14 m) and a steel bar;
+  both are in the upper-arm carries.
+- The model is now **636 parts**; rig checks report **12 joints, 635 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`f2f5d6c7…27d8fdc1`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **664 parts** (635 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The shoulder front and outer bay are now connected, but the cavity is still shallow relative
+  to the reference's deep open shoulder interiors. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

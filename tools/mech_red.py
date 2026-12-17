@@ -524,7 +524,8 @@ def build():
         add(cyl("shoulder_axle_" + tag, 0.18, 0.34, (0.98 * side, 0, 3.52), "x", "frame"))
         add(bevel_box("socket_" + tag, (0.28, 0.42, 0.40), (0.86 * side, 0, 3.54), 0.05, "frame"))
         add(pauldron_cap("pauldron_" + tag, side, 1.04, 3.56, power=2.6,
-                         cutouts=[(0.12, 0.28, 0.18, -0.10, -0.32, 0.12)]))
+                         cutouts=[(0.12, 0.28, 0.18, -0.10, -0.32, 0.12),
+                                  (0.12, 0.28, 0.17, -0.10, -0.32, 0.205)]))
         add(pauldron_cap("pad_top_" + tag, side, 1.04, 3.56, x0=0.0, x1=0.28,
                          steps=10, n=24, h_base=0.38, h_bump=0.10,
                          b_base=0.36, b_bump=0.06, key="red_dark", power=2.4))
@@ -537,7 +538,8 @@ def build():
                                   (0.08, 0.28, 0.08, -0.34, -0.32, 0.37),
                                   (0.14, 0.28, 0.14, 0.02, -0.32, 0.23),
                                   (0.18, 0.28, 0.16, 0.15, -0.32, 0.24),
-                                  (0.14, 0.22, 0.12, 0.03, 0.42, 0.32)]))
+                                  (0.14, 0.22, 0.12, 0.03, 0.42, 0.32),
+                                  (0.12, 0.28, 0.13, -0.10, -0.32, 0.235)]))
         add(bevel_box("pad_cut_backing_" + tag, (0.13, 0.06, 0.38), (1.395 * side, -0.21, 3.62), 0.01, "frame"))
         add(bevel_box("pad_upper_vent_backing_" + tag, (0.10, 0.06, 0.10), (1.41 * side, -0.21, 3.90), 0.01, "frame"))
         add(bevel_box("pad_upper_vent_bar_" + tag, (0.07, 0.018, 0.014), (1.41 * side, -0.30, 3.90), 0.004, "steel"))
@@ -578,6 +580,8 @@ def build():
         add(bevel_box("pad_face_vent_backing_" + tag, (0.20, 0.04, 0.14), (1.16 * side, -0.20, 3.66), 0.01, "frame"))
         add(bevel_box("pad_face_vent_bar_a_" + tag, (0.14, 0.02, 0.02), (1.16 * side, -0.43, 3.62), 0.004, "steel"))
         add(bevel_box("pad_face_vent_bar_b_" + tag, (0.14, 0.02, 0.02), (1.16 * side, -0.43, 3.70), 0.004, "steel"))
+        add(bevel_box("pad_face_vent_bridge_backing_" + tag, (0.12, 0.04, 0.14), (1.29 * side, -0.20, 3.66), 0.01, "frame"))
+        add(bevel_box("pad_face_vent_bridge_bar_" + tag, (0.08, 0.02, 0.02), (1.28 * side, -0.43, 3.66), 0.004, "steel"))
         lip_pts = [(-0.17, -0.075), (0.13, -0.085), (0.19, 0.015), (0.12, 0.080),
                    (-0.14, 0.075), (-0.20, 0.015)]
         add(plate_xz("pad_lip_" + tag, mirrored(lip_pts, side), 0.10, (1.16 * side, -0.31, 3.53), "red_dark", 0.03,
@@ -983,6 +987,7 @@ def rig(part_names, pose_test=False):
             f"pauldron_{tag}", f"pad_rim_{tag}", f"pad_plate_{tag}", f"pad_top_{tag}",
             f"pad_cut_backing_{tag}", f"pad_upper_vent_backing_{tag}", f"pad_upper_vent_bar_{tag}",
             f"pad_face_vent_backing_{tag}", f"pad_face_vent_bar_a_{tag}", f"pad_face_vent_bar_b_{tag}",
+            f"pad_face_vent_bridge_backing_{tag}", f"pad_face_vent_bridge_bar_{tag}",
             f"pad_back_vent_backing_{tag}", f"pad_back_vent_bar_a_{tag}", f"pad_back_vent_bar_b_{tag}",
             f"pad_inner_backing_{tag}", f"pad_inner_hose_{tag}", f"pad_lower_backing_{tag}",
             f"pad_lower_hose_{tag}", f"pad_outer_shell_{tag}", f"pad_bay_hose_a_{tag}",
