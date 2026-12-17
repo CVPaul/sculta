@@ -1143,6 +1143,21 @@ pad_outer_plate_slot_r = box(0.0250, 0.0200, 0.1200)
   | mat("pad_outer_plate_slot_r", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(1.3800, -0.4050, 3.8200)
 
+pad_top_vent_r = box(0.2000, 0.0350, 0.0600)
+  | bevel(all, 0.0100, 2)
+  | mat("pad_top_vent_r", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+  | move(1.1600, -0.4630, 3.8400)
+
+pad_top_slat_a_r = box(0.1400, 0.0150, 0.0120)
+  | bevel(all, 0.0040, 2)
+  | mat("pad_top_slat_a_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(1.1600, -0.4850, 3.8550)
+
+pad_top_slat_b_r = box(0.1400, 0.0150, 0.0120)
+  | bevel(all, 0.0040, 2)
+  | mat("pad_top_slat_b_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(1.1600, -0.4850, 3.8250)
+
 pad_plate_r = extrude2d([(-0.1600,-0.1300), (0.1400,-0.1500), (0.1900,-0.0200), (0.1400,0.1400), (-0.1000,0.1500), (-0.1800,0.0500)], -0.0500, 0.0500)
   | bevel(all, 0.0400, 2)
   | unwrap(tile=0.608)
@@ -1561,6 +1576,21 @@ pad_outer_plate_slot_l = box(0.0250, 0.0200, 0.1200)
   | bevel(all, 0.0060, 2)
   | mat("pad_outer_plate_slot_l", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(-1.3800, -0.4050, 3.8200)
+
+pad_top_vent_l = box(0.2000, 0.0350, 0.0600)
+  | bevel(all, 0.0100, 2)
+  | mat("pad_top_vent_l", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+  | move(-1.1600, -0.4630, 3.8400)
+
+pad_top_slat_a_l = box(0.1400, 0.0150, 0.0120)
+  | bevel(all, 0.0040, 2)
+  | mat("pad_top_slat_a_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(-1.1600, -0.4850, 3.8550)
+
+pad_top_slat_b_l = box(0.1400, 0.0150, 0.0120)
+  | bevel(all, 0.0040, 2)
+  | mat("pad_top_slat_b_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(-1.1600, -0.4850, 3.8250)
 
 pad_plate_l = extrude2d([(-0.1600,-0.1300), (0.1400,-0.1500), (0.1900,-0.0200), (0.1400,0.1400), (-0.1000,0.1500), (-0.1800,0.0500)], -0.0500, 0.0500)
   | bevel(all, 0.0400, 2)

@@ -636,6 +636,22 @@ unchanged.
 - The core ring is still a simple torus; the shoulder still lacks a true dark seam or real
   cut-out. Still a blockout, not 1:1.
 
+## Round 38 — upper shoulder vents; rejected floating brow (v0.54)
+
+- Tried an overhanging shoulder brow to create a visible overhang/cut-out. A 0.42 × 0.16 × 0.06 m
+  red_dark plate with two steel bolts looked like a handle; shrinking it to 0.40 × 0.12 × 0.055 m
+  and removing the bolts still read as a bar; making it the same red at 0.38 × 0.10 × 0.05 m did
+  not fix it. All brow/bolt parts and their carries were removed.
+- Replaced it with an integrated black upper vent at the top of each shoulder front plate
+  (0.20 × 0.035 × 0.06 m at x ±1.16 m, y −0.463 m, z 3.84 m) with two steel slats. The vents sit
+  on the red front plate instead of floating; both groups are in the upper-arm carries.
+- The model is now **406 parts**; rig checks report **12 joints, 405 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`541c16bf…0ca1da`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **434 parts** (405 mech + 29 env) and the
+  1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The shoulders still have no true dark seam or cut-through opening; the upper vents are still
+  small boxes. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
