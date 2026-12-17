@@ -1,0 +1,361 @@
+"""Emit sandbox/mechR.pipe: red heavy-assault mecha, first blockout.
+
+This is a new model, separate from tools/mech.py. It targets the silhouette of the
+red desert mecha reference: narrow waist, wide chest, oversized curved pauldrons,
+heavy forearms and thighs, glowing core/visor, gun in the screen-left hand.
+
+The first pass focuses on mass and silhouette. Parts are named for a future rig;
+nothing here reads the old rig, and no renderer code is touched.
+"""
+import math
+
+OUT_PIPE = "sandbox/mechR.pipe"
+
+MATERIALS = {
+    "red": 'color=(0.60, 0.11, 0.07), metallic=0.32, roughness=0.44',
+    "red_dark": 'color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50',
+    "frame": 'color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48',
+    "black": 'color=(0.022, 0.022, 0.025), metallic=0.10, roughness=0.80',
+    "steel": 'color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35',
+    "glow": 'color=(0.85, 0.30, 0.08), metallic=0.0, roughness=0.35, emissive=(1.0, 0.38, 0.10), emissive_strength=4.5',
+    "glow_hot": 'color=(1.0, 0.80, 0.50), metallic=0.0, roughness=0.30, emissive=(1.0, 0.75, 0.40), emissive_strength=6.5',
+    "ground": 'color=(0.055, 0.058, 0.065), metallic=0.0, roughness=0.92',
+}
+
+
+def v(x):
+    return f"{x:.4f}"
+
+
+def mat(name, key):
+    return f'  | mat("{name}", {MATERIALS[key]})'
+
+
+def bevel_box(name, size, at, bevel_w, key, rot=None, segs=2):
+    sx, sy, sz = size
+    x, y, z = at
+    lines = [f"{name} = box({v(sx)}, {v(sy)}, {v(sz)})"]
+    if bevel_w > 0:
+        lines.append(f"  | bevel(all, {v(bevel_w)}, {segs})")
+    lines.append(mat(name, key))
+    if rot is not None:
+        lines.append(f"  | rot({v(rot[0])}, {v(rot[1])}, {v(rot[2])})")
+    lines.append(f"  | move({v(x)}, {v(y)}, {v(z)})")
+    return "\n".join(lines)
+
+
+def cyl(name, r, h, at, axis, key, segs=32):
+    x, y, z = at
+    lines = [f"{name} = cylinder({v(r)}, {v(h)}, segs={segs})", mat(name, key)]
+    rot = {"x": "rot(0, 90, 0)", "y": "rot(90, 0, 0)", "z": None}[axis]
+    if rot:
+        lines.append(f"  | {rot}")
+    lines.append(f"  | move({v(x)}, {v(y)}, {v(z)})")
+    return "\n".join(lines)
+
+
+def sphere(name, r, at, key, segs=24):
+    return f"{name} = sphere({v(r)}, segs={segs})\n{mat(name, key)}\n  | move({v(at[0])}, {v(at[1])}, {v(at[2])})"
+
+
+def torus(name, big, small, at, key, axis="z", segs=40, rings=18):
+    x, y, z = at
+    lines = [f"{name} = torus({v(big)}, {v(small)}, segs={segs}, rings={rings})", mat(name, key)]
+    rot = {"x": "rot(0, 90, 0)", "y": "rot(90, 0, 0)", "z": None}[axis]
+    if rot:
+        lines.append(f"  | {rot}")
+    lines.append(f"  | move({v(x)}, {v(y)}, {v(z)})")
+    return "\n".join(lines)
+
+
+def bolt(name, x, y, z, key="steel", r=0.020, h=0.020):
+    return cyl(name, r, h, (x, y, z), "y", key, segs=12)
+
+
+def superellipse(rx, ry, n, power):
+    pts = []
+    for i in range(n):
+        a = 2.0 * math.pi * i / n
+        c, s = math.cos(a), math.sin(a)
+        pts.append(
+            (
+                rx * math.copysign(abs(c) ** (2.0 / power), c),
+                ry * math.copysign(abs(s) ** (2.0 / power), s),
+            )
+        )
+    return pts
+
+
+def loft_round(name, profile, at, key, power=3.5, n=24, segs=64, smooth=38):
+    """profile entries are (z, rx, ry, y_offset) in world z."""
+    secs = []
+    for z, rx, ry, yoff in profile:
+        pts = [(x, y + yoff) for x, y in superellipse(rx, ry, n, power)]
+        body = ", ".join(f"({v(x)},{v(y)})" for x, y in pts)
+        secs.append(f"  ({v(z)}, [{body}])")
+    x, y, z = at
+    return (
+        f"{name} = loft([\n" + ",\n".join(secs) + f"\n], segs={segs})\n"
+        f"  | smooth({smooth})\n"
+        + mat(name, key)
+        + f"\n  | move({v(x)}, {v(y)}, {v(z)})"
+    )
+
+
+def pauldron(name, side, at_x, at_z, rise=0.56, r0=0.64, r1=0.48,
+             thick0=0.20, thick1=0.13, spread0=100.0, spread1=74.0,
+             n=26, steps=12):
+    """Curved shoulder shell, adapted from the old pauldron loft but scaled up.
+
+    The section is an arc plus its inner offset; yawing it 90*side makes the arch
+    open outward from the shoulder joint.
+    """
+    secs = []
+    for i in range(steps):
+        u = i / (steps - 1)
+        z = rise * math.sin(u * math.pi / 2.0)
+        r_out = r0 - (r0 - r1) * (1.0 - math.cos(u * math.pi / 2.0))
+        r_in = r_out - (thick0 - (thick0 - thick1) * u)
+        spread = math.radians(spread0 - (spread0 - spread1) * u)
+        outer = [
+            (
+                r_out * math.sin(-spread + 2.0 * spread * k / (n - 1)),
+                r_out * math.cos(-spread + 2.0 * spread * k / (n - 1)),
+            )
+            for k in range(n)
+        ]
+        inner = [
+            (
+                r_in * math.sin(spread - 2.0 * spread * k / (n - 1)),
+                r_in * math.cos(spread - 2.0 * spread * k / (n - 1)),
+            )
+            for k in range(n)
+        ]
+        body = ", ".join(f"({v(x)},{v(y)})" for x, y in outer + inner)
+        secs.append(f"  ({v(z)}, [{body}])")
+    yaw = 90.0 * side
+    return (
+        f"{name} = loft([\n" + ",\n".join(secs) + "\n], segs=96)\n"
+        "  | smooth(38)\n"
+        + mat(name, "red")
+        + f"\n  | rot(0, 0, {v(yaw)})\n  | move({v(at_x * side)}, 0, {v(at_z)})"
+    )
+
+
+def build():
+    parts = []
+    add = parts.append
+
+    add("ground = box(14.0, 14.0, 0.10)\n" + mat("ground", "ground") + "\n  | move(0, 0, -0.05)")
+
+    # ---------------------------------------------------------------- pelvis / waist
+    add(loft_round("pelvis", [
+        (2.02, 0.34, 0.27, 0.0),
+        (2.14, 0.46, 0.33, 0.0),
+        (2.32, 0.50, 0.35, 0.0),
+        (2.48, 0.42, 0.30, 0.0),
+    ], (0, 0, 0), "red", power=3.2, n=22))
+    add(bevel_box("pelvis_front", (0.44, 0.14, 0.34), (0, -0.35, 2.20), 0.06, "red_dark"))
+    add(bevel_box("codpiece_ridge", (0.10, 0.06, 0.30), (0, -0.45, 2.22), 0.02, "red"))
+    add(bevel_box("belt", (0.82, 0.60, 0.09), (0, 0, 2.44), 0.03, "frame"))
+
+    for side, tag in ((1, "r"), (-1, "l")):
+        add(sphere("hip_ball_" + tag, 0.24, (0.47 * side, 0, 2.20), "frame"))
+        add(cyl("hip_axle_" + tag, 0.16, 0.22, (0.47 * side, 0, 2.20), "x", "frame"))
+        add(bevel_box("hip_skirt_" + tag, (0.20, 0.36, 0.42), (0.66 * side, 0, 2.20), 0.05, "red"))
+        add(bevel_box("hip_skirt_trim_" + tag, (0.22, 0.06, 0.30), (0.66 * side, -0.20, 2.20), 0.02, "red_dark"))
+
+    add(loft_round("abdomen", [
+        (2.44, 0.35, 0.26, 0.0),
+        (2.60, 0.42, 0.30, 0.0),
+        (2.78, 0.48, 0.34, 0.0),
+        (2.95, 0.56, 0.39, 0.0),
+        (3.06, 0.64, 0.42, 0.0),
+    ], (0, 0, 0), "frame", power=3.2, n=24, smooth=38))
+    for i, z in enumerate((2.58, 2.70, 2.82), start=1):
+        add(bevel_box(f"ab_rib_{i}", (0.54, 0.12, 0.08), (0, -0.31, z), 0.025, "frame"))
+    for side, tag in ((1, "r"), (-1, "l")):
+        add(bevel_box("ab_side_" + tag, (0.10, 0.26, 0.32), (0.52 * side, -0.02, 2.76), 0.03, "red"))
+        add(cyl("ab_piston_" + tag, 0.035, 0.40, (0.43 * side, -0.22, 2.60), "z", "steel", segs=16))
+
+    # ---------------------------------------------------------------- chest
+    add(loft_round("chest", [
+        (3.00, 0.62, 0.42, 0.00),
+        (3.14, 0.76, 0.48, -0.01),
+        (3.34, 0.86, 0.52, -0.02),
+        (3.55, 0.89, 0.54, -0.02),
+        (3.72, 0.80, 0.48, 0.00),
+        (3.84, 0.64, 0.40, 0.02),
+    ], (0, 0, 0), "red", power=4.2, n=24, segs=80, smooth=32))
+    add(bevel_box("chest_low", (0.78, 0.14, 0.18), (0, -0.45, 3.07), 0.05, "red_dark"))
+
+    for side, tag in ((1, "r"), (-1, "l")):
+        add(bevel_box("pec_" + tag, (0.70, 0.15, 0.56), (0.40 * side, -0.50, 3.40), 0.06, "red", rot=(0, -10 * side, 0)))
+        add(bevel_box("pec_seam_" + tag, (0.56, 0.02, 0.014), (0.40 * side, -0.578, 3.36), 0.004, "frame", rot=(0, -10 * side, 0)))
+        add(bevel_box("pec_vent_frame_" + tag, (0.32, 0.06, 0.09), (0.45 * side, -0.55, 3.70), 0.018, "frame", rot=(0, -16 * side, 0)))
+        add(bevel_box("pec_vent_" + tag, (0.25, 0.035, 0.05), (0.45 * side, -0.585, 3.70), 0.012, "glow", rot=(0, -16 * side, 0)))
+        add(cyl("pec_port_frame_" + tag, 0.085, 0.06, (0.63 * side, -0.50, 3.62), "y", "frame"))
+        add(cyl("pec_port_ring_" + tag, 0.055, 0.02, (0.63 * side, -0.535, 3.62), "y", "steel"))
+        add(bevel_box("chest_side_" + tag, (0.12, 0.10, 0.34), (0.80 * side, -0.36, 3.36), 0.025, "frame"))
+        for j, z in enumerate((3.44, 3.34, 3.24), start=1):
+            add(bevel_box(f"chest_side_slat_{tag}{j}", (0.12, 0.03, 0.025), (0.80 * side, -0.42, z), 0.006, "steel"))
+        add(bolt("bolt_pec_a_" + tag, 0.62 * side, -0.578, 3.60))
+        add(bolt("bolt_pec_b_" + tag, 0.20 * side, -0.578, 3.60))
+
+    add(cyl("core_bezel", 0.27, 0.14, (0, -0.60, 3.40), "y", "red_dark"))
+    add(torus("core_ring", 0.205, 0.032, (0, -0.68, 3.40), "frame", axis="y"))
+    add(cyl("core_glow", 0.16, 0.045, (0, -0.675, 3.40), "y", "glow"))
+    add(cyl("core_hot", 0.075, 0.035, (0, -0.705, 3.40), "y", "glow_hot"))
+    for k in range(6):
+        a = math.pi * 2.0 * k / 6.0 + math.pi / 6.0
+        add(bolt(f"core_bolt_{k}", 0.235 * math.cos(a), -0.675, 3.40 + 0.235 * math.sin(a), r=0.018, h=0.018))
+
+    add(cyl("collar_ring", 0.29, 0.12, (0, -0.02, 3.84), "z", "frame"))
+    add(bevel_box("collar_front", (0.58, 0.22, 0.12), (0, -0.29, 3.82), 0.04, "red"))
+    for side, tag in ((1, "r"), (-1, "l")):
+        add(bevel_box("collar_side_" + tag, (0.30, 0.22, 0.12), (0.30 * side, -0.20, 3.82), 0.04, "red"))
+
+    add(bevel_box("backpack", (0.82, 0.28, 0.60), (0, 0.57, 3.34), 0.06, "red_dark"))
+    add(bevel_box("backpack_top", (0.56, 0.24, 0.10), (0, 0.57, 3.67), 0.03, "red"))
+    for side, tag in ((1, "r"), (-1, "l")):
+        add(cyl("exhaust_" + tag, 0.10, 0.42, (0.27 * side, 0.72, 3.36), "z", "frame"))
+        add(cyl("exhaust_cap_" + tag, 0.12, 0.06, (0.27 * side, 0.72, 3.60), "z", "steel"))
+
+    # ---------------------------------------------------------------- neck / head
+    add(cyl("neck", 0.14, 0.24, (0, 0, 3.96), "z", "frame"))
+    add(cyl("neck_ring", 0.155, 0.04, (0, 0, 3.90), "z", "steel"))
+    add(loft_round("head", [
+        (3.94, 0.17, 0.20, 0.00),
+        (4.04, 0.23, 0.25, 0.00),
+        (4.16, 0.25, 0.26, 0.00),
+        (4.27, 0.21, 0.23, 0.00),
+        (4.34, 0.11, 0.13, 0.00),
+    ], (0, -0.015, 0), "red", power=2.4, n=24, segs=64, smooth=42))
+    add(bevel_box("faceplate", (0.33, 0.14, 0.26), (0, -0.215, 4.08), 0.045, "frame"))
+    add(bevel_box("brow", (0.37, 0.16, 0.10), (0, -0.21, 4.23), 0.045, "red"))
+    add(bevel_box("chin", (0.25, 0.12, 0.08), (0, -0.22, 3.94), 0.03, "red_dark"))
+    for side, tag in ((1, "r"), (-1, "l")):
+        add(bevel_box("cheek_" + tag, (0.075, 0.16, 0.18), (0.20 * side, -0.12, 4.02), 0.03, "red"))
+        add(bevel_box("eye_socket_" + tag, (0.12, 0.04, 0.07), (0.078 * side, -0.282, 4.09), 0.012, "black", rot=(0, -10 * side, 0)))
+        add(bevel_box("eye_" + tag, (0.085, 0.03, 0.035), (0.078 * side, -0.302, 4.09), 0.008, "glow", rot=(0, -10 * side, 0)))
+        add(cyl("ear_" + tag, 0.085, 0.075, (0.245 * side, 0.02, 4.06), "x", "frame"))
+        add(cyl("ear_cap_" + tag, 0.05, 0.02, (0.288 * side, 0.02, 4.06), "x", "steel"))
+    add(bevel_box("nose_ridge", (0.075, 0.16, 0.16), (0, -0.245, 4.18), 0.025, "red"))
+    add(bevel_box("mouth_vent", (0.22, 0.06, 0.045), (0, -0.286, 4.00), 0.012, "black"))
+    for k, xo in enumerate((-0.06, 0.0, 0.06), start=1):
+        add(bevel_box(f"mouth_slat_{k}", (0.035, 0.02, 0.018), (xo, -0.322, 4.00), 0.005, "steel"))
+    add(bevel_box("crest", (0.08, 0.30, 0.22), (0, 0.03, 4.34), 0.035, "red", rot=(14, 0, 0)))
+
+    # ---------------------------------------------------------------- arms
+    for side, tag in ((1, "r"), (-1, "l")):
+        add(sphere("shoulder_ball_" + tag, 0.26, (1.03 * side, 0, 3.52), "frame"))
+        add(cyl("shoulder_axle_" + tag, 0.18, 0.34, (0.98 * side, 0, 3.52), "x", "frame"))
+        add(bevel_box("socket_" + tag, (0.28, 0.42, 0.40), (0.86 * side, 0, 3.54), 0.05, "frame"))
+        add(pauldron("pauldron_" + tag, side, 1.03, 3.50,
+                     rise=0.34, r0=0.64, r1=0.53, thick0=0.20, thick1=0.15,
+                     spread0=100.0, spread1=84.0))
+        add(bevel_box("pad_ridge_" + tag, (0.08, 0.48, 0.06), (1.04 * side, 0.02, 3.80), 0.02, "red_dark"))
+        add(loft_round("upper_arm_" + tag, [
+            (2.82, 0.18, 0.19, 0.00),
+            (3.00, 0.24, 0.25, 0.00),
+            (3.28, 0.24, 0.26, 0.00),
+            (3.42, 0.17, 0.19, 0.00),
+        ], (1.08 * side, 0, 0), "frame", power=3.0, n=18, segs=48, smooth=40))
+        add(bevel_box("upper_plate_" + tag, (0.16, 0.32, 0.44), (1.30 * side, -0.02, 3.07), 0.05, "red"))
+        add(sphere("elbow_ball_" + tag, 0.22, (1.08 * side, 0, 2.78), "frame"))
+        add(bevel_box("elbow_guard_" + tag, (0.16, 0.32, 0.30), (1.29 * side, -0.02, 2.77), 0.05, "red"))
+        add(loft_round("forearm_" + tag, [
+            (1.97, 0.26, 0.28, -0.02),
+            (2.10, 0.33, 0.36, -0.03),
+            (2.32, 0.37, 0.39, -0.03),
+            (2.55, 0.34, 0.36, -0.02),
+            (2.68, 0.27, 0.29, 0.00),
+        ], (1.10 * side, 0, 0), "red", power=3.0, n=18, segs=64, smooth=40))
+        add(bevel_box("forearm_plate_" + tag, (0.42, 0.10, 0.52), (1.10 * side, -0.40, 2.30), 0.045, "red_dark"))
+        for j, xo in enumerate((-0.12, 0.0, 0.12), start=1):
+            add(bevel_box(f"forearm_slot_{tag}{j}", (0.035, 0.03, 0.30), (1.10 * side + xo, -0.455, 2.30), 0.008, "frame"))
+        add(bevel_box("forearm_cuff_" + tag, (0.40, 0.38, 0.10), (1.10 * side, -0.02, 2.64), 0.04, "red"))
+        hand_y = -0.18 if side == -1 else -0.03
+        wrist_y = -0.05 if side == -1 else -0.03
+        add(cyl("wrist_" + tag, 0.14, 0.08, (1.10 * side, wrist_y, 1.92), "z", "frame"))
+        add(bevel_box("hand_" + tag, (0.23, 0.28, 0.22), (1.10 * side, hand_y, 1.80), 0.04, "frame"))
+        if side == 1:
+            for j, yo in enumerate((-0.09, -0.03, 0.03, 0.09), start=1):
+                add(bevel_box(f"finger_upper_{tag}{j}", (0.065, 0.055, 0.13), (1.10 * side, -0.03 + yo, 1.69), 0.018, "frame"))
+                add(bevel_box(f"finger_lower_{tag}{j}", (0.060, 0.050, 0.12), (1.10 * side, -0.03 + yo, 1.57), 0.016, "frame"))
+            add(bevel_box("thumb_" + tag, (0.07, 0.06, 0.16), (1.01 * side, -0.17, 1.76), 0.018, "frame"))
+            add(bevel_box("hand_plate_" + tag, (0.05, 0.20, 0.16), (1.225 * side, -0.03, 1.80), 0.02, "red"))
+        else:
+            for j, yo in enumerate((-0.08, -0.02, 0.04, 0.10), start=1):
+                add(bevel_box(f"finger_grip_{tag}{j}", (0.07, 0.075, 0.08), (1.10 * side, -0.42 + yo, 1.77), 0.02, "frame"))
+            add(bevel_box("thumb_grip_" + tag, (0.07, 0.07, 0.14), (0.99 * side, -0.46, 1.77), 0.02, "frame"))
+
+    # ---------------------------------------------------------------- rifle (screen-left hand)
+    gx = -1.30
+    gy = -0.38
+    add(bevel_box("gun_receiver", (0.16, 0.30, 0.44), (gx, gy, 1.50), 0.035, "frame"))
+    add(bevel_box("gun_stock", (0.12, 0.34, 0.24), (gx, gy + 0.18, 1.78), 0.03, "frame"))
+    add(bevel_box("gun_top_rail", (0.08, 0.10, 0.56), (gx, gy + 0.03, 1.55), 0.015, "steel"))
+    add(bevel_box("gun_red_shroud", (0.18, 0.12, 0.38), (gx, gy - 0.17, 1.58), 0.035, "red_dark"))
+    add(bevel_box("gun_red_side", (0.04, 0.28, 0.26), (gx - 0.09, gy, 1.48), 0.015, "red"))
+    add(cyl("gun_barrel_shroud", 0.065, 0.44, (gx, gy - 0.01, 1.10), "z", "frame"))
+    add(cyl("gun_barrel", 0.036, 0.62, (gx, gy - 0.01, 0.74), "z", "steel"))
+    add(cyl("gun_muzzle", 0.055, 0.14, (gx, gy - 0.01, 0.40), "z", "steel"))
+    add(bevel_box("gun_mag", (0.09, 0.16, 0.26), (gx, gy - 0.19, 1.25), 0.025, "black"))
+    add(bevel_box("gun_grip", (0.07, 0.10, 0.18), (gx, gy + 0.02, 1.74), 0.02, "black"))
+    add(bevel_box("gun_scope", (0.07, 0.18, 0.07), (gx, gy + 0.06, 1.85), 0.015, "steel"))
+
+    # ---------------------------------------------------------------- legs
+    for side, tag in ((1, "r"), (-1, "l")):
+        x = 0.52 * side
+        add(loft_round("thigh_" + tag, [
+            (1.34, 0.24, 0.24, 0.00),
+            (1.50, 0.29, 0.28, -0.01),
+            (1.70, 0.32, 0.31, -0.01),
+            (1.90, 0.33, 0.32, -0.01),
+            (2.08, 0.28, 0.27, 0.00),
+        ], (x, 0, 0), "red", power=4.2, n=20, segs=64, smooth=40))
+        add(bevel_box("thigh_plate_" + tag, (0.36, 0.10, 0.52), (x, -0.32, 1.64), 0.045, "red_dark"))
+        for j, xo in enumerate((-0.09, 0.0, 0.09), start=1):
+            add(bevel_box(f"thigh_slot_{tag}{j}", (0.03, 0.03, 0.26), (x + xo, -0.395, 1.68), 0.008, "frame"))
+        add(bevel_box("thigh_side_" + tag, (0.08, 0.22, 0.30), (x + 0.30 * side, 0.0, 1.72), 0.025, "red_dark"))
+        add(sphere("knee_ball_" + tag, 0.21, (x, 0, 1.29), "frame"))
+        add(bevel_box("knee_guard_" + tag, (0.34, 0.20, 0.34), (x, -0.23, 1.30), 0.06, "red"))
+        add(bevel_box("knee_trim_" + tag, (0.20, 0.05, 0.13), (x, -0.35, 1.30), 0.02, "red_dark"))
+        add(loft_round("shin_" + tag, [
+            (0.34, 0.21, 0.23, 0.00),
+            (0.50, 0.24, 0.25, 0.00),
+            (0.72, 0.28, 0.29, 0.015),
+            (0.94, 0.32, 0.32, 0.03),
+            (1.10, 0.31, 0.30, 0.02),
+            (1.22, 0.27, 0.27, 0.00),
+        ], (0.54 * side, 0, 0), "red", power=4.0, n=20, segs=64, smooth=40))
+        add(bevel_box("shin_plate_" + tag, (0.38, 0.10, 0.56), (0.54 * side, -0.37, 0.76), 0.045, "red_dark"))
+        for j, xo in enumerate((-0.10, 0.0, 0.10), start=1):
+            add(bevel_box(f"shin_slot_{tag}{j}", (0.032, 0.03, 0.28), (0.54 * side + xo, -0.445, 0.81), 0.008, "frame"))
+        add(bevel_box("calf_" + tag, (0.30, 0.14, 0.38), (0.54 * side, 0.32, 0.82), 0.04, "frame"))
+        add(sphere("ankle_ball_" + tag, 0.17, (0.54 * side, 0, 0.32), "frame"))
+        add(bevel_box("ankle_guard_" + tag, (0.28, 0.22, 0.18), (0.54 * side, -0.10, 0.26), 0.04, "red"))
+        foot_rot = (0, 0, 8.0 * side)
+        add(bevel_box("sole_" + tag, (0.44, 0.82, 0.12), (0.55 * side, -0.14, 0.06), 0.03, "black", rot=foot_rot))
+        add(bevel_box("foot_" + tag, (0.42, 0.60, 0.22), (0.55 * side, -0.10, 0.20), 0.08, "red", rot=foot_rot))
+        add(bevel_box("toe_" + tag, (0.44, 0.40, 0.18), (0.55 * side, -0.43, 0.14), 0.06, "red", rot=foot_rot))
+        add(bevel_box("heel_" + tag, (0.34, 0.26, 0.20), (0.55 * side, 0.24, 0.14), 0.04, "frame", rot=foot_rot))
+        add(bevel_box("instep_" + tag, (0.30, 0.26, 0.12), (0.55 * side, -0.02, 0.34), 0.04, "red_dark", rot=foot_rot))
+        add(bolt("shin_bolt_a_" + tag, 0.54 * side, -0.475, 1.02))
+        add(bolt("shin_bolt_b_" + tag, 0.54 * side, -0.475, 0.60))
+        add(bolt("thigh_bolt_a_" + tag, x, -0.44, 1.86))
+        add(bolt("thigh_bolt_b_" + tag, x, -0.44, 1.42))
+
+    return "\n\n".join(parts) + "\n"
+
+
+def main():
+    with open(OUT_PIPE, "w", encoding="utf-8", newline="\n") as f:
+        f.write("# Generated by tools/mech_red.py - do not hand-edit.\n\n")
+        f.write(build())
+    print(f"wrote {OUT_PIPE}")
+
+
+if __name__ == "__main__":
+    main()
