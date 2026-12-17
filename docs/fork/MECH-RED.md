@@ -2425,6 +2425,16 @@ unchanged.
 - The gun has a foregrip now, but it is partly hidden in the hero view. Still a blockout, not
   1:1.
 
+## Round 179 — knuckle plate bolts (v0.195)
+
+- Added two more steel bolts on each hand's knuckle plate. All are in the forearm carries.
+- The model is now **1082 parts**; rig checks report **12 joints, 1081 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`acf8f875…4623948a`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1110 parts** (1081 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The hands have more fasteners, but the overall hand silhouette is still simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

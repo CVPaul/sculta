@@ -933,6 +933,8 @@ def build():
             add(bevel_box("hand_vent_backing_" + tag, (0.03, 0.10, 0.12), (1.24 * side, -0.03, 1.80), 0.006, "frame"))
             add(bevel_box("hand_vent_bar_" + tag, (0.02, 0.07, 0.02), (1.30 * side, -0.03, 1.80), 0.004, "steel"))
             add(bevel_box("knuckle_plate_" + tag, (0.30, 0.05, 0.10), (1.10 * side, -0.195, 1.74), 0.02, "red_dark"))
+            add(bolt("knuckle_bolt_a_" + tag, 1.10 * side - 0.10, -0.225, 1.74, r=0.015, h=0.015))
+            add(bolt("knuckle_bolt_b_" + tag, 1.10 * side + 0.10, -0.225, 1.74, r=0.015, h=0.015))
             add(cyl("knuckle_bolt_" + tag, 0.018, 0.016, (1.10 * side, -0.225, 1.74), "y", "steel", segs=12))
         else:
             for j, yo in enumerate((-0.08, -0.02, 0.04, 0.10), start=1):
@@ -954,6 +956,8 @@ def build():
             add(bevel_box("hand_vent_backing_" + tag, (0.03, 0.10, 0.12), (1.195 * side, hand_y, 1.80), 0.006, "frame"))
             add(bevel_box("hand_vent_bar_" + tag, (0.02, 0.07, 0.02), (1.255 * side, hand_y, 1.80), 0.004, "steel"))
             add(bevel_box("knuckle_plate_" + tag, (0.20, 0.04, 0.09), (1.10 * side, hand_y - 0.15, 1.74), 0.02, "red_dark"))
+            add(bolt("knuckle_bolt_a_" + tag, 1.10 * side - 0.07, hand_y - 0.18, 1.74, r=0.013, h=0.013))
+            add(bolt("knuckle_bolt_b_" + tag, 1.10 * side + 0.07, hand_y - 0.18, 1.74, r=0.013, h=0.013))
             add(bevel_box("hand_grip_bridge_" + tag, (0.22, 0.12, 0.14), (1.21 * side, -0.38, 1.76), 0.02, "frame"))
 
     # ---------------------------------------------------------------- rifle (screen-left hand)
@@ -1386,7 +1390,7 @@ def rig(part_names, pose_test=False):
             f"wrist_hinge_out_{tag}", f"wrist_hinge_in_{tag}", f"wrist_hinge_bolt_{tag}",
             f"hand_vent_backing_{tag}", f"hand_vent_bar_{tag}",
             f"wrist_guard_bolt_{tag}", f"hand_{tag}", f"hand_plate_{tag}",
-            f"knuckle_plate_{tag}",
+            f"knuckle_plate_{tag}", f"knuckle_bolt_a_{tag}", f"knuckle_bolt_b_{tag}",
         ]
         if tag == "r":
             fore += ["knuckle_bolt_r", "thumb_r", "thumb_armor_r", "thumb_joint_r", "thumb_tip_r",
