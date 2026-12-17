@@ -7681,6 +7681,16 @@ toe_ridge_r = box(0.3000, 0.1600, 0.0500)
   | rot(0.0000, 0.0000, 8.0000)
   | move(0.5500, -0.5000, 0.2400)
 
+toe_ridge_bolt_a_r = cylinder(0.0120, 0.0120, segs=12)
+  | mat("toe_ridge_bolt_a_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(0.4700, -0.5000, 0.2750)
+
+toe_ridge_bolt_b_r = cylinder(0.0120, 0.0120, segs=12)
+  | mat("toe_ridge_bolt_b_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(0.6300, -0.5000, 0.2750)
+
 heel_cap_r = box(0.2600, 0.1000, 0.1400)
   | bevel(all, 0.0300, 2)
   | mat("heel_cap_r", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
@@ -8465,6 +8475,16 @@ toe_ridge_l = box(0.3000, 0.1600, 0.0500)
   | mat("toe_ridge_l", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
   | rot(0.0000, 0.0000, -8.0000)
   | move(-0.5500, -0.5000, 0.2400)
+
+toe_ridge_bolt_a_l = cylinder(0.0120, 0.0120, segs=12)
+  | mat("toe_ridge_bolt_a_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(-0.6300, -0.5000, 0.2750)
+
+toe_ridge_bolt_b_l = cylinder(0.0120, 0.0120, segs=12)
+  | mat("toe_ridge_bolt_b_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(-0.4700, -0.5000, 0.2750)
 
 heel_cap_l = box(0.2600, 0.1000, 0.1400)
   | bevel(all, 0.0300, 2)

@@ -1173,6 +1173,8 @@ def build():
             add(bevel_box(f"sole_cleat_{tag}{k}", (0.03, 0.10, 0.06), (0.81 * side, y, 0.06), 0.008, "frame", rot=foot_rot))
         add(bevel_box("toe_" + tag, (0.44, 0.40, 0.18), (0.55 * side, -0.43, 0.14), 0.06, "red", rot=foot_rot))
         add(bevel_box("toe_ridge_" + tag, (0.30, 0.16, 0.05), (0.55 * side, -0.50, 0.24), 0.03, "red_dark", rot=foot_rot))
+        add(bolt("toe_ridge_bolt_a_" + tag, 0.55 * side - 0.08, -0.50, 0.275, r=0.012, h=0.012))
+        add(bolt("toe_ridge_bolt_b_" + tag, 0.55 * side + 0.08, -0.50, 0.275, r=0.012, h=0.012))
         add(bevel_box("heel_cap_" + tag, (0.26, 0.10, 0.14), (0.55 * side, 0.34, 0.16), 0.03, "red_dark", rot=foot_rot))
         add(bevel_box("heel_" + tag, (0.34, 0.26, 0.20), (0.55 * side, 0.24, 0.14), 0.04, "frame", rot=foot_rot))
         add(bevel_box("instep_" + tag, (0.30, 0.26, 0.12), (0.55 * side, -0.02, 0.34), 0.04, "red_dark", rot=foot_rot))
@@ -1474,7 +1476,7 @@ def rig(part_names, pose_test=False):
             f"ankle_guard_{tag}", f"ankle_guard_bolt_a_{tag}", f"ankle_guard_bolt_b_{tag}", f"ankle_window_bar_{tag}", f"ankle_guard_trim_{tag}", f"boot_gasket_{tag}",
             f"ankle_hinge_out_{tag}", f"ankle_hinge_in_{tag}", f"ankle_hinge_bolt_{tag}",
             f"sole_{tag}", f"foot_{tag}", f"toe_{tag}",
-            f"toe_ridge_{tag}", f"heel_{tag}", f"heel_cap_{tag}", f"instep_{tag}",
+            f"toe_ridge_{tag}", f"toe_ridge_bolt_a_{tag}", f"toe_ridge_bolt_b_{tag}", f"heel_{tag}", f"heel_cap_{tag}", f"instep_{tag}",
             f"foot_vent_backing_{tag}", f"foot_vent_bar_{tag}", f"toe_side_{tag}",
             f"toe_foot_seam_{tag}", f"sole_side_plate_{tag}", f"toe_lip_{tag}",
             f"heel_plate_{tag}", f"heel_plate_bolt_a_{tag}", f"heel_plate_bolt_b_{tag}", f"heel_brace_{tag}", f"sole_cleat_{tag}1", f"sole_cleat_{tag}2",
