@@ -1737,6 +1737,19 @@ unchanged.
 - The thigh now extends down to the knee cuff with an extra plate, but the leg silhouette is
   still simpler than the reference. Still a blockout, not 1:1.
 
+## Round 121 — layered codpiece and pelvis trim (v0.137)
+
+- Added a red codpiece top plate (0.32 × 0.06 × 0.08 m at y −0.44, z 2.34 m), two red_dark
+  side plates (0.08 × 0.06 × 0.18 m at x ±0.14), a steel lower cap (0.12 × 0.03 × 0.05 m) and
+  two steel bolts. All are static with the pelvis.
+- The model is now **785 parts**; rig checks report **12 joints, 784 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`11e9c5fc…df4b2274`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **813 parts** (784 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A pelvis close crop
+  confirmed the layered codpiece.
+- The codpiece now has layered plates and bolts, but the pelvis silhouette is still simpler
+  than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
