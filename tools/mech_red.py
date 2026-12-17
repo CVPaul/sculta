@@ -990,6 +990,9 @@ def build():
     add(torus("gun_muzzle_ring", 0.080, 0.012, (gx, gy - 0.01, 0.30), "steel", axis="z"))
     add(bevel_box("gun_mag", (0.10, 0.22, 0.34), (gx, gy - 0.22, 1.22), 0.03, "black", rot=(-10, 0, 0)))
     add(bevel_box("gun_grip", (0.08, 0.12, 0.20), (gx, gy + 0.02, 1.74), 0.02, "black"))
+    add(bevel_box("gun_ejection_port", (0.015, 0.10, 0.06), (gx - 0.105, gy + 0.05, 1.58), 0.004, "black"))
+    add(cyl("gun_charging_handle", 0.018, 0.12, (gx - 0.16, gy + 0.15, 1.66), "x", "steel", segs=14))
+    add(bevel_box("gun_charging_knob", (0.03, 0.05, 0.05), (gx - 0.22, gy + 0.15, 1.66), 0.008, "red_dark"))
     add(bevel_box("gun_trigger_guard_bottom", (0.12, 0.16, 0.025), (gx, gy - 0.03, 1.63), 0.006, "frame"))
     add(bevel_box("gun_trigger_guard_front", (0.08, 0.025, 0.11), (gx, gy - 0.10, 1.68), 0.006, "frame"))
     add(bevel_box("gun_trigger", (0.025, 0.03, 0.06), (gx, gy - 0.04, 1.68), 0.007, "steel"))
@@ -1258,7 +1261,8 @@ GUN_PARTS = [
     "gun_receiver", "gun_stock", "gun_top_rail", "gun_red_shroud", "gun_red_side",
     "gun_side_inset", "gun_side_rib", "gun_barrel_shroud", "gun_barrel", "gun_muzzle",
     "gun_band_a", "gun_band_b", "gun_barrel_ring_c", "gun_barrel_ring_d", "gun_muzzle_ring",
-    "gun_mag", "gun_grip", "gun_scope", "gun_scope_lens",
+    "gun_mag", "gun_grip", "gun_ejection_port", "gun_charging_handle", "gun_charging_knob",
+    "gun_scope", "gun_scope_lens",
     "gun_vent_backing", "gun_vent_bar_a", "gun_vent_bar_b", "gun_vent_bar_c",
     "gun_side_scope", "gun_side_scope_cap",
     "gun_trigger_guard_bottom", "gun_trigger_guard_front", "gun_trigger",

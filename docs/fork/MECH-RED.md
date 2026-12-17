@@ -2370,6 +2370,17 @@ unchanged.
 - The gun barrel now has more bands, but the gun silhouette is still simpler than the reference.
   Still a blockout, not 1:1.
 
+## Round 174 — gun ejection port and charging handle (v0.190)
+
+- Added a black ejection port on the gun receiver, a steel charging handle and a red_dark knob
+  on its outer side. All three are in `GUN_PARTS` and move with the gun hand.
+- The model is now **1066 parts**; rig checks report **12 joints, 1065 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`7c516db4…efcdac46`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1094 parts** (1065 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The gun now has more side hardware, but the gun silhouette remains simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
