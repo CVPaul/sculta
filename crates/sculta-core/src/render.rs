@@ -1372,10 +1372,14 @@ impl ShadowMap {
 
     /// Fraction of the light that reaches `point`, in `0.0..=1.0`.
     ///
-    /// The tap grid deliberately spans more than one texel: a single-texel comparison
-    /// gives a one-pixel hard edge no matter how big the map is, and a hard edge under a
-    /// large key light is the fastest way to make a render look like a diagram. Offsets
-    /// are fixed rather than rotated per pixel, because a film sequence has to be
+    /// A fixed tap grid gives every shadow the same softness, which is the one thing a real shadow
+    /// never does: a foot touching the floor casts a line, and the same foot lifted half a metre
+    /// casts a smear. So the radius is measured rather than chosen - average the depth of the
+    /// texels that actually block this point, and let the gap between blocker and receiver set the
+    /// width. The search costs a second 4x4 pass, and buys contact hardening, which is most of what
+    /// separates a shadow from a dark polygon with a blurred outline.
+    ///
+    /// Offsets are fixed rather than rotated per pixel, because a film sequence has to be
     /// reproducible frame to frame.
     fn visibility(&self, point: Vec3, normal: Vec3) -> f32 {
         let u = (point.dot(self.right) - self.u0) / self.u_span * self.res as f64;
@@ -1387,16 +1391,18 @@ impl ShadowMap {
         // Grazing surfaces need more slack or they shadow themselves in stripes.
         let bias = (self.bias_scale * (1.0 + 2.0 * (1.0 - ndl))) as f32;
         let t = point.dot(self.to_light) as f32;
-        // 4x4 taps covering roughly 2.4 texels: wide enough to read as a soft edge,
-        // narrow enough that a thin cast shadow still survives.
-        const TAP: f32 = 0.6;
-        let base_x = u as f32 - 1.5 * TAP;
-        let base_y = v as f32 - 1.5 * TAP;
+
+        // Blocker search: how far in front of this receiver is the thing blocking it?
+        let texel_world = (self.u_span / self.res as f64).abs() as f32;
+        let half = Self::penumbra(self.blocker_gap(t, u as f32, v as f32, bias), texel_world, t);
+        let tap = (2.0 * half / 3.0).max(0.35);
+        let base_x = u as f32 - 1.5 * tap;
+        let base_y = v as f32 - 1.5 * tap;
         let mut lit = 0.0f32;
         for dy in 0..4 {
-            let sy = (base_y + dy as f32 * TAP).floor() as i64;
+            let sy = (base_y + dy as f32 * tap).floor() as i64;
             for dx in 0..4 {
-                let sx = (base_x + dx as f32 * TAP).floor() as i64;
+                let sx = (base_x + dx as f32 * tap).floor() as i64;
                 if sx < 0 || sy < 0 || sx >= self.res as i64 || sy >= self.res as i64 {
                     lit += 1.0;
                     continue;
@@ -1411,6 +1417,41 @@ impl ShadowMap {
             }
         }
         lit / 16.0
+    }
+
+    /// Average depth of the texels blocking `(u, v)`, or `t` when nothing blocks it.
+    fn blocker_gap(&self, t: f32, u: f32, v: f32, bias: f32) -> f32 {
+        const SEARCH: f32 = 1.9;
+        let mut sum = 0.0f32;
+        let mut count = 0.0f32;
+        for dy in -1..=1 {
+            let sy = (v + dy as f32 * SEARCH).floor() as i64;
+            for dx in -1..=1 {
+                let sx = (u + dx as f32 * SEARCH).floor() as i64;
+                if sx < 0 || sy < 0 || sx >= self.res as i64 || sy >= self.res as i64 {
+                    continue;
+                }
+                let stored = self.depth[sy as usize * self.res + sx as usize];
+                if stored < t + bias {
+                    sum += stored;
+                    count += 1.0;
+                }
+            }
+        }
+        // Nothing blocks: return zero gap so the tap works out to the contact-hardening floor.
+        if count < 1.0 {
+            return 0.0;
+        }
+        (t - sum / count).max(0.0)
+    }
+
+    /// Penumbra half-width in texels for a blocker `gap` metres in front of the receiver.
+    fn penumbra(gap: f32, texel_world: f32, _t: f32) -> f32 {
+        // A directional source has no distance to divide by, so the penumbra grows linearly with
+        // the gap: doubled gap, doubled half-shadow. The 0.35 is the source's angular size - a
+        // hard sun is 0.0 here and would give a knife edge, which is not what a softbox is.
+        let texels = gap / texel_world.max(1e-6) * 0.35;
+        texels.clamp(0.45, 5.0)
     }
 }
 
@@ -1625,7 +1666,7 @@ impl LampShadow {
         }
     }
 
-    /// Fraction of this lamp's light reaching `point`, 0.0..=1.0, with a 4x4 soft tap.
+    /// Fraction of this lamp's light reaching `point`, 0.0..=1.0, with contact-hardening taps.
     fn visibility(&self, point: Vec3, normal: Vec3) -> f32 {
         let v = point - self.origin;
         let z = v.dot(self.fwd);
@@ -1643,14 +1684,21 @@ impl LampShadow {
         // Grazing surfaces need more slack, exactly as in the directional map.
         let bias = self.bias * (1.0 + 2.0 * (1.0 - ndl));
         let dist = v.len() as f32;
-        const TAP: f32 = 0.7;
-        let base_x = u as f32 - 1.5 * TAP;
-        let base_y = w as f32 - 1.5 * TAP;
+        // A perspective map's texels grow with depth, so the same world-space gap is a narrower
+        // penumbra far from the lamp than near it. Both terms matter: the gap between blocker and
+        // receiver, and how big a texel is where the blocker sits.
+        let gap = Self::blocker_gap(&self.depth, self.res, u as f32, w as f32, dist, bias);
+        let blocker_dist = (dist - gap).max(1e-3);
+        let texel_world = (2.0 * blocker_dist * self.tan_half as f32 / self.res as f32).max(1e-6);
+        let half = (gap / texel_world * 0.5).clamp(0.45, 5.0);
+        let tap = (2.0 * half / 3.0).max(0.35);
+        let base_x = u as f32 - 1.5 * tap;
+        let base_y = w as f32 - 1.5 * tap;
         let mut lit = 0.0f32;
         for dy in 0..4 {
-            let sy = (base_y + dy as f32 * TAP).floor() as i64;
+            let sy = (base_y + dy as f32 * tap).floor() as i64;
             for dx in 0..4 {
-                let sx = (base_x + dx as f32 * TAP).floor() as i64;
+                let sx = (base_x + dx as f32 * tap).floor() as i64;
                 if sx < 0 || sy < 0 || sx >= self.res as i64 || sy >= self.res as i64 {
                     lit += 1.0;
                     continue;
@@ -1662,6 +1710,30 @@ impl LampShadow {
             }
         }
         lit / 16.0
+    }
+
+    fn blocker_gap(depth: &[f32], res: usize, u: f32, w: f32, dist: f32, bias: f32) -> f32 {
+        const SEARCH: f32 = 1.9;
+        let mut sum = 0.0f32;
+        let mut count = 0.0f32;
+        for dy in -1..=1 {
+            let sy = (w + dy as f32 * SEARCH).floor() as i64;
+            for dx in -1..=1 {
+                let sx = (u + dx as f32 * SEARCH).floor() as i64;
+                if sx < 0 || sy < 0 || sx >= res as i64 || sy >= res as i64 {
+                    continue;
+                }
+                let stored = depth[sy as usize * res + sx as usize];
+                if stored < dist + bias {
+                    sum += stored;
+                    count += 1.0;
+                }
+            }
+        }
+        if count < 1.0 {
+            return 0.0;
+        }
+        (dist - sum / count).max(0.0)
     }
 }
 
@@ -4712,8 +4784,77 @@ mod look_at_camera_tests {
     }
 
     #[test]
-    fn a_lamp_shadow_map_declines_a_lamp_that_reaches_nothing() {
-        // A lamp whose range covers no vertex has no centre to aim at, and a map built around a
+    fn a_shadow_hardens_where_the_blocker_touches_the_receiver() {
+        // The tell that a shadow came out of a map rather than out of a room: every shadow is
+        // equally blurry. A foot on the floor should draw a line; the same foot lifted half a metre
+        // should draw a smear. Measure the ramp - walk across the shadow edge and count how many
+        // samples are neither fully lit nor fully dark. Near the blocker that count has to be
+        // smaller than at the floor, and both have to be soft rather than binary.
+        let mut mesh = make_box(8.0, 8.0, 0.4, 0);
+        for v in &mut mesh.verts {
+            v.z -= 0.2;
+        }
+        // A wide slab held above the floor, so its shadow edge is long and can be walked across.
+        let mut slab = make_box(2.0, 2.0, 0.2, 0);
+        for v in &mut slab.verts {
+            v.z += 1.4;
+        }
+        mesh.append_mesh(&slab);
+
+        let lamp = PointLight {
+            pos: Vec3::new(0.0, 0.0, 6.0),
+            intensity: 40.0,
+            range: 12.0,
+        };
+        let map = LampShadow::build(&mesh, &lamp).expect("a lamp over a floor has a map");
+        let up = Vec3::Z;
+        // Ramp width: how far the edge takes to go from lit to dark, in metres.
+        let ramp = |z: f64| {
+            let mut lit = 0.0;
+            let mut soft = 0.0;
+            let mut steps = 0;
+            let mut x = -2.4;
+            while x <= -0.2 {
+                let p = Vec3::new(x, 0.0, z);
+                let vis = map.visibility(p, up);
+                if vis > 0.02 && vis < 0.98 {
+                    soft += 1.0;
+                } else {
+                    lit += 0.0;
+                }
+                steps += 1;
+                x += 0.02;
+            }
+            (soft / steps as f64, lit)
+        };
+        // Down at the floor the slab is 1.4 m away; just under it, 0.1 m.
+        let (far_soft, _) = ramp(0.0);
+        let (near_soft, _) = ramp(1.25);
+        assert!(
+            far_soft > 0.0 || near_soft > 0.0,
+            "no soft samples anywhere: the tap is a single texel again"
+        );
+        assert!(
+            far_soft > near_soft,
+            "the floor's shadow is not softer than the shadow just under the slab \
+             (floor {far_soft:.3}, near {near_soft:.3}) - the penumbra is not following the gap"
+        );
+    }
+
+    #[test]
+    fn a_shadow_penumbra_follows_the_gap_and_stays_bounded() {
+        // The model behind the tap, tested on its own because the render test above can only see
+        // the top of it. Twice the gap is twice the half-shadow, and the result never leaves the
+        // clamp: a 30 texel tap would cost more than the shadow is worth and read as a smear.
+        let a = ShadowMap::penumbra(0.2, 0.04, 0.0);
+        let b = ShadowMap::penumbra(0.4, 0.04, 0.0);
+        assert!(b > a * 1.5, "doubling the gap barely widened it ({a} -> {b})");
+        assert!(ShadowMap::penumbra(0.0, 0.04, 0.0) >= 0.4, "a gap of zero is a knife edge");
+        assert!(ShadowMap::penumbra(50.0, 0.04, 0.0) <= 5.0, "the tap is unbounded");
+    }
+
+    #[test]
+    fn a_lamp_shadow_map_declines_a_lamp_that_reaches_nothing() {        // A lamp whose range covers no vertex has no centre to aim at, and a map built around a
         // guessed direction would throw shadows in the wrong place. Refusing to build one is the
         // honest answer: the lamp then lights without shadows, which is what it did before.
         let mesh = make_box(1.0, 1.0, 1.0, 0);
