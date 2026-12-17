@@ -1484,6 +1484,18 @@ unchanged.
   simplified versus the reference's shaped inner armor. Still a blockout, not 1:1. This is round
   100; the model is far more detailed than the early blockout but the objective is still open.
 
+## Round 101 — shoulder inner-wall vents and trim bolts (v0.117)
+
+- Cut two real horizontal slots through each shoulder bay inner wall (0.12 × 0.12 × 0.035 m at
+  local z ±0.08), with black backing and steel bars. Added four steel bolts at the corners of
+  each shoulder opening trim frame. All pieces are in the upper-arm carries.
+- The model is now **678 parts**; rig checks report **12 joints, 677 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`a79fa2d0…930db13e`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **706 parts** (677 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The shoulder has more mechanical layering now, but the interior remains simplified versus the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
