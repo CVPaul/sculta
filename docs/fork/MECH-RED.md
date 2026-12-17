@@ -922,6 +922,20 @@ unchanged.
 - The flank slots are larger but still narrow vertical grilles; the reference's open side
   mechanical volumes remain missing. Still a blockout, not 1:1.
 
+## Round 58 — wider guard passage; hoses and pistons in the flank slots (v0.74)
+
+- Widened the lower shoulder passage: outer-shell cutter grows to 0.18 × 0.28 × 0.16 m at
+  local (0.15, −0.32, 0.24), the lip opening to 0.14 × 0.16 m, and the shoulder-guard notch to
+  0.14 × 0.20 × 0.17 m at local (0.14·side, 0, 0.05).
+- Replaced the two steel bars inside each chest flank slot with a curved steel hose and a
+  vertical steel piston (r 0.02 m, h 0.26 m), so the flank slot is now a hose/piston pocket.
+- The model remains **442 parts**; rig checks report **12 joints, 441 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`5175574a…4019f265`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` remains **470 parts** (441 mech + 29 env) and the 1024
+  hero plus local comparison were rebuilt; eval and render exit 0.
+- The guard connection is wider and the flank slots now hold mechanics, but the openings are
+  still small relative to the reference's open shoulder/torso volumes. Still a blockout.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

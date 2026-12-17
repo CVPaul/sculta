@@ -376,8 +376,10 @@ def build():
         add(bevel_box("flank_" + tag, (0.18, 0.42, 0.42), (0.73 * side, -0.04, 3.05), 0.06, "red",
                       cutouts=[(0.12, 0.20, 0.32, 0.015, -0.20, -0.01)]))
         add(bevel_box("flank_backing_" + tag, (0.10, 0.06, 0.28), (0.74 * side, -0.12, 3.04), 0.01, "frame"))
-        add(bevel_box("flank_inner_slat_" + tag, (0.016, 0.02, 0.26), (0.72 * side, -0.235, 3.04), 0.004, "steel"))
-        add(bevel_box("flank_inner_slat_b_" + tag, (0.016, 0.02, 0.26), (0.76 * side, -0.235, 3.04), 0.004, "steel"))
+        add(tube("flank_inner_hose_" + tag, [
+            (0.72 * side, -0.20, 3.16), (0.74 * side, -0.23, 3.04), (0.72 * side, -0.20, 2.92),
+        ], 0.014, "steel"))
+        add(cyl("flank_inner_piston_" + tag, 0.02, 0.26, (0.76 * side, -0.19, 3.04), "z", "steel", segs=16))
         add(bevel_box("chest_upper_" + tag, (0.28, 0.10, 0.10), (0.52 * side, -0.52, 3.82), 0.03, "red_dark", rot=(0, -10 * side, 0)))
         add(bolt("chest_upper_bolt_" + tag, 0.63 * side, -0.585, 3.82, r=0.018, h=0.02))
 
@@ -483,7 +485,7 @@ def build():
                                   (0.07, 0.28, 0.05, 0.095, -0.32, 0.395),
                                   (0.08, 0.28, 0.08, -0.34, -0.32, 0.37),
                                   (0.14, 0.28, 0.14, 0.02, -0.32, 0.23),
-                                  (0.16, 0.28, 0.11, 0.15, -0.32, 0.235)]))
+                                  (0.18, 0.28, 0.16, 0.15, -0.32, 0.24)]))
         add(bevel_box("pad_cut_backing_" + tag, (0.13, 0.06, 0.38), (1.395 * side, -0.21, 3.62), 0.01, "frame"))
         add(bevel_box("pad_upper_vent_backing_" + tag, (0.10, 0.06, 0.10), (1.41 * side, -0.21, 3.90), 0.01, "frame"))
         add(bevel_box("pad_upper_vent_bar_" + tag, (0.07, 0.018, 0.014), (1.41 * side, -0.30, 3.90), 0.004, "steel"))
@@ -520,7 +522,7 @@ def build():
         lip_pts = [(-0.17, -0.075), (0.13, -0.085), (0.19, 0.015), (0.12, 0.080),
                    (-0.14, 0.075), (-0.20, 0.015)]
         add(plate_xz("pad_lip_" + tag, mirrored(lip_pts, side), 0.10, (1.16 * side, -0.31, 3.53), "red_dark", 0.03,
-                      cutouts=[(0.11, 0.16, 0.20, 0.115 * side, -0.01, 0.0)]))
+                      cutouts=[(0.14, 0.16, 0.20, 0.115 * side, -0.01, 0.0)]))
         add(bevel_box("pad_lip_slot_" + tag, (0.18, 0.03, 0.035), (1.16 * side, -0.375, 3.52), 0.008, "frame"))
         add(bevel_box("pad_rim_" + tag, (0.07, 0.40, 0.30), (1.45 * side, 0.0, 3.68), 0.03, "red_dark"))
         add(bevel_box("pad_outer_vent_" + tag, (0.03, 0.24, 0.10), (1.49 * side, 0.0, 3.72), 0.008, "frame"))
@@ -531,7 +533,7 @@ def build():
         add(bevel_box("pad_slat_a_" + tag, (0.15, 0.015, 0.012), (1.30 * side, -0.48, 3.70), 0.004, "steel"))
         add(bevel_box("pad_slat_b_" + tag, (0.15, 0.015, 0.012), (1.30 * side, -0.48, 3.66), 0.004, "steel"))
         add(bevel_box("shoulder_guard_" + tag, (0.34, 0.14, 0.26), (1.12 * side, -0.25, 3.34), 0.05, "frame",
-                      cutouts=[(0.10, 0.20, 0.14, 0.14 * side, 0.0, 0.06)]))
+                      cutouts=[(0.14, 0.20, 0.17, 0.14 * side, 0.0, 0.05)]))
         add(bevel_box("pad_lower_backing_" + tag, (0.10, 0.06, 0.14), (1.27 * side, -0.21, 3.39), 0.01, "frame"))
         add(tube("pad_lower_hose_" + tag, [
             (1.27 * side, -0.30, 3.34), (1.27 * side, -0.31, 3.40), (1.27 * side, -0.30, 3.46),
