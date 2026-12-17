@@ -1370,6 +1370,19 @@ unchanged.
   shallow and the reference's large open cavities remain out of reach. Still a blockout, not
   1:1.
 
+## Round 92 — main shoulder cap cut behind the front vent (v0.108)
+
+- Cut a 0.12 × 0.28 × 0.18 m pocket into each main `pauldron` cap at local
+  (−0.10, −0.32, 0.12), aligned behind the shoulder front-plate opening, and moved the black
+  face-vent backing back to y −0.20 m. This deepens the visible front cavity without adding
+  parts.
+- The model stays **632 parts**; rig checks report **12 joints, 631 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`1ef5c610…341232bb`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` remains **660 parts** (631 mech + 29 env) and the 1024
+  hero plus local comparison were rebuilt; eval and render exit 0.
+- The shoulder front vent is deeper now, but the shoulder remains a solid shell with shallow
+  recesses, not the reference's large open mechanical cavity. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

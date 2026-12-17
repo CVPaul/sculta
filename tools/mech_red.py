@@ -523,7 +523,8 @@ def build():
         add(sphere("shoulder_ball_" + tag, 0.26, (1.03 * side, 0, 3.52), "frame"))
         add(cyl("shoulder_axle_" + tag, 0.18, 0.34, (0.98 * side, 0, 3.52), "x", "frame"))
         add(bevel_box("socket_" + tag, (0.28, 0.42, 0.40), (0.86 * side, 0, 3.54), 0.05, "frame"))
-        add(pauldron_cap("pauldron_" + tag, side, 1.04, 3.56, power=2.6))
+        add(pauldron_cap("pauldron_" + tag, side, 1.04, 3.56, power=2.6,
+                         cutouts=[(0.12, 0.28, 0.18, -0.10, -0.32, 0.12)]))
         add(pauldron_cap("pad_top_" + tag, side, 1.04, 3.56, x0=0.0, x1=0.28,
                          steps=10, n=24, h_base=0.38, h_bump=0.10,
                          b_base=0.36, b_bump=0.06, key="red_dark", power=2.4))
@@ -574,7 +575,7 @@ def build():
         add(plate_xz("pad_plate_" + tag, pad_plate_pts, 0.10, (1.16 * side, -0.39, 3.74), "red", 0.04,
                       cutouts=[(0.18, 0.05, 0.20, 0.0, 0.10, 0.0),
                                (0.18, 0.12, 0.20, 0.0, -0.08, 0.0)]))
-        add(bevel_box("pad_face_vent_backing_" + tag, (0.20, 0.04, 0.14), (1.16 * side, -0.31, 3.66), 0.01, "frame"))
+        add(bevel_box("pad_face_vent_backing_" + tag, (0.20, 0.04, 0.14), (1.16 * side, -0.20, 3.66), 0.01, "frame"))
         add(bevel_box("pad_face_vent_bar_a_" + tag, (0.14, 0.02, 0.02), (1.16 * side, -0.43, 3.62), 0.004, "steel"))
         add(bevel_box("pad_face_vent_bar_b_" + tag, (0.14, 0.02, 0.02), (1.16 * side, -0.43, 3.70), 0.004, "steel"))
         lip_pts = [(-0.17, -0.075), (0.13, -0.085), (0.19, 0.015), (0.12, 0.080),
