@@ -1409,6 +1409,19 @@ unchanged.
 - The shoulder cavity has a piston, collars and a hose behind its bars, but the interior is
   still shallow and mostly hidden. Still a blockout, not 1:1.
 
+## Round 95 — shoulder front vents merged into one tall opening (v0.111)
+
+- Added a third local cutout to each shoulder front plate (0.18 × 0.12 × 0.20 m at local
+  y 0.03), joining the upper and lower vents into one continuous tall opening, and added a
+  tall black backing (0.20 × 0.04 × 0.30 m at y −0.20, z 3.75 m). The backing is in the
+  upper-arm carries.
+- The model is now **646 parts**; rig checks report **12 joints, 645 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`f8c6bda0…20ec131b`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **674 parts** (645 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The shoulder front now has a single tall opening, but the cavity remains shallow compared to
+  the reference's deep open shoulder interior. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
