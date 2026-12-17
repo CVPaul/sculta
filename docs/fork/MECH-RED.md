@@ -2250,6 +2250,18 @@ unchanged.
 - The backpack now has an edge frame, but the back silhouette remains simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 164 — backpack rear top rail (v0.180)
+
+- Added a horizontal frame rail between the two backpack rear braces at z 3.55 m, with two steel
+  bolts near its ends. Static with the torso.
+- The model is now **1021 parts**; rig checks report **12 joints, 1020 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`f46d3682…99629ffb`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1049 parts** (1020 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the rail.
+- The backpack rear now reads as a framed panel, but the back silhouette remains simpler than
+  the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
