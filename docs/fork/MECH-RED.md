@@ -92,6 +92,20 @@ unchanged.
 - The chest now has angular cut plates instead of boxes, but is still a clean blockout: no
   wear, no fine panel cuts, and shoulders remain smooth domes.
 
+## Round 3 — shoulder cutouts and chest detail (v0.11)
+
+- Pauldrons: added a dark front vent on each cap, sitting on the cap surface at about
+  x=1.30 m, z=3.68 m, with a red_dark frame and two thin steel slats. A new red
+  `shoulder_guard` sits in front of each shoulder ball below the cap, covering part of the bare
+  black sphere and adding a second plate layer. Earlier attempts at shoulder-top vents looked
+  like ears (v0.6); the lower surface-mounted vent reads as a cutout from the review camera.
+- Chest: added a vertical panel line, a small dark inspection hatch with a steel bolt, and two
+  lower-edge bolts per pec. The lower `chest_low` piece is now a 4-point trapezoid cut plate
+  rather than a box.
+- The model is now **221 parts**. `sculta eval --strict --scene` and the 900×1100 preview
+  render both exited 0. Shoulder shells are still smooth domes; vents and bolts are still
+  coarse blockout details, not the reference's fine-greeble density.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

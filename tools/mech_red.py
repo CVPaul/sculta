@@ -242,7 +242,8 @@ def build():
         (3.72, 0.80, 0.48, 0.00),
         (3.84, 0.64, 0.40, 0.02),
     ], (0, 0, 0), "red", power=4.2, n=24, segs=80, smooth=32))
-    add(bevel_box("chest_low", (0.78, 0.14, 0.18), (0, -0.45, 3.07), 0.05, "red_dark"))
+    add(plate_xz("chest_low", mirrored([(-0.30, -0.10), (0.30, -0.10), (0.40, 0.10), (-0.40, 0.10)], 1),
+                 0.14, (0, -0.46, 3.07), "red_dark", 0.04))
 
     pec_pts = [
         (-0.28, -0.18), (-0.06, -0.32), (0.18, -0.28), (0.34, -0.14),
@@ -252,6 +253,11 @@ def build():
     for side, tag in ((1, "r"), (-1, "l")):
         add(plate_xz("pec_" + tag, mirrored(pec_pts, side), 0.14, (0.40 * side, -0.50, 3.40), "red", 0.04))
         add(bevel_box("pec_seam_" + tag, (0.50, 0.02, 0.014), (0.40 * side, -0.582, 3.35), 0.004, "frame", rot=(0, -8 * side, 0)))
+        add(bevel_box("pec_line_" + tag, (0.012, 0.02, 0.32), (0.62 * side, -0.578, 3.42), 0.004, "frame"))
+        add(bevel_box("pec_hatch_" + tag, (0.10, 0.02, 0.07), (0.52 * side, -0.58, 3.34), 0.01, "frame"))
+        add(bolt("pec_hatch_bolt_" + tag, 0.52 * side, -0.598, 3.34, r=0.016, h=0.014))
+        add(bolt("pec_lower_a_" + tag, 0.66 * side, -0.578, 3.18))
+        add(bolt("pec_lower_b_" + tag, 0.24 * side, -0.578, 3.16))
         add(bevel_box("pec_vent_frame_" + tag, (0.32, 0.06, 0.09), (0.45 * side, -0.55, 3.70), 0.018, "frame", rot=(0, -16 * side, 0)))
         add(bevel_box("pec_vent_" + tag, (0.25, 0.035, 0.05), (0.45 * side, -0.585, 3.70), 0.012, "glow", rot=(0, -16 * side, 0)))
         add(cyl("pec_port_frame_" + tag, 0.085, 0.06, (0.63 * side, -0.56, 3.62), "y", "frame"))
@@ -314,6 +320,11 @@ def build():
         add(cyl("shoulder_axle_" + tag, 0.18, 0.34, (0.98 * side, 0, 3.52), "x", "frame"))
         add(bevel_box("socket_" + tag, (0.28, 0.42, 0.40), (0.86 * side, 0, 3.54), 0.05, "frame"))
         add(pauldron_cap("pauldron_" + tag, side, 1.04, 3.56))
+        add(bevel_box("pad_frame_" + tag, (0.27, 0.05, 0.13), (1.30 * side, -0.365, 3.68), 0.02, "red_dark"))
+        add(bevel_box("pad_vent_" + tag, (0.20, 0.04, 0.085), (1.30 * side, -0.395, 3.68), 0.012, "frame"))
+        add(bevel_box("pad_slat_a_" + tag, (0.15, 0.015, 0.012), (1.30 * side, -0.42, 3.70), 0.004, "steel"))
+        add(bevel_box("pad_slat_b_" + tag, (0.15, 0.015, 0.012), (1.30 * side, -0.42, 3.66), 0.004, "steel"))
+        add(bevel_box("shoulder_guard_" + tag, (0.34, 0.14, 0.26), (1.12 * side, -0.25, 3.34), 0.05, "red"))
         add(loft_round("upper_arm_" + tag, [
             (2.82, 0.18, 0.19, 0.00),
             (3.00, 0.24, 0.25, 0.00),
