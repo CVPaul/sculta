@@ -679,6 +679,10 @@
         "finger_grip_wrap_armor_l2",
         "finger_grip_wrap_armor_l3",
         "finger_grip_wrap_armor_l4",
+        "grip_finger_joint_l1",
+        "grip_finger_joint_l2",
+        "grip_finger_joint_l3",
+        "grip_finger_joint_l4",
         "hand_grip_bridge_l",
         "gun_receiver",
         "gun_stock",
@@ -700,7 +704,10 @@
         "gun_vent_b",
         "gun_vent_c",
         "gun_side_scope",
-        "gun_side_scope_cap"
+        "gun_side_scope_cap",
+        "gun_trigger_guard_bottom",
+        "gun_trigger_guard_front",
+        "gun_trigger"
       ],
       "parent": "upper_arm_l"
     },

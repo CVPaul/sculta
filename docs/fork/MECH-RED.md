@@ -1305,6 +1305,19 @@ unchanged.
 - The gripping fingers now wrap the bridge and the open thumb has a second segment, but the
   hands are still simple box-built shapes. Still a blockout, not 1:1.
 
+## Round 87 — trigger guard and grip finger pins (v0.103)
+
+- Added a black trigger guard (bottom rail and front rail) and a steel trigger to the rifle and
+  added them to `GUN_PARTS`, so they move with the left forearm. Added four steel joint pins at
+  the grip-hand finger/bridge junction (left-hand carries).
+- The model is now **614 parts**; rig checks report **12 joints, 613 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`f319890d…00738a0c`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **642 parts** (613 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The rifle now has a trigger group and the grip hand more joint pins, but the fingers are
+  still block-built and the trigger is not functionally aligned to a finger. Still a blockout,
+  not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
