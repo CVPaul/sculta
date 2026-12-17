@@ -880,6 +880,21 @@ unchanged.
   hidden behind the lower chest, and the core still lacks a deep, large mechanical surround.
   Still a blockout, not 1:1.
 
+## Round 55 — shoulder bays extended inboard beneath the lip (v0.71)
+
+- Added a fifth outer-shell cutter (`0.14 × 0.28 × 0.14 m` at local (0.02, −0.32, 0.23)) to
+  extend each main bay inboard/downward to about x 1.20..1.34 m, z 3.47..3.61 m. Cut a matching
+  0.11 × 0.11 × 0.20 m hole through the lower lip at local (0.115·side, 0.005, 0); the red lip
+  now opens into the same cavity.
+- Added a black backing and a short steel hose inside the new inner extension (upper-arm
+  carries), visually linking the main bay toward the shoulder guard area.
+- The model is now **436 parts**; rig checks report **12 joints, 435 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`3ae9f74c…b394e15a`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **464 parts** (435 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The extension reaches the guard's upper edge but is still a framed slot; the reference's big
+  open shoulder and torso cavities remain far off. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

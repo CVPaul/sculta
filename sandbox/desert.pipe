@@ -1165,6 +1165,7 @@ pad_outer_shell_r = loft([
   | cut(box(0.0900, 0.2800, 0.0500), at=(-0.2050, -0.3200, 0.3150))
   | cut(box(0.0700, 0.2800, 0.0500), at=(0.0950, -0.3200, 0.3950))
   | cut(box(0.0800, 0.2800, 0.0800), at=(-0.3400, -0.3200, 0.3700))
+  | cut(box(0.1400, 0.2800, 0.1400), at=(0.0200, -0.3200, 0.2300))
   | unwrap(tile=1.44)
   | mat("pad_outer_shell_r", color=(0.80, 0.80, 0.80), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png")
   | rot(0, 90, 0)
@@ -1226,6 +1227,14 @@ pad_top_vent_backing_r = box(0.1800, 0.0500, 0.0600)
   | mat("pad_top_vent_backing_r", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(1.1600, -0.3400, 3.8400)
 
+pad_inner_backing_r = box(0.1000, 0.0600, 0.1100)
+  | bevel(all, 0.0100, 2)
+  | mat("pad_inner_backing_r", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+  | move(1.2700, -0.3000, 3.5400)
+
+pad_inner_hose_r = tube([(1.2400,-0.3600,3.5500), (1.2900,-0.3700,3.5400), (1.3400,-0.3700,3.5300)], r=0.0140)
+  | mat("pad_inner_hose_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+
 pad_top_slat_a_r = box(0.1400, 0.0150, 0.0120)
   | bevel(all, 0.0040, 2)
   | mat("pad_top_slat_a_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
@@ -1246,6 +1255,7 @@ pad_plate_r = extrude2d([(-0.1600,-0.1300), (0.1400,-0.1500), (0.1900,-0.0200), 
 
 pad_lip_r = extrude2d([(-0.1700,-0.0750), (0.1300,-0.0850), (0.1900,0.0150), (0.1200,0.0800), (-0.1400,0.0750), (-0.2000,0.0150)], -0.0500, 0.0500)
   | bevel(all, 0.0300, 2)
+  | cut(box(0.1100, 0.1100, 0.2000), at=(0.1150, 0.0050, 0.0000))
   | mat("pad_lip_r", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
   | rot(90, 0, 0)
   | move(1.1600, -0.3100, 3.5300)
@@ -1644,6 +1654,7 @@ pad_outer_shell_l = loft([
   | cut(box(0.0900, 0.2800, 0.0500), at=(-0.2050, -0.3200, 0.3150))
   | cut(box(0.0700, 0.2800, 0.0500), at=(0.0950, -0.3200, 0.3950))
   | cut(box(0.0800, 0.2800, 0.0800), at=(-0.3400, -0.3200, 0.3700))
+  | cut(box(0.1400, 0.2800, 0.1400), at=(0.0200, -0.3200, 0.2300))
   | unwrap(tile=1.44)
   | mat("pad_outer_shell_l", color=(0.80, 0.80, 0.80), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png")
   | rot(0, 90, 0)
@@ -1705,6 +1716,14 @@ pad_top_vent_backing_l = box(0.1800, 0.0500, 0.0600)
   | mat("pad_top_vent_backing_l", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(-1.1600, -0.3400, 3.8400)
 
+pad_inner_backing_l = box(0.1000, 0.0600, 0.1100)
+  | bevel(all, 0.0100, 2)
+  | mat("pad_inner_backing_l", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+  | move(-1.2700, -0.3000, 3.5400)
+
+pad_inner_hose_l = tube([(-1.2400,-0.3600,3.5500), (-1.2900,-0.3700,3.5400), (-1.3400,-0.3700,3.5300)], r=0.0140)
+  | mat("pad_inner_hose_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+
 pad_top_slat_a_l = box(0.1400, 0.0150, 0.0120)
   | bevel(all, 0.0040, 2)
   | mat("pad_top_slat_a_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
@@ -1725,6 +1744,7 @@ pad_plate_l = extrude2d([(-0.1600,-0.1300), (0.1400,-0.1500), (0.1900,-0.0200), 
 
 pad_lip_l = extrude2d([(0.2000,0.0150), (0.1400,0.0750), (-0.1200,0.0800), (-0.1900,0.0150), (-0.1300,-0.0850), (0.1700,-0.0750)], -0.0500, 0.0500)
   | bevel(all, 0.0300, 2)
+  | cut(box(0.1100, 0.1100, 0.2000), at=(-0.1150, 0.0050, 0.0000))
   | mat("pad_lip_l", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
   | rot(90, 0, 0)
   | move(-1.1600, -0.3100, 3.5300)
