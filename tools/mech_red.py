@@ -439,6 +439,8 @@ def build():
                                (0.10, 0.20, 0.025, 0.0, 0.0, -0.12)]))
         add(bevel_box("chest_side_backing_" + tag, (0.10, 0.04, 0.30), (0.80 * side, -0.25, 3.36), 0.008, "frame"))
         add(bevel_box("chest_side_lower_trim_" + tag, (0.14, 0.05, 0.03), (0.80 * side, -0.40, 3.18), 0.008, "red_dark"))
+        add(bolt("chest_side_lower_bolt_a_" + tag, 0.80 * side - 0.05, -0.435, 3.18, r=0.012, h=0.012))
+        add(bolt("chest_side_lower_bolt_b_" + tag, 0.80 * side + 0.05, -0.435, 3.18, r=0.012, h=0.012))
         add(bevel_box("chest_side_upper_trim_" + tag, (0.14, 0.05, 0.03), (0.80 * side, -0.40, 3.54), 0.008, "red_dark"))
         add(bolt("chest_side_upper_bolt_a_" + tag, 0.80 * side - 0.05, -0.435, 3.54, r=0.012, h=0.012))
         add(bolt("chest_side_upper_bolt_b_" + tag, 0.80 * side + 0.05, -0.435, 3.54, r=0.012, h=0.012))
