@@ -439,10 +439,15 @@ def build():
         add(bevel_box("forearm_plate_" + tag, (0.42, 0.10, 0.52), (1.10 * side, -0.40, 2.30), 0.045, "red_dark"))
         for j, xo in enumerate((-0.12, 0.0, 0.12), start=1):
             add(bevel_box(f"forearm_slot_{tag}{j}", (0.035, 0.03, 0.30), (1.10 * side + xo, -0.455, 2.30), 0.008, "frame"))
+        add(bevel_box("forearm_side_plate_" + tag, (0.06, 0.34, 0.44), (1.46 * side, -0.03, 2.30), 0.025, "red_dark"))
+        add(bevel_box("forearm_side_slot_a_" + tag, (0.02, 0.22, 0.035), (1.495 * side, -0.03, 2.38), 0.008, "frame"))
+        add(bevel_box("forearm_side_slot_b_" + tag, (0.02, 0.22, 0.035), (1.495 * side, -0.03, 2.22), 0.008, "frame"))
         add(bevel_box("forearm_cuff_" + tag, (0.40, 0.38, 0.10), (1.10 * side, -0.02, 2.64), 0.04, "red"))
         hand_y = -0.18 if side == -1 else -0.03
         wrist_y = -0.05 if side == -1 else -0.03
         add(cyl("wrist_" + tag, 0.14, 0.08, (1.10 * side, wrist_y, 1.92), "z", "frame"))
+        add(bevel_box("wrist_guard_" + tag, (0.30, 0.30, 0.09), (1.10 * side, wrist_y, 1.94), 0.04, "red_dark"))
+        add(cyl("wrist_guard_bolt_" + tag, 0.020, 0.018, (1.10 * side, wrist_y - 0.16, 1.94), "y", "steel", segs=12))
         add(bevel_box("hand_" + tag, (0.23, 0.28, 0.22), (1.10 * side, hand_y, 1.80), 0.04, "frame"))
         if side == 1:
             for j, yo in enumerate((-0.09, -0.03, 0.03, 0.09), start=1):
@@ -661,7 +666,9 @@ def rig(part_names, pose_test=False):
         fore = [
             f"elbow_ball_{tag}", f"elbow_guard_{tag}", f"forearm_plate_{tag}",
             f"forearm_slot_{tag}1", f"forearm_slot_{tag}2", f"forearm_slot_{tag}3",
-            f"forearm_cuff_{tag}", f"wrist_{tag}", f"hand_{tag}", f"hand_plate_{tag}",
+            f"forearm_side_plate_{tag}", f"forearm_side_slot_a_{tag}", f"forearm_side_slot_b_{tag}",
+            f"forearm_cuff_{tag}", f"wrist_{tag}", f"wrist_guard_{tag}",
+            f"wrist_guard_bolt_{tag}", f"hand_{tag}", f"hand_plate_{tag}",
             f"knuckle_plate_{tag}",
         ]
         if tag == "r":

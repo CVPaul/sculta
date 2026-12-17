@@ -389,6 +389,18 @@ unchanged.
   simple ribbed shell, the hands are still blocky and the gun is still a box-built rifle. Still
   a blockout far from 1:1.
 
+## Round 21 — forearm side plates and wrist guards (v0.38)
+
+- Added a red_dark outer side plate on each forearm (about x ±1.46 m, 0.06 × 0.34 × 0.44 m)
+  with two dark horizontal slots, plus a red_dark wrist guard with a steel front bolt. Both
+  groups are in the `forearm_*` carry lists.
+- The model is now **324 parts**; rig checks report **12 joints, 323 driven parts**. Rigged rest
+  render equals the unrigged preview SHA-256 (`f55c7f1e…3925af`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` is regenerated at **351 parts** (323 mech + 28 env) and the
+  1024 hero was re-rendered; eval and render exit 0.
+- The arms are chunkier but still boxes-on-lofts; there are no elbow pistons or flexible
+  wrist mechanisms, and the side plates are flat slabs. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
