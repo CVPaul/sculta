@@ -1823,6 +1823,17 @@ unchanged.
 - The back conduits now have clamps and bolts, but the back silhouette is still simpler than
   the reference. Still a blockout, not 1:1.
 
+## Round 128 — upper core pipes and clamps (v0.144)
+
+- Added a steel pipe above each side of the chest core, running from the upper chest to the
+  core bracket, with a black clamp at the bend. Both are static with the torso.
+- The model is now **822 parts**; rig checks report **12 joints, 821 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`3c720ebc…16093963`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **850 parts** (821 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The core top now has pipes, but the chest still lacks the reference's sculpted armor layers.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

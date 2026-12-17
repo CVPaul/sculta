@@ -375,6 +375,10 @@ def build():
         add(tube("core_pipe_" + tag, [
             (0.10 * side, -0.63, 3.12), (0.14 * side, -0.57, 3.02), (0.12 * side, -0.48, 2.92),
         ], 0.018, "steel"))
+        add(tube("core_pipe_upper_" + tag, [
+            (0.10 * side, -0.63, 3.68), (0.16 * side, -0.57, 3.58), (0.24 * side, -0.52, 3.48),
+        ], 0.018, "steel"))
+        add(bevel_box("core_pipe_clamp_" + tag, (0.04, 0.05, 0.05), (0.16 * side, -0.57, 3.58), 0.01, "frame"))
 
     # ---------------------------------------------------------------- chest
     add(loft_round("chest", [
