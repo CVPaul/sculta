@@ -68,6 +68,11 @@ def torus(name, big, small, at, key, axis="z", segs=40, rings=18):
     return "\n".join(lines)
 
 
+def tube(name, pts, r, key):
+    body = ", ".join(f"({v(x)},{v(y)},{v(z)})" for x, y, z in pts)
+    return f"{name} = tube([{body}], r={v(r)})\n" + mat(name, key)
+
+
 def bolt(name, x, y, z, key="steel", r=0.020, h=0.020):
     return cyl(name, r, h, (x, y, z), "y", key, segs=12)
 
@@ -229,9 +234,19 @@ def build():
     ], (0, 0, 0), "frame", power=3.2, n=24, smooth=38))
     for i, z in enumerate((2.58, 2.70, 2.82), start=1):
         add(bevel_box(f"ab_rib_{i}", (0.54, 0.12, 0.08), (0, -0.31, z), 0.025, "frame"))
+    add(bevel_box("ab_spine", (0.08, 0.05, 0.34), (0, -0.385, 2.70), 0.015, "steel"))
     for side, tag in ((1, "r"), (-1, "l")):
         add(bevel_box("ab_side_" + tag, (0.10, 0.26, 0.32), (0.52 * side, -0.02, 2.76), 0.03, "red"))
         add(cyl("ab_piston_" + tag, 0.035, 0.40, (0.43 * side, -0.22, 2.60), "z", "steel", segs=16))
+        add(cyl("ab_piston_collar_a_" + tag, 0.060, 0.07, (0.43 * side, -0.22, 2.43), "z", "frame", segs=20))
+        add(cyl("ab_piston_collar_b_" + tag, 0.060, 0.07, (0.43 * side, -0.22, 2.77), "z", "frame", segs=20))
+        add(tube("ab_hose_" + tag, [
+            (0.36 * side, -0.36, 2.48), (0.41 * side, -0.44, 2.60),
+            (0.42 * side, -0.45, 2.74), (0.38 * side, -0.40, 2.88),
+            (0.32 * side, -0.36, 2.98),
+        ], 0.024, "frame"))
+        add(cyl("ab_hose_clamp_a_" + tag, 0.033, 0.04, (0.415 * side, -0.445, 2.64), "z", "steel", segs=16))
+        add(cyl("ab_hose_clamp_b_" + tag, 0.033, 0.04, (0.37 * side, -0.39, 2.90), "z", "steel", segs=16))
 
     # ---------------------------------------------------------------- chest
     add(loft_round("chest", [
@@ -359,21 +374,28 @@ def build():
             for j, yo in enumerate((-0.08, -0.02, 0.04, 0.10), start=1):
                 add(bevel_box(f"finger_grip_{tag}{j}", (0.07, 0.075, 0.08), (1.10 * side, -0.42 + yo, 1.77), 0.02, "frame"))
             add(bevel_box("thumb_grip_" + tag, (0.07, 0.07, 0.14), (0.99 * side, -0.46, 1.77), 0.02, "frame"))
+            add(bevel_box("hand_plate_" + tag, (0.05, 0.20, 0.16), (1.225 * side, hand_y, 1.80), 0.02, "red"))
 
     # ---------------------------------------------------------------- rifle (screen-left hand)
-    gx = -1.30
-    gy = -0.38
-    add(bevel_box("gun_receiver", (0.16, 0.30, 0.44), (gx, gy, 1.50), 0.035, "frame"))
-    add(bevel_box("gun_stock", (0.12, 0.34, 0.24), (gx, gy + 0.18, 1.78), 0.03, "frame"))
-    add(bevel_box("gun_top_rail", (0.08, 0.10, 0.56), (gx, gy + 0.03, 1.55), 0.015, "steel"))
-    add(bevel_box("gun_red_shroud", (0.18, 0.12, 0.38), (gx, gy - 0.17, 1.58), 0.035, "red_dark"))
-    add(bevel_box("gun_red_side", (0.04, 0.28, 0.26), (gx - 0.09, gy, 1.48), 0.015, "red"))
-    add(cyl("gun_barrel_shroud", 0.065, 0.44, (gx, gy - 0.01, 1.10), "z", "frame"))
-    add(cyl("gun_barrel", 0.036, 0.62, (gx, gy - 0.01, 0.74), "z", "steel"))
-    add(cyl("gun_muzzle", 0.055, 0.14, (gx, gy - 0.01, 0.40), "z", "steel"))
-    add(bevel_box("gun_mag", (0.09, 0.16, 0.26), (gx, gy - 0.19, 1.25), 0.025, "black"))
-    add(bevel_box("gun_grip", (0.07, 0.10, 0.18), (gx, gy + 0.02, 1.74), 0.02, "black"))
-    add(bevel_box("gun_scope", (0.07, 0.18, 0.07), (gx, gy + 0.06, 1.85), 0.015, "steel"))
+    gx = -1.32
+    gy = -0.40
+    add(bevel_box("gun_receiver", (0.20, 0.34, 0.58), (gx, gy, 1.48), 0.04, "frame"))
+    add(bevel_box("gun_stock", (0.14, 0.38, 0.24), (gx, gy + 0.22, 1.82), 0.03, "frame"))
+    add(bevel_box("gun_top_rail", (0.09, 0.12, 0.66), (gx, gy + 0.02, 1.52), 0.02, "steel"))
+    add(bevel_box("gun_red_shroud", (0.22, 0.16, 0.50), (gx, gy - 0.17, 1.52), 0.035, "red_dark"))
+    add(bevel_box("gun_red_side", (0.05, 0.34, 0.42), (gx - 0.12, gy, 1.42), 0.02, "red"))
+    add(bevel_box("gun_side_inset", (0.03, 0.22, 0.24), (gx - 0.15, gy, 1.42), 0.01, "frame"))
+    add(bevel_box("gun_side_rib", (0.03, 0.06, 0.20), (gx - 0.17, gy - 0.05, 1.42), 0.008, "steel"))
+    add(cyl("gun_barrel_shroud", 0.085, 0.46, (gx, gy - 0.01, 1.10), "z", "frame"))
+    add(cyl("gun_barrel", 0.045, 0.66, (gx, gy - 0.01, 0.75), "z", "steel"))
+    add(cyl("gun_muzzle", 0.075, 0.14, (gx, gy - 0.01, 0.37), "z", "steel"))
+    add(torus("gun_band_a", 0.062, 0.012, (gx, gy - 0.01, 0.90), "steel", axis="z"))
+    add(torus("gun_band_b", 0.062, 0.012, (gx, gy - 0.01, 0.62), "steel", axis="z"))
+    add(bevel_box("gun_mag", (0.10, 0.22, 0.34), (gx, gy - 0.22, 1.22), 0.03, "black", rot=(-10, 0, 0)))
+    add(bevel_box("gun_grip", (0.08, 0.12, 0.20), (gx, gy + 0.02, 1.74), 0.02, "black"))
+    add(bevel_box("gun_scope", (0.06, 0.12, 0.12), (gx, gy - 0.02, 1.80), 0.02, "red_dark"))
+    add(cyl("gun_side_scope", 0.035, 0.28, (gx - 0.20, gy - 0.06, 1.48), "z", "frame", segs=20))
+    add(cyl("gun_side_scope_cap", 0.045, 0.05, (gx - 0.20, gy - 0.06, 1.64), "z", "steel", segs=20))
 
     # ---------------------------------------------------------------- legs
     for side, tag in ((1, "r"), (-1, "l")):

@@ -93,6 +93,11 @@ ab_rib_3 = box(0.5400, 0.1200, 0.0800)
   | mat("ab_rib_3", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(0.0000, -0.3100, 2.8200)
 
+ab_spine = box(0.0800, 0.0500, 0.3400)
+  | bevel(all, 0.0150, 2)
+  | mat("ab_spine", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(0.0000, -0.3850, 2.7000)
+
 ab_side_r = box(0.1000, 0.2600, 0.3200)
   | bevel(all, 0.0300, 2)
   | mat("ab_side_r", color=(0.60, 0.11, 0.07), metallic=0.32, roughness=0.44)
@@ -102,6 +107,25 @@ ab_piston_r = cylinder(0.0350, 0.4000, segs=16)
   | mat("ab_piston_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
   | move(0.4300, -0.2200, 2.6000)
 
+ab_piston_collar_a_r = cylinder(0.0600, 0.0700, segs=20)
+  | mat("ab_piston_collar_a_r", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+  | move(0.4300, -0.2200, 2.4300)
+
+ab_piston_collar_b_r = cylinder(0.0600, 0.0700, segs=20)
+  | mat("ab_piston_collar_b_r", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+  | move(0.4300, -0.2200, 2.7700)
+
+ab_hose_r = tube([(0.3600,-0.3600,2.4800), (0.4100,-0.4400,2.6000), (0.4200,-0.4500,2.7400), (0.3800,-0.4000,2.8800), (0.3200,-0.3600,2.9800)], r=0.0240)
+  | mat("ab_hose_r", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+
+ab_hose_clamp_a_r = cylinder(0.0330, 0.0400, segs=16)
+  | mat("ab_hose_clamp_a_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(0.4150, -0.4450, 2.6400)
+
+ab_hose_clamp_b_r = cylinder(0.0330, 0.0400, segs=16)
+  | mat("ab_hose_clamp_b_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(0.3700, -0.3900, 2.9000)
+
 ab_side_l = box(0.1000, 0.2600, 0.3200)
   | bevel(all, 0.0300, 2)
   | mat("ab_side_l", color=(0.60, 0.11, 0.07), metallic=0.32, roughness=0.44)
@@ -110,6 +134,25 @@ ab_side_l = box(0.1000, 0.2600, 0.3200)
 ab_piston_l = cylinder(0.0350, 0.4000, segs=16)
   | mat("ab_piston_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
   | move(-0.4300, -0.2200, 2.6000)
+
+ab_piston_collar_a_l = cylinder(0.0600, 0.0700, segs=20)
+  | mat("ab_piston_collar_a_l", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+  | move(-0.4300, -0.2200, 2.4300)
+
+ab_piston_collar_b_l = cylinder(0.0600, 0.0700, segs=20)
+  | mat("ab_piston_collar_b_l", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+  | move(-0.4300, -0.2200, 2.7700)
+
+ab_hose_l = tube([(-0.3600,-0.3600,2.4800), (-0.4100,-0.4400,2.6000), (-0.4200,-0.4500,2.7400), (-0.3800,-0.4000,2.8800), (-0.3200,-0.3600,2.9800)], r=0.0240)
+  | mat("ab_hose_l", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+
+ab_hose_clamp_a_l = cylinder(0.0330, 0.0400, segs=16)
+  | mat("ab_hose_clamp_a_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(-0.4150, -0.4450, 2.6400)
+
+ab_hose_clamp_b_l = cylinder(0.0330, 0.0400, segs=16)
+  | mat("ab_hose_clamp_b_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(-0.3700, -0.3900, 2.9000)
 
 chest = loft([
   (3.0000, [(0.6200,0.0000), (0.6098,0.2207), (0.5790,0.3019), (0.5257,0.3561), (0.4457,0.3922), (0.3257,0.4131), (0.0000,0.4200), (-0.3257,0.4131), (-0.4457,0.3922), (-0.5257,0.3561), (-0.5790,0.3019), (-0.6098,0.2207), (-0.6200,0.0000), (-0.6098,-0.2207), (-0.5790,-0.3019), (-0.5257,-0.3561), (-0.4457,-0.3922), (-0.3257,-0.4131), (-0.0000,-0.4200), (0.3257,-0.4131), (0.4457,-0.3922), (0.5257,-0.3561), (0.5790,-0.3019), (0.6098,-0.2207)]),
@@ -864,57 +907,89 @@ thumb_grip_l = box(0.0700, 0.0700, 0.1400)
   | mat("thumb_grip_l", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(-0.9900, -0.4600, 1.7700)
 
-gun_receiver = box(0.1600, 0.3000, 0.4400)
-  | bevel(all, 0.0350, 2)
-  | mat("gun_receiver", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
-  | move(-1.3000, -0.3800, 1.5000)
+hand_plate_l = box(0.0500, 0.2000, 0.1600)
+  | bevel(all, 0.0200, 2)
+  | mat("hand_plate_l", color=(0.60, 0.11, 0.07), metallic=0.32, roughness=0.44)
+  | move(-1.2250, -0.1800, 1.8000)
 
-gun_stock = box(0.1200, 0.3400, 0.2400)
+gun_receiver = box(0.2000, 0.3400, 0.5800)
+  | bevel(all, 0.0400, 2)
+  | mat("gun_receiver", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+  | move(-1.3200, -0.4000, 1.4800)
+
+gun_stock = box(0.1400, 0.3800, 0.2400)
   | bevel(all, 0.0300, 2)
   | mat("gun_stock", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
-  | move(-1.3000, -0.2000, 1.7800)
+  | move(-1.3200, -0.1800, 1.8200)
 
-gun_top_rail = box(0.0800, 0.1000, 0.5600)
-  | bevel(all, 0.0150, 2)
+gun_top_rail = box(0.0900, 0.1200, 0.6600)
+  | bevel(all, 0.0200, 2)
   | mat("gun_top_rail", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
-  | move(-1.3000, -0.3500, 1.5500)
+  | move(-1.3200, -0.3800, 1.5200)
 
-gun_red_shroud = box(0.1800, 0.1200, 0.3800)
+gun_red_shroud = box(0.2200, 0.1600, 0.5000)
   | bevel(all, 0.0350, 2)
   | mat("gun_red_shroud", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
-  | move(-1.3000, -0.5500, 1.5800)
+  | move(-1.3200, -0.5700, 1.5200)
 
-gun_red_side = box(0.0400, 0.2800, 0.2600)
-  | bevel(all, 0.0150, 2)
+gun_red_side = box(0.0500, 0.3400, 0.4200)
+  | bevel(all, 0.0200, 2)
   | mat("gun_red_side", color=(0.60, 0.11, 0.07), metallic=0.32, roughness=0.44)
-  | move(-1.3900, -0.3800, 1.4800)
+  | move(-1.4400, -0.4000, 1.4200)
 
-gun_barrel_shroud = cylinder(0.0650, 0.4400, segs=32)
+gun_side_inset = box(0.0300, 0.2200, 0.2400)
+  | bevel(all, 0.0100, 2)
+  | mat("gun_side_inset", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+  | move(-1.4700, -0.4000, 1.4200)
+
+gun_side_rib = box(0.0300, 0.0600, 0.2000)
+  | bevel(all, 0.0080, 2)
+  | mat("gun_side_rib", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(-1.4900, -0.4500, 1.4200)
+
+gun_barrel_shroud = cylinder(0.0850, 0.4600, segs=32)
   | mat("gun_barrel_shroud", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
-  | move(-1.3000, -0.3900, 1.1000)
+  | move(-1.3200, -0.4100, 1.1000)
 
-gun_barrel = cylinder(0.0360, 0.6200, segs=32)
+gun_barrel = cylinder(0.0450, 0.6600, segs=32)
   | mat("gun_barrel", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
-  | move(-1.3000, -0.3900, 0.7400)
+  | move(-1.3200, -0.4100, 0.7500)
 
-gun_muzzle = cylinder(0.0550, 0.1400, segs=32)
+gun_muzzle = cylinder(0.0750, 0.1400, segs=32)
   | mat("gun_muzzle", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
-  | move(-1.3000, -0.3900, 0.4000)
+  | move(-1.3200, -0.4100, 0.3700)
 
-gun_mag = box(0.0900, 0.1600, 0.2600)
-  | bevel(all, 0.0250, 2)
+gun_band_a = torus(0.0620, 0.0120, segs=40, rings=18)
+  | mat("gun_band_a", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(-1.3200, -0.4100, 0.9000)
+
+gun_band_b = torus(0.0620, 0.0120, segs=40, rings=18)
+  | mat("gun_band_b", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(-1.3200, -0.4100, 0.6200)
+
+gun_mag = box(0.1000, 0.2200, 0.3400)
+  | bevel(all, 0.0300, 2)
   | mat("gun_mag", color=(0.022, 0.022, 0.025), metallic=0.10, roughness=0.80)
-  | move(-1.3000, -0.5700, 1.2500)
+  | rot(-10.0000, 0.0000, 0.0000)
+  | move(-1.3200, -0.6200, 1.2200)
 
-gun_grip = box(0.0700, 0.1000, 0.1800)
+gun_grip = box(0.0800, 0.1200, 0.2000)
   | bevel(all, 0.0200, 2)
   | mat("gun_grip", color=(0.022, 0.022, 0.025), metallic=0.10, roughness=0.80)
-  | move(-1.3000, -0.3600, 1.7400)
+  | move(-1.3200, -0.3800, 1.7400)
 
-gun_scope = box(0.0700, 0.1800, 0.0700)
-  | bevel(all, 0.0150, 2)
-  | mat("gun_scope", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
-  | move(-1.3000, -0.3200, 1.8500)
+gun_scope = box(0.0600, 0.1200, 0.1200)
+  | bevel(all, 0.0200, 2)
+  | mat("gun_scope", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
+  | move(-1.3200, -0.4200, 1.8000)
+
+gun_side_scope = cylinder(0.0350, 0.2800, segs=20)
+  | mat("gun_side_scope", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+  | move(-1.5200, -0.4600, 1.4800)
+
+gun_side_scope_cap = cylinder(0.0450, 0.0500, segs=20)
+  | mat("gun_side_scope_cap", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(-1.5200, -0.4600, 1.6400)
 
 thigh_r = loft([
   (1.3400, [(0.2400,0.0000), (0.2343,0.1372), (0.2170,0.1863), (0.1863,0.2170), (0.1372,0.2343), (0.0000,0.2400), (-0.1372,0.2343), (-0.1863,0.2170), (-0.2170,0.1863), (-0.2343,0.1372), (-0.2400,0.0000), (-0.2343,-0.1372), (-0.2170,-0.1863), (-0.1863,-0.2170), (-0.1372,-0.2343), (-0.0000,-0.2400), (0.1372,-0.2343), (0.1863,-0.2170), (0.2170,-0.1863), (0.2343,-0.1372)]),

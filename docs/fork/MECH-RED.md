@@ -106,6 +106,19 @@ unchanged.
   render both exited 0. Shoulder shells are still smooth domes; vents and bolts are still
   coarse blockout details, not the reference's fine-greeble density.
 
+## Round 4 — abdomen mechanics and a heavier rifle (v0.14)
+
+- Abdomen: added a central steel spine over the ribbed midsection, dark collars at both ends
+  of each diagonal/vertical actuator, and one curved black hose per side with two steel clamps.
+  The hoses are real `tube` sweeps, not painted lines, and sit in front of the black ribs.
+- Rifle: enlarged the receiver and stock, added a red side plate with a dark inset and steel
+  rib, side-mounted scope tube and cap, a red receiver shroud, thicker barrel shroud, barrel
+  and muzzle brake, two steel barrel bands, a tilted magazine and a red sight block. The
+  gun-side hand got its own red back-of-hand plate.
+- The model is now **239 parts**. `sculta eval --strict --scene` and the 900×1100 preview
+  render both exited 0. The mech still reads as a clean red robot; it is far from the reference's
+  layered, weathered finish.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
