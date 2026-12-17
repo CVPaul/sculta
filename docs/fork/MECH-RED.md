@@ -566,6 +566,19 @@ unchanged.
 - The plates and actuators are still small boxes/cylinders; the shoulder and hip remain simplified
   assemblies. Still a blockout, not 1:1.
 
+## Round 33 — thicker black midriff and core conduits (v0.49)
+
+- Added a fourth abdomen rib at z=2.94 m, two black rib-mechanical housings at the sides of
+  the waist (x ±0.56 m, z 2.62 m) with steel bolts, and two steel conduits from below the core
+  bezel down to the abdomen (x ±0.10..0.14 m, z 3.12..2.92 m). These widen and darken the
+  midriff and add pipes below the chest core.
+- The model is now **393 parts**; rig checks report **12 joints, 392 driven parts**. Rigged rest
+  render equals the unrigged preview SHA-256 (`fd515f1d…80285a`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` is regenerated at **421 parts** (392 mech + 29 env) and the 1024
+  hero plus local comparison were rebuilt; eval and render exit 0.
+- The midriff is busier but still mostly a black ribbed shell with boxes and pipes attached;
+  the reference's deeper mechanical layering remains open. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

@@ -266,7 +266,7 @@ def build():
         (2.95, 0.56, 0.39, 0.0),
         (3.06, 0.64, 0.42, 0.0),
     ], (0, 0, 0), "frame", power=3.2, n=24, smooth=38))
-    for i, z in enumerate((2.58, 2.70, 2.82), start=1):
+    for i, z in enumerate((2.58, 2.70, 2.82, 2.94), start=1):
         add(bevel_box(f"ab_rib_{i}", (0.54, 0.12, 0.08), (0, -0.31, z), 0.025, "frame"))
     add(bevel_box("ab_spine", (0.08, 0.05, 0.34), (0, -0.385, 2.70), 0.015, "steel"))
     for side, tag in ((1, "r"), (-1, "l")):
@@ -290,6 +290,11 @@ def build():
         add(cyl("ab_piston_c_collar_a_" + tag, 0.038, 0.05, (0.16 * side, -0.39, 2.55), "z", "frame", segs=16))
         add(cyl("ab_piston_c_collar_b_" + tag, 0.038, 0.05, (0.16 * side, -0.39, 2.81), "z", "frame", segs=16))
         add(bevel_box("ab_manifold_" + tag, (0.10, 0.08, 0.10), (0.37 * side, -0.39, 2.49), 0.02, "steel"))
+        add(bevel_box("rib_mech_" + tag, (0.14, 0.32, 0.32), (0.56 * side, -0.06, 2.62), 0.04, "frame"))
+        add(bolt("rib_mech_bolt_" + tag, 0.56 * side, -0.23, 2.65, r=0.022, h=0.02))
+        add(tube("core_pipe_" + tag, [
+            (0.10 * side, -0.63, 3.12), (0.14 * side, -0.57, 3.02), (0.12 * side, -0.48, 2.92),
+        ], 0.018, "steel"))
 
     # ---------------------------------------------------------------- chest
     add(loft_round("chest", [
