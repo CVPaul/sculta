@@ -501,6 +501,14 @@ def build():
     ], 0.018, "steel"))
     add(bevel_box("backpack_top", (0.56, 0.24, 0.10), (0, 0.57, 3.67), 0.03, "red"))
     for side, tag in ((1, "r"), (-1, "l")):
+        add(bevel_box("backpack_side_" + tag, (0.04, 0.22, 0.30), (0.44 * side, 0.57, 3.34), 0.01, "frame",
+                      cutouts=[(0.10, 0.18, 0.03, 0.0, 0.0, 0.08),
+                               (0.10, 0.18, 0.03, 0.0, 0.0, 0.0),
+                               (0.10, 0.18, 0.03, 0.0, 0.0, -0.08)]))
+        add(bevel_box("backpack_side_backing_" + tag, (0.03, 0.20, 0.28), (0.40 * side, 0.57, 3.34), 0.006, "frame"))
+        for j, z in enumerate((3.42, 3.34, 3.26), start=1):
+            add(bevel_box(f"backpack_side_bar_{tag}{j}", (0.015, 0.16, 0.02), (0.47 * side, 0.57, z), 0.004, "steel"))
+    for side, tag in ((1, "r"), (-1, "l")):
         add(cyl("exhaust_" + tag, 0.10, 0.42, (0.27 * side, 0.72, 3.36), "z", "frame"))
         add(cyl("exhaust_cap_" + tag, 0.12, 0.06, (0.27 * side, 0.72, 3.60), "z", "steel"))
 

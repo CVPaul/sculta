@@ -1762,6 +1762,19 @@ unchanged.
 - The pelvis now has side plates between the codpiece and hip skirts, but the pelvis silhouette
   is still simpler than the reference. Still a blockout, not 1:1.
 
+## Round 123 — real grilles on the backpack sides (v0.139)
+
+- Added a black side grille panel to each backpack side (0.04 × 0.22 × 0.30 m at x 0.44·side,
+  y 0.57, z 3.34 m) with three real through-slots, a black backing and three steel bars. All
+  are static with the torso.
+- The model is now **799 parts**; rig checks report **12 joints, 798 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`ce185f3b…8f09accc`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **827 parts** (798 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the new side grilles.
+- The backpack now has real side grilles, but the back silhouette is still simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
