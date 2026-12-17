@@ -968,6 +968,9 @@ def build():
     add(cyl("gun_stock_bolt_a", 0.016, 0.02, (gx - 0.115, gy + 0.10, 1.82), "x", "steel", segs=12))
     add(cyl("gun_stock_bolt_b", 0.016, 0.02, (gx - 0.115, gy + 0.30, 1.82), "x", "steel", segs=12))
     add(bevel_box("gun_stock_cheek", (0.10, 0.30, 0.05), (gx, gy + 0.24, 1.96), 0.018, "red_dark"))
+    add(bevel_box("gun_stock_butt", (0.15, 0.04, 0.26), (gx, gy + 0.41, 1.82), 0.012, "red_dark"))
+    add(bolt("gun_stock_butt_bolt_a", gx - 0.04, gy + 0.44, 1.90, r=0.012, h=0.012))
+    add(bolt("gun_stock_butt_bolt_b", gx + 0.04, gy + 0.44, 1.74, r=0.012, h=0.012))
     add(bevel_box("gun_top_rail", (0.09, 0.12, 0.66), (gx, gy + 0.02, 1.52), 0.02, "steel"))
     add(bevel_box("gun_red_shroud", (0.22, 0.16, 0.50), (gx, gy - 0.17, 1.52), 0.035, "red_dark",
                   cutouts=[(0.12, 0.20, 0.025, 0.0, 0.0, 0.08),
@@ -1267,7 +1270,7 @@ GUN_PARTS = [
     "gun_side_scope", "gun_side_scope_cap",
     "gun_trigger_guard_bottom", "gun_trigger_guard_front", "gun_trigger",
     "gun_stock_plate", "gun_stock_backing", "gun_stock_bar", "gun_stock_bolt_a",
-    "gun_stock_bolt_b", "gun_stock_cheek",
+    "gun_stock_bolt_b", "gun_stock_cheek", "gun_stock_butt", "gun_stock_butt_bolt_a", "gun_stock_butt_bolt_b",
 ]
 
 

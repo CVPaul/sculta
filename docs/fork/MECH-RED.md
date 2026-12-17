@@ -2381,6 +2381,17 @@ unchanged.
 - The gun now has more side hardware, but the gun silhouette remains simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 175 — gun stock butt plate (v0.191)
+
+- Added a red_dark butt plate at the rear of the gun stock (0.15 × 0.04 × 0.26 m) with two
+  steel bolts. All are in `GUN_PARTS` and move with the gun hand.
+- The model is now **1069 parts**; rig checks report **12 joints, 1068 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`e8486c78…c32756ac`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1097 parts** (1068 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The gun stock now has a proper butt plate, but the gun silhouette remains simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

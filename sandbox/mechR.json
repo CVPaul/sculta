@@ -1104,7 +1104,10 @@
         "gun_stock_bar",
         "gun_stock_bolt_a",
         "gun_stock_bolt_b",
-        "gun_stock_cheek"
+        "gun_stock_cheek",
+        "gun_stock_butt",
+        "gun_stock_butt_bolt_a",
+        "gun_stock_butt_bolt_b"
       ],
       "parent": "upper_arm_l"
     },
