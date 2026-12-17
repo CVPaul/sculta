@@ -1611,6 +1611,17 @@ unchanged.
 - The transition plate and chest grille have finishing seams and bolts, but the torso shape is
   still simpler than the reference. Still a blockout, not 1:1.
 
+## Round 111 — shoulder outer-rim bolts (v0.127)
+
+- Added three steel bolts along each shoulder outer rim at z 3.60, 3.68 and 3.76 m
+  (x 1.49·side, r 0.02 m). They are in the upper-arm carries.
+- The model is now **721 parts**; rig checks report **12 joints, 720 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`a61bc379…37c863c9`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **749 parts** (720 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The shoulder outer rim now has fasteners, but the shoulder silhouette is still simpler than
+  the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
