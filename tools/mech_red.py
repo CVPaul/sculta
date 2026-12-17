@@ -1096,6 +1096,7 @@ def build():
         add(cyl("knee_hinge_out_" + tag, 0.10, 0.04, (x + 0.24 * side, 0, 1.30), "x", "frame", segs=24))
         add(cyl("knee_hinge_in_" + tag, 0.10, 0.04, (x - 0.24 * side, 0, 1.30), "x", "frame", segs=24))
         add(cyl("knee_hinge_bolt_" + tag, 0.028, 0.06, (x + 0.265 * side, 0, 1.30), "x", "steel", segs=14))
+        add(cyl("knee_hinge_bolt_in_" + tag, 0.028, 0.06, (x - 0.265 * side, 0, 1.30), "x", "steel", segs=14))
         add(bevel_box("knee_trim_" + tag, (0.18, 0.04, 0.10), (x, -0.365, 1.28), 0.02, "red_dark"))
         add(bevel_box("knee_rear_plate_" + tag, (0.28, 0.06, 0.30), (x, 0.24, 1.30), 0.02, "red_dark",
                       cutouts=[(0.10, 0.20, 0.12, 0.0, 0.0, 0.0)]))
@@ -1171,6 +1172,7 @@ def build():
         add(cyl("ankle_hinge_out_" + tag, 0.10, 0.05, (0.74 * side, 0.0, 0.32), "x", "frame", segs=20))
         add(cyl("ankle_hinge_in_" + tag, 0.10, 0.05, (0.34 * side, 0.0, 0.32), "x", "frame", segs=20))
         add(cyl("ankle_hinge_bolt_" + tag, 0.025, 0.05, (0.78 * side, 0.0, 0.32), "x", "steel", segs=14))
+        add(cyl("ankle_hinge_bolt_in_" + tag, 0.025, 0.05, (0.29 * side, 0.0, 0.32), "x", "steel", segs=14))
         foot_rot = (0, 0, 8.0 * side)
         add(bevel_box("sole_" + tag, (0.44, 0.82, 0.12), (0.55 * side, -0.14, 0.06), 0.03, "black", rot=foot_rot))
         add(bevel_box("foot_" + tag, (0.42, 0.60, 0.22), (0.55 * side, -0.10, 0.20), 0.08, "red", rot=foot_rot,
@@ -1488,12 +1490,14 @@ def rig(part_names, pose_test=False):
             f"shin_lower_bar_{tag}", f"shin_lower_side_{tag}", f"shin_lower_side_backing_{tag}",
             f"shin_lower_side_bar_{tag}", f"shin_rear_hose_{tag}1", f"shin_rear_hose_{tag}2",
             f"shin_rear_clamp_{tag}1", f"shin_rear_clamp_{tag}2", f"boot_cuff_{tag}", f"shin_cuff_bolt_a_{tag}", f"shin_cuff_bolt_b_{tag}",
-            f"knee_hinge_out_{tag}", f"knee_hinge_in_{tag}", f"knee_hinge_bolt_{tag}",            f"shin_bolt_b_{tag}",
+            f"knee_hinge_out_{tag}", f"knee_hinge_in_{tag}", f"knee_hinge_bolt_{tag}",
+            f"knee_hinge_bolt_in_{tag}", f"shin_bolt_b_{tag}",
             f"knee_cuff_lower_{tag}", f"knee_lower_bolt_a_{tag}", f"knee_lower_bolt_b_{tag}",
         ]
         ankle = [
             f"ankle_guard_{tag}", f"ankle_guard_bolt_a_{tag}", f"ankle_guard_bolt_b_{tag}", f"ankle_window_bar_{tag}", f"ankle_guard_trim_{tag}", f"boot_gasket_{tag}",
             f"ankle_hinge_out_{tag}", f"ankle_hinge_in_{tag}", f"ankle_hinge_bolt_{tag}",
+            f"ankle_hinge_bolt_in_{tag}",
             f"sole_{tag}", f"foot_{tag}", f"toe_{tag}",
             f"toe_ridge_{tag}", f"toe_ridge_bolt_a_{tag}", f"toe_ridge_bolt_b_{tag}", f"heel_{tag}", f"heel_cap_{tag}", f"instep_{tag}",
             f"foot_vent_backing_{tag}", f"foot_vent_bar_{tag}", f"toe_side_{tag}",
