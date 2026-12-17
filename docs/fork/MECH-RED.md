@@ -2446,6 +2446,16 @@ unchanged.
 - Both wrist hinges now have matching bolts, but the wrist assembly remains simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 181 — elbow guard bolts (v0.197)
+
+- Added two steel bolts on the outer face of each elbow guard. All are in the forearm carries.
+- The model is now **1088 parts**; rig checks report **12 joints, 1087 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`a3e0b578…09e909df`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1116 parts** (1087 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The elbow guard now has fasteners, but the elbow silhouette is still simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
