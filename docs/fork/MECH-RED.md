@@ -2310,6 +2310,18 @@ unchanged.
 - The rear head now has a vent plate and hoses, but the head silhouette is still simpler than
   the reference. Still a blockout, not 1:1.
 
+## Round 169 — backpack top sensor pod (v0.185)
+
+- Added a red_dark sensor pod between the two backpack top stacks (0.16 × 0.18 × 0.10 m at
+  y 0.58, z 3.72 m), a black end cap and a steel lens. Static with the torso.
+- The model is now **1040 parts**; rig checks report **12 joints, 1039 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`fe2f6b5f…c4152776`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1068 parts** (1039 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the pod.
+- The backpack top now has a central sensor as well as the two stacks, but the back silhouette
+  remains simpler than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
