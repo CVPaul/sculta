@@ -928,6 +928,12 @@ def build():
         add(bevel_box("toe_foot_seam_" + tag, (0.40, 0.035, 0.04), (0.55 * side, -0.34, 0.21), 0.008, "frame", rot=foot_rot))
         add(bevel_box("sole_side_plate_" + tag, (0.03, 0.72, 0.08), (0.79 * side, -0.14, 0.06), 0.008, "red_dark", rot=foot_rot))
         add(bevel_box("toe_lip_" + tag, (0.34, 0.02, 0.04), (0.55 * side, -0.64, 0.08), 0.006, "steel", rot=foot_rot))
+        add(bevel_box("heel_plate_" + tag, (0.22, 0.04, 0.14), (0.55 * side, 0.42, 0.12), 0.012, "red_dark", rot=foot_rot))
+        add(tube("heel_brace_" + tag, [
+            (0.70 * side, 0.38, 0.14), (0.68 * side, 0.28, 0.26), (0.60 * side, 0.10, 0.34),
+        ], 0.018, "steel"))
+        for k, y in enumerate((-0.50, -0.14, 0.20), start=1):
+            add(bevel_box(f"sole_cleat_{tag}{k}", (0.03, 0.10, 0.06), (0.81 * side, y, 0.06), 0.008, "frame", rot=foot_rot))
         add(bevel_box("toe_" + tag, (0.44, 0.40, 0.18), (0.55 * side, -0.43, 0.14), 0.06, "red", rot=foot_rot))
         add(bevel_box("toe_ridge_" + tag, (0.30, 0.16, 0.05), (0.55 * side, -0.50, 0.24), 0.03, "red_dark", rot=foot_rot))
         add(bevel_box("heel_cap_" + tag, (0.26, 0.10, 0.14), (0.55 * side, 0.34, 0.16), 0.03, "red_dark", rot=foot_rot))
@@ -1175,6 +1181,8 @@ def rig(part_names, pose_test=False):
             f"toe_ridge_{tag}", f"heel_{tag}", f"heel_cap_{tag}", f"instep_{tag}",
             f"foot_vent_backing_{tag}", f"foot_vent_bar_{tag}", f"toe_side_{tag}",
             f"toe_foot_seam_{tag}", f"sole_side_plate_{tag}", f"toe_lip_{tag}",
+            f"heel_plate_{tag}", f"heel_brace_{tag}", f"sole_cleat_{tag}1", f"sole_cleat_{tag}2",
+            f"sole_cleat_{tag}3",
         ]
         joint(f"thigh_{tag}", [1, 0, 0], [0.47 * side, 0, 2.20 + LEG_LIFT + SHIN_LIFT], [-45, 75], thigh)
         joint(f"shin_{tag}", [1, 0, 0], [0.52 * side, 0, 1.29 + SHIN_LIFT], [0, 115], shin,

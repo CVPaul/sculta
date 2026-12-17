@@ -1649,6 +1649,19 @@ unchanged.
 - The feet now have seam, sole and lip detail, but the foot silhouette remains simple. Still a
   blockout, not 1:1.
 
+## Round 114 — heel plate, heel brace and sole cleats (v0.130)
+
+- Added a red_dark heel plate (0.22 × 0.04 × 0.14 m at y 0.42, z 0.12 m), a steel heel brace
+  running from the heel to the ankle, and three frame sole cleats (0.03 × 0.10 × 0.06 m at
+  y −0.50/−0.14/0.20, x 0.81·side). All are in the ankle carries.
+- The model is now **743 parts**; rig checks report **12 joints, 742 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`2e0c8b7f…26259f16`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **771 parts** (742 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A foot close crop
+  confirmed the cleats.
+- The feet now have heel and sole structure, but the foot silhouette remains simple. Still a
+  blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

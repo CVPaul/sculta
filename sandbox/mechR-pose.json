@@ -616,7 +616,12 @@
         "toe_side_r",
         "toe_foot_seam_r",
         "sole_side_plate_r",
-        "toe_lip_r"
+        "toe_lip_r",
+        "heel_plate_r",
+        "heel_brace_r",
+        "sole_cleat_r1",
+        "sole_cleat_r2",
+        "sole_cleat_r3"
       ],
       "parent": "shin_r"
     },
@@ -957,7 +962,12 @@
         "toe_side_l",
         "toe_foot_seam_l",
         "sole_side_plate_l",
-        "toe_lip_l"
+        "toe_lip_l",
+        "heel_plate_l",
+        "heel_brace_l",
+        "sole_cleat_l1",
+        "sole_cleat_l2",
+        "sole_cleat_l3"
       ],
       "parent": "shin_l"
     }
