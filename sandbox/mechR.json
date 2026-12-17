@@ -313,8 +313,9 @@
         "pad_outer_slat_b_r",
         "upper_plate_r",
         "bicep_plate_r",
-        "bicep_slot_a_r",
-        "bicep_slot_b_r"
+        "bicep_venting_backing_r",
+        "bicep_inner_bar_a_r",
+        "bicep_inner_bar_b_r"
       ],
       "parent": "pelvis"
     },
@@ -574,8 +575,9 @@
         "pad_outer_slat_b_l",
         "upper_plate_l",
         "bicep_plate_l",
-        "bicep_slot_a_l",
-        "bicep_slot_b_l"
+        "bicep_venting_backing_l",
+        "bicep_inner_bar_a_l",
+        "bicep_inner_bar_b_l"
       ],
       "parent": "pelvis"
     },

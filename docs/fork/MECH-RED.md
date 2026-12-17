@@ -1203,6 +1203,18 @@ unchanged.
 - The hip skirts now have front, rear and side real vents, but the waist sides and the legs
   remain far denser in the reference. Still a blockout, not 1:1.
 
+## Round 79 — real vents through the bicep plates (v0.95)
+
+- Cut two real vertical slots through each bicep plate (0.028 × 0.20 × 0.15 m at local
+  x ±0.05), removed the surface `bicep_slot` boxes, and added black backing plus a steel bar
+  inside each slot. The pieces are in the upper-arm carries.
+- The model is now **551 parts**; rig checks report **12 joints, 550 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`8940c2f5…abf5174e`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **579 parts** (550 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The biceps now have real layered vents, but the arms still lack the reference's jointed,
+  multi-layer mechanical construction. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

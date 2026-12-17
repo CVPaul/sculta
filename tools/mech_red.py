@@ -604,9 +604,12 @@ def build():
             (3.42, 0.17, 0.19, 0.00),
         ], (1.08 * side, 0, 0), "frame", power=3.0, n=18, segs=48, smooth=40))
         add(bevel_box("upper_plate_" + tag, (0.16, 0.32, 0.44), (1.30 * side, -0.02, 3.07), 0.05, "red"))
-        add(bevel_box("bicep_plate_" + tag, (0.30, 0.08, 0.26), (1.10 * side, -0.255, 3.06), 0.04, "red"))
-        add(bevel_box("bicep_slot_a_" + tag, (0.028, 0.03, 0.15), (1.05 * side, -0.30, 3.06), 0.008, "frame"))
-        add(bevel_box("bicep_slot_b_" + tag, (0.028, 0.03, 0.15), (1.15 * side, -0.30, 3.06), 0.008, "frame"))
+        add(bevel_box("bicep_plate_" + tag, (0.30, 0.08, 0.26), (1.10 * side, -0.255, 3.06), 0.04, "red",
+                      cutouts=[(0.028, 0.20, 0.15, -0.05, 0.0, 0.0),
+                               (0.028, 0.20, 0.15, 0.05, 0.0, 0.0)]))
+        add(bevel_box("bicep_venting_backing_" + tag, (0.15, 0.04, 0.17), (1.10 * side, -0.21, 3.06), 0.008, "frame"))
+        add(bevel_box("bicep_inner_bar_a_" + tag, (0.014, 0.02, 0.12), (1.05 * side, -0.305, 3.06), 0.003, "steel"))
+        add(bevel_box("bicep_inner_bar_b_" + tag, (0.014, 0.02, 0.12), (1.15 * side, -0.305, 3.06), 0.003, "steel"))
         add(sphere("elbow_ball_" + tag, 0.22, (1.08 * side, 0, 2.78), "frame"))
         add(bevel_box("elbow_guard_" + tag, (0.16, 0.32, 0.30), (1.29 * side, -0.02, 2.77), 0.05, "red"))
         add(loft_round("forearm_" + tag, [
@@ -925,8 +928,8 @@ def rig(part_names, pose_test=False):
             f"pad_vent_{tag}", f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"shoulder_guard_{tag}",
             f"shoulder_guard_trim_{tag}", f"shoulder_piston_{tag}", f"shoulder_hose_{tag}",
             f"pad_outer_vent_{tag}", f"pad_outer_slat_a_{tag}", f"pad_outer_slat_b_{tag}",
-            f"upper_plate_{tag}", f"bicep_plate_{tag}", f"bicep_slot_a_{tag}",
-            f"bicep_slot_b_{tag}",
+            f"upper_plate_{tag}", f"bicep_plate_{tag}", f"bicep_venting_backing_{tag}",
+            f"bicep_inner_bar_a_{tag}", f"bicep_inner_bar_b_{tag}",
         ]
         fore = [
             f"elbow_ball_{tag}", f"elbow_guard_{tag}", f"forearm_plate_{tag}",
