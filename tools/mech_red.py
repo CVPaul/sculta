@@ -456,7 +456,8 @@ def build():
                          steps=10, n=24, h_base=0.36, h_bump=0.06,
                          b_base=0.39, b_bump=0.06, key="red_mid", power=2.6,
                          cutouts=[(0.38, 0.28, 0.13, -0.06, -0.32, 0.355),
-                                  (0.09, 0.28, 0.05, -0.205, -0.32, 0.315)]))
+                                  (0.09, 0.28, 0.05, -0.205, -0.32, 0.315),
+                                  (0.07, 0.28, 0.05, 0.095, -0.32, 0.395)]))
         add(bevel_box("pad_cut_backing_" + tag, (0.13, 0.06, 0.38), (1.395 * side, -0.21, 3.62), 0.01, "frame"))
         add(tube("pad_bay_hose_a_" + tag, [
             (1.35 * side, -0.39, 3.79), (1.365 * side, -0.42, 3.62), (1.35 * side, -0.39, 3.45),
@@ -466,7 +467,7 @@ def build():
         ], 0.016, "steel"))
         add(cyl("pad_bay_piston_" + tag, 0.022, 0.30, (1.39 * side, -0.30, 3.63), "z", "steel", segs=16))
         add(bevel_box("pad_bay_trim_top_" + tag, (0.07, 0.06, 0.022), (1.415 * side, -0.43, 3.80), 0.006, "red_dark"))
-        add(bevel_box("pad_bay_trim_bottom_" + tag, (0.12, 0.06, 0.022), (1.39 * side, -0.43, 3.44), 0.006, "red_dark"))
+        add(bevel_box("pad_bay_trim_bottom_" + tag, (0.08, 0.06, 0.022), (1.37 * side, -0.43, 3.44), 0.006, "red_dark"))
         add(tube("pad_bay_hose_c_" + tag, [
             (1.39 * side, -0.42, 3.79), (1.41 * side, -0.44, 3.62), (1.39 * side, -0.42, 3.45),
         ], 0.013, "steel"))
@@ -474,7 +475,7 @@ def build():
             (1.345 * side, -0.405, 3.47), (1.39 * side, -0.43, 3.62), (1.435 * side, -0.405, 3.77),
         ], 0.014, "steel"))
         add(bevel_box("pad_bay_trim_left_" + tag, (0.022, 0.06, 0.28), (1.334 * side, -0.43, 3.58), 0.006, "red_dark"))
-        add(bevel_box("pad_bay_trim_right_" + tag, (0.022, 0.06, 0.36), (1.446 * side, -0.43, 3.62), 0.006, "red_dark"))
+        add(bevel_box("pad_bay_trim_right_" + tag, (0.022, 0.06, 0.30), (1.446 * side, -0.43, 3.65), 0.006, "red_dark"))
         add(bevel_box("pad_top_vent_" + tag, (0.20, 0.035, 0.06), (1.16 * side, -0.463, 3.84), 0.01, "frame"))
         add(bevel_box("pad_top_slat_a_" + tag, (0.14, 0.015, 0.012), (1.16 * side, -0.485, 3.855), 0.004, "steel"))
         add(bevel_box("pad_top_slat_b_" + tag, (0.14, 0.015, 0.012), (1.16 * side, -0.485, 3.825), 0.004, "steel"))

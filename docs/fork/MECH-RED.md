@@ -809,6 +809,21 @@ unchanged.
 - Only the upper-left corner is stepped; the bay is still a small framed opening, not the
   reference's large irregular shoulder cavities. Still a blockout, not 1:1.
 
+## Round 50 — bottom shoulder bay corners stepped too (v0.66)
+
+- Added a third local cutter to each shoulder shell (`0.07 × 0.28 × 0.05 m` at local
+  (0.095, −0.32, 0.395)) to remove the bottom-outer corner, so the bay's lower edge rises from
+  z 3.43 m on the inner side to z 3.50 m on the outer side. Together with round 49's top-inboard
+  cut, the bay now has diagonally opposite stepped corners.
+- Shortened the bottom trim to 0.08 m at x 1.37 m and the right trim to 0.30 m (z 3.50..3.80 m)
+  to match the new edge. The model remains **424 parts**; rig checks report **12 joints, 423
+  driven parts**.
+- A fresh unrigged preview matches the rigged rest render (`091bd918…96f59e07`); strict eval,
+  rest and stride renders exit 0. `desert.pipe` remains **452 parts** (423 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The bay has two stepped corners now but is still a small framed opening; the reference's
+  large irregular shoulder cavities remain out of reach. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
