@@ -851,6 +851,21 @@ unchanged.
 - The upper vent is now a real opening, but the shoulder still lacks the reference's large
   irregular cavities. Still a blockout, not 1:1.
 
+## Round 53 — a real keyway cut into the chest core seat (v0.69)
+
+- Added optional local `cutouts` to the `cyl` and `torus` helpers (cuts emitted before the
+  material block). Used them to cut matching top keyways: a 0.10 × 0.12 × 0.20 m box at local
+  (0, 0.24, 0) through the red_dark core bezel, and a 0.10 × 0.10 × 0.08 m box at local
+  (0, 0.30, 0) through the outer red_dark torus ring. The ring is now broken at the top, with
+  the bezel notched underneath.
+- Added a small black backing plate and a steel locking pin inside the keyway (root-carried).
+  The model is now **430 parts**; rig checks report **12 joints, 429 driven parts**.
+- A fresh unrigged preview matches the rigged rest render (`f7adf4b6…f01b1fc0`); strict eval,
+  rest and stride renders exit 0. `desert.pipe` is regenerated at **458 parts** (429 mech + 29
+  env) and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The keyway is a small top slot and is partly shadowed by the sternum; the chest core still
+  lacks the reference's large broken socket and deep mechanical surround. Still a blockout.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

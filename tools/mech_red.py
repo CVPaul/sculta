@@ -60,9 +60,16 @@ def bevel_box(name, size, at, bevel_w, key, rot=None, segs=2, cutouts=None):
     return "\n".join(lines)
 
 
-def cyl(name, r, h, at, axis, key, segs=32):
+def cyl(name, r, h, at, axis, key, segs=32, cutouts=None):
     x, y, z = at
-    lines = [f"{name} = cylinder({v(r)}, {v(h)}, segs={segs})", mat(name, key, 3.2 * r + 1.6 * h)]
+    lines = [f"{name} = cylinder({v(r)}, {v(h)}, segs={segs})"]
+    for item in cutouts or ():
+        csx, csy, csz, cx, cy, cz = item
+        lines.append(
+            f"  | cut(box({v(csx)}, {v(csy)}, {v(csz)}), "
+            f"at=({v(cx)}, {v(cy)}, {v(cz)}))"
+        )
+    lines.append(mat(name, key, 3.2 * r + 1.6 * h))
     rot = {"x": "rot(0, 90, 0)", "y": "rot(90, 0, 0)", "z": None}[axis]
     if rot:
         lines.append(f"  | {rot}")
@@ -74,9 +81,16 @@ def sphere(name, r, at, key, segs=24):
     return f"{name} = sphere({v(r)}, segs={segs})\n{mat(name, key, 3.2 * r)}\n  | move({v(at[0])}, {v(at[1])}, {v(at[2])})"
 
 
-def torus(name, big, small, at, key, axis="z", segs=40, rings=18):
+def torus(name, big, small, at, key, axis="z", segs=40, rings=18, cutouts=None):
     x, y, z = at
-    lines = [f"{name} = torus({v(big)}, {v(small)}, segs={segs}, rings={rings})", mat(name, key, 3.2 * (big + small))]
+    lines = [f"{name} = torus({v(big)}, {v(small)}, segs={segs}, rings={rings})"]
+    for item in cutouts or ():
+        csx, csy, csz, cx, cy, cz = item
+        lines.append(
+            f"  | cut(box({v(csx)}, {v(csy)}, {v(csz)}), "
+            f"at=({v(cx)}, {v(cy)}, {v(cz)}))"
+        )
+    lines.append(mat(name, key, 3.2 * (big + small)))
     rot = {"x": "rot(0, 90, 0)", "y": "rot(90, 0, 0)", "z": None}[axis]
     if rot:
         lines.append(f"  | {rot}")
@@ -372,9 +386,13 @@ def build():
                                  (-0.05, 0.12), (-0.10, 0.02)], 0.08, (0, -0.59, 3.71),
                  "red_dark", 0.025))
     add(bolt("sternum_bolt", 0, -0.635, 3.73, r=0.018, h=0.018))
-    add(cyl("core_bezel", 0.27, 0.14, (0, -0.60, 3.40), "y", "red_dark"))
+    add(cyl("core_bezel", 0.27, 0.14, (0, -0.60, 3.40), "y", "red_dark",
+            cutouts=[(0.10, 0.12, 0.20, 0.0, 0.24, 0.0)]))
     add(torus("core_ring", 0.205, 0.032, (0, -0.68, 3.40), "frame", axis="y"))
-    add(torus("core_outer_ring", 0.31, 0.025, (0, -0.635, 3.40), "red_dark", axis="y", segs=48, rings=16))
+    add(torus("core_outer_ring", 0.31, 0.025, (0, -0.635, 3.40), "red_dark", axis="y", segs=48, rings=16,
+              cutouts=[(0.10, 0.10, 0.08, 0.0, 0.30, 0.0)]))
+    add(bevel_box("core_key_backing", (0.08, 0.06, 0.085), (0, -0.55, 3.61), 0.01, "frame"))
+    add(bevel_box("core_key_pin", (0.04, 0.03, 0.055), (0, -0.655, 3.625), 0.008, "steel"))
     add(cyl("core_glow", 0.16, 0.045, (0, -0.675, 3.40), "y", "glow"))
     add(cyl("core_hot", 0.075, 0.035, (0, -0.705, 3.40), "y", "glow_hot"))
     for k in range(6):
