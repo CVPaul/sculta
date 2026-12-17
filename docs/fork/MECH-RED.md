@@ -1471,6 +1471,19 @@ unchanged.
 - The outer shoulder bay now runs from near the top down toward the armpit with hoses exposed,
   but the shoulder still lacks the reference's shaped inner armor. Still a blockout, not 1:1.
 
+## Round 100 — red inner liner plates in the shoulder bay (v0.116)
+
+- Added a red_dark inner floor plate (0.14 × 0.26 × 0.06 m at z 3.31 m) and inner wall plate
+  (0.05 × 0.20 × 0.40 m at z 3.52 m) inside each outer shoulder bay; both are in the upper-arm
+  carries.
+- The model is now **664 parts**; rig checks report **12 joints, 663 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`f9264d08…bea9fbe6`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **692 parts** (663 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The shoulder bay now has red inner liner surfaces behind its hoses, but the interior is still
+  simplified versus the reference's shaped inner armor. Still a blockout, not 1:1. This is round
+  100; the model is far more detailed than the early blockout but the objective is still open.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
