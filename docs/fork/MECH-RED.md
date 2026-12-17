@@ -187,6 +187,25 @@ unchanged.
   the floor; this is a rig test, not the reference stance. Still **253 parts**, no new renderer
   code, and still far from a 1:1 copy.
 
+## Round 9 — grounded crouch with a prismatic root (v0.27)
+
+- Added a root joint `pelvis` at the front of the rig: `kind: "prismatic"`, Z axis,
+  limits −0.25..0.10 m. It drives `pelvis` itself and carries the 80 otherwise-static torso,
+  chest, abdomen, neck, backpack and detail parts; every previous top-level joint is now a
+  child of `pelvis`. All parts except the ground are driven: **12 joints, 252 parts**.
+- Rest check still holds: with root translation 0 and all revolute joints 0, the rigged render
+  is byte-identical to the unrigged preview (`55084056…1bff782`). Both render commands and the
+  strict eval exit 0.
+- Reference-like test crouch: both thighs −14°, both shins +28°, both ankles −14° (the sum is
+  zero, so both feet stay level). The hip–knee–ankle geometry raises the ankles by
+  **0.055844 m**, so the root translates by **−0.055844 m** and the feet return to the floor.
+  Head +10°; upper arms −10°/+6°; forearms +14°/+8°. A wider pose camera
+  (`sandbox/mechR-pose-cam.json`, FOV 33.5°, target z 2.12) frames the feet and the contact
+  shadows; `mechR-pose.png` is the generated pose image.
+- The legs are still symmetric (no stride or weight shift); the grounding is geometric, not an
+  IK/contact solver. This is a rig/pose step, not the reference stance; the model is still a
+  blockout far from 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

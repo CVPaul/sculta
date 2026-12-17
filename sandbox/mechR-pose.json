@@ -2,6 +2,106 @@
   "degrees": true,
   "joints": [
     {
+      "name": "pelvis",
+      "kind": "prismatic",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "limits": [
+        -0.25,
+        0.1
+      ],
+      "carries": [
+        "ab_hose_clamp_a_l",
+        "ab_hose_clamp_a_r",
+        "ab_hose_clamp_b_l",
+        "ab_hose_clamp_b_r",
+        "ab_hose_l",
+        "ab_hose_r",
+        "ab_piston_collar_a_l",
+        "ab_piston_collar_a_r",
+        "ab_piston_collar_b_l",
+        "ab_piston_collar_b_r",
+        "ab_piston_l",
+        "ab_piston_r",
+        "ab_rib_1",
+        "ab_rib_2",
+        "ab_rib_3",
+        "ab_side_l",
+        "ab_side_r",
+        "ab_spine",
+        "abdomen",
+        "backpack",
+        "backpack_top",
+        "belt",
+        "bolt_pec_a_l",
+        "bolt_pec_a_r",
+        "bolt_pec_b_l",
+        "bolt_pec_b_r",
+        "chest",
+        "chest_low",
+        "chest_side_l",
+        "chest_side_r",
+        "chest_side_slat_l1",
+        "chest_side_slat_l2",
+        "chest_side_slat_l3",
+        "chest_side_slat_r1",
+        "chest_side_slat_r2",
+        "chest_side_slat_r3",
+        "codpiece_ridge",
+        "collar_front",
+        "collar_ring",
+        "collar_side_l",
+        "collar_side_r",
+        "core_bezel",
+        "core_bolt_0",
+        "core_bolt_1",
+        "core_bolt_2",
+        "core_bolt_3",
+        "core_bolt_4",
+        "core_bolt_5",
+        "core_glow",
+        "core_hot",
+        "core_ring",
+        "exhaust_cap_l",
+        "exhaust_cap_r",
+        "exhaust_l",
+        "exhaust_r",
+        "neck",
+        "neck_ring",
+        "pec_hatch_bolt_l",
+        "pec_hatch_bolt_r",
+        "pec_hatch_l",
+        "pec_hatch_r",
+        "pec_l",
+        "pec_line_l",
+        "pec_line_r",
+        "pec_lower_a_l",
+        "pec_lower_a_r",
+        "pec_lower_b_l",
+        "pec_lower_b_r",
+        "pec_port_frame_l",
+        "pec_port_frame_r",
+        "pec_port_ring_l",
+        "pec_port_ring_r",
+        "pec_r",
+        "pec_seam_l",
+        "pec_seam_r",
+        "pec_vent_frame_l",
+        "pec_vent_frame_r",
+        "pec_vent_l",
+        "pec_vent_r",
+        "pelvis_front"
+      ]
+    },
+    {
       "name": "head",
       "axis": [
         0,
@@ -39,7 +139,8 @@
         "mouth_slat_3",
         "crest_base",
         "crest_fin"
-      ]
+      ],
+      "parent": "pelvis"
     },
     {
       "name": "upper_arm_r",
@@ -69,7 +170,8 @@
         "pad_slat_b_r",
         "shoulder_guard_r",
         "upper_plate_r"
-      ]
+      ],
+      "parent": "pelvis"
     },
     {
       "name": "forearm_r",
@@ -145,7 +247,8 @@
         "thigh_side_r",
         "thigh_bolt_a_r",
         "thigh_bolt_b_r"
-      ]
+      ],
+      "parent": "pelvis"
     },
     {
       "name": "shin_r",
@@ -233,7 +336,8 @@
         "pad_slat_b_l",
         "shoulder_guard_l",
         "upper_plate_l"
-      ]
+      ],
+      "parent": "pelvis"
     },
     {
       "name": "forearm_l",
@@ -316,7 +420,8 @@
         "thigh_side_l",
         "thigh_bolt_a_l",
         "thigh_bolt_b_l"
-      ]
+      ],
+      "parent": "pelvis"
     },
     {
       "name": "shin_l",
@@ -379,12 +484,22 @@
   ],
   "channels": [
     {
+      "joint": "pelvis",
+      "easing": "linear",
+      "keys": [
+        [
+          0,
+          -0.0558440346011268
+        ]
+      ]
+    },
+    {
       "joint": "head",
       "easing": "linear",
       "keys": [
         [
           0,
-          12.0
+          10.0
         ]
       ]
     },
@@ -394,7 +509,7 @@
       "keys": [
         [
           0,
-          -14.0
+          -10.0
         ]
       ]
     },
@@ -404,7 +519,7 @@
       "keys": [
         [
           0,
-          22.0
+          14.0
         ]
       ]
     },
@@ -424,7 +539,7 @@
       "keys": [
         [
           0,
-          12.0
+          8.0
         ]
       ]
     },
@@ -434,7 +549,7 @@
       "keys": [
         [
           0,
-          -10.0
+          -14.0
         ]
       ]
     },
@@ -444,7 +559,7 @@
       "keys": [
         [
           0,
-          20.0
+          28.0
         ]
       ]
     },
@@ -454,7 +569,37 @@
       "keys": [
         [
           0,
-          -10.0
+          -14.0
+        ]
+      ]
+    },
+    {
+      "joint": "thigh_l",
+      "easing": "linear",
+      "keys": [
+        [
+          0,
+          -14.0
+        ]
+      ]
+    },
+    {
+      "joint": "shin_l",
+      "easing": "linear",
+      "keys": [
+        [
+          0,
+          28.0
+        ]
+      ]
+    },
+    {
+      "joint": "ankle_l",
+      "easing": "linear",
+      "keys": [
+        [
+          0,
+          -14.0
         ]
       ]
     }
