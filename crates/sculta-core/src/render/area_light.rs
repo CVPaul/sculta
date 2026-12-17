@@ -577,7 +577,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "one-frame experiment measured at about 180 s; run only explicitly"]
+    #[ignore = "one-frame experiment measured at 25 s after optimization; run only explicitly"]
     fn one_frame_area_experiment_96x64() {
         // Measured receiver/pixel centre is (0.305,-0.045,0) at 100 pixels per metre.
         verify_real_box_bottom_scene(real_scene(

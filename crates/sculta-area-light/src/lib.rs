@@ -25,6 +25,8 @@
 use std::error::Error;
 use std::fmt;
 
+mod bookkeeping;
+
 const GEOMETRY_TOLERANCE: f64 = 1.0e-9;
 const TWO_PI: f64 = 2.0 * std::f64::consts::PI;
 
@@ -290,8 +292,9 @@ pub const DIFFUSE_RELATIVE_ERROR_TOLERANCE: f64 = 1.0e-10;
 /// material strength and the shot's emissive gain), then the receiver's linear base colour
 /// and `(1-metallic)`. It already contains both production factors of `1/pi` and the
 /// supplied uniform visibility. `estimated_absolute_error` is the summed difference
-/// between two- and four-point Gauss-Legendre rules, not a mathematical proof certificate.
-/// Neither that estimate nor this value includes a future renderer's shadow, geometry,
+/// between the two-point and eight-point (per axis) Gauss-Legendre rules, not a
+/// mathematical proof certificate. (The eight-point rule is evaluated from its four
+/// positive nodes and both signs.) Neither that estimate nor this value includes a future renderer's shadow, geometry,
 /// f32-rounding, or point-budget errors. `leaf_cells` makes the work auditable.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct DiffuseCoefficient {
@@ -341,8 +344,11 @@ impl IntegralCell {
 /// bounces, transmission/refraction, and specular area lobes remain unimplemented.
 ///
 /// This is deterministic adaptive numerical integration, not a closed-form solution. Each
-/// cell is evaluated by independent two- and four-point Gauss-Legendre tensor-product rules;
-/// their absolute difference is its conservative local *error estimate*. Refinement stops
+/// cell is evaluated by independent two-point and eight-point (per axis) Gauss-Legendre
+/// tensor-product rules; the eight-point rule uses its four positive nodes with both signs
+/// (64 tensor evaluations per cell), while the two-point rule uses one positive node with
+/// both signs (4 evaluations). Their absolute difference is its conservative local
+/// *error estimate*. Refinement stops
 /// only when the summed estimate is at most `1e-30 + 1e-10*value`, or when the 65536-leaf
 /// budget is exhausted with [`GeometryError::IntegrationDidNotConverge`]. Discontinuous
 /// production cut-offs can defeat any smooth-rule estimate, so this field is not represented
@@ -425,87 +431,14 @@ pub fn rectangle_diffuse_coefficient(
         source_range,
         uniform_visibility,
     )?;
-    let mut cells = vec![initial];
-
-    // Globally refine the largest error contribution first. This avoids distributing an
-    // absolute tolerance over tiny or thin patches before their coefficient is known.
-    const MAX_LEAF_CELLS: usize = 65_536;
-    loop {
-        let value = cells.iter().map(|cell| cell.value()).sum::<f64>();
-        let error_estimate =
-            cells.iter().map(|cell| cell.error_estimate()).sum::<f64>();
-        if !value.is_finite() || !error_estimate.is_finite() {
-            return Err(GeometryError::NonFinite("diffuse coefficient"));
-        }
-        if error_estimate
-            <= DIFFUSE_ABSOLUTE_ERROR_TOLERANCE
-                + DIFFUSE_RELATIVE_ERROR_TOLERANCE * value
-        {
-            return Ok(DiffuseCoefficient {
-                value,
-                estimated_absolute_error: error_estimate,
-                leaf_cells: cells.len(),
-            });
-        }
-        if cells.len() >= MAX_LEAF_CELLS {
-            return Err(GeometryError::IntegrationDidNotConverge);
-        }
-        let (split_index, _) = cells
-            .iter()
-            .enumerate()
-            .max_by(|(_, left), (_, right)| {
-                left.error_estimate().total_cmp(&right.error_estimate())
-            })
-            .expect("a nonconverged integral always has a cell to split");
-        let cell = cells.swap_remove(split_index);
-        let (left, right) = if cell.x1 - cell.x0 >= cell.y1 - cell.y0 {
-            let middle = cell.x0 + 0.5 * (cell.x1 - cell.x0);
-            (
-                integrate_cell(
-                    cell.x0,
-                    middle,
-                    cell.y0,
-                    cell.y1,
-                    effective_height,
-                    source_range,
-                    uniform_visibility,
-                )?,
-                integrate_cell(
-                    middle,
-                    cell.x1,
-                    cell.y0,
-                    cell.y1,
-                    effective_height,
-                    source_range,
-                    uniform_visibility,
-                )?,
-            )
-        } else {
-            let middle = cell.y0 + 0.5 * (cell.y1 - cell.y0);
-            (
-                integrate_cell(
-                    cell.x0,
-                    cell.x1,
-                    cell.y0,
-                    middle,
-                    effective_height,
-                    source_range,
-                    uniform_visibility,
-                )?,
-                integrate_cell(
-                    cell.x0,
-                    cell.x1,
-                    middle,
-                    cell.y1,
-                    effective_height,
-                    source_range,
-                    uniform_visibility,
-                )?,
-            )
-        };
-        cells.push(left);
-        cells.push(right);
-    }
+    // Refine the largest error contribution first, as before, but track the aggregate sums
+    // and the maximum in O(log N) bookkeeping instead of rescanning every leaf on each split.
+    bookkeeping::refine(
+        initial,
+        effective_height,
+        source_range,
+        uniform_visibility,
+    )
 }
 
 fn integrate_cell(
@@ -522,13 +455,15 @@ fn integrate_cell(
     }
     const TWO_POINT_NODES: [f64; 1] = [0.5773502691896258];
     const TWO_POINT_WEIGHTS: [f64; 1] = [1.0];
-    const FOUR_POINT_NODES: [f64; 4] = [
+    // Positive-half nodes and weights of the eight-point Gauss-Legendre rule. Both signs
+    // are evaluated per axis below, giving eight points per axis and 64 tensor evaluations.
+    const EIGHT_POINT_HALF_NODES: [f64; 4] = [
         0.1834346424956498,
         0.5255324099163290,
         0.7966664774136267,
         0.9602898564975363,
     ];
-    const FOUR_POINT_WEIGHTS: [f64; 4] = [
+    const EIGHT_POINT_HALF_WEIGHTS: [f64; 4] = [
         0.3626837833783620,
         0.3137066458778873,
         0.2223810344533745,
@@ -553,8 +488,8 @@ fn integrate_cell(
         height,
         source_range,
         visibility,
-        &FOUR_POINT_NODES,
-        &FOUR_POINT_WEIGHTS,
+        &EIGHT_POINT_HALF_NODES,
+        &EIGHT_POINT_HALF_WEIGHTS,
     );
     if !coarse.is_finite() || !fine.is_finite() {
         return Err(GeometryError::NonFinite("diffuse quadrature"));

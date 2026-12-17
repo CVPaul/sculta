@@ -106,6 +106,11 @@ The focused tests also check:
 
 ## Measured one-frame result: expensive, not production-ready
 
+The figures in this section are the original pre-optimization measurements. A later
+bookkeeping change was remeasured on the real bridge: 96×64 is now **25.343 s** and 32×24 is
+**4.533 s**; see [Bookkeeping optimization](#bookkeeping-optimization-post-delivery-2026-12-17).
+Even the improved numbers remain too slow for production use.
+
 The explicitly named, ignored `one_frame_area_experiment_96x64` test measured one opt-in frame at
 **96×64**, one shutter sample, one retained emissive patch and one supported rectangle. The full
 correctness check also rendered the default twice and once after guard restoration; no movie or
@@ -160,18 +165,17 @@ cargo test -p sculta-core --release --offline --features area-light-experiment \
 **Performance conclusion:** about 180 seconds for one tiny frame is far too costly for normal
 Sculta work. No integration tolerance, production early-out, camera, exposure, or default-renderer
 threshold was loosened to make this look faster. Leaf-cell behaviour and a useful area-light
-sampling/caching design remain future work; the existing two-/four-point difference remains an
-error estimate, not a rigorous production bound.
+sampling/caching design remain future work; the existing two-/eight-point (per axis) difference
+remains an error estimate, not a rigorous production bound.
 
-Source inspection also explains a likely dominant bookkeeping cost, although this experiment did
-not run a profiler. The existing adaptive loop recomputes the coefficient sum, error-estimate sum
-and maximum-error cell index with three linear `Vec` scans on every split. For a final `N`-leaf
-call its repeated list visits are therefore `3*N*(N-1)/2`, while its two new children per split
-require `136*(N-1)` tensor quadrature density evaluations (4 coarse + 64 fine tensor points per
-new cell). At this fixture's receiver, `N=3758` means **21,178,209 repeated list visits versus
-510,952 new density evaluations**. The implementation
-and original error controls were left intact; replacing this with a bounding source, relaxed
-assertions or an unvalidated speed-up would answer a different question.
+Source inspection explains the dominant bookkeeping cost of that original implementation. Its
+adaptive loop recomputed the coefficient sum, error-estimate sum and maximum-error cell index with
+three linear `Vec` scans on every split. For a final `N`-leaf call its repeated list visits were
+therefore `3*N*(N-1)/2`, while its two new children per split require `136*(N-1)` tensor
+quadrature density evaluations (4 coarse + 64 fine tensor points per new cell). At this fixture's
+receiver, `N=3758` means **21,178,209 repeated list visits versus 510,952 new density
+evaluations**. The implementation and original error controls were left intact in that delivery;
+replacing the scans is a separate, validated increment described below.
 
 ## Delivery validation
 
@@ -190,6 +194,56 @@ On the stable source used for this delivery:
 The WSL commands ran from the repository root in checked scripts with real exit codes. Existing
 compiler warnings were not represented as newly fixed. No movie was rendered and no optional PNG
 or HDR file is offered as validated movie output.
+
+## Bookkeeping optimization (post-delivery, 2026-12-17)
+
+The adaptive refinement now keeps the aggregate value, aggregate error estimate and maximum-error
+cell in `O(log N)` state instead of rescanning a `Vec` three times per split. A `BinaryHeap`
+orders by total error, then the **current** physical slot, then a generation serial, so later
+physical slots still win ties exactly like the original `max_by`. `swap_remove` moves the last
+slot into the split slot and pushes an updated generation; stale entries are discarded lazily.
+Left and right children are still pushed in that order. The numerical cell evaluator, midpoint
+and axis choice, geometry/orientation checks, early-outs, tolerances, finite checks and the
+65,536-leaf cap are unchanged. Value and error sums are now Neumaier-compensated incremental
+remove-parent/add-left/add-right sums, so their rounding is not bitwise identical to the old
+physical-order left fold.
+
+Validation in the isolated A/B workspace (see `sculta-validation/area-quadrature-bookkeeping/REPORT.md`
+outside the repository):
+
+- **20/20** tests pass: the original 14 unchanged tests, 5 ordering/trace unit tests and 1
+  independent midpoint test for the exact real-direct-96 geometry. Midpoint 128 result
+  `8.33023223342712824e-4`, delta `7.292e-8`, unchanged convergence criteria.
+- Across eight valid public cases the leaf count and error-estimate bits are identical; the
+  maximum absolute relative coefficient difference is `5.19e-15`, and converted `f32` value bits
+  are identical in these cases. All 3,757 splits of the real-direct-96 case match the original
+  scan loop cell-for-cell (bounds, coarse and fine values); another traced case is the cyclic
+  winding control. Other benchmark cases have final value/estimate/leaf comparisons, not an
+  asserted full trace, and no all-input late-stopping proof is claimed. Invalid orientations still
+  return their original errors.
+- Four fresh-process medians per implementation (release, same binary configuration):
+  real-direct-32 `19.665 → 4.029 ms` (4.88×), real-direct-96 `22.414 → 4.575 ms` (4.90×),
+  15,256-leaf case `329.152 → 19.354 ms` (17.01×), near-edge `77.927 → 10.105 ms` (7.71×).
+  The 27-leaf far-field case got slower, `33.80 → 37.55 µs` (11.1%; microsecond scale). One
+  whole-process peak-RSS measurement was `3,680 → 4,280 KiB` (+600 KiB, not a renderer total).
+
+Real-bridge remeasurement with the optimized crate (same scene, same camera, same one-frame
+checks) exited **0**:
+
+| Fixture | Pre-optimization | Post-optimization | Default repeat (post, one measurement) |
+|---|---:|---:|---:|
+| 32×24 opt-in frame | 62,590.863 ms | **4,532.668 ms** | 2.018 ms |
+| 96×64 opt-in frame | 180,429.517 ms | **25,342.913 ms** | 7.758 ms |
+
+The 32×24 run reported 768 integral calls / 4,166,060 leaves, default checksum
+`974004be1e977b90`, coefficient `7.63767280903947395e-4`, max expected-vs-actual `f32` error
+`7.451e-9`, and zero fallbacks. The 96×64 run reported 6,144 calls / 22,777,766 leaves,
+checksum `e7783625fb6de018`, coefficient `8.33096143577279264e-4`, max `f32` error `1.490e-8`,
+and zero fallbacks. These match the pre-optimization runs; the `f64` coefficient's last bits
+differ. The 96×64 ignored experiment is still explicitly named and remains too slow for normal
+work — 25 s for a 96×64 frame is not acceptable production performance. The optimization removed
+the measured `O(N²)` scans; it did not change geometry coverage or add any missing lighting
+component.
 
 ## Residual limits
 

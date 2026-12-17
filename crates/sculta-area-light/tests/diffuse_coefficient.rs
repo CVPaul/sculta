@@ -258,7 +258,7 @@ fn independent_patch_midpoint_refinement_validates_finite_integral() {
         )
         .expect("Gauss-Legendre integrated test case");
         println!(
-            "{name}: four-point GL={:.17e}, two/four-point error estimate={:.3e}, cells={}",
+            "{name}: fine GL={:.17e}, two/eight-point error estimate={:.3e}, cells={}",
             finite.value, finite.estimated_absolute_error, finite.leaf_cells
         );
         let mut previous: Option<f64> = None;

@@ -30,8 +30,11 @@
 `emissive_strength × emissive_gain()` 仍只应用一次。它按每单位已准备源辐亮度给出当前
 Sculta 校准系数，不是普适单位 irradiance，不含 base / metallic / GGX。
 uniform visibility 只是旧质心对照用的常数，不是真面积阴影。求积最多 65,536 叶单元，
-2/4 点差是**误差估计而非截断不连续处的严格数学界**；独立 16→128 中点细化、远场 / 小
-patch 与近场实测见 `MILESTONES.md`。保留一个矩形点云不等于每个 patch 都被一致积分。
+每轴 2 点 / 8 点（8 点为 4 个正节点加正负号）求积差是**误差估计而非截断不连续处的严格
+数学界**；独立 16→128 中点细化、远场 / 小 patch 与近场实测见 `MILESTONES.md`。
+保留一个矩形点云不等于每个 patch 都被一致积分。逐轮全量扫描的簿记已用最大误差堆和
+补偿增量求和替换（真实 opt-in 96×64 从 180.430 s 降到 25.343 s，32×24 从 62.591 s
+降到 4.533 s），但每帧仍远慢于生产可用，且只覆盖合格平行矩形。
 
 在前述数学底座之后，`area-light-experiment` 和 live guard 的组合现已走真实
 `RenderTri → emitter → shade_pbr → raster → 线性 HDR` 路径：仅替换合格者旧 centroid diffuse，
