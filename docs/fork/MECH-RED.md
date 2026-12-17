@@ -2359,6 +2359,17 @@ unchanged.
 - The rear shoulders now have guard, vent and hose layers, but the overall silhouette remains
   simpler than the reference. Still a blockout, not 1:1.
 
+## Round 173 — gun barrel and muzzle rings (v0.189)
+
+- Added two more steel bands on the gun barrel and a steel ring around the muzzle. All three are
+  in `GUN_PARTS`, so they move with the gun hand.
+- The model is now **1063 parts**; rig checks report **12 joints, 1062 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`6fa6c1a8…d6ffb60c`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1091 parts** (1062 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The gun barrel now has more bands, but the gun silhouette is still simpler than the reference.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
