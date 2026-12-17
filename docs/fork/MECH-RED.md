@@ -936,6 +936,21 @@ unchanged.
 - The guard connection is wider and the flank slots now hold mechanics, but the openings are
   still small relative to the reference's open shoulder/torso volumes. Still a blockout.
 
+## Round 59 — real vents cut into the thigh and shin plates (v0.75)
+
+- Converted the surface black slot boxes on the legs into real Boolean openings: thigh plate
+  cutters 0.026 × 0.16 × 0.20 m at local (±0.055, −0.10), shin plate cutters
+  0.026 × 0.20 × 0.20 m at local (±0.06, −0.06). The original `thigh_slot_*` and `shin_slot_*`
+  surface boxes were removed.
+- Added black backing plates behind the leg slots and one steel bar inside each hole, and
+  updated the thigh/shin joint carries accordingly. The model is now **446 parts**; rig checks
+  report **12 joints, 445 driven parts**.
+- A fresh unrigged preview matches the rigged rest render (`379466bc…4f86c2d3`); strict eval,
+  rest and stride renders exit 0. `desert.pipe` is regenerated at **474 parts** (445 mech + 29
+  env) and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The leg slots are now real openings, but they are still small; the legs remain simple shells
+  compared with the reference's layered armor and exposed knees. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
