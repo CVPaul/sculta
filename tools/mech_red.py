@@ -764,6 +764,12 @@ def build():
         add(bevel_box("upper_rear_bar_" + tag, (0.08, 0.02, 0.02), (1.10 * side, 0.325, 3.08), 0.004, "steel"))
         add(bolt("upper_rear_bolt_a_" + tag, 1.10 * side - 0.09, 0.33, 3.16, r=0.014, h=0.014))
         add(bolt("upper_rear_bolt_b_" + tag, 1.10 * side + 0.09, 0.33, 3.16, r=0.014, h=0.014))
+        for k, xo in enumerate((-0.08, 0.08), start=1):
+            add(tube(f"upper_rear_hose_{tag}{k}", [
+                (1.10 * side + xo, 0.31, 2.98), (1.10 * side + xo * 0.8, 0.29, 2.94),
+                (1.10 * side + xo * 0.6, 0.27, 2.90),
+            ], 0.014, "steel"))
+            add(bevel_box(f"upper_rear_clamp_{tag}{k}", (0.03, 0.05, 0.05), (1.10 * side + xo * 0.8, 0.30, 2.96), 0.008, "frame"))
         add(bevel_box("bicep_plate_" + tag, (0.30, 0.08, 0.26), (1.10 * side, -0.255, 3.06), 0.04, "red",
                       cutouts=[(0.028, 0.20, 0.15, -0.05, 0.0, 0.0),
                                (0.028, 0.20, 0.15, 0.05, 0.0, 0.0)]))
@@ -1243,6 +1249,8 @@ def rig(part_names, pose_test=False):
             f"upper_outer_bar_{tag}", f"upper_outer_bolt_a_{tag}", f"upper_outer_bolt_b_{tag}",
             f"upper_rear_plate_{tag}", f"upper_rear_backing_{tag}", f"upper_rear_bar_{tag}",
             f"upper_rear_bolt_a_{tag}", f"upper_rear_bolt_b_{tag}",
+            f"upper_rear_hose_{tag}1", f"upper_rear_hose_{tag}2", f"upper_rear_clamp_{tag}1",
+            f"upper_rear_clamp_{tag}2",
             f"bicep_plate_{tag}", f"bicep_venting_backing_{tag}",
             f"upper_arm_cuff_lower_{tag}", f"upper_arm_cuff_bolt_a_{tag}", f"upper_arm_cuff_bolt_b_{tag}",
             f"upper_top_ring_{tag}", f"upper_top_bolt_a_{tag}", f"upper_top_bolt_b_{tag}",

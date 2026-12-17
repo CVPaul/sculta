@@ -2049,6 +2049,18 @@ unchanged.
 - The upper arm now has a front hose, but the arm silhouette remains simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 147 — upper arm rear hoses and clamps (v0.163)
+
+- Added two short steel hoses per upper arm, from the rear plate down toward the lower cuff,
+  each with a black clamp. They stay in the upper-arm carries.
+- The model is now **940 parts**; rig checks report **12 joints, 939 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`07b53f1b…8ec09169`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **968 parts** (939 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the hoses.
+- The upper arm now has front and rear hoses, but the arm silhouette remains simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
