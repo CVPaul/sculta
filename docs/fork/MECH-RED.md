@@ -2607,6 +2607,16 @@ unchanged.
 - The elbow now has inner and outer fasteners, but the arm silhouette remains simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 196 — lower chest bolts (v0.212)
+
+- Added two steel bolts on the central lower chest plate. Static with the torso.
+- The model is now **1142 parts**; rig checks report **12 joints, 1141 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`531bd2f4…bdcdc32c`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1170 parts** (1141 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The lower chest now has fasteners, but the chest remains simpler than the reference's
+  sculpted armor. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
