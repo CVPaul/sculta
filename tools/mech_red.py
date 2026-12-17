@@ -492,17 +492,11 @@ def build():
     return "\n\n".join(parts) + "\n"
 
 
-CROUCH_THIGH = -14.0
-CROUCH_SHIN = 28.0
-CROUCH_ANKLE = -14.0
+def leg_ankle_rise(thigh_deg, shin_deg, hip_z=2.20, knee_z=1.29, ankle_z=0.32):
+    """How far the ankle rises when thigh and shin turn about X.
 
-
-def root_drop_for_crouch(thigh_deg, shin_deg, hip_z=2.20, knee_z=1.29, ankle_z=0.32):
-    """How far the ankle rises when the thigh and shin turn about X.
-
-    Both knees bend the same way, so both feet rise equally. With the chosen
-    angles thigh + shin + ankle = 0, the feet remain level. The root joint then
-    translates the whole rig (except the ground) down by the returned amount.
+    With ankle = -(thigh + shin) the foot stays level; this is the vertical part
+    of the chain that a root translation must cancel to put the feet back down.
     """
     thigh = math.radians(thigh_deg)
     shin_net = math.radians(thigh_deg + shin_deg)
@@ -511,21 +505,47 @@ def root_drop_for_crouch(thigh_deg, shin_deg, hip_z=2.20, knee_z=1.29, ankle_z=0
     return ankle_world_z - ankle_z
 
 
-CROUCH_ROOT_Z = -root_drop_for_crouch(CROUCH_THIGH, CROUCH_SHIN)
+def solve_matching_shin(thigh_deg, target_rise):
+    """Find the shin angle (increasing branch) that gives the same ankle rise."""
+    lo, hi = 10.0, 115.0
+    if leg_ankle_rise(thigh_deg, hi) < target_rise:
+        raise SystemExit("cannot match the tall-leg rise inside the knee limit")
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if leg_ankle_rise(thigh_deg, mid) < target_rise:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+# Asymmetric reference-like stride: the screen-left (gun-side) leg is forward
+# and bent more; the screen-right leg sits back. Solve the right shin so both
+# ankles rise by the same amount and can share one root drop.
+STRIDE_L_THIGH, STRIDE_L_SHIN = -18.0, 34.0
+STRIDE_L_ANKLE = -(STRIDE_L_THIGH + STRIDE_L_SHIN)
+STRIDE_R_THIGH = -6.0
+STRIDE_RISE = leg_ankle_rise(STRIDE_L_THIGH, STRIDE_L_SHIN)
+STRIDE_R_SHIN = solve_matching_shin(STRIDE_R_THIGH, STRIDE_RISE)
+STRIDE_R_ANKLE = -(STRIDE_R_THIGH + STRIDE_R_SHIN)
+STRIDE_RISE_R = leg_ankle_rise(STRIDE_R_THIGH, STRIDE_R_SHIN)
+if abs(STRIDE_RISE - STRIDE_RISE_R) > 1e-9:
+    raise SystemExit("left/right stride ankle rises do not match")
+STRIDE_ROOT_Z = -STRIDE_RISE
 
 POSE_CHANNELS = [
-    ("pelvis", CROUCH_ROOT_Z),
-    ("head", 10.0),
+    ("pelvis", STRIDE_ROOT_Z),
+    ("head", 8.0),
     ("upper_arm_r", -10.0),
     ("forearm_r", 14.0),
     ("upper_arm_l", 6.0),
     ("forearm_l", 8.0),
-    ("thigh_r", CROUCH_THIGH),
-    ("shin_r", CROUCH_SHIN),
-    ("ankle_r", CROUCH_ANKLE),
-    ("thigh_l", CROUCH_THIGH),
-    ("shin_l", CROUCH_SHIN),
-    ("ankle_l", CROUCH_ANKLE),
+    ("thigh_l", STRIDE_L_THIGH),
+    ("shin_l", STRIDE_L_SHIN),
+    ("ankle_l", STRIDE_L_ANKLE),
+    ("thigh_r", STRIDE_R_THIGH),
+    ("shin_r", STRIDE_R_SHIN),
+    ("ankle_r", STRIDE_R_ANKLE),
 ]
 
 GUN_PARTS = [
@@ -678,6 +698,10 @@ def main():
         f.write(rest)
     with open(OUT_POSE, "w", encoding="utf-8", newline="\n") as f:
         f.write(posed)
+    print(
+        f"pose: ankle_rise_l={STRIDE_RISE:.9f} ankle_rise_r={STRIDE_RISE_R:.9f} "
+        f"root_z={STRIDE_ROOT_Z:.9f} right_shin={STRIDE_R_SHIN:.6f}"
+    )
     print(f"wrote {OUT_PIPE}, {OUT_RIG}, {OUT_POSE}")
 
 

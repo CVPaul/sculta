@@ -206,6 +206,23 @@ unchanged.
   IK/contact solver. This is a rig/pose step, not the reference stance; the model is still a
   blockout far from 1:1.
 
+## Round 10 — asymmetric grounded stride (v0.28)
+
+- Replaced the symmetric crouch with a stride: the screen-left (gun-side) leg is forward and
+  bends more — thigh −18°, shin +34°, ankle −16°; the screen-right leg sits back — thigh −6°,
+  shin solved at **29.002926°**, ankle **−23.002926°**. All three angles sum to zero on each
+  leg, so both feet stay level.
+- The generator now solves the second shin so both ankles rise by the same amount:
+  **0.082114725 m** on both sides (difference asserted below 1e-9), then moves the root down by
+  **−0.082114725 m**. Both soles are at the same height on the floor; the feet are separated in
+  depth by the stride. Head is +8°; the arm channels are unchanged.
+- Rest identity still holds: rigged rest render SHA-256 equals the unrigged preview
+  (`55084056…1bff782`). Strict eval, rest render and stride render all exit 0; the pose uses
+  `mechR-pose-cam.json`.
+- Grounding here is a closed-form leg-chain solve, not foot IK or a contact solver; the stance
+  is still symmetric left-to-right in width, and shoulder/hand/armor detail is still far from
+  the reference. This is a pose step, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
