@@ -341,6 +341,21 @@ unchanged.
   overlapping plates and real cut-outs are still missing. The bicep plates are simple boxes.
   Still a blockout, not 1:1.
 
+## Round 18 — shoulder lip, sternum and hip vents (v0.35)
+
+- Added a red_dark lower shoulder lip (`pad_lip_r/l`) with a horizontal dark slot on each
+  side, bridging the front shoulder plate and the shoulder guard. The lip is in the upper-arm
+  carry list, so it moves with the arm. This gives the shoulder a clear
+  main-shell / front-plate / lower-lip stack.
+- Added a red_dark sternum plate above the core with a steel bolt, and a dark vertical slot on
+  each hip skirt trim.
+- The model is now **294 parts**; rig checks report **12 joints, 293 driven parts**. Rigged rest
+  render equals the unrigged preview SHA-256 (`17b6a8ea…e1140e21`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` is regenerated at **321 parts** (293 mech + 28 env) and the
+  1024 hero still was re-rendered; both eval and render exit 0.
+- The shoulder is still one curved shell with attached panels rather than the reference's
+  thick overlapping armor; the new plates are still simple polygons. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

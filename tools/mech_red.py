@@ -248,6 +248,7 @@ def build():
         add(cyl("hip_axle_" + tag, 0.16, 0.22, (0.47 * side, 0, 2.20), "x", "frame"))
         add(bevel_box("hip_skirt_" + tag, (0.20, 0.36, 0.42), (0.66 * side, 0, 2.20), 0.05, "red"))
         add(bevel_box("hip_skirt_trim_" + tag, (0.22, 0.06, 0.30), (0.66 * side, -0.20, 2.20), 0.02, "red_dark"))
+        add(bevel_box("hip_skirt_slot_" + tag, (0.06, 0.03, 0.16), (0.66 * side, -0.245, 2.20), 0.01, "frame"))
 
     add(loft_round("abdomen", [
         (2.44, 0.35, 0.26, 0.0),
@@ -309,6 +310,10 @@ def build():
 
     add(plate_xz("chest_center", [(-0.14, -0.10), (0.14, -0.10), (0.18, 0.06), (-0.18, 0.06)],
                  0.10, (0, -0.55, 3.18), "red_dark", 0.03))
+    add(plate_xz("sternum_top", [(-0.07, -0.12), (0.07, -0.12), (0.10, 0.02), (0.05, 0.12),
+                                 (-0.05, 0.12), (-0.10, 0.02)], 0.08, (0, -0.59, 3.71),
+                 "red_dark", 0.025))
+    add(bolt("sternum_bolt", 0, -0.635, 3.73, r=0.018, h=0.018))
     add(cyl("core_bezel", 0.27, 0.14, (0, -0.60, 3.40), "y", "red_dark"))
     add(torus("core_ring", 0.205, 0.032, (0, -0.68, 3.40), "frame", axis="y"))
     add(cyl("core_glow", 0.16, 0.045, (0, -0.675, 3.40), "y", "glow"))
@@ -385,6 +390,10 @@ def build():
             (-0.10, 0.15), (-0.18, 0.05),
         ]
         add(plate_xz("pad_plate_" + tag, pad_plate_pts, 0.10, (1.16 * side, -0.39, 3.74), "red", 0.04))
+        lip_pts = [(-0.17, -0.075), (0.13, -0.085), (0.19, 0.015), (0.12, 0.080),
+                   (-0.14, 0.075), (-0.20, 0.015)]
+        add(plate_xz("pad_lip_" + tag, mirrored(lip_pts, side), 0.10, (1.16 * side, -0.31, 3.53), "red_dark", 0.03))
+        add(bevel_box("pad_lip_slot_" + tag, (0.18, 0.03, 0.035), (1.16 * side, -0.375, 3.52), 0.008, "frame"))
         add(bevel_box("pad_rim_" + tag, (0.07, 0.40, 0.30), (1.45 * side, 0.0, 3.68), 0.03, "red_dark"))
         add(bevel_box("pad_outer_vent_" + tag, (0.03, 0.24, 0.10), (1.49 * side, 0.0, 3.72), 0.008, "frame"))
         add(bevel_box("pad_outer_slat_a_" + tag, (0.012, 0.16, 0.02), (1.512 * side, 0.0, 3.745), 0.004, "steel"))
@@ -626,7 +635,7 @@ def rig(part_names, pose_test=False):
         upper = [
             f"shoulder_ball_{tag}", f"shoulder_axle_{tag}", f"socket_{tag}",
             f"pauldron_{tag}", f"pad_rim_{tag}", f"pad_plate_{tag}", f"pad_top_{tag}",
-            f"pad_frame_{tag}",
+            f"pad_lip_{tag}", f"pad_lip_slot_{tag}", f"pad_frame_{tag}",
             f"pad_vent_{tag}", f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"shoulder_guard_{tag}",
             f"pad_outer_vent_{tag}", f"pad_outer_slat_a_{tag}", f"pad_outer_slat_b_{tag}",
             f"upper_plate_{tag}", f"bicep_plate_{tag}", f"bicep_slot_a_{tag}",

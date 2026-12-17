@@ -79,6 +79,8 @@
         "exhaust_cap_r",
         "exhaust_l",
         "exhaust_r",
+        "hip_skirt_slot_l",
+        "hip_skirt_slot_r",
         "neck",
         "neck_ring",
         "pec_hatch_bolt_l",
@@ -103,7 +105,9 @@
         "pec_vent_frame_r",
         "pec_vent_l",
         "pec_vent_r",
-        "pelvis_front"
+        "pelvis_front",
+        "sternum_bolt",
+        "sternum_top"
       ]
     },
     {
@@ -183,6 +187,8 @@
         "pad_rim_r",
         "pad_plate_r",
         "pad_top_r",
+        "pad_lip_r",
+        "pad_lip_slot_r",
         "pad_frame_r",
         "pad_vent_r",
         "pad_slat_a_r",
@@ -357,6 +363,8 @@
         "pad_rim_l",
         "pad_plate_l",
         "pad_top_l",
+        "pad_lip_l",
+        "pad_lip_slot_l",
         "pad_frame_l",
         "pad_vent_l",
         "pad_slat_a_l",
