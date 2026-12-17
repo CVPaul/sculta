@@ -540,6 +540,8 @@
         "crest_base",
         "brow_wing_r",
         "brow_wing_l",
+        "brow_wing_bolt_r",
+        "brow_wing_bolt_l",
         "temple_r",
         "temple_l",
         "temple_slot_backing_r",

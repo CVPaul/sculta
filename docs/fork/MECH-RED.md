@@ -2639,6 +2639,16 @@ unchanged.
 - The forehead now has fasteners, but the head silhouette is still simpler than the reference.
   Still a blockout, not 1:1.
 
+## Round 199 — brow wing bolts (v0.215)
+
+- Added a small steel bolt on each brow wing. Both are in the head carries.
+- The model is now **1148 parts**; rig checks report **12 joints, 1147 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`cf276118…88919c1b`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1176 parts** (1147 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The brow wings now have fasteners, but the head silhouette is still simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
