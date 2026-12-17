@@ -895,6 +895,20 @@ unchanged.
 - The extension reaches the guard's upper edge but is still a framed slot; the reference's big
   open shoulder and torso cavities remain far off. Still a blockout, not 1:1.
 
+## Round 56 — shoulder bays cut down into the shoulder guards (v0.72)
+
+- Added a sixth outer-shell cutter (`0.16 × 0.28 × 0.11 m` at local (0.15, −0.32, 0.235)) to
+  extend the inboard bay down to about z 3.33..3.49 m; enlarged the lip opening to
+  0.11 × 0.16 m (local y −0.01); and cut a matching 0.10 × 0.20 × 0.14 m notch into the black
+  `shoulder_guard` at local (0.14·side, 0, 0.06). The bay now visibly reaches into the guard.
+- Added a lower black backing and a short steel hose inside the new passage (upper-arm
+  carries). The model is now **440 parts**; rig checks report **12 joints, 439 driven parts**.
+- A fresh unrigged preview matches the rigged rest render (`985dc613…c1bc43aa`); strict eval,
+  rest and stride renders exit 0. `desert.pipe` is regenerated at **468 parts** (439 mech + 29
+  env) and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The bay now connects down into the guard, but the passage is still narrow and mostly black
+  rather than a deep exposed mechanical bay. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
