@@ -2500,6 +2500,16 @@ unchanged.
 - The toe ridge now has fasteners, but the foot silhouette is still simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 186 — codpiece top bolts (v0.202)
+
+- Added two steel bolts on the codpiece top plate. Static with the torso.
+- The model is now **1106 parts**; rig checks report **12 joints, 1105 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`a4760610…2b5113f7`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1134 parts** (1105 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The codpiece now has four visible fasteners, but the pelvis silhouette is still simpler than
+  the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

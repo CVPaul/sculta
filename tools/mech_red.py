@@ -287,6 +287,8 @@ def build():
     add(cyl("pelvis_side_bolt_r", 0.016, 0.02, (0.345, -0.12, 2.28), "x", "steel", segs=12))
     add(cyl("pelvis_side_bolt_l", 0.016, 0.02, (-0.345, -0.12, 2.28), "x", "steel", segs=12))
     add(bevel_box("codpiece_top_plate", (0.32, 0.06, 0.08), (0, -0.44, 2.34), 0.02, "red"))
+    add(bolt("codpiece_top_bolt_a", -0.10, -0.475, 2.34, r=0.014, h=0.014))
+    add(bolt("codpiece_top_bolt_b", 0.10, -0.475, 2.34, r=0.014, h=0.014))
     add(bevel_box("codpiece_side_r", (0.08, 0.06, 0.18), (0.14, -0.45, 2.20), 0.015, "red_dark"))
     add(bevel_box("codpiece_side_l", (0.08, 0.06, 0.18), (-0.14, -0.45, 2.20), 0.015, "red_dark"))
     add(bevel_box("codpiece_lower_cap", (0.12, 0.03, 0.05), (0, -0.48, 2.08), 0.008, "steel"))
