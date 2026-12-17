@@ -239,6 +239,21 @@ unchanged.
   vents still sit awkwardly high at the front, and the detail density remains far below the
   reference. Still a blockout, not 1:1.
 
+## Round 12 — shoulder top ridge and collar wings (v0.30)
+
+- Added a narrow red_dark top cap on each shoulder: it uses the same transverse-arch loft as
+  the main cap but spans only the middle band (about x 1.04..1.32 m), with a slightly higher
+  arch, so it emerges as a ridge over the smooth dome rather than a floating plate. It is in
+  the upper-arm carry list and moves with the arm.
+- Added red collar wings at both sides of the neck (x ±0.31, z 3.74..3.98 m) with a red_dark
+  front trim strip. They frame the head and connect the chest top to the shoulder line.
+- The model is now **262 parts**; rig checks report **12 joints, 261 driven parts** (only the
+  ground is undriven). Rigged rest render again has the same SHA-256 as the unrigged render
+  (`acec051d…02395c7`); strict eval/rest/stride renders all exit 0. The stride root drop stays
+  −0.082114725 m.
+- The top ridge is still subtle and the pauldron body remains a smooth dome; the shoulder has
+  not yet reached the reference's thick overlapping shell and cut-outs. Still a blockout.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

@@ -167,7 +167,7 @@ def pauldron(name, side, at_x, at_z, rise=0.56, r0=0.64, r1=0.48,
 
 
 def pauldron_cap(name, side, at_x, at_z, x0=-0.16, x1=0.40, steps=14, n=30,
-                 h_base=0.32, h_bump=0.10, b_base=0.34, b_bump=0.12):
+                 h_base=0.32, h_bump=0.10, b_base=0.34, b_bump=0.12, key="red"):
     """Solid shoulder cap lofted across the shoulder (X), arcing front-to-back.
 
     Local z becomes world X after rot(0,90,0); local x becomes -world Z, local y
@@ -193,7 +193,7 @@ def pauldron_cap(name, side, at_x, at_z, x0=-0.16, x1=0.40, steps=14, n=30,
     return (
         f"{name} = loft([\n" + ",\n".join(secs) + "\n], segs=72)\n"
         "  | smooth(36)\n"
-        + mat(name, "red", 1.6 * max(2.0 * (b_base + b_bump), h_base + h_bump, abs(x1 - x0)))
+        + mat(name, key, 1.6 * max(2.0 * (b_base + b_bump), h_base + h_bump, abs(x1 - x0)))
         + f"\n  | rot(0, 90, 0)\n  | move({v(at_x * side)}, 0, {v(at_z)})"
     )
 
@@ -317,6 +317,8 @@ def build():
     add(bevel_box("collar_front", (0.58, 0.22, 0.12), (0, -0.29, 3.82), 0.04, "red"))
     for side, tag in ((1, "r"), (-1, "l")):
         add(bevel_box("collar_side_" + tag, (0.30, 0.22, 0.12), (0.30 * side, -0.20, 3.82), 0.04, "red"))
+        add(bevel_box("collar_wing_" + tag, (0.16, 0.30, 0.24), (0.31 * side, -0.06, 3.86), 0.04, "red"))
+        add(bevel_box("collar_wing_trim_" + tag, (0.18, 0.06, 0.18), (0.31 * side, -0.22, 3.88), 0.02, "red_dark"))
 
     add(bevel_box("backpack", (0.82, 0.28, 0.60), (0, 0.57, 3.34), 0.06, "red_dark"))
     add(bevel_box("backpack_top", (0.56, 0.24, 0.10), (0, 0.57, 3.67), 0.03, "red"))
@@ -357,6 +359,9 @@ def build():
         add(cyl("shoulder_axle_" + tag, 0.18, 0.34, (0.98 * side, 0, 3.52), "x", "frame"))
         add(bevel_box("socket_" + tag, (0.28, 0.42, 0.40), (0.86 * side, 0, 3.54), 0.05, "frame"))
         add(pauldron_cap("pauldron_" + tag, side, 1.04, 3.56))
+        add(pauldron_cap("pad_top_" + tag, side, 1.04, 3.56, x0=0.0, x1=0.28,
+                         steps=10, n=24, h_base=0.38, h_bump=0.10,
+                         b_base=0.36, b_bump=0.06, key="red_dark"))
         pad_plate_pts = [
             (-0.16, -0.13), (0.14, -0.15), (0.19, -0.02), (0.14, 0.14),
             (-0.10, 0.15), (-0.18, 0.05),
@@ -594,7 +599,8 @@ def rig(part_names, pose_test=False):
     for tag, side in (("r", 1), ("l", -1)):
         upper = [
             f"shoulder_ball_{tag}", f"shoulder_axle_{tag}", f"socket_{tag}",
-            f"pauldron_{tag}", f"pad_rim_{tag}", f"pad_plate_{tag}", f"pad_frame_{tag}",
+            f"pauldron_{tag}", f"pad_rim_{tag}", f"pad_plate_{tag}", f"pad_top_{tag}",
+            f"pad_frame_{tag}",
             f"pad_vent_{tag}", f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"shoulder_guard_{tag}",
             f"upper_plate_{tag}",
         ]
