@@ -753,6 +753,20 @@ unchanged.
 - The bay now has hoses and a piston behind three bars, but it is still a narrow framed slot,
   not the reference's deep open shoulder cavity. Still a blockout, not 1:1.
 
+## Round 46 — shoulder bays extended downward (v0.62)
+
+- Deepened each shoulder cutter to **0.38 × 0.16 × 0.13 m** at local (−0.06, −0.40, 0.355),
+  opening roughly x 1.33..1.46 m and **z 3.43..3.81 m** (previously z 3.51..3.81 m). Backing
+  grew to 0.13 × 0.06 × 0.38 m; the grille now has four slats (z 3.50/3.61/3.71/3.79 m), the
+  hoses extend down to z 3.45 m, the piston is longer (0.30 m), and the lower trim moved to
+  z 3.44 m. All bay pieces are in the upper-arm carries.
+- The model is now **424 parts**; rig checks report **12 joints, 423 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`0d9782b2…6cfc36`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **452 parts** (423 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The bay reaches down near the shoulder guard, but the opening is still a framed louver and the
+  interior is not a deep open cavity. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

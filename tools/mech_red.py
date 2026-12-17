@@ -455,20 +455,21 @@ def build():
         add(pauldron_cap("pad_outer_shell_" + tag, side, 1.04, 3.56, x0=0.18, x1=0.44,
                          steps=10, n=24, h_base=0.36, h_bump=0.06,
                          b_base=0.39, b_bump=0.06, key="red_mid", power=2.6,
-                         cutouts=[(0.30, 0.16, 0.13, -0.10, -0.40, 0.355)]))
-        add(bevel_box("pad_cut_backing_" + tag, (0.13, 0.06, 0.30), (1.395 * side, -0.34, 3.66), 0.01, "frame"))
-        add(bevel_box("pad_cut_slat_a_" + tag, (0.12, 0.018, 0.014), (1.39 * side, -0.445, 3.58), 0.004, "steel"))
-        add(bevel_box("pad_cut_slat_b_" + tag, (0.12, 0.018, 0.014), (1.39 * side, -0.445, 3.68), 0.004, "steel"))
-        add(bevel_box("pad_cut_slat_c_" + tag, (0.12, 0.018, 0.014), (1.39 * side, -0.445, 3.77), 0.004, "steel"))
+                         cutouts=[(0.38, 0.16, 0.13, -0.06, -0.40, 0.355)]))
+        add(bevel_box("pad_cut_backing_" + tag, (0.13, 0.06, 0.38), (1.395 * side, -0.34, 3.62), 0.01, "frame"))
+        add(bevel_box("pad_cut_slat_a_" + tag, (0.12, 0.018, 0.014), (1.39 * side, -0.445, 3.50), 0.004, "steel"))
+        add(bevel_box("pad_cut_slat_b_" + tag, (0.12, 0.018, 0.014), (1.39 * side, -0.445, 3.61), 0.004, "steel"))
+        add(bevel_box("pad_cut_slat_c_" + tag, (0.12, 0.018, 0.014), (1.39 * side, -0.445, 3.71), 0.004, "steel"))
+        add(bevel_box("pad_cut_slat_d_" + tag, (0.12, 0.018, 0.014), (1.39 * side, -0.445, 3.79), 0.004, "steel"))
         add(tube("pad_bay_hose_a_" + tag, [
-            (1.35 * side, -0.39, 3.80), (1.365 * side, -0.42, 3.68), (1.35 * side, -0.39, 3.52),
+            (1.35 * side, -0.39, 3.79), (1.365 * side, -0.42, 3.62), (1.35 * side, -0.39, 3.45),
         ], 0.016, "steel"))
         add(tube("pad_bay_hose_b_" + tag, [
-            (1.425 * side, -0.39, 3.80), (1.43 * side, -0.42, 3.68), (1.425 * side, -0.39, 3.52),
+            (1.425 * side, -0.39, 3.79), (1.43 * side, -0.42, 3.62), (1.425 * side, -0.39, 3.45),
         ], 0.016, "steel"))
-        add(cyl("pad_bay_piston_" + tag, 0.022, 0.22, (1.39 * side, -0.385, 3.66), "z", "steel", segs=16))
+        add(cyl("pad_bay_piston_" + tag, 0.022, 0.30, (1.39 * side, -0.385, 3.63), "z", "steel", segs=16))
         add(bevel_box("pad_bay_trim_top_" + tag, (0.12, 0.06, 0.022), (1.39 * side, -0.43, 3.80), 0.006, "red_dark"))
-        add(bevel_box("pad_bay_trim_bottom_" + tag, (0.12, 0.06, 0.022), (1.39 * side, -0.43, 3.52), 0.006, "red_dark"))
+        add(bevel_box("pad_bay_trim_bottom_" + tag, (0.12, 0.06, 0.022), (1.39 * side, -0.43, 3.44), 0.006, "red_dark"))
         add(bevel_box("pad_top_vent_" + tag, (0.20, 0.035, 0.06), (1.16 * side, -0.463, 3.84), 0.01, "frame"))
         add(bevel_box("pad_top_slat_a_" + tag, (0.14, 0.015, 0.012), (1.16 * side, -0.485, 3.855), 0.004, "steel"))
         add(bevel_box("pad_top_slat_b_" + tag, (0.14, 0.015, 0.012), (1.16 * side, -0.485, 3.825), 0.004, "steel"))
@@ -746,7 +747,7 @@ def rig(part_names, pose_test=False):
             f"shoulder_ball_{tag}", f"shoulder_axle_{tag}", f"socket_{tag}",
             f"pauldron_{tag}", f"pad_rim_{tag}", f"pad_plate_{tag}", f"pad_top_{tag}",
             f"pad_outer_shell_{tag}", f"pad_cut_backing_{tag}", f"pad_cut_slat_a_{tag}",
-            f"pad_cut_slat_b_{tag}", f"pad_cut_slat_c_{tag}", f"pad_bay_hose_a_{tag}",
+            f"pad_cut_slat_b_{tag}", f"pad_cut_slat_c_{tag}", f"pad_cut_slat_d_{tag}", f"pad_bay_hose_a_{tag}",
             f"pad_bay_hose_b_{tag}", f"pad_bay_piston_{tag}", f"pad_bay_trim_top_{tag}",
             f"pad_bay_trim_bottom_{tag}",
             f"pad_top_vent_{tag}", f"pad_top_slat_a_{tag}", f"pad_top_slat_b_{tag}",
