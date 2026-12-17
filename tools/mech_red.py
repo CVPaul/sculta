@@ -345,13 +345,23 @@ def build():
         add(bevel_box("eye_" + tag, (0.09, 0.028, 0.032), (0.082 * side, -0.303, 4.09), 0.008, "glow", rot=(0, -14 * side, 0)))
         add(cyl("ear_" + tag, 0.085, 0.075, (0.245 * side, 0.02, 4.06), "x", "frame"))
         add(cyl("ear_cap_" + tag, 0.05, 0.02, (0.288 * side, 0.02, 4.06), "x", "steel"))
+        add(bevel_box("brow_wing_" + tag, (0.16, 0.10, 0.055), (0.10 * side, -0.265, 4.17), 0.02, "red", rot=(0, -10 * side, 0)))
+        add(bevel_box("temple_" + tag, (0.06, 0.24, 0.16), (0.235 * side, 0.0, 4.14), 0.025, "red"))
+        add(bevel_box("temple_slot_" + tag, (0.03, 0.12, 0.035), (0.268 * side, -0.04, 4.12), 0.008, "frame"))
     add(bevel_box("nose_ridge", (0.075, 0.16, 0.16), (0, -0.245, 4.18), 0.025, "red"))
     add(bevel_box("forehead", (0.10, 0.16, 0.20), (0, -0.255, 4.20), 0.03, "red"))
     add(bevel_box("mouth_vent", (0.22, 0.06, 0.045), (0, -0.286, 4.00), 0.012, "black"))
     for k, xo in enumerate((-0.06, 0.0, 0.06), start=1):
         add(bevel_box(f"mouth_slat_{k}", (0.035, 0.02, 0.018), (xo, -0.322, 4.00), 0.005, "steel"))
     add(bevel_box("crest_base", (0.15, 0.30, 0.10), (0, 0.0, 4.31), 0.03, "red_dark"))
-    add(bevel_box("crest_fin", (0.08, 0.40, 0.12), (0, 0.12, 4.39), 0.03, "red", rot=(35, 0, 0)))
+    add(loft_round("crest_fin", [
+        (4.20, 0.045, 0.16, 0.00),
+        (4.30, 0.040, 0.20, 0.02),
+        (4.40, 0.034, 0.18, 0.07),
+        (4.48, 0.028, 0.13, 0.13),
+        (4.53, 0.022, 0.08, 0.19),
+        (4.57, 0.012, 0.035, 0.25),
+    ], (0, 0, 0), "red", power=2.2, n=16, segs=32, smooth=40))
 
     # ---------------------------------------------------------------- arms
     for side, tag in ((1, "r"), (-1, "l")):
@@ -593,7 +603,8 @@ def rig(part_names, pose_test=False):
         "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "ear_r",
         "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
         "nose_ridge", "forehead", "mouth_vent", "mouth_slat_1", "mouth_slat_2",
-        "mouth_slat_3", "crest_base", "crest_fin",
+        "mouth_slat_3", "crest_base", "crest_fin", "brow_wing_r", "brow_wing_l",
+        "temple_r", "temple_l", "temple_slot_r", "temple_slot_l",
     ])
 
     for tag, side in (("r", 1), ("l", -1)):

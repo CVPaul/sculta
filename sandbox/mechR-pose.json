@@ -143,7 +143,13 @@
         "mouth_slat_2",
         "mouth_slat_3",
         "crest_base",
-        "crest_fin"
+        "crest_fin",
+        "brow_wing_r",
+        "brow_wing_l",
+        "temple_r",
+        "temple_l",
+        "temple_slot_r",
+        "temple_slot_l"
       ],
       "parent": "pelvis"
     },

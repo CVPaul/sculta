@@ -254,6 +254,22 @@ unchanged.
 - The top ridge is still subtle and the pauldron body remains a smooth dome; the shoulder has
   not yet reached the reference's thick overlapping shell and cut-outs. Still a blockout.
 
+## Round 13 — swept head crest, brow wings and temples (v0.31)
+
+- Replaced the box crest fin with a single tapered loft named `crest_fin`: it runs from the
+  helmet top at z=4.20 to a swept-back point at z=4.57, y offsets from 0 to 0.25 m, with the
+  half-width shrinking 0.045 → 0.012 m. The small red_dark crest base stayed.
+- Added two angled red brow-wing plates over the eyes and red temple plates on both helmet
+  sides, each with a small dark slot. They are in the head joint's carry list and turn with the
+  head. The existing ear cylinders/steel caps remain behind them.
+- The model is now **268 parts**; rig checks report **12 joints, 267 driven parts** (only the
+  ground is undriven). Rigged rest SHA-256 equals the unrigged preview
+  (`28341ddd…f480780f`); strict eval, rest and stride renders all exit 0. The stride root drop is
+  unchanged at −0.082114725 m.
+- The head is more angular but still a simplified blockout; the faceplate is still a dark box
+  with two slits, the crest has no fine ribs, and the reference's many small helmet pieces are
+  still missing. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
