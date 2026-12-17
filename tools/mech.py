@@ -183,7 +183,7 @@ def build():
     # hidden behind the pauldrons and contribute two clipped specks on the silhouette.
     PIPS = (
         'color=(0.9, 0.95, 1.0), metallic=0.0, roughness=0.30, '
-        'emissive=(0.75, 0.90, 1.0), emissive_strength=40.0'
+        'emissive=(0.75, 0.90, 1.0), emissive_strength=5.0'
     )
     for side, tag in ((1, "r"), (-1, "l")):
         add(
@@ -264,6 +264,11 @@ def build():
         add(bevel_box(f"heel_{tag}", (0.34, 0.28, 0.20), (x, 0.10, 0.10), 0.03, JOINT))
         add(bevel_box(f"toe_{tag}", (0.34, 0.36, 0.16), (x, -0.26, 0.08), 0.03, ARMOUR_DARK, uv=1.7))
 
+    # The set. This call was missing for a long time and nothing failed: `set_dressing()` was
+    # defined, documented and never invoked, so every frame of every shot had no practical, no wall
+    # and no reference for scale. Dead code that looks like a feature is worse than no code.
+    add(set_dressing())
+
     return "\n\n".join(parts) + "\n"
 
 
@@ -327,15 +332,32 @@ def set_dressing():
     out = []
     strip = (
         'color=(0.9, 0.94, 1.0), metallic=0.0, roughness=0.35, '
-        'emissive=(0.86, 0.93, 1.0), emissive_strength=26.0'
+        'emissive=(0.86, 0.93, 1.0), emissive_strength=2.4'
     )
     # Off to one side and close enough to read: a practical behind the subject is hidden by the
     # subject. This one stands in the room beside it, which is also what gives the wide shot a
     # second depth plane.
-    out.append(bevel_box("set_strip", (0.34, 0.16, 2.60), (2.55, 3.30, 1.55), 0.03, strip, uv=False))
+    out.append(bevel_box("set_strip", (0.14, 0.12, 1.60), (2.55, 3.30, 1.30), 0.03, strip, uv=False))
     housing = "color=(0.06, 0.065, 0.075), metallic=0.5, roughness=0.62"
     out.append(bevel_box("set_head", (0.52, 0.34, 0.30), (2.55, 3.30, 2.96), 0.03, housing))
     out.append(bevel_box("set_base", (0.62, 0.44, 0.16), (2.55, 3.30, 0.20), 0.03, housing))
+    # A wall, nine metres back. Without it every wide frame is a figure floating in a void: the
+    # black level of the second shot measured 40% against a band that stops at 20, because four
+    # fifths of the frame was nothing at all. A wall is not decoration - it is the surface the
+    # practical has to light, the thing the fog sits in front of, and the place where the floor's
+    # far edge gets to meet something. It is 0.05 and not 0.115 because the first attempt lit the
+    # whole backdrop and took the black level to 0.4%: a wall in a night set is darker than the
+    # subject, always, or the subject stops being the subject.
+    wall = 'color=(0.15, 0.155, 0.17), metallic=0.10, roughness=0.90, texture="sandbox/panel.png"'
+    out.append(bevel_box("set_wall", (30.0, 0.30, 11.0), (0.0, 9.00, 5.35), 0.02, wall, uv=0.55))
+    # A conduit across the wall at shoulder height, so the wall has a line in it and the camera has
+    # something to measure its own movement against.
+    conduit = "color=(0.20, 0.18, 0.15), metallic=0.80, roughness=0.42"
+    out.append(bevel_box("set_conduit", (30.0, 0.16, 0.16), (0.0, 8.82, 2.90), 0.03, conduit))
+    # Two crates against the wall. Scale needs objects of known size standing next to the subject; a
+    # bare wall gives the eye nothing to compare the mecha against.
+    out.append(bevel_box("set_crate_a", (1.10, 0.90, 0.90), (-4.20, 8.00, 0.45), 0.04, housing))
+    out.append(bevel_box("set_crate_b", (0.80, 0.80, 0.80), (-3.10, 8.30, 0.40), 0.04, housing))
     return "\n".join(out)
 
 

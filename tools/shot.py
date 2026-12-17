@@ -22,6 +22,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOT = os.path.join(ROOT, "sandbox", "shot")
+SHOT_B = os.path.join(ROOT, "sandbox", "shotB")
 FPS = 24
 SECONDS = 12.0
 
@@ -42,8 +43,16 @@ KEYS = [
 # which is correct and left the floor featureless. The low practical gives the floor shape again,
 # and the legs cast real contact shadows into it - both are things a single lamp cannot fake.
 LAMPS = [
-    (0.9, -3.2, 7.2, 150.0, 11.0),
+    (0.9, -3.2, 7.2, 150.0, 8.5),
     (2.2, -4.6, 1.2, 45.0, 9.0),
+]
+
+# Shot B carries less directional key than shot A (0.42 against 1.2), because a directional light has
+# no distance and lights the backdrop as hard as the subject. The lamps have to take over what the key
+# gave up, and they do it with a range of ten metres that stops short of the wall.
+LAMPS_B = [
+    (0.9, -3.2, 7.2, 385.0, 10.5),
+    (2.2, -4.6, 1.2, 120.0, 6.5),
 ]
 
 # A rim, from behind and to the left. The key and both lamps sit in front, so the far edge of each
@@ -52,6 +61,24 @@ LAMPS = [
 # silhouette on a dark set. Wide at 50 degrees so it reads as a soft source rather than a stage
 # followspot; the range is long because it has to cross the whole set.
 SPOT = "--spot 4.6,3.0,3.4,-0.4,0.2,2.3,255.0,44,16.0"
+
+# ---------------------------------------------------------------- shot B
+#
+# A second shot, and it exists to prove the pipeline is not a one-trick camera. Shot A is a
+# medium-wide on a 40 mm at f/2 in 4:5. Shot B is the opposite decision on every axis: a low angle
+# on an 85 mm at f/2 in 2.39:1, so the frame is a band and the mecha is cut off at the knees, which
+# is how a machine is shot when you want it to look like it could walk over you.
+#
+# The long lens is not decoration. It compresses the set, throws the far floor out of focus, and
+# makes the dolly speed read slower than it is - three things a wide lens cannot do at once.
+KEYS_B = [
+    (0.0, (3.60, -9.30, 0.78), (0.10, 0.0, 1.95), 24.4),
+    (3.4, (2.90, -9.10, 0.84), (0.05, 0.0, 1.99), 23.8),
+    (6.0, (1.60, -8.95, 0.92), (0.00, 0.0, 2.03), 23.2),
+    (8.5, (0.50, -8.90, 0.98), (-0.05, 0.0, 2.07), 22.6),
+]
+SECONDS_B = 8.5
+
 
 
 def ease(u: float) -> float:
@@ -116,10 +143,11 @@ def hermite(ts, vs, t):
 
 def sample(t: float):
     """Camera at path time `t`."""
-    ts = [k[0] for k in KEYS]
-    eye = tuple(hermite(ts, [k[1][i] for k in KEYS], t) for i in range(3))
-    target = tuple(hermite(ts, [k[2][i] for k in KEYS], t) for i in range(3))
-    fov = hermite(ts, [k[3] for k in KEYS], t)
+    keys = CFG["keys"]
+    ts = [k[0] for k in keys]
+    eye = tuple(hermite(ts, [k[1][i] for k in keys], t) for i in range(3))
+    target = tuple(hermite(ts, [k[2][i] for k in keys], t) for i in range(3))
+    fov = hermite(ts, [k[3] for k in keys], t)
     return eye, target, fov
 
 
@@ -139,11 +167,11 @@ def shot_time(i: int, frames: int) -> float:
     """Frame index to path time: one ease for the whole shot, not one per segment."""
     if frames <= 1:
         return 0.0
-    return SECONDS * ease(i / (frames - 1))
+    return CFG["seconds"] * ease(i / (frames - 1))
 
 
 def build(frames: int, width: int, height: int) -> str:
-    os.makedirs(SHOT, exist_ok=True)
+    os.makedirs(CFG["dir"], exist_ok=True)
     lines = [
         "#!/usr/bin/env bash",
         "set -u",
@@ -155,7 +183,7 @@ def build(frames: int, width: int, height: int) -> str:
     for i in range(frames):
         t = shot_time(i, frames)
         cam = camera(t, width, height)
-        with open(os.path.join(SHOT, f"cam{i:04d}.json"), "w", encoding="utf-8") as f:
+        with open(os.path.join(CFG["dir"], f"cam{i:04d}.json"), "w", encoding="utf-8") as f:
             json.dump(cam, f)
         eye = cam["eye"]
         # Shutter travel is the distance the camera actually moved this frame, so the fast part
@@ -171,32 +199,108 @@ def build(frames: int, width: int, height: int) -> str:
         pan = 0.0 if prev_dir is None else pan_degrees(prev_dir, d)
         prev_dir = d
         focus = dist(cam["eye"], cam["target"])
+        name = CFG["name"]
+        lamp_args = "".join(
+            f"--lamp {p[0]},{p[1]},{p[2]},{p[3]},{p[4]} " for p in CFG["lamps"]
+        )
         lines.append(
-            f"\"$B\" render --scene --camera sandbox/shot/cam{i:04d}.json "
+            f"\"$B\" render --scene --camera sandbox/{name}/cam{i:04d}.json "
             f"--rig sandbox/mech.json --frame {t:.4f} "
-            f"--focus {focus:.3f} --focal 40 --fstop 2.0 --sensor 36 --dof 1 "
-            f"--fog 0.03 --exposure -1.50 --key 1.2 --fill 0.35 --env 0.55 --envmap sandbox/studio.hdr "
-            f"--lamp {LAMPS[0][0]},{LAMPS[0][1]},{LAMPS[0][2]},{LAMPS[0][3]},{LAMPS[0][4]} "
-            f"--lamp {LAMPS[1][0]},{LAMPS[1][1]},{LAMPS[1][2]},{LAMPS[1][3]},{LAMPS[1][4]} "
+            f"--focus {focus:.3f} --focal {CFG['focal']} --fstop {CFG['fstop']} "
+            f"--sensor {CFG['sensor']} --dof 1 "
+            f"--fog {CFG['fog']} --exposure {CFG['exposure']} "
+            f"--key {CFG['key']} --fill {CFG['fill']} --env {CFG['env']} "
+            f"--envmap sandbox/studio.hdr "
+            f"{lamp_args}"
             f"{SPOT} "
             f"--shutter 8 --travel {travel:.4f} --pan {pan:.4f} "
-            f"--out sandbox/shot/f{i:04d}.png < sandbox/mech.pipe > /dev/null 2>&1"
+            f"--out sandbox/{name}/f{i:04d}.png < sandbox/mech.pipe > /dev/null 2>&1"
         )
-    lines.append('echo "frames: $(ls sandbox/shot/f*.png | wc -l)"')
+    lines.append("echo \"frames: $(ls sandbox/%s/f*.png | wc -l)\"" % CFG["name"])
     return "\n".join(lines) + "\n"
+
+
+CFG = {
+    "name": "shot",
+    "dir": SHOT,
+    "keys": KEYS,
+    "seconds": SECONDS,
+    "focal": 40,
+    "fstop": 2.0,
+    "sensor": 36,
+    # The fog was 0.03 while the set was empty, because at that distance it only tinted the void.
+    # Now there is a wall nine metres back, and fog on a surface the camera can see is a milky
+    # backdrop: the black level of the first shot jumps the moment the wall exists. The haze is
+    # there to separate the subject from the background, not to light the background.
+    "fog": 0.008,
+    "exposure": -1.70,
+    "env": 0.55,
+    # A third lamp, behind the subject and aimed at the wall. The backdrop is the one thing the two
+    # shots cannot share: shot A fills the frame with it and shot B leaves it at the edges, so a single
+    # wall brightness puts one shot under the black band and the other over it. A lamp that only shot A
+    # has lifts the backdrop without touching B - per-shot control rather than a compromise both shots
+    # lose.
+    "lamps": LAMPS + [(0.0, 4.2, 3.4, 52.0, 9.5)],
+    "key": 1.2,
+    "fill": 0.58,
+}
+
+CFG_B = {
+    "name": "shotB",
+    "dir": SHOT_B,
+    "keys": KEYS_B,
+    "seconds": SECONDS_B,
+    # 85 mm on a 36 mm sensor. The long lens is the whole point: it compresses the set, throws the
+    # far floor out of focus and makes the same dolly speed read slower than it is.
+    "focal": 85,
+    "fstop": 2.0,
+    "sensor": 36,
+    "fog": 0.03,
+    # Shot B is a low angle into a lit floor, so it carries more of the practical's pool than the
+    # first shot does; a third of a stop down keeps the floor off the top of the range.
+    "exposure": -2.22,
+    # And the environment sits well below half. The wall is nine metres back, and a sky-sized ambient
+    # reaches every centimetre of it: at 0.55 the black level measured 2.8% in a band that needs 8,
+    # because the backdrop was uniformly lit and nothing in the frame was allowed to be dark. A wall
+    # at night falls off into nothing away from the practical, and the ambient is what decides how
+    # fast.
+    "env": 0.06,
+    # The directional key is down to 0.42 of what shot A uses, and the lamps carry the subject. This
+    # is not a look: a directional light has no distance, so it lights the wall behind the subject as
+    # hard as the subject itself. Point lamps with a range do not. Trading one for the other is the
+    # only way the backdrop is allowed to fall off at all.
+    # Same trick as shot A, a third that only this shot has: the practical alone leaves the wall
+    # half a point below the black band. A dim lamp behind the subject lifts it and gives the
+    # shoulder line a rim at the same time.
+    "lamps": LAMPS_B,
+    "key": 0.42,
+    "fill": 0.11,
+}
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--frames", type=int, default=int(SECONDS * FPS))
-    ap.add_argument("--width", type=int, default=480)
-    ap.add_argument("--height", type=int, default=600)
+    ap.add_argument("--shot", default="a", choices=["a", "b"])
+    ap.add_argument("--frames", type=int, default=0)
+    ap.add_argument("--width", type=int, default=0)
+    ap.add_argument("--height", type=int, default=0)
     args = ap.parse_args()
-    text = build(args.frames, args.width, args.height)
-    path = os.path.join(SHOT, "render.sh")
+    global CFG
+    if args.shot == "b":
+        CFG = CFG_B
+        frames = args.frames or int(SECONDS_B * FPS)
+        width, height = args.width or 848, args.height or 356
+    else:
+        frames = args.frames or int(SECONDS * FPS)
+        width, height = args.width or 480, args.height or 600
+    text = build(frames, width, height)
+    path = os.path.join(CFG["dir"], "render.sh")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
-    print(f"{args.frames} frames ({args.frames / FPS:.1f} s at {FPS} fps) on a Hermite move")
+    print(
+        f"shot {args.shot}: {frames} frames ({frames / FPS:.1f} s at {FPS} fps) "
+        f"at {width}x{height}, {CFG['focal']} mm f/{CFG['fstop']}"
+    )
 
 
 if __name__ == "__main__":
