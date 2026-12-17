@@ -475,6 +475,22 @@ unchanged.
 - Still far from 1:1; the other ranked differences (sky/light, camera, head mounting, shoulder
   interior volume, forearm/hand size, surface finish) remain open.
 
+## Round 27 — lower hero camera, denser clouds and warmer light (v0.43 env)
+
+- Hero camera changed to a lower, closer, wider angle: 1024², eye (−1.8, −7.6, 1.30),
+  target (0, 0, 2.4), FOV 38.0°. `tools/desert_sky.py` was updated to the same camera so the
+  soft sun stays aligned with the camera-relative key (elevation 33.7°).
+- Sky: lowered the cloud threshold from (0.44, 1.18) to (0.22, 1.02), extended the cloud band
+  nearly to the horizon, and darkened the cloud shading base to 0.70, so more cumulus appears
+  in the low hero framing.
+- Scene: added a low foreground dune `dune_front_low` (x −1.6, y −2.8, 2.6 × 1.2 m, h 0.28 m);
+  `desert.pipe` is now **385 parts** (356 mech + 29 env). Lighting: `--env 0.50 --key 1.9
+  --fill 0.06 --exposure -0.85 --fog 0.003 --white-balance 5100`. Eval and render exit 0, and the
+  local reference comparison was rebuilt with the new hero.
+- Model geometry was not changed this round (still 357 parts, rig 356 driven). The reference's
+  much larger cloud masses, lower helmet mounting, wider hands, longer gun arm and finer panel
+  density all remain open; this is still a blockout far from 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

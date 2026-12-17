@@ -4,7 +4,7 @@
 
 A blue daytime sky with cumulus clouds, a low sand-coloured bounce hemisphere,
 and a soft warm sun placed along the renderer's camera-relative key light for
-the hero camera (eye -2,-8.4,1.95, target 0,0,2.2). The lower hemisphere is
+the hero camera (eye -1.8,-7.6,1.3, target 0,0,2.4). The lower hemisphere is
 for IBL bounce; the geometry ground covers it in the image.
 """
 import math
@@ -18,8 +18,8 @@ W, H = 1024, 512
 OUT = os.path.join(ROOT, "sandbox", "desert_sky.hdr")
 PREVIEW = os.path.join(ROOT, "sandbox", "desert_sky_preview.png")
 
-CAM_EYE = np.array([-2.0, -8.4, 1.95])
-CAM_TARGET = np.array([0.0, 0.0, 2.20])
+CAM_EYE = np.array([-1.8, -7.6, 1.30])
+CAM_TARGET = np.array([0.0, 0.0, 2.40])
 CAM_UP = np.array([0.0, 0.0, 1.0])
 
 
@@ -102,13 +102,13 @@ def main():
         + 0.15 * fft_noise(rng, 3.5)
     )
     n /= n.std() + 1e-12
-    band = smoothstep(0.0, 0.10, 0.5 - vv) * smoothstep(0.0, 0.08, vv)
-    cloud = band * smoothstep(0.44, 1.18, n)
+    band = smoothstep(0.0, 0.04, 0.5 - vv) * smoothstep(0.0, 0.08, vv)
+    cloud = band * smoothstep(0.22, 1.02, n)
     # The renderer's equirect azimuth does not match the preview mapping one to
     # one, so do not carve a clear window at a guessed u: let clouds be scattered
     # across the whole sky and keep the coverage moderate instead.
-    shade = 0.76 + 0.24 * smoothstep(-0.8, 1.0, fft_noise(rng, 16.0))
-    cloud_col = np.array([2.20, 2.24, 2.32])[None, None, :] * shade[..., None]
+    shade = 0.70 + 0.30 * smoothstep(-0.8, 1.0, fft_noise(rng, 16.0))
+    cloud_col = np.array([2.25, 2.28, 2.36])[None, None, :] * shade[..., None]
     colour = colour * (1.0 - cloud[..., None]) + cloud_col * cloud[..., None]
 
     # Soft sun along the camera-relative key direction.

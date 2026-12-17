@@ -108,6 +108,7 @@ def main():
     )
 
     for item in (
+        ("dune_front_low", -1.6, -2.8, 2.6, 1.2, 0.28, "desert_sand", 2.0),
         ("dune_ridge_back", 0.5, 3.4, 6.0, 1.8, 0.45, "desert_sand", 2.2),
         ("dune_left_fg", -5.2, -1.8, 3.0, 2.0, 0.55, "desert_sand", 2.0),
         ("dune_right_fg", 5.4, -2.2, 3.2, 2.2, 0.45, "desert_sand", 2.0),
