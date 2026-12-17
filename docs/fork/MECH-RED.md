@@ -2681,6 +2681,17 @@ unchanged.
 - The neck ring now has side fasteners, but they are largely hidden by the head/collar. Still a
   blockout, not 1:1.
 
+## Round 203 — shoulder top crests (v0.219)
+
+- Added a curved red_dark ridge across the top of each shoulder shell, following the crown
+  from front to back. Static with the torso.
+- The model is now **1158 parts**; rig checks report **12 joints, 1157 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`5e785946…53f54852`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1186 parts** (1157 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The shoulder tops now have a ridge, though it is subtle from the hero angle; the overall
+  silhouette remains simpler than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
