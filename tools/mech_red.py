@@ -347,6 +347,10 @@ def build():
     add(bevel_box("pelvis_rear_bar", (0.10, 0.02, 0.02), (0, 0.36, 2.16), 0.004, "steel"))
     add(bolt("pelvis_rear_bolt_l", -0.12, 0.36, 2.24, r=0.014, h=0.014))
     add(bolt("pelvis_rear_bolt_r", 0.12, 0.36, 2.24, r=0.014, h=0.014))
+    add(bevel_box("hip_rear_bridge_r", (0.18, 0.08, 0.20), (0.48, 0.24, 2.22), 0.02, "red_dark"))
+    add(bevel_box("hip_rear_bridge_l", (0.18, 0.08, 0.20), (-0.48, 0.24, 2.22), 0.02, "red_dark"))
+    add(cyl("hip_rear_bridge_bolt_r", 0.016, 0.02, (0.48, 0.30, 2.30), "y", "steel", segs=12))
+    add(cyl("hip_rear_bridge_bolt_l", 0.016, 0.02, (-0.48, 0.30, 2.30), "y", "steel", segs=12))
     add(bolt("ab_lower_bolt_a", -0.10, -0.47, 2.50, r=0.014, h=0.014))
     add(bolt("ab_lower_bolt_b", 0.10, -0.47, 2.50, r=0.014, h=0.014))
     for i, z in enumerate((2.58, 2.70, 2.82, 2.94), start=1):

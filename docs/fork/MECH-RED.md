@@ -1883,6 +1883,18 @@ unchanged.
 - The rear pelvis is no longer open between the skirts, but the back silhouette is still
   simpler than the reference. Still a blockout, not 1:1.
 
+## Round 133 — rear hip bridge plates (v0.149)
+
+- Added a red_dark bridge plate between the rear pelvis plate and each rear hip skirt
+  (0.18 × 0.08 × 0.20 m at x ±0.48, y 0.24, z 2.22 m) with a steel bolt. Static with the torso.
+- The model is now **844 parts**; rig checks report **12 joints, 843 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`eb392ef6…2210df66`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **872 parts** (843 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the bridges.
+- The rear pelvis now integrates with the hip skirts, but the back silhouette remains simpler
+  than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
