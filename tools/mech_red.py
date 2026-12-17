@@ -543,6 +543,8 @@ def build():
         (-0.28, 0.60, 3.06), (-0.34, 0.54, 3.00), (-0.24, 0.48, 2.96),
     ], 0.018, "steel"))
     add(bevel_box("rear_waist_manifold", (0.30, 0.08, 0.12), (0, 0.44, 2.70), 0.02, "frame"))
+    add(bolt("rear_waist_manifold_bolt_a", -0.10, 0.49, 2.70, r=0.012, h=0.012))
+    add(bolt("rear_waist_manifold_bolt_b", 0.10, 0.49, 2.70, r=0.012, h=0.012))
     for side, tag in ((1, "r"), (-1, "l")):
         add(tube("rear_waist_hose_" + tag, [
             (0.10 * side, 0.50, 2.70), (0.30 * side, 0.42, 2.65), (0.48 * side, 0.28, 2.42),
