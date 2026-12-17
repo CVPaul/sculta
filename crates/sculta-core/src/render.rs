@@ -256,6 +256,9 @@ thread_local! {
 
     /// Per-channel gains applied to the print, i.e. white balance. Neutral by default.
     static WHITE_BALANCE: std::cell::Cell<[f32; 3]> = const { std::cell::Cell::new([1.0; 3]) };
+
+    /// A dimmer on the practicals: scales every emissive surface. Neutral by default.
+    static EMISSIVE_GAIN: std::cell::Cell<f32> = const { std::cell::Cell::new(1.0) };
 }
 
 /// White balance, as gains on the red, green and blue channels of the print.
@@ -570,7 +573,7 @@ fn gather_emitters(tris: &[([[f32; 3]; 3], [f32; 3], [f32; 3])]) -> Vec<Emitter>
             continue;
         }
         normal = normal.normalized();
-        let color = cl.color * (1.0 / w);
+        let color = cl.color * (1.0 / w) * emissive_gain() as f64;
         // Stand the emitter just off its own surface so its own face cannot shadow it. This is the
         // same trick a lamp needs when it sits in a recess.
         let at = pos + normal * 0.02;
@@ -595,6 +598,27 @@ fn gather_emitters(tris: &[([[f32; 3]; 3], [f32; 3], [f32; 3])]) -> Vec<Emitter>
     }
     lights.sort_by(|a, b| b.0.total_cmp(&a.0));
     lights.into_iter().take(MAX_EMITTERS).map(|(_, l)| l).collect()
+}
+
+/// Scale every emissive surface in the render.
+///
+/// The same visor has to read at three distances: a hot point in a wide shot, and a light with a
+/// shape in a close-up, where at one stop of exposure its radiance is the difference between a lit
+/// eye and a white blob. Its radiance is a property of the material, so changing that to suit one
+/// framing would change the two shots that already work; a dimmer on the practical is the control
+/// a gaffer would actually ask for. Default 1.0 - nothing moves until a shot asks for it.
+#[must_use]
+pub fn emissive_gain() -> f32 {
+    EMISSIVE_GAIN.with(std::cell::Cell::get)
+}
+
+pub fn set_emissive_gain(gain: f32) {
+    let v = if gain.is_finite() { gain.max(0.0) } else { 1.0 };
+    EMISSIVE_GAIN.with(|g| g.set(v));
+}
+
+pub fn clear_emissive_gain() {
+    EMISSIVE_GAIN.with(|g| g.set(1.0));
 }
 
 /// Scale the key light, the fill light and the environment. A shot that wants an
@@ -4640,6 +4664,40 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn the_emissive_gain_is_a_dimmer_and_not_a_re_exposure() {
+        // A close-up needs the visor to clip a little; the wide shots are already exposed and must
+        // not move. So the control scales emissive radiance alone - the light it casts and the
+        // pixels it occupies - and leaves every surface that is not emissive exactly where it was.
+        EMITTERS.with(|e| e.borrow_mut().clear());
+        let face = [
+            [0.0, 0.0, 0.0],
+            [1.0, 0.0, 0.0],
+            [0.0, 0.0, 1.0],
+        ];
+        let tri = [(face, [1.0, 0.55, 0.20], [0.0, -1.0, 0.0])];
+        clear_emissive_gain();
+        let base = gather_emitters(&tri);
+        assert_eq!(base.len(), 1);
+        set_emissive_gain(2.5);
+        let hot = gather_emitters(&tri);
+        clear_emissive_gain();
+        assert!(hot.len() == 1);
+        assert!(
+            (hot[0].rgb[0] / base[0].rgb[0] - 2.5).abs() < 1e-4,
+            "gain 2.5 gave {:.3}x the light",
+            hot[0].rgb[0] / base[0].rgb[0]
+        );
+        // Zero is allowed and means "the practicals are off", not "black frame".
+        set_emissive_gain(0.0);
+        assert!(gather_emitters(&tri).is_empty(), "gain 0 still lit the room");
+        // Garbage must not become a black or an infinite frame.
+        set_emissive_gain(f32::NAN);
+        assert!((emissive_gain() - 1.0).abs() < 1e-6, "NaN gain was not refused");
+        clear_emissive_gain();
+        assert!((emissive_gain() - 1.0).abs() < 1e-6);
+    }
+
+    #[test]
     fn a_dim_surface_does_not_become_a_light() {
         // Metallic paint has a tiny emissive term in some materials; turning every one of those into
         // a lamp would flood the set with lights nobody asked for.
@@ -5780,7 +5838,7 @@ fn render_framebuffer(
                 } else {
                     raw_a
                 };
-                let em_s = mat.emissive_strength.max(0.0);
+                let em_s = mat.emissive_strength.max(0.0) * emissive_gain();
                 (
                     [mat.color[0], mat.color[1], mat.color[2]],
                     [mat.emissive[0] * em_s, mat.emissive[1] * em_s, mat.emissive[2] * em_s],
@@ -6044,8 +6102,7 @@ fn render_framebuffer(
                         [mesh.verts[t.verts[1]].x as f32, mesh.verts[t.verts[1]].y as f32, mesh.verts[t.verts[1]].z as f32],
                         [mesh.verts[t.verts[2]].x as f32, mesh.verts[t.verts[2]].y as f32, mesh.verts[t.verts[2]].z as f32],
                     ];
-                    emit_input.push((corners, t.emissive, [t.face_n.x as f32, t.face_n.y as f32, t.face_n.z as f32]));
-                }
+                    emit_input.push((corners, t.emissive, [t.face_n.x as f32, t.face_n.y as f32, t.face_n.z as f32]));                }
                 let found = gather_emitters(&emit_input);
                 EMITTERS.with(|e| *e.borrow_mut() = found);
             }

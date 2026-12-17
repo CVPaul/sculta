@@ -687,6 +687,25 @@ fn main() {
                 }
                 i += 2;
             }
+            // A dimmer on the practicals. The visor's radiance is a material property, so a
+            // close-up cannot ask it to stop clipping without also changing the wide shots that
+            // are already exposed for it; this knob scales every emissive surface for one render.
+            "--emissive" => {
+                let Some(v) = option_value(&args, i) else {
+                    eprintln!("ERR: --emissive requires a gain, e.g. --emissive 2.5");
+                    process::exit(2);
+                };
+                match v.parse::<f32>() {
+                    Ok(g) if g.is_finite() && g >= 0.0 && g <= 1000.0 => {
+                        sculta_core::render::set_emissive_gain(g);
+                    }
+                    _ => {
+                        eprintln!("ERR: --emissive expects a gain in 0..1000, got '{v}'");
+                        process::exit(2);
+                    }
+                }
+                i += 2;
+            }
             // A uniform environment of one radiance in every direction. This is the white furnace
             // and also a photographer's light tent: the only environment with no direction in it,
             // which makes it the only one where "did the surface come back at its own albedo" is

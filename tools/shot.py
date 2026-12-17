@@ -23,6 +23,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOT = os.path.join(ROOT, "sandbox", "shot")
 SHOT_B = os.path.join(ROOT, "sandbox", "shotB")
+SHOT_C = os.path.join(ROOT, "sandbox", "shotC")
 FPS = 24
 SECONDS = 12.0
 
@@ -212,6 +213,7 @@ def build(frames: int, width: int, height: int) -> str:
             f"--key {CFG['key']} --fill {CFG['fill']} --env {CFG['env']} "
             f"--envmap sandbox/studio.hdr "
             f"{lamp_args}"
+            f"--emissive {CFG.get('emissive', 1.0)} "
             f"{SPOT} "
             f"--shutter 8 --travel {travel:.4f} --pan {pan:.4f} "
             f"--out sandbox/{name}/f{i:04d}.png < sandbox/mech.pipe > /dev/null 2>&1"
@@ -233,14 +235,14 @@ CFG = {
     # backdrop: the black level of the first shot jumps the moment the wall exists. The haze is
     # there to separate the subject from the background, not to light the background.
     "fog": 0.008,
-    "exposure": -1.70,
+    "exposure": -1.66,
     "env": 0.55,
     # A third lamp, behind the subject and aimed at the wall. The backdrop is the one thing the two
     # shots cannot share: shot A fills the frame with it and shot B leaves it at the edges, so a single
     # wall brightness puts one shot under the black band and the other over it. A lamp that only shot A
     # has lifts the backdrop without touching B - per-shot control rather than a compromise both shots
     # lose.
-    "lamps": LAMPS + [(0.0, 4.2, 3.4, 52.0, 9.5)],
+    "lamps": LAMPS,
     "key": 1.2,
     "fill": 0.58,
 }
@@ -278,9 +280,55 @@ CFG_B = {
 }
 
 
+# ---------------------------------------------------------------- shot C
+#
+# A close-up on the head, and the shot the materials have been waiting for. Shot A holds the whole
+# machine, shot B stands under it, and neither shows the visor at more than thirty pixels tall -
+# which means the emissive bounce on the cheek, the brass trim and the roughness difference between
+# a pauldron and a knee cap are all invisible in both. A scene needs a close-up or it is a
+# turntable.
+#
+# Shot C is an 85 mm at f/2.8 from about four and a half metres: shallow enough to lose the shoulder
+# behind the head, stopped down enough that the visor and the jaw are both inside the depth of
+# field, because a close-up where the eye is soft is a mistake nobody reshot their way out of.
+KEYS_C = [
+    (0.0, (0.62, -4.55, 3.26), (0.02, 0.0, 3.44), 16.0),
+    (2.2, (0.46, -4.40, 3.34), (0.02, 0.0, 3.46), 16.2),
+    (4.0, (0.26, -4.30, 3.41), (0.01, 0.0, 3.47), 16.4),
+    (5.5, (0.08, -4.25, 3.48), (0.00, 0.0, 3.48), 16.6),
+]
+SECONDS_C = 5.5
+
+
+CFG_C = {
+    "name": "shotC",
+    "dir": SHOT_C,
+    "keys": KEYS_C,
+    "seconds": SECONDS_C,
+    "focal": 85,
+    "fstop": 2.8,
+    "sensor": 36,
+    "fog": 0.010,
+    # The close-up sits inside the pool of the key lamp, so it is exposed for the face and not for
+    # the room. A third of a stop down from A keeps the visor at 1.7 from clipping the frame's small
+    # highlight budget while the wall, now a smooth dark gradient behind the head, stays out of it.
+    "exposure": -1.66,
+    "env": 0.30,
+    "lamps": LAMPS + [(0.0, 4.2, 3.4, 21.0, 9.5)],
+    "key": 1.05,
+    "fill": 0.30,
+    # The dimmer on the practicals, for this shot only. At one stop of exposure the visor's radiance
+    # lands just under white, so there is no clipped pixel anywhere in the frame and the highlight
+    # band (0.01-0.5%) is missed by a few dozen pixels on three frames in five. Its radiance is a
+    # material property and the two wide shots are already exposed for it, so the change is a gain
+    # on the emissive surfaces - the control a gaffer would call for - and not a re-exposure.
+    "emissive": 3.2,
+}
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--shot", default="a", choices=["a", "b"])
+    ap.add_argument("--shot", default="a", choices=["a", "b", "c"])
     ap.add_argument("--frames", type=int, default=0)
     ap.add_argument("--width", type=int, default=0)
     ap.add_argument("--height", type=int, default=0)
@@ -289,6 +337,10 @@ def main():
     if args.shot == "b":
         CFG = CFG_B
         frames = args.frames or int(SECONDS_B * FPS)
+        width, height = args.width or 848, args.height or 356
+    elif args.shot == "c":
+        CFG = CFG_C
+        frames = args.frames or int(SECONDS_C * FPS)
         width, height = args.width or 848, args.height or 356
     else:
         frames = args.frames or int(SECONDS * FPS)
