@@ -1,0 +1,381 @@
+{
+  "degrees": true,
+  "joints": [
+    {
+      "name": "head",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        3.9
+      ],
+      "limits": [
+        -40,
+        40
+      ],
+      "carries": [
+        "faceplate",
+        "brow",
+        "chin",
+        "cheek_r",
+        "eye_socket_r",
+        "eye_r",
+        "ear_r",
+        "ear_cap_r",
+        "cheek_l",
+        "eye_socket_l",
+        "eye_l",
+        "ear_l",
+        "ear_cap_l",
+        "nose_ridge",
+        "forehead",
+        "mouth_vent",
+        "mouth_slat_1",
+        "mouth_slat_2",
+        "mouth_slat_3",
+        "crest_base",
+        "crest_fin"
+      ]
+    },
+    {
+      "name": "upper_arm_r",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "pivot": [
+        1.03,
+        0,
+        3.52
+      ],
+      "limits": [
+        -75,
+        35
+      ],
+      "carries": [
+        "shoulder_ball_r",
+        "shoulder_axle_r",
+        "socket_r",
+        "pauldron_r",
+        "pad_rim_r",
+        "pad_frame_r",
+        "pad_vent_r",
+        "pad_slat_a_r",
+        "pad_slat_b_r",
+        "shoulder_guard_r",
+        "upper_plate_r"
+      ]
+    },
+    {
+      "name": "forearm_r",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "pivot": [
+        1.08,
+        0,
+        2.78
+      ],
+      "limits": [
+        0,
+        115
+      ],
+      "carries": [
+        "elbow_ball_r",
+        "elbow_guard_r",
+        "forearm_plate_r",
+        "forearm_slot_r1",
+        "forearm_slot_r2",
+        "forearm_slot_r3",
+        "forearm_cuff_r",
+        "wrist_r",
+        "hand_r",
+        "hand_plate_r",
+        "knuckle_plate_r",
+        "knuckle_bolt_r",
+        "thumb_r",
+        "thumb_armor_r",
+        "finger_upper_r1",
+        "finger_upper_r2",
+        "finger_upper_r3",
+        "finger_upper_r4",
+        "finger_lower_r1",
+        "finger_lower_r2",
+        "finger_lower_r3",
+        "finger_lower_r4",
+        "finger_armor_r1",
+        "finger_armor_r2",
+        "finger_armor_r3",
+        "finger_armor_r4"
+      ],
+      "parent": "upper_arm_r"
+    },
+    {
+      "name": "thigh_r",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "pivot": [
+        0.47,
+        0,
+        2.2
+      ],
+      "limits": [
+        -45,
+        75
+      ],
+      "carries": [
+        "hip_ball_r",
+        "hip_axle_r",
+        "hip_skirt_r",
+        "hip_skirt_trim_r",
+        "thigh_plate_r",
+        "thigh_layer_r",
+        "thigh_slot_r1",
+        "thigh_slot_r2",
+        "thigh_side_r",
+        "thigh_bolt_a_r",
+        "thigh_bolt_b_r"
+      ]
+    },
+    {
+      "name": "shin_r",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "pivot": [
+        0.52,
+        0,
+        1.29
+      ],
+      "limits": [
+        0,
+        115
+      ],
+      "carries": [
+        "knee_ball_r",
+        "knee_guard_r",
+        "knee_trim_r",
+        "shin_plate_r",
+        "shin_layer_r",
+        "shin_slot_r1",
+        "shin_slot_r2",
+        "calf_r",
+        "shin_bolt_a_r",
+        "shin_bolt_b_r"
+      ],
+      "parent": "thigh_r"
+    },
+    {
+      "name": "ankle_r",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "pivot": [
+        0.54,
+        0,
+        0.32
+      ],
+      "limits": [
+        -45,
+        45
+      ],
+      "carries": [
+        "ankle_guard_r",
+        "sole_r",
+        "foot_r",
+        "toe_r",
+        "toe_ridge_r",
+        "heel_r",
+        "heel_cap_r",
+        "instep_r"
+      ],
+      "parent": "shin_r"
+    },
+    {
+      "name": "upper_arm_l",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "pivot": [
+        -1.03,
+        0,
+        3.52
+      ],
+      "limits": [
+        -75,
+        35
+      ],
+      "carries": [
+        "shoulder_ball_l",
+        "shoulder_axle_l",
+        "socket_l",
+        "pauldron_l",
+        "pad_rim_l",
+        "pad_frame_l",
+        "pad_vent_l",
+        "pad_slat_a_l",
+        "pad_slat_b_l",
+        "shoulder_guard_l",
+        "upper_plate_l"
+      ]
+    },
+    {
+      "name": "forearm_l",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "pivot": [
+        -1.08,
+        0,
+        2.78
+      ],
+      "limits": [
+        0,
+        115
+      ],
+      "carries": [
+        "elbow_ball_l",
+        "elbow_guard_l",
+        "forearm_plate_l",
+        "forearm_slot_l1",
+        "forearm_slot_l2",
+        "forearm_slot_l3",
+        "forearm_cuff_l",
+        "wrist_l",
+        "hand_l",
+        "hand_plate_l",
+        "knuckle_plate_l",
+        "thumb_grip_l",
+        "finger_grip_l1",
+        "finger_grip_l2",
+        "finger_grip_l3",
+        "finger_grip_l4",
+        "gun_receiver",
+        "gun_stock",
+        "gun_top_rail",
+        "gun_red_shroud",
+        "gun_red_side",
+        "gun_side_inset",
+        "gun_side_rib",
+        "gun_barrel_shroud",
+        "gun_barrel",
+        "gun_muzzle",
+        "gun_band_a",
+        "gun_band_b",
+        "gun_mag",
+        "gun_grip",
+        "gun_scope",
+        "gun_side_scope",
+        "gun_side_scope_cap"
+      ],
+      "parent": "upper_arm_l"
+    },
+    {
+      "name": "thigh_l",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "pivot": [
+        -0.47,
+        0,
+        2.2
+      ],
+      "limits": [
+        -45,
+        75
+      ],
+      "carries": [
+        "hip_ball_l",
+        "hip_axle_l",
+        "hip_skirt_l",
+        "hip_skirt_trim_l",
+        "thigh_plate_l",
+        "thigh_layer_l",
+        "thigh_slot_l1",
+        "thigh_slot_l2",
+        "thigh_side_l",
+        "thigh_bolt_a_l",
+        "thigh_bolt_b_l"
+      ]
+    },
+    {
+      "name": "shin_l",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "pivot": [
+        -0.52,
+        0,
+        1.29
+      ],
+      "limits": [
+        0,
+        115
+      ],
+      "carries": [
+        "knee_ball_l",
+        "knee_guard_l",
+        "knee_trim_l",
+        "shin_plate_l",
+        "shin_layer_l",
+        "shin_slot_l1",
+        "shin_slot_l2",
+        "calf_l",
+        "shin_bolt_a_l",
+        "shin_bolt_b_l"
+      ],
+      "parent": "thigh_l"
+    },
+    {
+      "name": "ankle_l",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "pivot": [
+        -0.54,
+        0,
+        0.32
+      ],
+      "limits": [
+        -45,
+        45
+      ],
+      "carries": [
+        "ankle_guard_l",
+        "sole_l",
+        "foot_l",
+        "toe_l",
+        "toe_ridge_l",
+        "heel_l",
+        "heel_cap_l",
+        "instep_l"
+      ],
+      "parent": "shin_l"
+    }
+  ],
+  "channels": []
+}

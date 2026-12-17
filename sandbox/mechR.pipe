@@ -1173,8 +1173,8 @@ calf_r = box(0.3000, 0.1400, 0.3800)
   | mat("calf_r", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(0.5400, 0.3200, 0.8200)
 
-ankle_ball_r = sphere(0.1700, segs=24)
-  | mat("ankle_ball_r", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+ankle_r = sphere(0.1700, segs=24)
+  | mat("ankle_r", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(0.5400, 0.0000, 0.3200)
 
 ankle_guard_r = box(0.2800, 0.2200, 0.1800)
@@ -1344,8 +1344,8 @@ calf_l = box(0.3000, 0.1400, 0.3800)
   | mat("calf_l", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(-0.5400, 0.3200, 0.8200)
 
-ankle_ball_l = sphere(0.1700, segs=24)
-  | mat("ankle_ball_l", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+ankle_l = sphere(0.1700, segs=24)
+  | mat("ankle_l", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(-0.5400, 0.0000, 0.3200)
 
 ankle_guard_l = box(0.2800, 0.2200, 0.1800)

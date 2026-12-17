@@ -7,9 +7,13 @@ heavy forearms and thighs, glowing core/visor, gun in the screen-left hand.
 The first pass focuses on mass and silhouette. Parts are named for a future rig;
 nothing here reads the old rig, and no renderer code is touched.
 """
+import json
 import math
+import re
 
 OUT_PIPE = "sandbox/mechR.pipe"
+OUT_RIG = "sandbox/mechR.json"
+OUT_POSE = "sandbox/mechR-pose.json"
 
 MATERIALS = {
     "red": 'color=(1.0, 1.0, 1.0), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png"',
@@ -470,7 +474,7 @@ def build():
         for j, xo in enumerate((-0.06, 0.06), start=1):
             add(bevel_box(f"shin_slot_{tag}{j}", (0.026, 0.03, 0.20), (0.54 * side + xo, -0.44, 0.72), 0.007, "frame"))
         add(bevel_box("calf_" + tag, (0.30, 0.14, 0.38), (0.54 * side, 0.32, 0.82), 0.04, "frame"))
-        add(sphere("ankle_ball_" + tag, 0.17, (0.54 * side, 0, 0.32), "frame"))
+        add(sphere("ankle_" + tag, 0.17, (0.54 * side, 0, 0.32), "frame"))
         add(bevel_box("ankle_guard_" + tag, (0.28, 0.22, 0.18), (0.54 * side, -0.10, 0.26), 0.04, "red"))
         foot_rot = (0, 0, 8.0 * side)
         add(bevel_box("sole_" + tag, (0.44, 0.82, 0.12), (0.55 * side, -0.14, 0.06), 0.03, "black", rot=foot_rot))
@@ -488,11 +492,147 @@ def build():
     return "\n\n".join(parts) + "\n"
 
 
+POSE_CHANNELS = [
+    ("head", 12.0),
+    ("upper_arm_r", -14.0),
+    ("forearm_r", 22.0),
+    ("upper_arm_l", 6.0),
+    ("forearm_l", 12.0),
+    ("thigh_r", -10.0),
+    ("shin_r", 20.0),
+    ("ankle_r", -10.0),
+]
+
+GUN_PARTS = [
+    "gun_receiver", "gun_stock", "gun_top_rail", "gun_red_shroud", "gun_red_side",
+    "gun_side_inset", "gun_side_rib", "gun_barrel_shroud", "gun_barrel", "gun_muzzle",
+    "gun_band_a", "gun_band_b", "gun_mag", "gun_grip", "gun_scope", "gun_side_scope",
+    "gun_side_scope_cap",
+]
+
+
+def rig(pose_test=False):
+    """Joint list for the red mech. Every part is owned by at most one joint.
+
+    A joint's own name must match a part, because Scene::pose_in_place stops its
+    carry loop when the joint has no namesake part. The ankle ball was renamed
+    ankle_r/ankle_l for exactly that reason.
+    """
+    joints = []
+
+    def joint(name, axis, pivot, limits, carries, parent=None):
+        item = {
+            "name": name,
+            "axis": axis,
+            "pivot": pivot,
+            "limits": limits,
+            "carries": carries,
+        }
+        if parent is not None:
+            item["parent"] = parent
+        joints.append(item)
+
+    joint("head", [0, 0, 1], [0, 0, 3.90], [-40, 40], [
+        "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "ear_r",
+        "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
+        "nose_ridge", "forehead", "mouth_vent", "mouth_slat_1", "mouth_slat_2",
+        "mouth_slat_3", "crest_base", "crest_fin",
+    ])
+
+    for tag, side in (("r", 1), ("l", -1)):
+        upper = [
+            f"shoulder_ball_{tag}", f"shoulder_axle_{tag}", f"socket_{tag}",
+            f"pauldron_{tag}", f"pad_rim_{tag}", f"pad_frame_{tag}", f"pad_vent_{tag}",
+            f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"shoulder_guard_{tag}",
+            f"upper_plate_{tag}",
+        ]
+        fore = [
+            f"elbow_ball_{tag}", f"elbow_guard_{tag}", f"forearm_plate_{tag}",
+            f"forearm_slot_{tag}1", f"forearm_slot_{tag}2", f"forearm_slot_{tag}3",
+            f"forearm_cuff_{tag}", f"wrist_{tag}", f"hand_{tag}", f"hand_plate_{tag}",
+            f"knuckle_plate_{tag}",
+        ]
+        if tag == "r":
+            fore += ["knuckle_bolt_r", "thumb_r", "thumb_armor_r"]
+            fore += [f"finger_upper_r{i}" for i in range(1, 5)]
+            fore += [f"finger_lower_r{i}" for i in range(1, 5)]
+            fore += [f"finger_armor_r{i}" for i in range(1, 5)]
+        else:
+            fore += ["thumb_grip_l"]
+            fore += [f"finger_grip_l{i}" for i in range(1, 5)]
+            fore += GUN_PARTS
+        joint(f"upper_arm_{tag}", [0, 1, 0], [1.03 * side, 0, 3.52], [-75, 35], upper)
+        joint(f"forearm_{tag}", [0, 1, 0], [1.08 * side, 0, 2.78], [0, 115], fore,
+              parent=f"upper_arm_{tag}")
+
+        thigh = [
+            f"hip_ball_{tag}", f"hip_axle_{tag}", f"hip_skirt_{tag}",
+            f"hip_skirt_trim_{tag}", f"thigh_plate_{tag}", f"thigh_layer_{tag}",
+            f"thigh_slot_{tag}1", f"thigh_slot_{tag}2", f"thigh_side_{tag}",
+            f"thigh_bolt_a_{tag}", f"thigh_bolt_b_{tag}",
+        ]
+        shin = [
+            f"knee_ball_{tag}", f"knee_guard_{tag}", f"knee_trim_{tag}",
+            f"shin_plate_{tag}", f"shin_layer_{tag}", f"shin_slot_{tag}1",
+            f"shin_slot_{tag}2", f"calf_{tag}", f"shin_bolt_a_{tag}",
+            f"shin_bolt_b_{tag}",
+        ]
+        ankle = [
+            f"ankle_guard_{tag}", f"sole_{tag}", f"foot_{tag}", f"toe_{tag}",
+            f"toe_ridge_{tag}", f"heel_{tag}", f"heel_cap_{tag}", f"instep_{tag}",
+        ]
+        joint(f"thigh_{tag}", [1, 0, 0], [0.47 * side, 0, 2.20], [-45, 75], thigh)
+        joint(f"shin_{tag}", [1, 0, 0], [0.52 * side, 0, 1.29], [0, 115], shin,
+              parent=f"thigh_{tag}")
+        joint(f"ankle_{tag}", [1, 0, 0], [0.54 * side, 0, 0.32], [-45, 45], ankle,
+              parent=f"shin_{tag}")
+
+    channels = []
+    if pose_test:
+        channels = [
+            {"joint": name, "easing": "linear", "keys": [[0, value]]}
+            for name, value in POSE_CHANNELS
+        ]
+    return json.dumps({"degrees": True, "joints": joints, "channels": channels}, indent=2) + "\n"
+
+
+def check_rig(rig_text, part_names):
+    data = json.loads(rig_text)
+    owner = {}
+    for item in data["joints"]:
+        name = item["name"]
+        if name not in part_names:
+            raise SystemExit(f"joint {name} has no namesake part")
+        if name in owner:
+            raise SystemExit(f"part {name} is claimed twice")
+        owner[name] = name
+    for item in data["joints"]:
+        for carried in item["carries"]:
+            if carried not in part_names:
+                raise SystemExit(f"joint {item['name']} carries missing part {carried}")
+            if carried in owner:
+                raise SystemExit(
+                    f"part {carried} is owned by {owner[carried]} and also carried by {item['name']}"
+                )
+            owner[carried] = item["name"]
+    print(f"rig ok: {len(data['joints'])} joints, {len(owner)} driven parts")
+
+
 def main():
+    pipe_text = build()
     with open(OUT_PIPE, "w", encoding="utf-8", newline="\n") as f:
         f.write("# Generated by tools/mech_red.py - do not hand-edit.\n\n")
-        f.write(build())
-    print(f"wrote {OUT_PIPE}")
+        f.write(pipe_text)
+    part_names = set(re.findall(r"^([a-z][a-z0-9_]*) = ", pipe_text, flags=re.MULTILINE))
+    rest = rig(False)
+    posed = rig(True)
+    check_rig(rest, part_names)
+    check_rig(posed, part_names)
+    with open(OUT_RIG, "w", encoding="utf-8", newline="\n") as f:
+        f.write(rest)
+    with open(OUT_POSE, "w", encoding="utf-8", newline="\n") as f:
+        f.write(posed)
+    print(f"wrote {OUT_PIPE}, {OUT_RIG}, {OUT_POSE}")
 
 
 if __name__ == "__main__":

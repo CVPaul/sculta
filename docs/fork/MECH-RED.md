@@ -164,6 +164,29 @@ unchanged.
   worn-paint maps active. Shoulders are still smooth caps; the reference layers and the pose/rig
   are still open. Still a blockout, not 1:1.
 
+## Round 8 — new rig and a joint test pose (v0.25)
+
+- `tools/mech_red.py` now emits `sandbox/mechR.json` (rest) and
+  `sandbox/mechR-pose.json` (test pose) beside the pipe. The rig has **11 joints**:
+  `head`, `upper_arm_r/l`, `forearm_r/l`, `thigh_r/l`, `shin_r/l`, `ankle_r/l`, driving
+  **171 parts**; the torso, chest, pelvis, abdomen, backpack and static details are left in
+  place. Each part is owned by exactly one joint or is static. The check in the generator
+  reports 11 joints and 171 driven parts for both files.
+- The ankle ball was renamed `ankle_r/ankle_l` so the ankle joint has a namesake part
+  (otherwise `Scene::pose_in_place` stops before its carry list). Carries follow the old
+  rig's one-axis-per-joint style: shoulder Y, elbow Y, hip X, knee X, ankle X; the head turns
+  about Z. The rifle and gripping fingers are carried by `forearm_l`; open-hand fingers and
+  armour by `forearm_r`.
+- Rest check: rendering with `mechR.json` at frame 0 produced the **same SHA-256**
+  (`55084056ddac09165ce10c3d5f5bff0084313bb188887dc8912b2b5181bff782`) as the unrigged
+  `mechR-preview.png`. The pose test uses head +12°, right upper arm -14°, right forearm 22°,
+  left upper arm +6°, left forearm 12°, right thigh -10°, right shin 20°, right ankle -10°;
+  both script exits are 0. The test render (`mechR-pose.png`) shows the head, both arms, the
+  rifle and the right leg following their joints.
+- There is no root translation or ground-contact solve yet, so the bent right foot lifts off
+  the floor; this is a rig test, not the reference stance. Still **253 parts**, no new renderer
+  code, and still far from a 1:1 copy.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
