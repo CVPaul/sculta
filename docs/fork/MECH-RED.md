@@ -727,6 +727,20 @@ unchanged.
 - The shoulder opening is now larger, but still far smaller than the reference's deep open
   shoulder cavities; the interior is a simple backing plus two bars. Still a blockout, not 1:1.
 
+## Round 44 — large louvered bay in each shoulder (v0.60)
+
+- Expanded the local shoulder cutter to **0.30 × 0.16 × 0.13 m** at (−0.10, −0.40, 0.355),
+  opening the outer shell roughly from x 1.33..1.46 m and z 3.51..3.81 m. The black backing grew
+  to 0.13 × 0.06 × 0.30 m and the grille now has three steel slats (z 3.58/3.68/3.77 m).
+- Removed the outer secondary plate and its dark slot from each shoulder (they would have
+  floated over the enlarged opening) and removed those names from the upper-arm carries. The
+  model is now **412 parts**; rig checks report **12 joints, 411 driven parts**.
+- A fresh unrigged preview matches the rigged rest render (`c9623a79…494a90`); strict eval, rest
+  and stride renders exit 0. `desert.pipe` is regenerated at **440 parts** (411 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The shoulder now has its largest opening so far, but it is still a tall louvered slot with a
+  flat backing rather than a deep mechanical bay; still a blockout far from 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
