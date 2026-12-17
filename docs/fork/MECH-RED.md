@@ -2334,6 +2334,19 @@ unchanged.
 - The backpack top now has a connected sensor pod, but the back silhouette remains simpler than
   the reference. Still a blockout, not 1:1.
 
+## Round 171 — rear lower shoulder guards (v0.187)
+
+- Added a red_dark guard under the rear of each shoulder shell (0.26 × 0.06 × 0.14 m at
+  x 1.15·side, y 0.32, z 3.34 m) with a real through-slot, black backing, steel bar and two
+  steel bolts. Static with the torso (the shoulder shells are static).
+- The model is now **1052 parts**; rig checks report **12 joints, 1051 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`4056302a…20766e8d`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1080 parts** (1051 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the guards.
+- The back of the shoulders now has a lower guard, but the overall silhouette remains simpler
+  than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

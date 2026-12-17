@@ -668,6 +668,12 @@ def build():
         add(torus("shoulder_socket_bearing_" + tag, 0.17, 0.015, (0.99 * side, 0, 3.52), "steel", axis="x", segs=40, rings=16))
         add(torus("shoulder_under_ring_" + tag, 0.30, 0.03, (1.08 * side, 0.0, 3.33), "red_dark", axis="z", segs=40, rings=16))
         add(torus("shoulder_under_liner_" + tag, 0.27, 0.015, (1.08 * side, 0.0, 3.32), "frame", axis="z", segs=40, rings=16))
+        add(bevel_box("pad_lower_rear_guard_" + tag, (0.26, 0.06, 0.14), (1.15 * side, 0.32, 3.34), 0.02, "red_dark",
+                      cutouts=[(0.14, 0.10, 0.06, 0.0, 0.0, 0.0)]))
+        add(bevel_box("pad_lower_rear_backing_" + tag, (0.14, 0.04, 0.07), (1.15 * side, 0.28, 3.34), 0.008, "frame"))
+        add(bevel_box("pad_lower_rear_bar_" + tag, (0.10, 0.02, 0.02), (1.15 * side, 0.36, 3.34), 0.004, "steel"))
+        add(bolt("pad_lower_rear_bolt_a_" + tag, 1.15 * side - 0.10, 0.37, 3.40, r=0.014, h=0.014))
+        add(bolt("pad_lower_rear_bolt_b_" + tag, 1.15 * side + 0.10, 0.37, 3.40, r=0.014, h=0.014))
         add(bevel_box("socket_" + tag, (0.28, 0.42, 0.40), (0.86 * side, 0, 3.54), 0.05, "frame"))
         add(pauldron_cap("pauldron_" + tag, side, 1.04, 3.56, power=2.6,
                          cutouts=[(0.12, 0.28, 0.18, -0.10, -0.32, 0.12),
