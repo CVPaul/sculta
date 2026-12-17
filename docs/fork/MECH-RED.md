@@ -2552,6 +2552,17 @@ unchanged.
 - The backpack side panels now have fasteners, but they are side-facing and only partly visible
   in the back view. Still a blockout, not 1:1.
 
+## Round 191 — collar seams (v0.207)
+
+- Added a vertical frame seam on each side of the collar front plate and a steel bolt at its
+  lower end. Static with the torso.
+- The model is now **1126 parts**; rig checks report **12 joints, 1125 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`8771baa5…3d708c07`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1154 parts** (1125 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The collar now reads as a paneled part, but the torso silhouette remains simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

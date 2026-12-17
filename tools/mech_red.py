@@ -498,6 +498,9 @@ def build():
     add(cyl("collar_front_bolt_a", 0.018, 0.02, (-0.16, -0.415, 3.82), "y", "steel", segs=14))
     add(cyl("collar_front_bolt_b", 0.018, 0.02, (0.16, -0.415, 3.82), "y", "steel", segs=14))
     for side, tag in ((1, "r"), (-1, "l")):
+        add(bevel_box("collar_seam_" + tag, (0.012, 0.02, 0.08), (0.24 * side, -0.41, 3.82), 0.004, "frame"))
+        add(bolt("collar_seam_bolt_" + tag, 0.24 * side, -0.43, 3.78, r=0.012, h=0.012))
+    for side, tag in ((1, "r"), (-1, "l")):
         add(bevel_box("collar_side_" + tag, (0.30, 0.22, 0.12), (0.30 * side, -0.20, 3.82), 0.04, "red"))
         add(bevel_box("collar_wing_" + tag, (0.16, 0.30, 0.24), (0.31 * side, -0.06, 3.86), 0.04, "red"))
         add(bevel_box("collar_wing_trim_" + tag, (0.18, 0.06, 0.18), (0.31 * side, -0.22, 3.88), 0.02, "red_dark"))
