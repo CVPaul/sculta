@@ -552,6 +552,20 @@ unchanged.
 - The shoulder is still two closed shells with a tonal step, not actual overlapping plates with
   cut-outs; the new vents are small boxes. Still a blockout, not 1:1.
 
+## Round 32 — secondary shoulder plates and hip actuators (v0.48)
+
+- Shoulder: added a bright red secondary plate with a dark vertical slot at the outer front of
+  each shoulder (x ±1.38 m, z 3.80 m). The plate is in the upper-arm carries and sits past the
+  front-panel edge, so it reads as a third layer over the red_mid outer shell.
+- Waist/hips: added a black hip actuator block, a steel vertical piston and a steel bolt at each
+  side above the hip skirt (x ±0.47 m, z 2.42 m), making the waist sides more mechanical.
+- The model is now **386 parts**; rig checks report **12 joints, 385 driven parts**. Rigged rest
+  render equals the unrigged preview SHA-256 (`320483f2…af8102b`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` is regenerated at **414 parts** (385 mech + 29 env) and the 1024
+  hero plus local comparison were rebuilt; eval and render exit 0.
+- The plates and actuators are still small boxes/cylinders; the shoulder and hip remain simplified
+  assemblies. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

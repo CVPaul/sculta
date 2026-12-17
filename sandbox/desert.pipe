@@ -72,6 +72,20 @@ hip_skirt_slot_r = box(0.0600, 0.0300, 0.1600)
   | mat("hip_skirt_slot_r", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(0.6600, -0.2450, 2.2000)
 
+hip_actuator_r = box(0.1400, 0.1800, 0.1800)
+  | bevel(all, 0.0300, 2)
+  | mat("hip_actuator_r", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+  | move(0.4700, -0.1700, 2.4200)
+
+hip_actuator_piston_r = cylinder(0.0350, 0.2200, segs=20)
+  | mat("hip_actuator_piston_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(0.4700, -0.2600, 2.4400)
+
+hip_actuator_bolt_r = cylinder(0.0180, 0.0180, segs=12)
+  | mat("hip_actuator_bolt_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(0.4700, -0.2800, 2.3600)
+
 hip_ball_l = sphere(0.2400, segs=24)
   | mat("hip_ball_l", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(-0.4700, 0.0000, 2.2000)
@@ -96,6 +110,20 @@ hip_skirt_slot_l = box(0.0600, 0.0300, 0.1600)
   | bevel(all, 0.0100, 2)
   | mat("hip_skirt_slot_l", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(-0.6600, -0.2450, 2.2000)
+
+hip_actuator_l = box(0.1400, 0.1800, 0.1800)
+  | bevel(all, 0.0300, 2)
+  | mat("hip_actuator_l", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+  | move(-0.4700, -0.1700, 2.4200)
+
+hip_actuator_piston_l = cylinder(0.0350, 0.2200, segs=20)
+  | mat("hip_actuator_piston_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(-0.4700, -0.2600, 2.4400)
+
+hip_actuator_bolt_l = cylinder(0.0180, 0.0180, segs=12)
+  | mat("hip_actuator_bolt_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(-0.4700, -0.2800, 2.3600)
 
 abdomen = loft([
   (2.4400, [(0.3500,0.0000), (0.3425,0.1117), (0.3199,0.1686), (0.2818,0.2094), (0.2269,0.2376), (0.1504,0.2544), (0.0000,0.2600), (-0.1504,0.2544), (-0.2269,0.2376), (-0.2818,0.2094), (-0.3199,0.1686), (-0.3425,0.1117), (-0.3500,0.0000), (-0.3425,-0.1117), (-0.3199,-0.1686), (-0.2818,-0.2094), (-0.2269,-0.2376), (-0.1504,-0.2544), (-0.0000,-0.2600), (0.1504,-0.2544), (0.2269,-0.2376), (0.2818,-0.2094), (0.3199,-0.1686), (0.3425,-0.1117)]),
@@ -1038,6 +1066,17 @@ pad_outer_shell_r = loft([
   | rot(0, 90, 0)
   | move(1.0400, 0, 3.5600)
 
+pad_outer_plate_r = box(0.1200, 0.1000, 0.2000)
+  | bevel(all, 0.0300, 2)
+  | unwrap(tile=0.32)
+  | mat("pad_outer_plate_r", color=(1.0, 1.0, 1.0), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png")
+  | move(1.3800, -0.3500, 3.8000)
+
+pad_outer_plate_slot_r = box(0.0250, 0.0200, 0.1200)
+  | bevel(all, 0.0060, 2)
+  | mat("pad_outer_plate_slot_r", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+  | move(1.3800, -0.4050, 3.8200)
+
 pad_plate_r = extrude2d([(-0.1600,-0.1300), (0.1400,-0.1500), (0.1900,-0.0200), (0.1400,0.1400), (-0.1000,0.1500), (-0.1800,0.0500)], -0.0500, 0.0500)
   | bevel(all, 0.0400, 2)
   | unwrap(tile=0.608)
@@ -1445,6 +1484,17 @@ pad_outer_shell_l = loft([
   | mat("pad_outer_shell_l", color=(0.80, 0.80, 0.80), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png")
   | rot(0, 90, 0)
   | move(-1.0400, 0, 3.5600)
+
+pad_outer_plate_l = box(0.1200, 0.1000, 0.2000)
+  | bevel(all, 0.0300, 2)
+  | unwrap(tile=0.32)
+  | mat("pad_outer_plate_l", color=(1.0, 1.0, 1.0), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png")
+  | move(-1.3800, -0.3500, 3.8000)
+
+pad_outer_plate_slot_l = box(0.0250, 0.0200, 0.1200)
+  | bevel(all, 0.0060, 2)
+  | mat("pad_outer_plate_slot_l", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
+  | move(-1.3800, -0.4050, 3.8200)
 
 pad_plate_l = extrude2d([(-0.1600,-0.1300), (0.1400,-0.1500), (0.1900,-0.0200), (0.1400,0.1400), (-0.1000,0.1500), (-0.1800,0.0500)], -0.0500, 0.0500)
   | bevel(all, 0.0400, 2)

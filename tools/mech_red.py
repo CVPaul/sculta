@@ -255,6 +255,9 @@ def build():
         add(bevel_box("hip_skirt_" + tag, (0.20, 0.36, 0.42), (0.66 * side, 0, 2.20), 0.05, "red"))
         add(bevel_box("hip_skirt_trim_" + tag, (0.22, 0.06, 0.30), (0.66 * side, -0.20, 2.20), 0.02, "red_dark"))
         add(bevel_box("hip_skirt_slot_" + tag, (0.06, 0.03, 0.16), (0.66 * side, -0.245, 2.20), 0.01, "frame"))
+        add(bevel_box("hip_actuator_" + tag, (0.14, 0.18, 0.18), (0.47 * side, -0.17, 2.42), 0.03, "frame"))
+        add(cyl("hip_actuator_piston_" + tag, 0.035, 0.22, (0.47 * side, -0.26, 2.44), "z", "steel", segs=20))
+        add(bolt("hip_actuator_bolt_" + tag, 0.47 * side, -0.28, 2.36, r=0.018, h=0.018))
 
     add(loft_round("abdomen", [
         (2.44, 0.35, 0.26, 0.0),
@@ -414,6 +417,8 @@ def build():
         add(pauldron_cap("pad_outer_shell_" + tag, side, 1.04, 3.56, x0=0.18, x1=0.44,
                          steps=10, n=24, h_base=0.36, h_bump=0.06,
                          b_base=0.39, b_bump=0.06, key="red_mid", power=2.6))
+        add(bevel_box("pad_outer_plate_" + tag, (0.12, 0.10, 0.20), (1.38 * side, -0.35, 3.80), 0.03, "red"))
+        add(bevel_box("pad_outer_plate_slot_" + tag, (0.025, 0.02, 0.12), (1.38 * side, -0.405, 3.82), 0.006, "frame"))
         pad_plate_pts = [
             (-0.16, -0.13), (0.14, -0.15), (0.19, -0.02), (0.14, 0.14),
             (-0.10, 0.15), (-0.18, 0.05),
@@ -687,7 +692,8 @@ def rig(part_names, pose_test=False):
         upper = [
             f"shoulder_ball_{tag}", f"shoulder_axle_{tag}", f"socket_{tag}",
             f"pauldron_{tag}", f"pad_rim_{tag}", f"pad_plate_{tag}", f"pad_top_{tag}",
-            f"pad_outer_shell_{tag}", f"pad_lip_{tag}", f"pad_lip_slot_{tag}", f"pad_frame_{tag}",
+            f"pad_outer_shell_{tag}", f"pad_outer_plate_{tag}", f"pad_outer_plate_slot_{tag}",
+            f"pad_lip_{tag}", f"pad_lip_slot_{tag}", f"pad_frame_{tag}",
             f"pad_vent_{tag}", f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"shoulder_guard_{tag}",
             f"shoulder_guard_trim_{tag}", f"shoulder_piston_{tag}", f"shoulder_hose_{tag}",
             f"pad_outer_vent_{tag}", f"pad_outer_slat_a_{tag}", f"pad_outer_slat_b_{tag}",
