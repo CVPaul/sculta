@@ -454,6 +454,27 @@ unchanged.
 - The new head fins and chest plates are still simple bevelled boxes; the head and chest remain
   far less detailed than the reference. Still a blockout, not 1:1.
 
+## Round 26 — reference comparison; remove fin, expose shoulder mechanics (v0.43)
+
+- Built a local side-by-side comparison image (`sandbox/ref-vs-current.png`; not committed because
+  it contains the reference art) between the reference concept and the round-25 hero. Ranked
+  differences: (1) sky/clouds and warm light still much flatter; (2) camera is higher/farther,
+  with a large empty sand foreground instead of the reference's low, close hero angle;
+  (3) the reference has a rounded low helmet, while we had a tall swept fin; (4) the reference's
+  shoulder interiors show large black mechanical clusters; (5) the reference torso tapers into a
+  black, busy midriff; (6) the open hand is larger and more articulated, and the gun is held
+  closer to the body; (7) the reference surface is matte, warmer and more edge-worn.
+- Acting on (3) and (4): removed the tall `crest_fin` loft and `crest_edge` tube, keeping the low
+  `crest_base` ridge. Changed `shoulder_guard` from red to black frame and added a red_dark lower
+  trim, a steel piston and a steel hose on each shoulder front. New parts are in the upper-arm
+  carries; head carries no longer list the removed fin/edge. The model is now **357 parts**;
+  rig checks report **12 joints, 356 driven parts**.
+- Rigged rest equals the unrigged preview SHA-256 (`a1c926c6…c882f6d9`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **384 parts** (356 mech + 28 env) and
+  the hero was re-rendered; eval and render exit 0.
+- Still far from 1:1; the other ranked differences (sky/light, camera, head mounting, shoulder
+  interior volume, forearm/hand size, surface finish) remain open.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

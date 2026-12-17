@@ -390,18 +390,6 @@ def build():
     for k, xo in enumerate((-0.06, 0.0, 0.06), start=1):
         add(bevel_box(f"mouth_slat_{k}", (0.035, 0.02, 0.018), (xo, -0.322, 4.00), 0.005, "steel"))
     add(bevel_box("crest_base", (0.15, 0.30, 0.10), (0, 0.0, 4.31), 0.03, "red_dark"))
-    add(loft_round("crest_fin", [
-        (4.20, 0.045, 0.16, 0.00),
-        (4.30, 0.040, 0.20, 0.02),
-        (4.40, 0.034, 0.18, 0.07),
-        (4.48, 0.028, 0.13, 0.13),
-        (4.53, 0.022, 0.08, 0.19),
-        (4.57, 0.012, 0.035, 0.25),
-    ], (0, 0, 0), "red", power=2.2, n=16, segs=32, smooth=40))
-    add(tube("crest_edge", [
-        (0, -0.17, 4.21), (0, -0.19, 4.31), (0, -0.12, 4.41),
-        (0, -0.01, 4.49), (0, 0.10, 4.54), (0, 0.21, 4.58),
-    ], 0.009, "steel"))
 
     # ---------------------------------------------------------------- arms
     for side, tag in ((1, "r"), (-1, "l")):
@@ -432,7 +420,12 @@ def build():
         add(bevel_box("pad_vent_" + tag, (0.20, 0.04, 0.085), (1.30 * side, -0.455, 3.68), 0.012, "frame"))
         add(bevel_box("pad_slat_a_" + tag, (0.15, 0.015, 0.012), (1.30 * side, -0.48, 3.70), 0.004, "steel"))
         add(bevel_box("pad_slat_b_" + tag, (0.15, 0.015, 0.012), (1.30 * side, -0.48, 3.66), 0.004, "steel"))
-        add(bevel_box("shoulder_guard_" + tag, (0.34, 0.14, 0.26), (1.12 * side, -0.25, 3.34), 0.05, "red"))
+        add(bevel_box("shoulder_guard_" + tag, (0.34, 0.14, 0.26), (1.12 * side, -0.25, 3.34), 0.05, "frame"))
+        add(bevel_box("shoulder_guard_trim_" + tag, (0.38, 0.08, 0.07), (1.12 * side, -0.28, 3.25), 0.02, "red_dark"))
+        add(cyl("shoulder_piston_" + tag, 0.032, 0.22, (0.98 * side, -0.30, 3.36), "z", "steel", segs=16))
+        add(tube("shoulder_hose_" + tag, [
+            (1.00 * side, -0.29, 3.48), (0.96 * side, -0.32, 3.36), (0.92 * side, -0.29, 3.25),
+        ], 0.020, "steel"))
         add(loft_round("upper_arm_" + tag, [
             (2.82, 0.18, 0.19, 0.00),
             (3.00, 0.24, 0.25, 0.00),
@@ -668,10 +661,10 @@ def rig(part_names, pose_test=False):
         "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "ear_r",
         "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
         "nose_ridge", "forehead", "mouth_vent", "mouth_slat_1", "mouth_slat_2",
-        "mouth_slat_3", "crest_base", "crest_fin", "brow_wing_r", "brow_wing_l",
+        "mouth_slat_3", "crest_base", "brow_wing_r", "brow_wing_l",
         "temple_r", "temple_l", "temple_slot_r", "temple_slot_l",
         "jaw_r", "jaw_l", "face_bolt_r", "face_bolt_l", "face_vent_r", "face_vent_l",
-        "chin_vent", "chin_slat_a", "chin_slat_b", "ear_ring_r", "ear_ring_l", "crest_edge",
+        "chin_vent", "chin_slat_a", "chin_slat_b", "ear_ring_r", "ear_ring_l",
         "face_bar_r", "face_bar_l", "head_fin_r", "head_fin_l",
     ])
 
@@ -681,6 +674,7 @@ def rig(part_names, pose_test=False):
             f"pauldron_{tag}", f"pad_rim_{tag}", f"pad_plate_{tag}", f"pad_top_{tag}",
             f"pad_outer_shell_{tag}", f"pad_lip_{tag}", f"pad_lip_slot_{tag}", f"pad_frame_{tag}",
             f"pad_vent_{tag}", f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"shoulder_guard_{tag}",
+            f"shoulder_guard_trim_{tag}", f"shoulder_piston_{tag}", f"shoulder_hose_{tag}",
             f"pad_outer_vent_{tag}", f"pad_outer_slat_a_{tag}", f"pad_outer_slat_b_{tag}",
             f"upper_plate_{tag}", f"bicep_plate_{tag}", f"bicep_slot_a_{tag}",
             f"bicep_slot_b_{tag}",
