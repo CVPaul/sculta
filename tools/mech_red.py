@@ -431,7 +431,8 @@ def build():
         ], 0.014, "steel"))
         add(cyl("flank_inner_piston_" + tag, 0.02, 0.26, (0.76 * side, -0.19, 3.04), "z", "steel", segs=16))
         add(bevel_box("chest_upper_" + tag, (0.28, 0.10, 0.10), (0.52 * side, -0.52, 3.82), 0.03, "red_dark", rot=(0, -10 * side, 0)))
-        add(bolt("chest_upper_bolt_" + tag, 0.63 * side, -0.585, 3.82, r=0.018, h=0.02))
+        add(bevel_box("chest_upper_layer_" + tag, (0.26, 0.08, 0.10), (0.36 * side, -0.56, 3.88), 0.02, "red", rot=(0, -10 * side, 0)))
+        add(bolt("chest_upper_layer_bolt_" + tag, 0.44 * side, -0.61, 3.88, r=0.018, h=0.02))
 
     add(plate_xz("chest_center", [(-0.14, -0.10), (0.14, -0.10), (0.18, 0.06), (-0.18, 0.06)],
                  0.10, (0, -0.55, 3.18), "red_dark", 0.03))

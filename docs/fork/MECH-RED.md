@@ -1834,6 +1834,18 @@ unchanged.
 - The core top now has pipes, but the chest still lacks the reference's sculpted armor layers.
   Still a blockout, not 1:1.
 
+## Round 129 — layered upper chest plates (v0.145)
+
+- Replaced the single upper chest bolt with an angled red layer plate
+  (0.26 × 0.08 × 0.10 m at x ±0.36, y −0.56, z 3.88 m, rotated 10°) plus a steel bolt, on each
+  side. Static with the torso.
+- The model is now **824 parts**; rig checks report **12 joints, 823 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`3fb77f63…3ffd9eee`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **852 parts** (823 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The upper chest now has an extra layer under the collar, but the chest is still simpler than
+  the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
