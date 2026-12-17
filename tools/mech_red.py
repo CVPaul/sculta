@@ -662,6 +662,9 @@ def build():
         add(bevel_box("knee_venting_backing_" + tag, (0.12, 0.06, 0.14), (x, -0.15, 1.33), 0.01, "frame"))
         add(bevel_box("knee_inner_bar_" + tag, (0.016, 0.02, 0.10), (x, -0.275, 1.33), 0.004, "steel"))
         add(bevel_box("knee_side_plate_" + tag, (0.035, 0.20, 0.20), (x + 0.21 * side, -0.20, 1.30), 0.012, "red_dark"))
+        add(cyl("knee_hinge_out_" + tag, 0.10, 0.04, (x + 0.24 * side, 0, 1.30), "x", "frame", segs=24))
+        add(cyl("knee_hinge_in_" + tag, 0.10, 0.04, (x - 0.24 * side, 0, 1.30), "x", "frame", segs=24))
+        add(cyl("knee_hinge_bolt_" + tag, 0.028, 0.06, (x + 0.265 * side, 0, 1.30), "x", "steel", segs=14))
         add(bevel_box("knee_trim_" + tag, (0.18, 0.04, 0.10), (x, -0.365, 1.28), 0.02, "red_dark"))
         add(loft_round("shin_" + tag, [
             (0.34, 0.21, 0.23, 0.00),
@@ -694,7 +697,9 @@ def build():
         add(bevel_box("shin_side_inner_plate_" + tag, (0.03, 0.18, 0.22), (0.54 * side - 0.33 * side, -0.01, 0.84), 0.012, "red"))
         add(bevel_box("calf_" + tag, (0.30, 0.14, 0.38), (0.54 * side, 0.32, 0.82), 0.04, "frame"))
         add(sphere("ankle_" + tag, 0.17, (0.54 * side, 0, 0.32), "frame"))
-        add(bevel_box("ankle_guard_" + tag, (0.28, 0.22, 0.18), (0.54 * side, -0.10, 0.26), 0.04, "red"))
+        add(bevel_box("ankle_guard_" + tag, (0.28, 0.22, 0.18), (0.54 * side, -0.10, 0.26), 0.04, "red",
+                      cutouts=[(0.10, 0.20, 0.06, 0.0, 0.0, 0.0)]))
+        add(bevel_box("ankle_window_bar_" + tag, (0.08, 0.02, 0.012), (0.54 * side, -0.22, 0.26), 0.004, "steel"))
         foot_rot = (0, 0, 8.0 * side)
         add(bevel_box("sole_" + tag, (0.44, 0.82, 0.12), (0.55 * side, -0.14, 0.06), 0.03, "black", rot=foot_rot))
         add(bevel_box("foot_" + tag, (0.42, 0.60, 0.22), (0.55 * side, -0.10, 0.20), 0.08, "red", rot=foot_rot))
@@ -865,10 +870,11 @@ def rig(part_names, pose_test=False):
             f"shin_plate_{tag}", f"shin_layer_{tag}", f"shin_venting_backing_{tag}",
             f"shin_inner_bar_{tag}1", f"shin_inner_bar_{tag}2", f"calf_{tag}", f"shin_bolt_a_{tag}",
             f"shin_side_base_{tag}", f"shin_side_plate_{tag}", f"shin_side_bolt_a_{tag}", f"shin_side_bolt_b_{tag}",
-            f"shin_side_inner_base_{tag}", f"shin_side_inner_plate_{tag}",            f"shin_bolt_b_{tag}",
+            f"shin_side_inner_base_{tag}", f"shin_side_inner_plate_{tag}",
+            f"knee_hinge_out_{tag}", f"knee_hinge_in_{tag}", f"knee_hinge_bolt_{tag}",            f"shin_bolt_b_{tag}",
         ]
         ankle = [
-            f"ankle_guard_{tag}", f"sole_{tag}", f"foot_{tag}", f"toe_{tag}",
+            f"ankle_guard_{tag}", f"ankle_window_bar_{tag}", f"sole_{tag}", f"foot_{tag}", f"toe_{tag}",
             f"toe_ridge_{tag}", f"heel_{tag}", f"heel_cap_{tag}", f"instep_{tag}",
         ]
         joint(f"thigh_{tag}", [1, 0, 0], [0.47 * side, 0, 2.20], [-45, 75], thigh)

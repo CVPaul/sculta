@@ -432,6 +432,9 @@
         "shin_side_bolt_b_r",
         "shin_side_inner_base_r",
         "shin_side_inner_plate_r",
+        "knee_hinge_out_r",
+        "knee_hinge_in_r",
+        "knee_hinge_bolt_r",
         "shin_bolt_b_r"
       ],
       "parent": "thigh_r"
@@ -454,6 +457,7 @@
       ],
       "carries": [
         "ankle_guard_r",
+        "ankle_window_bar_r",
         "sole_r",
         "foot_r",
         "toe_r",
@@ -666,6 +670,9 @@
         "shin_side_bolt_b_l",
         "shin_side_inner_base_l",
         "shin_side_inner_plate_l",
+        "knee_hinge_out_l",
+        "knee_hinge_in_l",
+        "knee_hinge_bolt_l",
         "shin_bolt_b_l"
       ],
       "parent": "thigh_l"
@@ -688,6 +695,7 @@
       ],
       "carries": [
         "ankle_guard_l",
+        "ankle_window_bar_l",
         "sole_l",
         "foot_l",
         "toe_l",

@@ -988,6 +988,19 @@ unchanged.
 - The legs are more layered now but still far from the reference's multi-plate construction
   and slender proportions. Still a blockout, not 1:1.
 
+## Round 63 — knee hinges and ankle windows (v0.79)
+
+- Added black knee hinge cylinders (r 0.10 m, h 0.04 m) on both sides of each knee at
+  x ±0.24·side, plus a steel axle bolt on the outer side (x + 0.265·side). The hinges are in the
+  shin carries. Cut a 0.10 × 0.20 × 0.06 m window through each red ankle guard and added a steel
+  bar inside it, exposing the black ankle ball; the bar is in the ankle carries.
+- The model is now **478 parts**; rig checks report **12 joints, 477 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`e1cd9ae5…4b53a3e2`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **506 parts** (477 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The knees now have visible side hinges and the ankles a real window, but the legs still lack
+  the reference's full mechanical structure and proportions. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
