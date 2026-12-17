@@ -448,6 +448,17 @@ def build():
     add(tube("back_upper_hose_l", [
         (-0.28, 0.60, 3.68), (-0.40, 0.56, 3.75), (-0.28, 0.51, 3.84),
     ], 0.018, "steel"))
+    add(bevel_box("lowback_plate", (0.60, 0.08, 0.22), (0, 0.44, 2.92), 0.025, "red_dark",
+                  cutouts=[(0.22, 0.20, 0.10, 0.0, 0.0, 0.0)]))
+    add(bevel_box("lowback_backing", (0.24, 0.04, 0.12), (0, 0.41, 2.92), 0.008, "frame"))
+    add(bevel_box("lowback_bar_a", (0.18, 0.02, 0.02), (0, 0.46, 2.88), 0.004, "steel"))
+    add(bevel_box("lowback_bar_b", (0.18, 0.02, 0.02), (0, 0.46, 2.96), 0.004, "steel"))
+    add(tube("lowback_hose_r", [
+        (0.28, 0.60, 3.06), (0.34, 0.54, 3.00), (0.24, 0.48, 2.96),
+    ], 0.018, "steel"))
+    add(tube("lowback_hose_l", [
+        (-0.28, 0.60, 3.06), (-0.34, 0.54, 3.00), (-0.24, 0.48, 2.96),
+    ], 0.018, "steel"))
     add(bevel_box("backpack_top", (0.56, 0.24, 0.10), (0, 0.57, 3.67), 0.03, "red"))
     for side, tag in ((1, "r"), (-1, "l")):
         add(cyl("exhaust_" + tag, 0.10, 0.42, (0.27 * side, 0.72, 3.36), "z", "frame"))

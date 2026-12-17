@@ -1165,6 +1165,19 @@ unchanged.
 - The upper back is more articulated, but most of the torso back below the backpack is still
   plain and the legs still lack the reference's dense mechanics. Still a blockout, not 1:1.
 
+## Round 76 — lower back plate, vent and hoses (v0.92)
+
+- Added a red_dark lower back plate (0.60 × 0.08 × 0.22 m at y 0.44, z 2.92 m) with a
+  0.22 × 0.20 × 0.10 m through-vent, black backing and two steel bars. Added two steel hoses
+  from the bottom of the backpack down to the new plate. All pieces are root-carried.
+- The model is now **539 parts**; rig checks report **12 joints, 538 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`3a9275df…cd3ddc2f`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **567 parts** (538 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. The rear studio
+  render confirms the lower back plate, vent and hoses.
+- The back now has upper and lower armor layers with exposed lines, but the waist sides and
+  legs still lack the reference's dense mechanical detail. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
