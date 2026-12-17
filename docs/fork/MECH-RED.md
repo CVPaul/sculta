@@ -2322,6 +2322,18 @@ unchanged.
 - The backpack top now has a central sensor as well as the two stacks, but the back silhouette
   remains simpler than the reference. Still a blockout, not 1:1.
 
+## Round 170 — backpack pod hoses (v0.186)
+
+- Added two short steel hoses linking the backpack top sensor pod to the two top stacks. Static
+  with the torso.
+- The model is now **1042 parts**; rig checks report **12 joints, 1041 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`b7e31dfd…866ebc9b`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1070 parts** (1041 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the hoses.
+- The backpack top now has a connected sensor pod, but the back silhouette remains simpler than
+  the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

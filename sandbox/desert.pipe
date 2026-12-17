@@ -2187,6 +2187,18 @@ backpack_top_pod_lens = cylinder(0.0300, 0.0300, segs=20)
   | move(0, 0, -0.0600)
   | move(0, 0, 0.0600)
 
+backpack_top_pod_hose_r = tube([(0.0900,0.6000,3.7200), (0.1300,0.6100,3.7300), (0.1700,0.6000,3.7200)], r=0.0120)
+  | mat("backpack_top_pod_hose_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(0, 0, 0.1200)
+  | move(0, 0, -0.0600)
+  | move(0, 0, 0.0600)
+
+backpack_top_pod_hose_l = tube([(-0.0900,0.6000,3.7200), (-0.1300,0.6100,3.7300), (-0.1700,0.6000,3.7200)], r=0.0120)
+  | mat("backpack_top_pod_hose_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(0, 0, 0.1200)
+  | move(0, 0, -0.0600)
+  | move(0, 0, 0.0600)
+
 backpack_rear_brace_r = box(0.0500, 0.0400, 0.4000)
   | bevel(all, 0.0100, 2)
   | mat("backpack_rear_brace_r", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
