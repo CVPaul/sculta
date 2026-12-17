@@ -824,6 +824,19 @@ unchanged.
 - The bay has two stepped corners now but is still a small framed opening; the reference's
   large irregular shoulder cavities remain out of reach. Still a blockout, not 1:1.
 
+## Round 51 — second upper vent in each shoulder (v0.67)
+
+- Added a fourth local cutter to each shoulder shell (`0.08 × 0.28 × 0.08 m` at local
+  (−0.34, −0.32, 0.37)), opening a separate rectangular vent above the main bay at roughly
+  x 1.37..1.45 m, z 3.86..3.94 m. A 0.10 × 0.06 × 0.10 m black backing and a steel cross-bar
+  were added inside it (upper-arm carries).
+- The model is now **428 parts**; rig checks report **12 joints, 427 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`faf32f07…767655e2`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **456 parts** (427 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The shoulder now has a tall main bay plus a small upper vent, but both are still small framed
+  openings rather than the reference's large irregular shoulder cavities. Still a blockout.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

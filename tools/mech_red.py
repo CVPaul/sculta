@@ -457,8 +457,11 @@ def build():
                          b_base=0.39, b_bump=0.06, key="red_mid", power=2.6,
                          cutouts=[(0.38, 0.28, 0.13, -0.06, -0.32, 0.355),
                                   (0.09, 0.28, 0.05, -0.205, -0.32, 0.315),
-                                  (0.07, 0.28, 0.05, 0.095, -0.32, 0.395)]))
+                                  (0.07, 0.28, 0.05, 0.095, -0.32, 0.395),
+                                  (0.08, 0.28, 0.08, -0.34, -0.32, 0.37)]))
         add(bevel_box("pad_cut_backing_" + tag, (0.13, 0.06, 0.38), (1.395 * side, -0.21, 3.62), 0.01, "frame"))
+        add(bevel_box("pad_upper_vent_backing_" + tag, (0.10, 0.06, 0.10), (1.41 * side, -0.21, 3.90), 0.01, "frame"))
+        add(bevel_box("pad_upper_vent_bar_" + tag, (0.07, 0.018, 0.014), (1.41 * side, -0.30, 3.90), 0.004, "steel"))
         add(tube("pad_bay_hose_a_" + tag, [
             (1.35 * side, -0.39, 3.79), (1.365 * side, -0.42, 3.62), (1.35 * side, -0.39, 3.45),
         ], 0.016, "steel"))
@@ -752,7 +755,7 @@ def rig(part_names, pose_test=False):
         upper = [
             f"shoulder_ball_{tag}", f"shoulder_axle_{tag}", f"socket_{tag}",
             f"pauldron_{tag}", f"pad_rim_{tag}", f"pad_plate_{tag}", f"pad_top_{tag}",
-            f"pad_cut_backing_{tag}", f"pad_outer_shell_{tag}", f"pad_bay_hose_a_{tag}",
+            f"pad_cut_backing_{tag}", f"pad_upper_vent_backing_{tag}", f"pad_upper_vent_bar_{tag}", f"pad_outer_shell_{tag}", f"pad_bay_hose_a_{tag}",
             f"pad_bay_hose_b_{tag}", f"pad_bay_hose_c_{tag}", f"pad_bay_piston_{tag}",
             f"pad_bay_brace_{tag}", f"pad_bay_trim_top_{tag}", f"pad_bay_trim_bottom_{tag}",
             f"pad_bay_trim_left_{tag}", f"pad_bay_trim_right_{tag}",
