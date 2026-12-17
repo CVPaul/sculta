@@ -322,6 +322,8 @@ def build():
         add(cyl("hip_skirt_bolt_b_" + tag, 0.018, 0.02, (0.81 * side, -0.08, 2.06), "x", "steel", segs=12))
         add(bevel_box("hip_skirt_rear_plate_" + tag, (0.18, 0.05, 0.30), (0.66 * side, 0.21, 2.20), 0.018, "red_dark",
                       cutouts=[(0.08, 0.20, 0.16, 0.0, 0.0, 0.0)]))
+        add(bolt("hip_skirt_rear_bolt_a_" + tag, 0.66 * side - 0.05, 0.245, 2.28, r=0.012, h=0.012))
+        add(bolt("hip_skirt_rear_bolt_b_" + tag, 0.66 * side + 0.05, 0.245, 2.28, r=0.012, h=0.012))
         add(bevel_box("hip_skirt_rear_backing_" + tag, (0.10, 0.04, 0.18), (0.66 * side, 0.02, 2.20), 0.008, "frame"))
         add(bevel_box("hip_skirt_rear_bar_" + tag, (0.07, 0.02, 0.02), (0.66 * side, 0.20, 2.20), 0.004, "steel"))
         add(bevel_box("hip_actuator_" + tag, (0.14, 0.18, 0.18), (0.47 * side, -0.17, 2.42), 0.03, "frame"))
@@ -1444,7 +1446,7 @@ def rig(part_names, pose_test=False):
             f"hip_skirt_trim_{tag}", f"hip_skirt_cap_{tag}", f"hip_skirt_cap_bar_a_{tag}", f"hip_skirt_cap_bar_b_{tag}",
             f"hip_skirt_backing_{tag}", f"hip_skirt_bar_{tag}",
             f"hip_skirt_plate_{tag}", f"hip_skirt_bolt_a_{tag}", f"hip_skirt_bolt_b_{tag}",
-            f"hip_skirt_rear_plate_{tag}", f"hip_skirt_rear_backing_{tag}", f"hip_skirt_rear_bar_{tag}",
+            f"hip_skirt_rear_plate_{tag}", f"hip_skirt_rear_bolt_a_{tag}", f"hip_skirt_rear_bolt_b_{tag}", f"hip_skirt_rear_backing_{tag}", f"hip_skirt_rear_bar_{tag}",
             f"hip_skirt_side_backing_{tag}", f"hip_skirt_side_bar_{tag}",
             f"thigh_plate_{tag}", f"thigh_layer_{tag}", f"thigh_seam_{tag}", f"thigh_seam_bolt_a_{tag}",
             f"thigh_seam_bolt_b_{tag}", f"thigh_side_seam_{tag}", f"thigh_side_seam_bolt_{tag}",

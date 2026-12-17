@@ -2521,6 +2521,17 @@ unchanged.
 - The hip skirts now have a top cap, but the pelvis silhouette is still simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 188 — hip skirt rear bolts (v0.204)
+
+- Added two steel bolts on each rear hip skirt plate. All are in the thigh carries.
+- The model is now **1116 parts**; rig checks report **12 joints, 1115 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`97a38d9c…0491e977`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1144 parts** (1115 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the bolts.
+- The rear hip skirts now have fasteners, but the pelvis silhouette is still simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
