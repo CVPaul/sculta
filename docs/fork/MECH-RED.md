@@ -1422,6 +1422,18 @@ unchanged.
 - The shoulder front now has a single tall opening, but the cavity remains shallow compared to
   the reference's deep open shoulder interior. Still a blockout, not 1:1.
 
+## Round 96 — wider shoulder front opening with a diagonal stay (v0.112)
+
+- Widened the three merged shoulder front cutouts from 0.18 m to 0.22 m in X, enlarged the
+  tall black backing to 0.24 × 0.04 × 0.30 m, and added a diagonal steel stay
+  (1.09→1.23 m span, z 3.61→3.85 m) behind the opening. The stay is in the upper-arm carries.
+- The model is now **648 parts**; rig checks report **12 joints, 647 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`199ccdc2…cccfc9c8`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **676 parts** (647 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The shoulder opening is wider and the diagonal stay adds interior structure, but the cavity
+  is still shallower than the reference's deep open shoulder. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
