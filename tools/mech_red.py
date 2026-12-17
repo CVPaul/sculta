@@ -754,6 +754,12 @@ def build():
         add(bevel_box("upper_outer_bar_" + tag, (0.015, 0.08, 0.02), (1.43 * side, -0.02, 3.07), 0.004, "steel"))
         add(cyl("upper_outer_bolt_a_" + tag, 0.016, 0.02, (1.43 * side, -0.10, 3.18), "x", "steel", segs=12))
         add(cyl("upper_outer_bolt_b_" + tag, 0.016, 0.02, (1.43 * side, 0.10, 3.18), "x", "steel", segs=12))
+        add(bevel_box("upper_rear_plate_" + tag, (0.26, 0.08, 0.30), (1.10 * side, 0.28, 3.08), 0.03, "red_dark",
+                      cutouts=[(0.10, 0.16, 0.06, 0.0, 0.0, 0.0)]))
+        add(bevel_box("upper_rear_backing_" + tag, (0.12, 0.04, 0.08), (1.10 * side, 0.23, 3.08), 0.008, "frame"))
+        add(bevel_box("upper_rear_bar_" + tag, (0.08, 0.02, 0.02), (1.10 * side, 0.325, 3.08), 0.004, "steel"))
+        add(bolt("upper_rear_bolt_a_" + tag, 1.10 * side - 0.09, 0.33, 3.16, r=0.014, h=0.014))
+        add(bolt("upper_rear_bolt_b_" + tag, 1.10 * side + 0.09, 0.33, 3.16, r=0.014, h=0.014))
         add(bevel_box("bicep_plate_" + tag, (0.30, 0.08, 0.26), (1.10 * side, -0.255, 3.06), 0.04, "red",
                       cutouts=[(0.028, 0.20, 0.15, -0.05, 0.0, 0.0),
                                (0.028, 0.20, 0.15, 0.05, 0.0, 0.0)]))
@@ -1219,6 +1225,8 @@ def rig(part_names, pose_test=False):
             f"pad_outer_vent_{tag}", f"pad_outer_slat_a_{tag}", f"pad_outer_slat_b_{tag}",
             f"upper_plate_{tag}", f"upper_outer_plate_{tag}", f"upper_outer_backing_{tag}",
             f"upper_outer_bar_{tag}", f"upper_outer_bolt_a_{tag}", f"upper_outer_bolt_b_{tag}",
+            f"upper_rear_plate_{tag}", f"upper_rear_backing_{tag}", f"upper_rear_bar_{tag}",
+            f"upper_rear_bolt_a_{tag}", f"upper_rear_bolt_b_{tag}",
             f"bicep_plate_{tag}", f"bicep_venting_backing_{tag}",
             f"upper_arm_cuff_lower_{tag}", f"upper_arm_cuff_bolt_a_{tag}", f"upper_arm_cuff_bolt_b_{tag}",
             f"bicep_inner_bar_a_{tag}", f"bicep_inner_bar_b_{tag}",
