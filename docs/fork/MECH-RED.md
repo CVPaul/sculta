@@ -1060,6 +1060,18 @@ unchanged.
 - The upper body now sits lower and the waist is more compressed, but the torso/head are still
   large and the proportions only modestly closer to the reference. Still a blockout, not 1:1.
 
+## Round 68 — thigh and shin front plates widened (v0.84)
+
+- Widened the thigh plate outline by about 15% in X (half-width 0.22 → 0.25 m) and its
+  red_dark layer accordingly; widened the shin plate by about 12% (half-width 0.20 → 0.22 m)
+  and its layer. The side armor, slots and knee hinge positions are unchanged.
+- Part count stays **486**; rig checks report **12 joints, 485 driven parts**. A fresh unrigged
+  preview matches the rigged rest render (`8e445634…914a8cb2`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` remains **514 parts** (485 mech + 29 env) and the 1024 hero plus
+  local comparison were rebuilt; eval and render exit 0.
+- The legs are wider and read slightly heavier, but the body still has the reference's layered
+  knee/shin construction and the surface detail is still sparse. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
