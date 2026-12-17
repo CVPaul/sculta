@@ -349,6 +349,7 @@ def build():
     add(bolt("sternum_bolt", 0, -0.635, 3.73, r=0.018, h=0.018))
     add(cyl("core_bezel", 0.27, 0.14, (0, -0.60, 3.40), "y", "red_dark"))
     add(torus("core_ring", 0.205, 0.032, (0, -0.68, 3.40), "frame", axis="y"))
+    add(torus("core_outer_ring", 0.31, 0.025, (0, -0.635, 3.40), "red_dark", axis="y", segs=48, rings=16))
     add(cyl("core_glow", 0.16, 0.045, (0, -0.675, 3.40), "y", "glow"))
     add(cyl("core_hot", 0.075, 0.035, (0, -0.705, 3.40), "y", "glow_hot"))
     for k in range(6):

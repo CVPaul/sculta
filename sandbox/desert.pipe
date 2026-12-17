@@ -599,6 +599,11 @@ core_ring = torus(0.2050, 0.0320, segs=40, rings=18)
   | rot(90, 0, 0)
   | move(0.0000, -0.6800, 3.4000)
 
+core_outer_ring = torus(0.3100, 0.0250, segs=48, rings=16)
+  | mat("core_outer_ring", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
+  | rot(90, 0, 0)
+  | move(0.0000, -0.6350, 3.4000)
+
 core_glow = cylinder(0.1600, 0.0450, segs=32)
   | mat("core_glow", color=(0.85, 0.30, 0.08), metallic=0.0, roughness=0.35, emissive=(1.0, 0.38, 0.10), emissive_strength=4.5)
   | rot(90, 0, 0)

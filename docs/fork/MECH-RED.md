@@ -621,6 +621,21 @@ unchanged.
   **12 joints / 398 driven**). The result is closer in temperature and brightness than round 35
   but still flatter than the reference's sunlit red; shapes remain blockout-level.
 
+## Round 37 — outer core ring; rejected hidden shoulder seam (v0.53)
+
+- Added a red_dark outer ring around the chest core (major radius 0.31 m, tube 0.025 m,
+  y −0.635 m) behind the existing small ring, giving the core a thicker layered socket.
+- Tried a narrow dark seam band around the shoulder where the main cap meets the red_mid outer
+  shell. A red_dark version was nearly invisible; moving it outward and making it black still
+  left it hidden behind the front plate and top ridge. The seam part and its carry entry were
+  removed; the shoulder step therefore remains the tonal step from round 31.
+- The model is now **400 parts**; rig checks report **12 joints, 399 driven parts**. Rigged rest
+  render equals the unrigged preview SHA-256 (`454ba89a…ccdd7c6e`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` is regenerated at **428 parts** (399 mech + 29 env) and the 1024
+  hero plus local comparison were rebuilt; eval and render exit 0.
+- The core ring is still a simple torus; the shoulder still lacks a true dark seam or real
+  cut-out. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
