@@ -1712,6 +1712,18 @@ unchanged.
 - The lower shin now has front and side layered plates, but the shin silhouette still remains
   simpler than the reference. Still a blockout, not 1:1.
 
+## Round 119 — lower knee cuff (v0.135)
+
+- Added a red_dark lower knee cuff (0.30 × 0.08 × 0.07 m at y −0.34, z 1.10 m) below each knee
+  guard with two steel bolts. The cuff and bolts are in the shin carries.
+- The model is now **773 parts**; rig checks report **12 joints, 772 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`47bb6751…a6735d1a`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **801 parts** (772 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A knee close crop
+  confirmed the new lower cuff.
+- The knee now has upper and lower cuffs, but the lower-leg/joint silhouette is still simpler
+  than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

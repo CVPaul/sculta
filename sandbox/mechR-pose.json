@@ -588,7 +588,10 @@
         "knee_hinge_out_r",
         "knee_hinge_in_r",
         "knee_hinge_bolt_r",
-        "shin_bolt_b_r"
+        "shin_bolt_b_r",
+        "knee_cuff_lower_r",
+        "knee_lower_bolt_a_r",
+        "knee_lower_bolt_b_r"
       ],
       "parent": "thigh_r"
     },
@@ -946,7 +949,10 @@
         "knee_hinge_out_l",
         "knee_hinge_in_l",
         "knee_hinge_bolt_l",
-        "shin_bolt_b_l"
+        "shin_bolt_b_l",
+        "knee_cuff_lower_l",
+        "knee_lower_bolt_a_l",
+        "knee_lower_bolt_b_l"
       ],
       "parent": "thigh_l"
     },

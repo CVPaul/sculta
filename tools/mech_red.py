@@ -864,6 +864,9 @@ def build():
         add(bevel_box("knee_venting_backing_" + tag, (0.12, 0.06, 0.14), (x, -0.15, 1.33), 0.01, "frame"))
         add(bevel_box("knee_inner_bar_" + tag, (0.016, 0.02, 0.10), (x, -0.275, 1.33), 0.004, "steel"))
         add(bevel_box("knee_cuff_top_" + tag, (0.34, 0.08, 0.07), (x, -0.36, 1.56), 0.02, "red_dark"))
+        add(bevel_box("knee_cuff_lower_" + tag, (0.30, 0.08, 0.07), (x, -0.34, 1.10), 0.02, "red_dark"))
+        add(bolt("knee_lower_bolt_a_" + tag, x - 0.11, -0.385, 1.10, r=0.014, h=0.014))
+        add(bolt("knee_lower_bolt_b_" + tag, x + 0.11, -0.385, 1.10, r=0.014, h=0.014))
         add(bolt("knee_cuff_bolt_a_" + tag, x - 0.12, -0.405, 1.56, r=0.014, h=0.014))
         add(bolt("knee_cuff_bolt_b_" + tag, x + 0.12, -0.405, 1.56, r=0.014, h=0.014))
         add(bevel_box("knee_side_plate_" + tag, (0.035, 0.20, 0.20), (x + 0.21 * side, -0.20, 1.30), 0.012, "red_dark"))
@@ -1191,6 +1194,7 @@ def rig(part_names, pose_test=False):
             f"shin_lower_bar_{tag}", f"shin_lower_side_{tag}", f"shin_lower_side_backing_{tag}",
             f"shin_lower_side_bar_{tag}", f"boot_cuff_{tag}", f"shin_cuff_bolt_a_{tag}", f"shin_cuff_bolt_b_{tag}",
             f"knee_hinge_out_{tag}", f"knee_hinge_in_{tag}", f"knee_hinge_bolt_{tag}",            f"shin_bolt_b_{tag}",
+            f"knee_cuff_lower_{tag}", f"knee_lower_bolt_a_{tag}", f"knee_lower_bolt_b_{tag}",
         ]
         ankle = [
             f"ankle_guard_{tag}", f"ankle_window_bar_{tag}", f"ankle_guard_trim_{tag}", f"boot_gasket_{tag}",
