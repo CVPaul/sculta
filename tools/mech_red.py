@@ -320,6 +320,12 @@ def build():
         (2.95, 0.56, 0.39, 0.0),
         (3.06, 0.64, 0.42, 0.0),
     ], (0, 0, 0), "frame", power=3.2, n=24, smooth=38))
+    add(plate_xz("ab_transition", [(-0.18, -0.06), (0.18, -0.06), (0.22, 0.04),
+                                   (0.10, 0.10), (-0.10, 0.10), (-0.22, 0.04)],
+                 0.10, (0, -0.50, 3.03), "red_dark", 0.025))
+    for side, tag in ((1, "r"), (-1, "l")):
+        add(bevel_box("ab_link_side_" + tag, (0.18, 0.08, 0.10), (0.34 * side, -0.48, 3.04), 0.02, "red_dark",
+                      rot=(0, -8 * side, 0)))
     add(bevel_box("ab_rib_backing", (0.48, 0.025, 0.42), (0, -0.345, 2.76), 0.01, "red_dark"))
     for i, z in enumerate((2.58, 2.70, 2.82, 2.94), start=1):
         add(bevel_box(f"ab_rib_{i}", (0.54, 0.12, 0.08), (0, -0.31, z), 0.025, "frame",
