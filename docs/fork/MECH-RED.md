@@ -1135,6 +1135,20 @@ unchanged.
 - The backpack now has real vents, but the broad upper back shell is still smooth and the
   torso back below the backpack is largely bare. Still a blockout, not 1:1.
 
+## Round 74 — real vents in the shoulder backs (v0.90)
+
+- Added a seventh local cutout to each outer shoulder shell (`0.14 × 0.22 × 0.12 m` at local
+  (0.03, 0.42, 0.32)) to open a real vent in the back of the pauldron. Added a black backing
+  (0.13 × 0.06 × 0.17 m at y 0.33, z 3.53 m) and two horizontal steel bars (y 0.42, z 3.50/3.60
+  m). All new pieces are in the upper-arm carries.
+- The model is now **527 parts**; rig checks report **12 joints, 526 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`58b7d1fc…861fabf1`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **555 parts** (526 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. The rear studio
+  render confirms both shoulder-back vents.
+- Shoulder backs now have real vents, but the broad upper back shell and the torso back below
+  the backpack are still mostly plain. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
