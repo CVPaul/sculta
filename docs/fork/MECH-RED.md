@@ -2182,6 +2182,18 @@ unchanged.
 - The shin now reads as multiple plates rather than one shell, but the leg proportions are still
   different from the reference. Still a blockout, not 1:1.
 
+## Round 158 — thigh panel seams (v0.174)
+
+- Added a horizontal frame seam across each main thigh plate at z 1.52 m with two steel rivets
+  at its ends. All are in the thigh carries. (The first edit added the carries names before the
+  parts; the generator caught the missing names and the definitions were added before checks.)
+- The model is now **994 parts**; rig checks report **12 joints, 993 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`dac8c394…9ba3b2d4`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1022 parts** (993 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The thigh now reads as multiple plates, but the leg proportions remain different from the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
