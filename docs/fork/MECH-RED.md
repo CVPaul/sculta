@@ -1253,6 +1253,20 @@ unchanged.
 - The forearms now have front, side and rear real vents, but the arms still lack the
   reference's dense joint mechanics and layered surfaces. Still a blockout, not 1:1.
 
+## Round 83 — wrist hinges and real hand vent openings (v0.99)
+
+- Added black wrist hinge discs (r 0.07 m, thickness 0.04 m) on both sides of each wrist
+  (x ± 0.16·side around the wrist) and a steel axle bolt on the outer side; all are in the
+  forearm carries.
+- Cut a real opening through each red hand plate (0.12 × 0.08 × 0.10 m) and added black
+  backing plus a steel bar. The pieces are in the forearm carries.
+- The model is now **575 parts**; rig checks report **12 joints, 574 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`b0489e0d…2714ea79`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **603 parts** (574 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The wrist/hand junction now has visible hinges and a real vent, but the hands still lack the
+  reference's articulated mechanical fingers. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

@@ -646,6 +646,9 @@ def build():
         add(cyl("wrist_" + tag, 0.14, 0.08, (1.10 * side, wrist_y, 1.92), "z", "frame"))
         add(bevel_box("wrist_guard_" + tag, (0.30, 0.30, 0.09), (1.10 * side, wrist_y, 1.94), 0.04, "red_dark"))
         add(cyl("wrist_guard_bolt_" + tag, 0.020, 0.018, (1.10 * side, wrist_y - 0.16, 1.94), "y", "steel", segs=12))
+        add(cyl("wrist_hinge_out_" + tag, 0.07, 0.04, (1.10 * side + 0.16 * side, wrist_y, 1.92), "x", "frame", segs=20))
+        add(cyl("wrist_hinge_in_" + tag, 0.07, 0.04, (1.10 * side - 0.16 * side, wrist_y, 1.92), "x", "frame", segs=20))
+        add(cyl("wrist_hinge_bolt_" + tag, 0.022, 0.05, (1.10 * side + 0.19 * side, wrist_y, 1.92), "x", "steel", segs=14))
         hand_size = (0.30, 0.34, 0.26) if side == 1 else (0.23, 0.28, 0.22)
         add(bevel_box("hand_" + tag, hand_size, (1.10 * side, hand_y, 1.80), 0.04, "frame"))
         if side == 1:
@@ -658,7 +661,10 @@ def build():
                 add(bevel_box(f"finger_armor_{tag}{j}", (0.06, 0.022, 0.11), (1.10 * side, -0.073 + yo, 1.685), 0.011, "red_dark"))
             add(bevel_box("thumb_" + tag, (0.085, 0.075, 0.22), (1.02 * side, -0.20, 1.74), 0.022, "frame", rot=(-15, 0, 0)))
             add(bevel_box("thumb_armor_" + tag, (0.06, 0.022, 0.12), (1.02 * side, -0.245, 1.74), 0.011, "red_dark", rot=(-15, 0, 0)))
-            add(bevel_box("hand_plate_" + tag, (0.05, 0.22, 0.18), (1.27 * side, -0.03, 1.80), 0.02, "red"))
+            add(bevel_box("hand_plate_" + tag, (0.05, 0.22, 0.18), (1.27 * side, -0.03, 1.80), 0.02, "red",
+                          cutouts=[(0.12, 0.08, 0.10, 0.0, 0.0, 0.0)]))
+            add(bevel_box("hand_vent_backing_" + tag, (0.03, 0.10, 0.12), (1.24 * side, -0.03, 1.80), 0.006, "frame"))
+            add(bevel_box("hand_vent_bar_" + tag, (0.02, 0.07, 0.02), (1.30 * side, -0.03, 1.80), 0.004, "steel"))
             add(bevel_box("knuckle_plate_" + tag, (0.30, 0.05, 0.10), (1.10 * side, -0.195, 1.74), 0.02, "red_dark"))
             add(cyl("knuckle_bolt_" + tag, 0.018, 0.016, (1.10 * side, -0.225, 1.74), "y", "steel", segs=12))
         else:
@@ -667,7 +673,10 @@ def build():
                 add(bevel_box(f"finger_grip_armor_{tag}{j}", (0.06, 0.02, 0.065), (1.10 * side, -0.468 + yo, 1.77), 0.008, "red_dark"))
             add(bevel_box("thumb_grip_" + tag, (0.07, 0.07, 0.14), (0.99 * side, -0.46, 1.77), 0.02, "frame"))
             add(bevel_box("thumb_grip_armor_" + tag, (0.05, 0.02, 0.10), (0.99 * side, -0.505, 1.77), 0.01, "red_dark"))
-            add(bevel_box("hand_plate_" + tag, (0.05, 0.20, 0.16), (1.225 * side, hand_y, 1.80), 0.02, "red"))
+            add(bevel_box("hand_plate_" + tag, (0.05, 0.20, 0.16), (1.225 * side, hand_y, 1.80), 0.02, "red",
+                          cutouts=[(0.12, 0.08, 0.10, 0.0, 0.0, 0.0)]))
+            add(bevel_box("hand_vent_backing_" + tag, (0.03, 0.10, 0.12), (1.195 * side, hand_y, 1.80), 0.006, "frame"))
+            add(bevel_box("hand_vent_bar_" + tag, (0.02, 0.07, 0.02), (1.255 * side, hand_y, 1.80), 0.004, "steel"))
             add(bevel_box("knuckle_plate_" + tag, (0.20, 0.04, 0.09), (1.10 * side, hand_y - 0.15, 1.74), 0.02, "red_dark"))
 
     # ---------------------------------------------------------------- rifle (screen-left hand)
@@ -955,6 +964,8 @@ def rig(part_names, pose_test=False):
             f"forearm_side_plate_{tag}", f"forearm_side_backing_{tag}", f"forearm_side_bar_a_{tag}",
             f"forearm_side_bar_b_{tag}",
             f"forearm_cuff_{tag}", f"wrist_{tag}", f"wrist_guard_{tag}",
+            f"wrist_hinge_out_{tag}", f"wrist_hinge_in_{tag}", f"wrist_hinge_bolt_{tag}",
+            f"hand_vent_backing_{tag}", f"hand_vent_bar_{tag}",
             f"wrist_guard_bolt_{tag}", f"hand_{tag}", f"hand_plate_{tag}",
             f"knuckle_plate_{tag}",
         ]
