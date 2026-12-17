@@ -2628,6 +2628,17 @@ unchanged.
 - Both ends of the upper chest layer now have fasteners, but the chest remains simpler than the
   reference's sculpted armor. Still a blockout, not 1:1.
 
+## Round 198 — forehead bolts (v0.214)
+
+- Added two steel bolts on the forehead plate, one on each side of its central seam. Both are
+  in the head carries.
+- The model is now **1146 parts**; rig checks report **12 joints, 1145 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`a218e219…5dd2eec8`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1174 parts** (1145 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The forehead now has fasteners, but the head silhouette is still simpler than the reference.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
