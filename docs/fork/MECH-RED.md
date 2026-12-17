@@ -2216,6 +2216,17 @@ unchanged.
 - The upper arm now reads as separate plates, but arm proportions are still different from the
   reference. Still a blockout, not 1:1.
 
+## Round 161 — thigh side seams (v0.177)
+
+- Added a vertical frame seam on the outer side of each main thigh plate at z 1.64 m with one
+  steel rivet at its lower end. All are in the thigh carries.
+- The model is now **1010 parts**; rig checks report **12 joints, 1009 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`081fea74…716cee75`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1038 parts** (1009 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The thighs now have a cross seam and an outer seam, but leg proportions remain different from
+  the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
