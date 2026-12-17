@@ -781,6 +781,19 @@ unchanged.
 - The bay is open and framed, but still shallow; the reference's deep shoulder cavities and
   larger mechanical volume are not there yet. Still a blockout, not 1:1.
 
+## Round 48 — deeper shoulder bays (v0.64)
+
+- Deepened each local shoulder cutter from sy 0.16 to **0.28** at y-center −0.32, so the pocket
+  runs from local y −0.46 to −0.18 instead of −0.48 to −0.32. The black backing moved back to
+  y −0.21 and the vertical piston moved back to y −0.30; the hoses, diagonal brace and red frame
+  remain at the front, creating front/back layering.
+- Part count is unchanged at **424**; rig checks report **12 joints, 423 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`759279ab…6be88e9a`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` remains **452 parts** (423 mech + 29 env) and the 1024
+  hero plus local comparison were rebuilt; eval and render exit 0.
+- The cavity is visibly deeper but is still a framed rectangular bay, not the reference's large
+  irregular shoulder opening. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
