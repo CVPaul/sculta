@@ -351,6 +351,7 @@ def build():
         add(cyl("shoulder_axle_" + tag, 0.18, 0.34, (0.98 * side, 0, 3.52), "x", "frame"))
         add(bevel_box("socket_" + tag, (0.28, 0.42, 0.40), (0.86 * side, 0, 3.54), 0.05, "frame"))
         add(pauldron_cap("pauldron_" + tag, side, 1.04, 3.56))
+        add(bevel_box("pad_rim_" + tag, (0.06, 0.36, 0.26), (1.455 * side, 0.0, 3.68), 0.03, "red_dark"))
         add(bevel_box("pad_frame_" + tag, (0.27, 0.05, 0.13), (1.30 * side, -0.365, 3.68), 0.02, "red_dark"))
         add(bevel_box("pad_vent_" + tag, (0.20, 0.04, 0.085), (1.30 * side, -0.395, 3.68), 0.012, "frame"))
         add(bevel_box("pad_slat_a_" + tag, (0.15, 0.015, 0.012), (1.30 * side, -0.42, 3.70), 0.004, "steel"))
@@ -384,13 +385,18 @@ def build():
             for j, yo in enumerate((-0.09, -0.03, 0.03, 0.09), start=1):
                 add(bevel_box(f"finger_upper_{tag}{j}", (0.065, 0.055, 0.13), (1.10 * side, -0.03 + yo, 1.69), 0.018, "frame"))
                 add(bevel_box(f"finger_lower_{tag}{j}", (0.060, 0.050, 0.12), (1.10 * side, -0.03 + yo, 1.57), 0.016, "frame"))
+                add(bevel_box(f"finger_armor_{tag}{j}", (0.052, 0.02, 0.09), (1.10 * side, -0.070 + yo, 1.70), 0.01, "red_dark"))
             add(bevel_box("thumb_" + tag, (0.07, 0.06, 0.16), (1.01 * side, -0.17, 1.76), 0.018, "frame"))
+            add(bevel_box("thumb_armor_" + tag, (0.05, 0.02, 0.10), (1.01 * side, -0.205, 1.76), 0.01, "red_dark"))
             add(bevel_box("hand_plate_" + tag, (0.05, 0.20, 0.16), (1.225 * side, -0.03, 1.80), 0.02, "red"))
+            add(bevel_box("knuckle_plate_" + tag, (0.22, 0.05, 0.10), (1.10 * side, -0.185, 1.74), 0.02, "red_dark"))
+            add(cyl("knuckle_bolt_" + tag, 0.018, 0.016, (1.10 * side, -0.22, 1.74), "y", "steel", segs=12))
         else:
             for j, yo in enumerate((-0.08, -0.02, 0.04, 0.10), start=1):
                 add(bevel_box(f"finger_grip_{tag}{j}", (0.07, 0.075, 0.08), (1.10 * side, -0.42 + yo, 1.77), 0.02, "frame"))
             add(bevel_box("thumb_grip_" + tag, (0.07, 0.07, 0.14), (0.99 * side, -0.46, 1.77), 0.02, "frame"))
             add(bevel_box("hand_plate_" + tag, (0.05, 0.20, 0.16), (1.225 * side, hand_y, 1.80), 0.02, "red"))
+            add(bevel_box("knuckle_plate_" + tag, (0.20, 0.04, 0.09), (1.10 * side, hand_y - 0.15, 1.74), 0.02, "red_dark"))
 
     # ---------------------------------------------------------------- rifle (screen-left hand)
     gx = -1.32

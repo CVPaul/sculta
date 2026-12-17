@@ -152,6 +152,18 @@ unchanged.
   changed. Still a blockout: there is no new rig/pose, no fine greeble density, and the
   shoulders remain smooth caps.
 
+## Round 7 — hand armor and a rejected shoulder top plate (v0.24)
+
+- Tried a raised red_dark top plate on each shoulder cap with two top bolts. In the review render
+  the plates read as flat T-bars floating over the domes, so they and the bolts were removed. A
+  thin outer rim plate at the end of each cap remains; it is subtle and mostly reads as an edge.
+- Hands: the open hand now has four red_dark finger armour plates on the upper segments, a
+  matching thumb plate, a knuckle plate and a steel knuckle bolt. The gun hand gained a
+  red_dark knuckle plate in addition to its red back-of-hand plate.
+- The model is now **253 parts**. Strict eval and the 900×1100 review render both exit 0 with the
+  worn-paint maps active. Shoulders are still smooth caps; the reference layers and the pose/rig
+  are still open. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
