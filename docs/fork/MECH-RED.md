@@ -1846,6 +1846,19 @@ unchanged.
 - The upper chest now has an extra layer under the collar, but the chest is still simpler than
   the reference. Still a blockout, not 1:1.
 
+## Round 130 — waist side plates and chest side upper trim (v0.146)
+
+- Added a red_dark waist side plate on each side (0.12 × 0.26 × 0.30 m at x 0.60·side,
+  y −0.04, z 2.96 m) with a real through-slot, black backing and steel bar, and a red_dark
+  upper trim on each chest side grille (0.14 × 0.05 × 0.03 m at y −0.40, z 3.54 m). Static with
+  the torso.
+- The model is now **832 parts**; rig checks report **12 joints, 831 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`cc7987a6…03e4bf68`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **860 parts** (831 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The waist and chest-side framing are now richer, but the torso silhouette is still simpler
+  than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

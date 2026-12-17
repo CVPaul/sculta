@@ -119,6 +119,8 @@
         "chest_side_slat_r1",
         "chest_side_slat_r2",
         "chest_side_slat_r3",
+        "chest_side_upper_trim_l",
+        "chest_side_upper_trim_r",
         "chest_upper_l",
         "chest_upper_layer_bolt_l",
         "chest_upper_layer_bolt_r",
@@ -241,7 +243,13 @@
         "waist_pipe_clamp_l",
         "waist_pipe_clamp_r",
         "waist_pipe_l",
-        "waist_pipe_r"
+        "waist_pipe_r",
+        "waist_side_backing_l",
+        "waist_side_backing_r",
+        "waist_side_bar_l",
+        "waist_side_bar_r",
+        "waist_side_plate_l",
+        "waist_side_plate_r"
       ]
     },
     {

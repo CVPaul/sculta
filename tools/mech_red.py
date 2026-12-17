@@ -416,6 +416,11 @@ def build():
                                (0.10, 0.20, 0.025, 0.0, 0.0, -0.12)]))
         add(bevel_box("chest_side_backing_" + tag, (0.10, 0.04, 0.30), (0.80 * side, -0.25, 3.36), 0.008, "frame"))
         add(bevel_box("chest_side_lower_trim_" + tag, (0.14, 0.05, 0.03), (0.80 * side, -0.40, 3.18), 0.008, "red_dark"))
+        add(bevel_box("chest_side_upper_trim_" + tag, (0.14, 0.05, 0.03), (0.80 * side, -0.40, 3.54), 0.008, "red_dark"))
+        add(bevel_box("waist_side_plate_" + tag, (0.12, 0.26, 0.30), (0.60 * side, -0.04, 2.96), 0.03, "red_dark",
+                      cutouts=[(0.10, 0.12, 0.10, 0.0, 0.0, 0.0)]))
+        add(bevel_box("waist_side_backing_" + tag, (0.04, 0.14, 0.12), (0.57 * side, -0.04, 2.96), 0.008, "frame"))
+        add(bevel_box("waist_side_bar_" + tag, (0.015, 0.10, 0.02), (0.665 * side, -0.04, 2.96), 0.004, "steel"))
         for j, z in enumerate((3.44, 3.34, 3.24), start=1):
             add(bevel_box(f"chest_side_slat_{tag}{j}", (0.12, 0.03, 0.025), (0.80 * side, -0.42, z), 0.006, "steel"))
         add(bolt("bolt_pec_a_" + tag, 0.62 * side, -0.578, 3.60))
