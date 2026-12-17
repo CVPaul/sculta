@@ -702,6 +702,13 @@ def build():
     gy = -0.40
     add(bevel_box("gun_receiver", (0.20, 0.34, 0.58), (gx, gy, 1.48), 0.04, "frame"))
     add(bevel_box("gun_stock", (0.14, 0.38, 0.24), (gx, gy + 0.22, 1.82), 0.03, "frame"))
+    add(bevel_box("gun_stock_plate", (0.04, 0.26, 0.18), (gx - 0.09, gy + 0.20, 1.82), 0.015, "red_dark",
+                  cutouts=[(0.10, 0.12, 0.05, 0.0, 0.0, 0.0)]))
+    add(bevel_box("gun_stock_backing", (0.03, 0.14, 0.07), (gx - 0.07, gy + 0.20, 1.82), 0.006, "frame"))
+    add(bevel_box("gun_stock_bar", (0.015, 0.10, 0.02), (gx - 0.115, gy + 0.20, 1.82), 0.004, "steel"))
+    add(cyl("gun_stock_bolt_a", 0.016, 0.02, (gx - 0.115, gy + 0.10, 1.82), "x", "steel", segs=12))
+    add(cyl("gun_stock_bolt_b", 0.016, 0.02, (gx - 0.115, gy + 0.30, 1.82), "x", "steel", segs=12))
+    add(bevel_box("gun_stock_cheek", (0.10, 0.30, 0.05), (gx, gy + 0.24, 1.96), 0.018, "red_dark"))
     add(bevel_box("gun_top_rail", (0.09, 0.12, 0.66), (gx, gy + 0.02, 1.52), 0.02, "steel"))
     add(bevel_box("gun_red_shroud", (0.22, 0.16, 0.50), (gx, gy - 0.17, 1.52), 0.035, "red_dark",
                   cutouts=[(0.12, 0.20, 0.025, 0.0, 0.0, 0.08),
@@ -927,6 +934,8 @@ GUN_PARTS = [
     "gun_vent_backing", "gun_vent_bar_a", "gun_vent_bar_b", "gun_vent_bar_c",
     "gun_side_scope", "gun_side_scope_cap",
     "gun_trigger_guard_bottom", "gun_trigger_guard_front", "gun_trigger",
+    "gun_stock_plate", "gun_stock_backing", "gun_stock_bar", "gun_stock_bolt_a",
+    "gun_stock_bolt_b", "gun_stock_cheek",
 ]
 
 

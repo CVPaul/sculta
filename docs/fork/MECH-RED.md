@@ -1345,6 +1345,18 @@ unchanged.
 - The rifle, hand and forearm now connect more mechanically, but the fingers are still blocky
   and the stock/brace is largely hidden. Still a blockout, not 1:1.
 
+## Round 90 — rifle stock side plate and cheek rest (v0.106)
+
+- Added a red_dark side plate on the rifle stock with a real opening, black backing and steel
+  bar, two steel side bolts, and a red cheek rest on top of the stock. Added all pieces to
+  `GUN_PARTS`.
+- The model is now **626 parts**; rig checks report **12 joints, 625 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`a7ba4ea8…16556963`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **654 parts** (625 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The rifle stock now has a red side plate and cheek rest, but much of it is hidden behind the
+  arm in the hero view and the gun remains simplified. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

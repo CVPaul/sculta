@@ -713,7 +713,13 @@
         "gun_side_scope_cap",
         "gun_trigger_guard_bottom",
         "gun_trigger_guard_front",
-        "gun_trigger"
+        "gun_trigger",
+        "gun_stock_plate",
+        "gun_stock_backing",
+        "gun_stock_bar",
+        "gun_stock_bolt_a",
+        "gun_stock_bolt_b",
+        "gun_stock_cheek"
       ],
       "parent": "upper_arm_l"
     },
