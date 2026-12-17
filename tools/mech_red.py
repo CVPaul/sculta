@@ -430,6 +430,9 @@ def build():
     add(bolt("core_bracket_bolt_l", -0.29, -0.69, 3.40, r=0.018, h=0.018))
     add(cyl("collar_ring", 0.29, 0.12, (0, -0.02, 3.84), "z", "frame"))
     add(bevel_box("collar_front", (0.58, 0.22, 0.12), (0, -0.29, 3.82), 0.04, "red"))
+    add(bevel_box("collar_front_trim", (0.40, 0.03, 0.03), (0, -0.405, 3.86), 0.008, "red_dark"))
+    add(cyl("collar_front_bolt_a", 0.018, 0.02, (-0.16, -0.415, 3.82), "y", "steel", segs=14))
+    add(cyl("collar_front_bolt_b", 0.018, 0.02, (0.16, -0.415, 3.82), "y", "steel", segs=14))
     for side, tag in ((1, "r"), (-1, "l")):
         add(bevel_box("collar_side_" + tag, (0.30, 0.22, 0.12), (0.30 * side, -0.20, 3.82), 0.04, "red"))
         add(bevel_box("collar_wing_" + tag, (0.16, 0.30, 0.24), (0.31 * side, -0.06, 3.86), 0.04, "red"))
@@ -504,6 +507,8 @@ def build():
         add(bevel_box("cheek_vent_bar_" + tag, (0.02, 0.02, 0.04), (0.20 * side, -0.325, 4.08), 0.004, "steel"))
         add(bevel_box("eye_socket_" + tag, (0.13, 0.04, 0.075), (0.082 * side, -0.282, 4.09), 0.012, "black", rot=(0, -14 * side, 0)))
         add(bevel_box("eye_" + tag, (0.09, 0.028, 0.032), (0.082 * side, -0.303, 4.09), 0.008, "glow", rot=(0, -14 * side, 0)))
+        add(bevel_box("eye_rim_top_" + tag, (0.12, 0.035, 0.022), (0.082 * side, -0.318, 4.125), 0.006, "red_dark", rot=(0, -14 * side, 0)))
+        add(bevel_box("eye_rim_bottom_" + tag, (0.11, 0.03, 0.018), (0.082 * side, -0.318, 4.058), 0.005, "red_dark", rot=(0, -14 * side, 0)))
         add(cyl("ear_" + tag, 0.085, 0.075, (0.245 * side, 0.02, 4.06), "x", "frame"))
         add(cyl("ear_cap_" + tag, 0.05, 0.02, (0.288 * side, 0.02, 4.06), "x", "steel"))
         add(torus("ear_ring_" + tag, 0.070, 0.012, (0.292 * side, 0.02, 4.06), "red_dark", axis="x", segs=32, rings=14))
@@ -1016,7 +1021,8 @@ def rig(part_names, pose_test=False):
         "chin_vent", "chin_slat_a", "chin_slat_b", "ear_ring_r", "ear_ring_l",
         "face_bar_r", "face_bar_l", "head_fin_r", "head_fin_l",
         "visor_hood", "cheek_armor_r", "cheek_armor_l", "cheek_vent_backing_r", "cheek_vent_backing_l",
-        "cheek_vent_bar_r", "cheek_vent_bar_l",
+        "cheek_vent_bar_r", "cheek_vent_bar_l", "eye_rim_top_r", "eye_rim_top_l",
+        "eye_rim_bottom_r", "eye_rim_bottom_l",
     ])
 
     for tag, side in (("r", 1), ("l", -1)):

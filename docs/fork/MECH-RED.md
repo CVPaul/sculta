@@ -1511,6 +1511,19 @@ unchanged.
 - The head has real cheek and temple vents now, but its overall shape is still simpler than
   the reference. Still a blockout, not 1:1.
 
+## Round 103 — eye rims and collar trim (v0.119)
+
+- Added red_dark upper/lower eye rims around both eyes (0.12 × 0.035 × 0.022 m and
+  0.11 × 0.03 × 0.018 m) and added a red_dark collar-top trim plus two steel bolts on the
+  collar front. All eye rims are in the head carries; the collar pieces are static.
+- The model is now **689 parts**; rig checks report **12 joints, 688 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`29cc2a66…f979eb7a`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **717 parts** (688 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A head close crop
+  confirmed the eye frames.
+- The head now has eye rims and the collar a trim seam, but the overall shape is still simpler
+  than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
