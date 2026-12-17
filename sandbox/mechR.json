@@ -539,7 +539,12 @@
         "ear_bracket_r",
         "ear_bracket_l",
         "ear_bracket_bolt_r",
-        "ear_bracket_bolt_l"
+        "ear_bracket_bolt_l",
+        "head_rear_plate",
+        "head_rear_backing",
+        "head_rear_bar",
+        "head_rear_bolt_a",
+        "head_rear_bolt_b"
       ],
       "parent": "pelvis"
     },

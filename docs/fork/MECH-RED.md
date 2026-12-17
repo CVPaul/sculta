@@ -2286,6 +2286,18 @@ unchanged.
 - The lowback vent now has a frame, but the torso silhouette remains simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 167 — rear head plate (v0.183)
+
+- Added a red_dark head rear plate at y 0.20, z 4.14 m with a real through-slot, black backing,
+  steel bar and two steel bolts. All are in the head carries.
+- The model is now **1033 parts**; rig checks report **12 joints, 1032 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`fc185064…e748d4f4`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1061 parts** (1032 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the head plate.
+- The back of the head now has a vent plate, but the head silhouette is still simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
