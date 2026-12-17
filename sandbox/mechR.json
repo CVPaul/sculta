@@ -467,6 +467,8 @@
         "upper_top_ring_r",
         "upper_top_bolt_a_r",
         "upper_top_bolt_b_r",
+        "upper_arm_hose_r",
+        "upper_arm_clamp_r",
         "bicep_inner_bar_a_r",
         "bicep_inner_bar_b_r"
       ],
@@ -861,6 +863,8 @@
         "upper_top_ring_l",
         "upper_top_bolt_a_l",
         "upper_top_bolt_b_l",
+        "upper_arm_hose_l",
+        "upper_arm_clamp_l",
         "bicep_inner_bar_a_l",
         "bicep_inner_bar_b_l"
       ],

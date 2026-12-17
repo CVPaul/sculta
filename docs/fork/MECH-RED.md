@@ -2038,6 +2038,17 @@ unchanged.
 - The armpit now has a guard, though it is partly hidden by the shoulders in the hero view.
   Still a blockout, not 1:1.
 
+## Round 146 — upper arm front hoses and clamps (v0.162)
+
+- Added a steel hose per upper arm, running from the shoulder ring front down toward the bicep
+  plate, with a black clamp. Both are in the upper-arm carries.
+- The model is now **932 parts**; rig checks report **12 joints, 931 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`6f02ddcd…b42755ef`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **960 parts** (931 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The upper arm now has a front hose, but the arm silhouette remains simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
