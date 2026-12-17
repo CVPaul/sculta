@@ -68,6 +68,10 @@
         "chest_side_slat_r1",
         "chest_side_slat_r2",
         "chest_side_slat_r3",
+        "chest_upper_bolt_l",
+        "chest_upper_bolt_r",
+        "chest_upper_l",
+        "chest_upper_r",
         "codpiece_ridge",
         "collar_front",
         "collar_ring",
@@ -187,7 +191,9 @@
         "ear_ring_l",
         "crest_edge",
         "face_bar_r",
-        "face_bar_l"
+        "face_bar_l",
+        "head_fin_r",
+        "head_fin_l"
       ],
       "parent": "pelvis"
     },

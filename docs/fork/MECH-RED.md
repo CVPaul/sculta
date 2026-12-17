@@ -441,6 +441,19 @@ unchanged.
 - The underlying faceplate is still a single dark box; there are no separate visor housing,
   cheek/visor seams or lips, and the bars are simple bevelled boxes. Still a blockout, not 1:1.
 
+## Round 25 — head fins and upper-chest plates (v0.42)
+
+- Head: added a swept-back red_dark fin at each side/rear of the helmet (tilted −20° about X,
+  sitting at x ±0.185 m, y 0.10 m, z 4.30 m). Both fins are in the head carry list.
+- Chest: added two red_dark upper-chest plates above the pecs (0.28 × 0.10 × 0.10 m,
+  rotated 10° outward) with a steel bolt at each outer end. They are static root-carried parts.
+- The model is now **353 parts**; rig checks report **12 joints, 352 driven parts**. Rigged rest
+  render equals the unrigged preview SHA-256 (`a73256c4…2e7ec6`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` is regenerated at **380 parts** (352 mech + 28 env) and the 1024
+  hero was re-rendered; eval and render exit 0.
+- The new head fins and chest plates are still simple bevelled boxes; the head and chest remain
+  far less detailed than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

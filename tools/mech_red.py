@@ -322,6 +322,8 @@ def build():
         add(bolt("bolt_pec_b_" + tag, 0.20 * side, -0.578, 3.60))
         add(bevel_box("flank_" + tag, (0.18, 0.42, 0.42), (0.73 * side, -0.04, 3.05), 0.06, "red"))
         add(bevel_box("flank_slot_" + tag, (0.055, 0.05, 0.24), (0.74 * side, -0.27, 3.04), 0.015, "frame"))
+        add(bevel_box("chest_upper_" + tag, (0.28, 0.10, 0.10), (0.52 * side, -0.52, 3.82), 0.03, "red_dark", rot=(0, -10 * side, 0)))
+        add(bolt("chest_upper_bolt_" + tag, 0.63 * side, -0.585, 3.82, r=0.018, h=0.02))
 
     add(plate_xz("chest_center", [(-0.14, -0.10), (0.14, -0.10), (0.18, 0.06), (-0.18, 0.06)],
                  0.10, (0, -0.55, 3.18), "red_dark", 0.03))
@@ -378,6 +380,7 @@ def build():
         add(cyl("ear_" + tag, 0.085, 0.075, (0.245 * side, 0.02, 4.06), "x", "frame"))
         add(cyl("ear_cap_" + tag, 0.05, 0.02, (0.288 * side, 0.02, 4.06), "x", "steel"))
         add(torus("ear_ring_" + tag, 0.070, 0.012, (0.292 * side, 0.02, 4.06), "red_dark", axis="x", segs=32, rings=14))
+        add(bevel_box("head_fin_" + tag, (0.035, 0.16, 0.14), (0.185 * side, 0.10, 4.30), 0.02, "red_dark", rot=(-20, 0, 0)))
         add(bevel_box("brow_wing_" + tag, (0.16, 0.10, 0.055), (0.10 * side, -0.265, 4.17), 0.02, "red", rot=(0, -10 * side, 0)))
         add(bevel_box("temple_" + tag, (0.06, 0.24, 0.16), (0.235 * side, 0.0, 4.14), 0.025, "red"))
         add(bevel_box("temple_slot_" + tag, (0.03, 0.12, 0.035), (0.268 * side, -0.04, 4.12), 0.008, "frame"))
@@ -669,7 +672,7 @@ def rig(part_names, pose_test=False):
         "temple_r", "temple_l", "temple_slot_r", "temple_slot_l",
         "jaw_r", "jaw_l", "face_bolt_r", "face_bolt_l", "face_vent_r", "face_vent_l",
         "chin_vent", "chin_slat_a", "chin_slat_b", "ear_ring_r", "ear_ring_l", "crest_edge",
-        "face_bar_r", "face_bar_l",
+        "face_bar_r", "face_bar_l", "head_fin_r", "head_fin_l",
     ])
 
     for tag, side in (("r", 1), ("l", -1)):
