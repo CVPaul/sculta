@@ -303,6 +303,8 @@ def build():
         add(bolt("bolt_pec_a_" + tag, 0.62 * side, -0.578, 3.60))
         add(bolt("bolt_pec_b_" + tag, 0.20 * side, -0.578, 3.60))
 
+    add(plate_xz("chest_center", [(-0.14, -0.10), (0.14, -0.10), (0.18, 0.06), (-0.18, 0.06)],
+                 0.10, (0, -0.55, 3.18), "red_dark", 0.03))
     add(cyl("core_bezel", 0.27, 0.14, (0, -0.60, 3.40), "y", "red_dark"))
     add(torus("core_ring", 0.205, 0.032, (0, -0.68, 3.40), "frame", axis="y"))
     add(cyl("core_glow", 0.16, 0.045, (0, -0.675, 3.40), "y", "glow"))
@@ -355,11 +357,16 @@ def build():
         add(cyl("shoulder_axle_" + tag, 0.18, 0.34, (0.98 * side, 0, 3.52), "x", "frame"))
         add(bevel_box("socket_" + tag, (0.28, 0.42, 0.40), (0.86 * side, 0, 3.54), 0.05, "frame"))
         add(pauldron_cap("pauldron_" + tag, side, 1.04, 3.56))
-        add(bevel_box("pad_rim_" + tag, (0.06, 0.36, 0.26), (1.455 * side, 0.0, 3.68), 0.03, "red_dark"))
-        add(bevel_box("pad_frame_" + tag, (0.27, 0.05, 0.13), (1.30 * side, -0.365, 3.68), 0.02, "red_dark"))
-        add(bevel_box("pad_vent_" + tag, (0.20, 0.04, 0.085), (1.30 * side, -0.395, 3.68), 0.012, "frame"))
-        add(bevel_box("pad_slat_a_" + tag, (0.15, 0.015, 0.012), (1.30 * side, -0.42, 3.70), 0.004, "steel"))
-        add(bevel_box("pad_slat_b_" + tag, (0.15, 0.015, 0.012), (1.30 * side, -0.42, 3.66), 0.004, "steel"))
+        pad_plate_pts = [
+            (-0.16, -0.13), (0.14, -0.15), (0.19, -0.02), (0.14, 0.14),
+            (-0.10, 0.15), (-0.18, 0.05),
+        ]
+        add(plate_xz("pad_plate_" + tag, pad_plate_pts, 0.10, (1.16 * side, -0.39, 3.74), "red", 0.04))
+        add(bevel_box("pad_rim_" + tag, (0.07, 0.40, 0.30), (1.45 * side, 0.0, 3.68), 0.03, "red_dark"))
+        add(bevel_box("pad_frame_" + tag, (0.27, 0.05, 0.13), (1.30 * side, -0.43, 3.68), 0.02, "red_dark"))
+        add(bevel_box("pad_vent_" + tag, (0.20, 0.04, 0.085), (1.30 * side, -0.455, 3.68), 0.012, "frame"))
+        add(bevel_box("pad_slat_a_" + tag, (0.15, 0.015, 0.012), (1.30 * side, -0.48, 3.70), 0.004, "steel"))
+        add(bevel_box("pad_slat_b_" + tag, (0.15, 0.015, 0.012), (1.30 * side, -0.48, 3.66), 0.004, "steel"))
         add(bevel_box("shoulder_guard_" + tag, (0.34, 0.14, 0.26), (1.12 * side, -0.25, 3.34), 0.05, "red"))
         add(loft_round("upper_arm_" + tag, [
             (2.82, 0.18, 0.19, 0.00),
@@ -587,8 +594,8 @@ def rig(part_names, pose_test=False):
     for tag, side in (("r", 1), ("l", -1)):
         upper = [
             f"shoulder_ball_{tag}", f"shoulder_axle_{tag}", f"socket_{tag}",
-            f"pauldron_{tag}", f"pad_rim_{tag}", f"pad_frame_{tag}", f"pad_vent_{tag}",
-            f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"shoulder_guard_{tag}",
+            f"pauldron_{tag}", f"pad_rim_{tag}", f"pad_plate_{tag}", f"pad_frame_{tag}",
+            f"pad_vent_{tag}", f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"shoulder_guard_{tag}",
             f"upper_plate_{tag}",
         ]
         fore = [

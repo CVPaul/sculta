@@ -223,6 +223,22 @@ unchanged.
   is still symmetric left-to-right in width, and shoulder/hand/armor detail is still far from
   the reference. This is a pose step, not 1:1.
 
+## Round 11 — shoulder front plates and a center chest plate (v0.29)
+
+- Added a 6-point red front plate on each shoulder cap, sitting proud of the dome with its own
+  bevel edge and shadow; the existing vent frame, dark vent and two steel slats moved forward
+  onto that plate. The outer cap rim is slightly wider. The new plate is in the upper-arm
+  joint's carry list, so it moves with the arm.
+- Added a 4-point red_dark plate centered below the core (z 3.08..3.24), closing the gap
+  between the two pec plates and the lower chest plate.
+- The model is now **256 parts**; rig checks report **12 joints, 255 driven parts** (only the
+  ground is undriven). Rigged rest render once again has identical SHA-256 to the unrigged
+  render (`8d768b67…fbd34d`), and strict eval/rest/stride renders all exit 0. The stride grounding
+  from round 10 is unchanged.
+- The shoulder fronts read as a layered panel now, but the caps are still smooth domes, the
+  vents still sit awkwardly high at the front, and the detail density remains far below the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
