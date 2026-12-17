@@ -309,6 +309,9 @@ def build():
                                (0.16, 0.08, 0.16, 0.05, 0.0, -0.03)]))
         add(bevel_box("hip_skirt_trim_" + tag, (0.22, 0.06, 0.30), (0.66 * side, -0.20, 2.20), 0.02, "red_dark",
                       cutouts=[(0.06, 0.20, 0.16, 0.0, 0.0, 0.0)]))
+        add(bevel_box("hip_skirt_cap_" + tag, (0.16, 0.30, 0.04), (0.66 * side, 0.0, 2.415), 0.012, "red_dark"))
+        add(bevel_box("hip_skirt_cap_bar_a_" + tag, (0.12, 0.02, 0.015), (0.66 * side, -0.06, 2.44), 0.004, "steel"))
+        add(bevel_box("hip_skirt_cap_bar_b_" + tag, (0.12, 0.02, 0.015), (0.66 * side, 0.06, 2.44), 0.004, "steel"))
         add(bevel_box("hip_skirt_backing_" + tag, (0.07, 0.05, 0.17), (0.66 * side, -0.02, 2.20), 0.01, "frame"))
         add(bevel_box("hip_skirt_bar_" + tag, (0.055, 0.02, 0.018), (0.66 * side, -0.12, 2.20), 0.004, "steel"))
         add(bevel_box("hip_skirt_plate_" + tag, (0.035, 0.28, 0.30), (0.785 * side, 0.0, 2.17), 0.014, "red_dark",
@@ -1438,7 +1441,8 @@ def rig(part_names, pose_test=False):
 
         thigh = [
             f"hip_ball_{tag}", f"hip_axle_{tag}", f"hip_skirt_{tag}",
-            f"hip_skirt_trim_{tag}", f"hip_skirt_backing_{tag}", f"hip_skirt_bar_{tag}",
+            f"hip_skirt_trim_{tag}", f"hip_skirt_cap_{tag}", f"hip_skirt_cap_bar_a_{tag}", f"hip_skirt_cap_bar_b_{tag}",
+            f"hip_skirt_backing_{tag}", f"hip_skirt_bar_{tag}",
             f"hip_skirt_plate_{tag}", f"hip_skirt_bolt_a_{tag}", f"hip_skirt_bolt_b_{tag}",
             f"hip_skirt_rear_plate_{tag}", f"hip_skirt_rear_backing_{tag}", f"hip_skirt_rear_bar_{tag}",
             f"hip_skirt_side_backing_{tag}", f"hip_skirt_side_bar_{tag}",

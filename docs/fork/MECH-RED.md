@@ -2510,6 +2510,17 @@ unchanged.
 - The codpiece now has four visible fasteners, but the pelvis silhouette is still simpler than
   the reference. Still a blockout, not 1:1.
 
+## Round 187 — hip skirt top caps (v0.203)
+
+- Added a red_dark cap on top of each hip skirt (0.16 × 0.30 × 0.04 m at x 0.66·side,
+  z 2.415 m) with two steel bars on top. All are in the thigh carries.
+- The model is now **1112 parts**; rig checks report **12 joints, 1111 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`bb8262e5…9718be43`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1140 parts** (1111 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The hip skirts now have a top cap, but the pelvis silhouette is still simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
