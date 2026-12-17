@@ -77,6 +77,21 @@ unchanged.
   v0.7 silhouette; the head still reads as a simple helmet and the shoulder caps are smooth
   domes, not yet the reference's layered shells.
 
+## Round 2 — custom chest plates (v0.8)
+
+- Added `plate_xz`: a 2D polygon extruded along local Z, beveled, rotated 90° about X and
+  placed so local (x,y) become world (x,z) and thickness becomes -world Y. A `mirrored`
+  helper flips the outline and reverses winding for the left side.
+- Replaced both rotated bevel-box pec plates with 9-point polygons: top wider than bottom,
+  bottom edges sloping down toward the core, outer edge near the armpit. The old pec seam was
+  re-angled; the round chest ports moved forward onto the new plate surface. Points stay
+  trapped under the core ring, so the two plates read as separate armour pieces.
+- Tried a smaller second shoulder cap layered on each cap (v0.9). It did not read as a layer
+  in the same red material and was removed; shoulder layering is still open. The part count
+  stays 201, and strict eval plus the review render both exit 0.
+- The chest now has angular cut plates instead of boxes, but is still a clean blockout: no
+  wear, no fine panel cuts, and shoulders remain smooth domes.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

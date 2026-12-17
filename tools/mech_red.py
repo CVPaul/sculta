@@ -142,7 +142,8 @@ def pauldron(name, side, at_x, at_z, rise=0.56, r0=0.64, r1=0.48,
     )
 
 
-def pauldron_cap(name, side, at_x, at_z, x0=-0.16, x1=0.40, steps=14, n=30):
+def pauldron_cap(name, side, at_x, at_z, x0=-0.16, x1=0.40, steps=14, n=30,
+                 h_base=0.32, h_bump=0.10, b_base=0.34, b_bump=0.12):
     """Solid shoulder cap lofted across the shoulder (X), arcing front-to-back.
 
     Local z becomes world X after rot(0,90,0); local x becomes -world Z, local y
@@ -155,8 +156,8 @@ def pauldron_cap(name, side, at_x, at_z, x0=-0.16, x1=0.40, steps=14, n=30):
         u = i / (steps - 1)
         z_local = x_lo + (x_hi - x_lo) * u
         bump = math.sin(math.pi * u) ** 2
-        h = 0.32 + 0.10 * bump
-        b = 0.34 + 0.12 * bump
+        h = h_base + h_bump * bump
+        b = b_base + b_bump * bump
         theta0 = -0.14 * math.pi
         theta1 = math.pi + 0.14 * math.pi
         outer = []
@@ -171,6 +172,29 @@ def pauldron_cap(name, side, at_x, at_z, x0=-0.16, x1=0.40, steps=14, n=30):
         + mat(name, "red")
         + f"\n  | rot(0, 90, 0)\n  | move({v(at_x * side)}, 0, {v(at_z)})"
     )
+
+
+def plate_xz(name, pts, thickness, at, key, bevel_w=0.04, segs=2):
+    """Extruded plate: local (x,y) -> world (x,z), thickness -> world Y.
+
+    `pts` are CCW around the plate centre in local space. rot(90,0,0) maps local
+    y to world z and local z to -world y, so the plate faces -Y.
+    """
+    body = ", ".join(f"({v(x)},{v(y)})" for x, y in pts)
+    x, y, z = at
+    return (
+        f"{name} = extrude2d([{body}], {v(-thickness / 2.0)}, {v(thickness / 2.0)})\n"
+        f"  | bevel(all, {v(bevel_w)}, {segs})\n"
+        + mat(name, key)
+        + f"\n  | rot(90, 0, 0)\n  | move({v(x)}, {v(y)}, {v(z)})"
+    )
+
+
+def mirrored(pts, side):
+    """Mirror a CCW plate outline across X and keep its winding CCW."""
+    if side > 0:
+        return pts
+    return [(-x, y) for x, y in reversed(pts)]
 
 
 def build():
@@ -220,13 +244,18 @@ def build():
     ], (0, 0, 0), "red", power=4.2, n=24, segs=80, smooth=32))
     add(bevel_box("chest_low", (0.78, 0.14, 0.18), (0, -0.45, 3.07), 0.05, "red_dark"))
 
+    pec_pts = [
+        (-0.28, -0.18), (-0.06, -0.32), (0.18, -0.28), (0.34, -0.14),
+        (0.37, 0.10), (0.34, 0.30), (0.00, 0.30), (-0.32, 0.27), (-0.33, 0.06),
+    ]
+
     for side, tag in ((1, "r"), (-1, "l")):
-        add(bevel_box("pec_" + tag, (0.70, 0.15, 0.56), (0.40 * side, -0.50, 3.40), 0.06, "red", rot=(0, -10 * side, 0)))
-        add(bevel_box("pec_seam_" + tag, (0.56, 0.02, 0.014), (0.40 * side, -0.578, 3.36), 0.004, "frame", rot=(0, -10 * side, 0)))
+        add(plate_xz("pec_" + tag, mirrored(pec_pts, side), 0.14, (0.40 * side, -0.50, 3.40), "red", 0.04))
+        add(bevel_box("pec_seam_" + tag, (0.50, 0.02, 0.014), (0.40 * side, -0.582, 3.35), 0.004, "frame", rot=(0, -8 * side, 0)))
         add(bevel_box("pec_vent_frame_" + tag, (0.32, 0.06, 0.09), (0.45 * side, -0.55, 3.70), 0.018, "frame", rot=(0, -16 * side, 0)))
         add(bevel_box("pec_vent_" + tag, (0.25, 0.035, 0.05), (0.45 * side, -0.585, 3.70), 0.012, "glow", rot=(0, -16 * side, 0)))
-        add(cyl("pec_port_frame_" + tag, 0.085, 0.06, (0.63 * side, -0.50, 3.62), "y", "frame"))
-        add(cyl("pec_port_ring_" + tag, 0.055, 0.02, (0.63 * side, -0.535, 3.62), "y", "steel"))
+        add(cyl("pec_port_frame_" + tag, 0.085, 0.06, (0.63 * side, -0.56, 3.62), "y", "frame"))
+        add(cyl("pec_port_ring_" + tag, 0.055, 0.02, (0.63 * side, -0.595, 3.62), "y", "steel"))
         add(bevel_box("chest_side_" + tag, (0.12, 0.10, 0.34), (0.80 * side, -0.36, 3.36), 0.025, "frame"))
         for j, z in enumerate((3.44, 3.34, 3.24), start=1):
             add(bevel_box(f"chest_side_slat_{tag}{j}", (0.12, 0.03, 0.025), (0.80 * side, -0.42, z), 0.006, "steel"))
