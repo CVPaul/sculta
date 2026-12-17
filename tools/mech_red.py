@@ -242,6 +242,10 @@ def build():
     add(bevel_box("pelvis_front", (0.44, 0.14, 0.34), (0, -0.35, 2.20), 0.06, "red_dark"))
     add(bevel_box("codpiece_ridge", (0.10, 0.06, 0.30), (0, -0.45, 2.22), 0.02, "red"))
     add(bevel_box("belt", (0.82, 0.60, 0.09), (0, 0, 2.44), 0.03, "frame"))
+    add(bevel_box("belt_buckle", (0.18, 0.10, 0.14), (0, -0.31, 2.44), 0.03, "red_dark"))
+    add(bolt("belt_buckle_bolt", 0, -0.365, 2.44, r=0.022, h=0.02))
+    for side, tag in ((1, "r"), (-1, "l")):
+        add(bevel_box("belt_pod_" + tag, (0.10, 0.10, 0.12), (0.30 * side, -0.29, 2.44), 0.025, "red_dark"))
 
     for side, tag in ((1, "r"), (-1, "l")):
         add(sphere("hip_ball_" + tag, 0.24, (0.47 * side, 0, 2.20), "frame"))
@@ -272,6 +276,11 @@ def build():
         ], 0.024, "frame"))
         add(cyl("ab_hose_clamp_a_" + tag, 0.033, 0.04, (0.415 * side, -0.445, 2.64), "z", "steel", segs=16))
         add(cyl("ab_hose_clamp_b_" + tag, 0.033, 0.04, (0.37 * side, -0.39, 2.90), "z", "steel", segs=16))
+        add(tube("waist_pipe_" + tag, [
+            (0.26 * side, -0.33, 2.46), (0.30 * side, -0.39, 2.62),
+            (0.28 * side, -0.41, 2.80), (0.22 * side, -0.37, 2.98),
+        ], 0.018, "steel"))
+        add(cyl("waist_pipe_clamp_" + tag, 0.028, 0.035, (0.275 * side, -0.400, 2.72), "z", "steel", segs=16))
 
     # ---------------------------------------------------------------- chest
     add(loft_round("chest", [
@@ -448,7 +457,9 @@ def build():
         else:
             for j, yo in enumerate((-0.08, -0.02, 0.04, 0.10), start=1):
                 add(bevel_box(f"finger_grip_{tag}{j}", (0.07, 0.075, 0.08), (1.10 * side, -0.42 + yo, 1.77), 0.02, "frame"))
+                add(bevel_box(f"finger_grip_armor_{tag}{j}", (0.06, 0.02, 0.065), (1.10 * side, -0.468 + yo, 1.77), 0.008, "red_dark"))
             add(bevel_box("thumb_grip_" + tag, (0.07, 0.07, 0.14), (0.99 * side, -0.46, 1.77), 0.02, "frame"))
+            add(bevel_box("thumb_grip_armor_" + tag, (0.05, 0.02, 0.10), (0.99 * side, -0.505, 1.77), 0.01, "red_dark"))
             add(bevel_box("hand_plate_" + tag, (0.05, 0.20, 0.16), (1.225 * side, hand_y, 1.80), 0.02, "red"))
             add(bevel_box("knuckle_plate_" + tag, (0.20, 0.04, 0.09), (1.10 * side, hand_y - 0.15, 1.74), 0.02, "red_dark"))
 
@@ -470,6 +481,7 @@ def build():
     add(bevel_box("gun_mag", (0.10, 0.22, 0.34), (gx, gy - 0.22, 1.22), 0.03, "black", rot=(-10, 0, 0)))
     add(bevel_box("gun_grip", (0.08, 0.12, 0.20), (gx, gy + 0.02, 1.74), 0.02, "black"))
     add(bevel_box("gun_scope", (0.06, 0.12, 0.12), (gx, gy - 0.02, 1.80), 0.02, "red_dark"))
+    add(cyl("gun_scope_lens", 0.030, 0.02, (gx, gy - 0.09, 1.80), "y", "glow", segs=20))
     add(cyl("gun_side_scope", 0.035, 0.28, (gx - 0.20, gy - 0.06, 1.48), "z", "frame", segs=20))
     add(cyl("gun_side_scope_cap", 0.045, 0.05, (gx - 0.20, gy - 0.06, 1.64), "z", "steel", segs=20))
 
@@ -601,8 +613,8 @@ POSE_CHANNELS = [
 GUN_PARTS = [
     "gun_receiver", "gun_stock", "gun_top_rail", "gun_red_shroud", "gun_red_side",
     "gun_side_inset", "gun_side_rib", "gun_barrel_shroud", "gun_barrel", "gun_muzzle",
-    "gun_band_a", "gun_band_b", "gun_mag", "gun_grip", "gun_scope", "gun_side_scope",
-    "gun_side_scope_cap",
+    "gun_band_a", "gun_band_b", "gun_mag", "gun_grip", "gun_scope", "gun_scope_lens",
+    "gun_side_scope", "gun_side_scope_cap",
 ]
 
 
@@ -658,8 +670,9 @@ def rig(part_names, pose_test=False):
             fore += [f"finger_lower_r{i}" for i in range(1, 5)]
             fore += [f"finger_armor_r{i}" for i in range(1, 5)]
         else:
-            fore += ["thumb_grip_l"]
+            fore += ["thumb_grip_l", "thumb_grip_armor_l"]
             fore += [f"finger_grip_l{i}" for i in range(1, 5)]
+            fore += [f"finger_grip_armor_l{i}" for i in range(1, 5)]
             fore += GUN_PARTS
         joint(f"upper_arm_{tag}", [0, 1, 0], [1.03 * side, 0, 3.52], [-75, 35], upper)
         joint(f"forearm_{tag}", [0, 1, 0], [1.08 * side, 0, 2.78], [0, 115], fore,

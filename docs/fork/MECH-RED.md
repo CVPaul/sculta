@@ -373,6 +373,22 @@ unchanged.
   cut-through openings or thick overlapping plates like the reference. The flanks are simple
   bevelled boxes. Still a blockout, not 1:1.
 
+## Round 20 — waist hardware and gun-hand armor (v0.37)
+
+- Waist: added a red_dark belt buckle with a steel bolt, two belt pods, and a pair of steel
+  waist pipes with clamps running up the front sides of the abdomen. These sit between the
+  hip skirts and the abdomen ribs without covering the existing hoses.
+- Gun hand: added a red_dark armour plate to each of the four gripping fingers and the thumb;
+  the new pieces are in the `forearm_l` carry list. Added a small emissive orange scope lens to
+  the rifle; it is listed in `GUN_PARTS` so it moves with the gun.
+- The model is now **314 parts**; rig checks report **12 joints, 313 driven parts**. Rigged rest
+  render equals the unrigged preview SHA-256 (`328753c4…4233fd`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` is regenerated at **341 parts** (313 mech + 28 env) and the
+  1024 hero was re-rendered; eval and render exit 0.
+- The new waist and hand pieces are small box/tube details; the abdomen is still mostly a
+  simple ribbed shell, the hands are still blocky and the gun is still a box-built rifle. Still
+  a blockout far from 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

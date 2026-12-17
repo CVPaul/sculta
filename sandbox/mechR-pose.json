@@ -41,6 +41,10 @@
         "backpack",
         "backpack_top",
         "belt",
+        "belt_buckle",
+        "belt_buckle_bolt",
+        "belt_pod_l",
+        "belt_pod_r",
         "bolt_pec_a_l",
         "bolt_pec_a_r",
         "bolt_pec_b_l",
@@ -111,7 +115,11 @@
         "pec_vent_r",
         "pelvis_front",
         "sternum_bolt",
-        "sternum_top"
+        "sternum_top",
+        "waist_pipe_clamp_l",
+        "waist_pipe_clamp_r",
+        "waist_pipe_l",
+        "waist_pipe_r"
       ]
     },
     {
@@ -415,10 +423,15 @@
         "hand_plate_l",
         "knuckle_plate_l",
         "thumb_grip_l",
+        "thumb_grip_armor_l",
         "finger_grip_l1",
         "finger_grip_l2",
         "finger_grip_l3",
         "finger_grip_l4",
+        "finger_grip_armor_l1",
+        "finger_grip_armor_l2",
+        "finger_grip_armor_l3",
+        "finger_grip_armor_l4",
         "gun_receiver",
         "gun_stock",
         "gun_top_rail",
@@ -434,6 +447,7 @@
         "gun_mag",
         "gun_grip",
         "gun_scope",
+        "gun_scope_lens",
         "gun_side_scope",
         "gun_side_scope_cap"
       ],

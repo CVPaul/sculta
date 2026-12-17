@@ -27,6 +27,26 @@ belt = box(0.8200, 0.6000, 0.0900)
   | mat("belt", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(0.0000, 0.0000, 2.4400)
 
+belt_buckle = box(0.1800, 0.1000, 0.1400)
+  | bevel(all, 0.0300, 2)
+  | mat("belt_buckle", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
+  | move(0.0000, -0.3100, 2.4400)
+
+belt_buckle_bolt = cylinder(0.0220, 0.0200, segs=12)
+  | mat("belt_buckle_bolt", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(0.0000, -0.3650, 2.4400)
+
+belt_pod_r = box(0.1000, 0.1000, 0.1200)
+  | bevel(all, 0.0250, 2)
+  | mat("belt_pod_r", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
+  | move(0.3000, -0.2900, 2.4400)
+
+belt_pod_l = box(0.1000, 0.1000, 0.1200)
+  | bevel(all, 0.0250, 2)
+  | mat("belt_pod_l", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
+  | move(-0.3000, -0.2900, 2.4400)
+
 hip_ball_r = sphere(0.2400, segs=24)
   | mat("hip_ball_r", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(0.4700, 0.0000, 2.2000)
@@ -137,6 +157,13 @@ ab_hose_clamp_b_r = cylinder(0.0330, 0.0400, segs=16)
   | mat("ab_hose_clamp_b_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
   | move(0.3700, -0.3900, 2.9000)
 
+waist_pipe_r = tube([(0.2600,-0.3300,2.4600), (0.3000,-0.3900,2.6200), (0.2800,-0.4100,2.8000), (0.2200,-0.3700,2.9800)], r=0.0180)
+  | mat("waist_pipe_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+
+waist_pipe_clamp_r = cylinder(0.0280, 0.0350, segs=16)
+  | mat("waist_pipe_clamp_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(0.2750, -0.4000, 2.7200)
+
 ab_side_l = box(0.1000, 0.2600, 0.3200)
   | bevel(all, 0.0300, 2)
   | unwrap(tile=0.512)
@@ -165,6 +192,13 @@ ab_hose_clamp_a_l = cylinder(0.0330, 0.0400, segs=16)
 ab_hose_clamp_b_l = cylinder(0.0330, 0.0400, segs=16)
   | mat("ab_hose_clamp_b_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
   | move(-0.3700, -0.3900, 2.9000)
+
+waist_pipe_l = tube([(-0.2600,-0.3300,2.4600), (-0.3000,-0.3900,2.6200), (-0.2800,-0.4100,2.8000), (-0.2200,-0.3700,2.9800)], r=0.0180)
+  | mat("waist_pipe_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+
+waist_pipe_clamp_l = cylinder(0.0280, 0.0350, segs=16)
+  | mat("waist_pipe_clamp_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(-0.2750, -0.4000, 2.7200)
 
 chest = loft([
   (3.0000, [(0.6200,0.0000), (0.6098,0.2207), (0.5790,0.3019), (0.5257,0.3561), (0.4457,0.3922), (0.3257,0.4131), (0.0000,0.4200), (-0.3257,0.4131), (-0.4457,0.3922), (-0.5257,0.3561), (-0.5790,0.3019), (-0.6098,0.2207), (-0.6200,0.0000), (-0.6098,-0.2207), (-0.5790,-0.3019), (-0.5257,-0.3561), (-0.4457,-0.3922), (-0.3257,-0.4131), (-0.0000,-0.4200), (0.3257,-0.4131), (0.4457,-0.3922), (0.5257,-0.3561), (0.5790,-0.3019), (0.6098,-0.2207)]),
@@ -1274,25 +1308,50 @@ finger_grip_l1 = box(0.0700, 0.0750, 0.0800)
   | mat("finger_grip_l1", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(-1.1000, -0.5000, 1.7700)
 
+finger_grip_armor_l1 = box(0.0600, 0.0200, 0.0650)
+  | bevel(all, 0.0080, 2)
+  | mat("finger_grip_armor_l1", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
+  | move(-1.1000, -0.5480, 1.7700)
+
 finger_grip_l2 = box(0.0700, 0.0750, 0.0800)
   | bevel(all, 0.0200, 2)
   | mat("finger_grip_l2", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(-1.1000, -0.4400, 1.7700)
+
+finger_grip_armor_l2 = box(0.0600, 0.0200, 0.0650)
+  | bevel(all, 0.0080, 2)
+  | mat("finger_grip_armor_l2", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
+  | move(-1.1000, -0.4880, 1.7700)
 
 finger_grip_l3 = box(0.0700, 0.0750, 0.0800)
   | bevel(all, 0.0200, 2)
   | mat("finger_grip_l3", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(-1.1000, -0.3800, 1.7700)
 
+finger_grip_armor_l3 = box(0.0600, 0.0200, 0.0650)
+  | bevel(all, 0.0080, 2)
+  | mat("finger_grip_armor_l3", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
+  | move(-1.1000, -0.4280, 1.7700)
+
 finger_grip_l4 = box(0.0700, 0.0750, 0.0800)
   | bevel(all, 0.0200, 2)
   | mat("finger_grip_l4", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(-1.1000, -0.3200, 1.7700)
 
+finger_grip_armor_l4 = box(0.0600, 0.0200, 0.0650)
+  | bevel(all, 0.0080, 2)
+  | mat("finger_grip_armor_l4", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
+  | move(-1.1000, -0.3680, 1.7700)
+
 thumb_grip_l = box(0.0700, 0.0700, 0.1400)
   | bevel(all, 0.0200, 2)
   | mat("thumb_grip_l", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
   | move(-0.9900, -0.4600, 1.7700)
+
+thumb_grip_armor_l = box(0.0500, 0.0200, 0.1000)
+  | bevel(all, 0.0100, 2)
+  | mat("thumb_grip_armor_l", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
+  | move(-0.9900, -0.5050, 1.7700)
 
 hand_plate_l = box(0.0500, 0.2000, 0.1600)
   | bevel(all, 0.0200, 2)
@@ -1376,6 +1435,11 @@ gun_scope = box(0.0600, 0.1200, 0.1200)
   | bevel(all, 0.0200, 2)
   | mat("gun_scope", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
   | move(-1.3200, -0.4200, 1.8000)
+
+gun_scope_lens = cylinder(0.0300, 0.0200, segs=20)
+  | mat("gun_scope_lens", color=(0.85, 0.30, 0.08), metallic=0.0, roughness=0.35, emissive=(1.0, 0.38, 0.10), emissive_strength=4.5)
+  | rot(90, 0, 0)
+  | move(-1.3200, -0.4900, 1.8000)
 
 gun_side_scope = cylinder(0.0350, 0.2800, segs=20)
   | mat("gun_side_scope", color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48)
