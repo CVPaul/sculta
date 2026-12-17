@@ -791,6 +791,9 @@ def build():
         add(bevel_box("bicep_plate_" + tag, (0.30, 0.08, 0.26), (1.10 * side, -0.255, 3.06), 0.04, "red",
                       cutouts=[(0.028, 0.20, 0.15, -0.05, 0.0, 0.0),
                                (0.028, 0.20, 0.15, 0.05, 0.0, 0.0)]))
+        add(bevel_box("upper_seam_" + tag, (0.26, 0.02, 0.012), (1.10 * side, -0.30, 3.16), 0.004, "frame"))
+        add(bolt("upper_seam_bolt_a_" + tag, 1.10 * side - 0.10, -0.31, 3.16, r=0.012, h=0.012))
+        add(bolt("upper_seam_bolt_b_" + tag, 1.10 * side + 0.10, -0.31, 3.16, r=0.012, h=0.012))
         add(bevel_box("bicep_venting_backing_" + tag, (0.15, 0.04, 0.17), (1.10 * side, -0.21, 3.06), 0.008, "frame"))
         add(bevel_box("bicep_inner_bar_a_" + tag, (0.014, 0.02, 0.12), (1.05 * side, -0.305, 3.06), 0.003, "steel"))
         add(bevel_box("bicep_inner_bar_b_" + tag, (0.014, 0.02, 0.12), (1.15 * side, -0.305, 3.06), 0.003, "steel"))
@@ -1286,7 +1289,7 @@ def rig(part_names, pose_test=False):
             f"upper_inner_plate_{tag}", f"upper_inner_backing_{tag}", f"upper_inner_bar_{tag}",
             f"upper_rear_hose_{tag}1", f"upper_rear_hose_{tag}2", f"upper_rear_clamp_{tag}1",
             f"upper_rear_clamp_{tag}2",
-            f"bicep_plate_{tag}", f"bicep_venting_backing_{tag}",
+            f"bicep_plate_{tag}", f"bicep_venting_backing_{tag}", f"upper_seam_{tag}", f"upper_seam_bolt_a_{tag}", f"upper_seam_bolt_b_{tag}",
             f"upper_arm_cuff_lower_{tag}", f"upper_mid_ring_{tag}", f"upper_arm_cuff_bolt_a_{tag}", f"upper_arm_cuff_bolt_b_{tag}",
             f"upper_top_ring_{tag}", f"upper_top_bolt_a_{tag}", f"upper_top_bolt_b_{tag}",
             f"upper_arm_hose_{tag}", f"upper_arm_clamp_{tag}",

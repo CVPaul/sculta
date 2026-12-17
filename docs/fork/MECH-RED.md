@@ -2205,6 +2205,17 @@ unchanged.
 - The forearm now reads as separate plates, but arm proportions are still different from the
   reference. Still a blockout, not 1:1.
 
+## Round 160 — upper arm panel seams (v0.176)
+
+- Added a horizontal frame seam across each bicep plate above the vertical slots at z 3.16 m
+  with two steel rivets at its ends. All are in the upper-arm carries.
+- The model is now **1006 parts**; rig checks report **12 joints, 1005 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`2d93f136…abb37137`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1034 parts** (1005 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The upper arm now reads as separate plates, but arm proportions are still different from the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
