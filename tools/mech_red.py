@@ -661,6 +661,9 @@ def build():
                 add(bevel_box(f"finger_armor_{tag}{j}", (0.06, 0.022, 0.11), (1.10 * side, -0.073 + yo, 1.685), 0.011, "red_dark"))
                 add(bevel_box(f"finger_lower_armor_{tag}{j}", (0.055, 0.02, 0.10), (1.10 * side, -0.06 + yo, 1.56), 0.01, "red_dark"))
                 add(bevel_box(f"finger_tip_armor_{tag}{j}", (0.045, 0.018, 0.08), (1.10 * side, -0.06 + yo, 1.43), 0.008, "red_dark"))
+                add(bevel_box(f"finger_joint_sleeve_a_{tag}{j}", (0.05, 0.022, 0.03), (1.10 * side, -0.075 + yo, 1.605), 0.006, "red_dark"))
+                add(bevel_box(f"finger_joint_sleeve_b_{tag}{j}", (0.048, 0.022, 0.028), (1.10 * side, -0.075 + yo, 1.475), 0.006, "red_dark"))
+                add(bevel_box(f"finger_tip_pad_{tag}{j}", (0.045, 0.045, 0.02), (1.10 * side, -0.06 + yo, 1.355), 0.006, "black"))
             add(bevel_box("thumb_" + tag, (0.085, 0.075, 0.22), (1.02 * side, -0.20, 1.74), 0.022, "frame", rot=(-15, 0, 0)))
             add(bevel_box("thumb_armor_" + tag, (0.06, 0.022, 0.12), (1.02 * side, -0.245, 1.74), 0.011, "red_dark", rot=(-15, 0, 0)))
             add(bevel_box("hand_plate_" + tag, (0.05, 0.22, 0.18), (1.27 * side, -0.03, 1.80), 0.02, "red",
@@ -982,6 +985,9 @@ def rig(part_names, pose_test=False):
             fore += [f"finger_armor_r{i}" for i in range(1, 5)]
             fore += [f"finger_lower_armor_r{i}" for i in range(1, 5)]
             fore += [f"finger_tip_armor_r{i}" for i in range(1, 5)]
+            fore += [f"finger_joint_sleeve_a_r{i}" for i in range(1, 5)]
+            fore += [f"finger_joint_sleeve_b_r{i}" for i in range(1, 5)]
+            fore += [f"finger_tip_pad_r{i}" for i in range(1, 5)]
         else:
             fore += ["thumb_grip_l", "thumb_grip_armor_l"]
             fore += [f"finger_grip_l{i}" for i in range(1, 5)]

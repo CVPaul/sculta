@@ -398,7 +398,19 @@
         "finger_tip_armor_r1",
         "finger_tip_armor_r2",
         "finger_tip_armor_r3",
-        "finger_tip_armor_r4"
+        "finger_tip_armor_r4",
+        "finger_joint_sleeve_a_r1",
+        "finger_joint_sleeve_a_r2",
+        "finger_joint_sleeve_a_r3",
+        "finger_joint_sleeve_a_r4",
+        "finger_joint_sleeve_b_r1",
+        "finger_joint_sleeve_b_r2",
+        "finger_joint_sleeve_b_r3",
+        "finger_joint_sleeve_b_r4",
+        "finger_tip_pad_r1",
+        "finger_tip_pad_r2",
+        "finger_tip_pad_r3",
+        "finger_tip_pad_r4"
       ],
       "parent": "upper_arm_r"
     },

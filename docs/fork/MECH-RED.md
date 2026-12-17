@@ -1280,6 +1280,18 @@ unchanged.
 - The hand has more armor and the left hand now bridges to the gun, but the fingers are still
   simple boxes and the rifle grip is not convincingly articulated. Still a blockout, not 1:1.
 
+## Round 85 — finger joint sleeves and tip pads (v0.101)
+
+- Added red_dark joint sleeves (0.05 × 0.022 × 0.03 m and 0.048 × 0.022 × 0.028 m) at both
+  open-hand finger joints and a black tip pad (0.045 × 0.045 × 0.02 m) at each fingertip. The
+  pieces are in the forearm carries.
+- The model is now **596 parts**; rig checks report **12 joints, 595 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`5f4a7182…0e749b7f`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **624 parts** (595 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The open hand has more articulated finger detail, but the fingers remain boxy and the gun
+  grip contact still relies on the bridge block. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
