@@ -2004,6 +2004,17 @@ unchanged.
 - The inner forearm now has a plate, though it is largely hidden in the hero view. Still a
   blockout, not 1:1.
 
+## Round 143 — wrist rings (v0.159)
+
+- Added a red_dark torus ring around each wrist (major r 0.145 m, tube r 0.022 m at z 1.96 m);
+  both are in the forearm carries.
+- The model is now **916 parts**; rig checks report **12 joints, 915 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`1876aa0a…cd91c5ac`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **944 parts** (915 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The wrist has a collar now, but the hand/wrist junction is still simpler than the reference.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

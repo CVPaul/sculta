@@ -811,6 +811,7 @@ def build():
         wrist_y = -0.05 if side == -1 else -0.03
         add(cyl("wrist_" + tag, 0.14, 0.08, (1.10 * side, wrist_y, 1.92), "z", "frame"))
         add(bevel_box("wrist_guard_" + tag, (0.30, 0.30, 0.09), (1.10 * side, wrist_y, 1.94), 0.04, "red_dark"))
+        add(torus("wrist_ring_" + tag, 0.145, 0.022, (1.10 * side, wrist_y, 1.96), "red_dark", axis="z", segs=32, rings=14))
         add(cyl("wrist_guard_bolt_" + tag, 0.020, 0.018, (1.10 * side, wrist_y - 0.16, 1.94), "y", "steel", segs=12))
         add(cyl("wrist_hinge_out_" + tag, 0.07, 0.04, (1.10 * side + 0.16 * side, wrist_y, 1.92), "x", "frame", segs=20))
         add(cyl("wrist_hinge_in_" + tag, 0.07, 0.04, (1.10 * side - 0.16 * side, wrist_y, 1.92), "x", "frame", segs=20))
@@ -1245,7 +1246,7 @@ def rig(part_names, pose_test=False):
             f"forearm_side_bar_b_{tag}",
             f"forearm_cuff_{tag}", f"forearm_lower_cuff_{tag}", f"forearm_lower_bolt_a_{tag}",
             f"forearm_lower_bolt_b_{tag}", f"forearm_inner_plate_{tag}", f"forearm_inner_backing_{tag}",
-            f"forearm_inner_bar_{tag}", f"wrist_{tag}", f"wrist_guard_{tag}",
+            f"forearm_inner_bar_{tag}", f"wrist_{tag}", f"wrist_guard_{tag}", f"wrist_ring_{tag}",
             f"wrist_hinge_out_{tag}", f"wrist_hinge_in_{tag}", f"wrist_hinge_bolt_{tag}",
             f"hand_vent_backing_{tag}", f"hand_vent_bar_{tag}",
             f"wrist_guard_bolt_{tag}", f"hand_{tag}", f"hand_plate_{tag}",
