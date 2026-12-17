@@ -388,6 +388,9 @@
         "thigh_inner_bar_r1",
         "thigh_inner_bar_r2",
         "thigh_side_r",
+        "thigh_side_plate_r",
+        "thigh_side_bolt_a_r",
+        "thigh_side_bolt_b_r",
         "thigh_bolt_a_r",
         "thigh_bolt_b_r"
       ],
@@ -427,6 +430,8 @@
         "shin_side_plate_r",
         "shin_side_bolt_a_r",
         "shin_side_bolt_b_r",
+        "shin_side_inner_base_r",
+        "shin_side_inner_plate_r",
         "shin_bolt_b_r"
       ],
       "parent": "thigh_r"
@@ -617,6 +622,9 @@
         "thigh_inner_bar_l1",
         "thigh_inner_bar_l2",
         "thigh_side_l",
+        "thigh_side_plate_l",
+        "thigh_side_bolt_a_l",
+        "thigh_side_bolt_b_l",
         "thigh_bolt_a_l",
         "thigh_bolt_b_l"
       ],
@@ -656,6 +664,8 @@
         "shin_side_plate_l",
         "shin_side_bolt_a_l",
         "shin_side_bolt_b_l",
+        "shin_side_inner_base_l",
+        "shin_side_inner_plate_l",
         "shin_bolt_b_l"
       ],
       "parent": "thigh_l"

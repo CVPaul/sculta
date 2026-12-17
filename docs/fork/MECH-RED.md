@@ -976,6 +976,18 @@ unchanged.
 - The outer shins now have a layered armor stack, but the legs still lack the reference's
   multi-plate knees, exposed joints and slender proportions. Still a blockout, not 1:1.
 
+## Round 62 — inner shin plates and outer thigh layers (v0.78)
+
+- Added inner shin armor: a red_dark base (0.05 × 0.24 × 0.30 m at x 0.24·side, z 0.82 m) and
+  a red outer plate (0.03 × 0.18 × 0.22 m at x 0.21·side, z 0.84 m). Added a red layer and two
+  steel bolts on top of the existing outer thigh side armor.
+- The model is now **470 parts**; rig checks report **12 joints, 469 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`9d153751…49f1c631`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **498 parts** (469 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The legs are more layered now but still far from the reference's multi-plate construction
+  and slender proportions. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
