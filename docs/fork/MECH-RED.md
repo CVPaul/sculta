@@ -2347,6 +2347,18 @@ unchanged.
 - The back of the shoulders now has a lower guard, but the overall silhouette remains simpler
   than the reference. Still a blockout, not 1:1.
 
+## Round 172 — rear shoulder hoses (v0.188)
+
+- Added two short steel hoses per shoulder from the rear lower guard up toward the rear vent,
+  each with a black clamp. Static with the torso.
+- The model is now **1060 parts**; rig checks report **12 joints, 1059 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`75985dcd…88a34ab6`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1088 parts** (1059 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the hoses.
+- The rear shoulders now have guard, vent and hose layers, but the overall silhouette remains
+  simpler than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

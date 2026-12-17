@@ -674,6 +674,12 @@ def build():
         add(bevel_box("pad_lower_rear_bar_" + tag, (0.10, 0.02, 0.02), (1.15 * side, 0.36, 3.34), 0.004, "steel"))
         add(bolt("pad_lower_rear_bolt_a_" + tag, 1.15 * side - 0.10, 0.37, 3.40, r=0.014, h=0.014))
         add(bolt("pad_lower_rear_bolt_b_" + tag, 1.15 * side + 0.10, 0.37, 3.40, r=0.014, h=0.014))
+        for k, xo in enumerate((-0.08, 0.08), start=1):
+            add(tube(f"pad_rear_hose_{tag}{k}", [
+                (1.15 * side + xo, 0.34, 3.41), (1.15 * side + xo * 1.5, 0.36, 3.46),
+                (1.15 * side + xo * 2.0, 0.38, 3.50),
+            ], 0.012, "steel"))
+            add(bevel_box(f"pad_rear_clamp_{tag}{k}", (0.03, 0.05, 0.04), (1.15 * side + xo * 1.4, 0.35, 3.45), 0.008, "frame"))
         add(bevel_box("socket_" + tag, (0.28, 0.42, 0.40), (0.86 * side, 0, 3.54), 0.05, "frame"))
         add(pauldron_cap("pauldron_" + tag, side, 1.04, 3.56, power=2.6,
                          cutouts=[(0.12, 0.28, 0.18, -0.10, -0.32, 0.12),
