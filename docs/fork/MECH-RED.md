@@ -1967,6 +1967,18 @@ unchanged.
 - The forearm/wrist junction now has a lower cuff, but the arm silhouette remains simpler than
   the reference. Still a blockout, not 1:1.
 
+## Round 140 — outer upper arm plates (v0.156)
+
+- Added a red_dark outer layer on each upper arm (0.04 × 0.28 × 0.36 m at x 1.40·side,
+  y −0.02, z 3.07 m) with a real through-slot (0.12 × 0.10 × 0.14 m), black backing, steel bar
+  and two steel bolts. All are in the upper-arm carries.
+- The model is now **898 parts**; rig checks report **12 joints, 897 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`90478be8…ff7c9356`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **926 parts** (897 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The upper arm has an outer layer now, but the arm silhouette is still simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
