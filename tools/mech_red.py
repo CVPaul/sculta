@@ -307,6 +307,8 @@ def build():
             add(bevel_box(f"chest_side_slat_{tag}{j}", (0.12, 0.03, 0.025), (0.80 * side, -0.42, z), 0.006, "steel"))
         add(bolt("bolt_pec_a_" + tag, 0.62 * side, -0.578, 3.60))
         add(bolt("bolt_pec_b_" + tag, 0.20 * side, -0.578, 3.60))
+        add(bevel_box("flank_" + tag, (0.18, 0.42, 0.42), (0.73 * side, -0.04, 3.05), 0.06, "red"))
+        add(bevel_box("flank_slot_" + tag, (0.055, 0.05, 0.24), (0.74 * side, -0.27, 3.04), 0.015, "frame"))
 
     add(plate_xz("chest_center", [(-0.14, -0.10), (0.14, -0.10), (0.18, 0.06), (-0.18, 0.06)],
                  0.10, (0, -0.55, 3.18), "red_dark", 0.03))
@@ -385,6 +387,9 @@ def build():
         add(pauldron_cap("pad_top_" + tag, side, 1.04, 3.56, x0=0.0, x1=0.28,
                          steps=10, n=24, h_base=0.38, h_bump=0.10,
                          b_base=0.36, b_bump=0.06, key="red_dark", power=2.4))
+        add(pauldron_cap("pad_outer_shell_" + tag, side, 1.04, 3.56, x0=0.18, x1=0.44,
+                         steps=10, n=24, h_base=0.36, h_bump=0.06,
+                         b_base=0.39, b_bump=0.06, key="red", power=2.6))
         pad_plate_pts = [
             (-0.16, -0.13), (0.14, -0.15), (0.19, -0.02), (0.14, 0.14),
             (-0.10, 0.15), (-0.18, 0.05),
@@ -635,7 +640,7 @@ def rig(part_names, pose_test=False):
         upper = [
             f"shoulder_ball_{tag}", f"shoulder_axle_{tag}", f"socket_{tag}",
             f"pauldron_{tag}", f"pad_rim_{tag}", f"pad_plate_{tag}", f"pad_top_{tag}",
-            f"pad_lip_{tag}", f"pad_lip_slot_{tag}", f"pad_frame_{tag}",
+            f"pad_outer_shell_{tag}", f"pad_lip_{tag}", f"pad_lip_slot_{tag}", f"pad_frame_{tag}",
             f"pad_vent_{tag}", f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"shoulder_guard_{tag}",
             f"pad_outer_vent_{tag}", f"pad_outer_slat_a_{tag}", f"pad_outer_slat_b_{tag}",
             f"upper_plate_{tag}", f"bicep_plate_{tag}", f"bicep_slot_a_{tag}",

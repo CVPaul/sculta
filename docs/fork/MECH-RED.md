@@ -356,6 +356,23 @@ unchanged.
 - The shoulder is still one curved shell with attached panels rather than the reference's
   thick overlapping armor; the new plates are still simple polygons. Still a blockout, not 1:1.
 
+## Round 19 — outer shoulder shell and flank armor (v0.36)
+
+- Added a second, outer shoulder shell (`pad_outer_shell_r/l`) covering the outer half of each
+  cap (x≈1.22..1.48 m) as a full red pauldron-cap loft, so the shoulder now reads as a thick
+  outer shell layered over the main dome instead of a single arc. It is in the upper-arm carry
+  list and moves with the arm.
+- Added red flank armor plates (`flank_r/l`) at the sides of the torso below the black chest
+  vents, each with a tall dark slot. The waist remains narrow; the flanks fill the previously
+  mechanical gap between chest and abdomen.
+- The model is now **300 parts**; rig checks report **12 joints, 299 driven parts**. Rigged rest
+  render equals the unrigged preview SHA-256 (`71ee4336…4e83d2`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` is regenerated at **327 parts** (299 mech + 28 env) and the
+  1024 hero still was re-rendered; eval and render exit 0.
+- The shoulders are bigger and layered but still smooth closed caps; there are no actual
+  cut-through openings or thick overlapping plates like the reference. The flanks are simple
+  bevelled boxes. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
