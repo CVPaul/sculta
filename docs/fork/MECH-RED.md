@@ -1871,6 +1871,18 @@ unchanged.
 - The lower abdomen is filled in, but the waist silhouette is still simpler than the reference.
   Still a blockout, not 1:1.
 
+## Round 132 — rear pelvis plate (v0.148)
+
+- Added a red_dark rear pelvis plate (0.34 × 0.08 × 0.22 m at y 0.30, z 2.16 m) between the
+  rear hip skirts, with a real through-slot (0.14 × 0.16 × 0.06 m), black backing, steel bar
+  and two steel bolts. Static with the torso. A rear render confirmed it.
+- The model is now **840 parts**; rig checks report **12 joints, 839 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`730feccc…11935435`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **868 parts** (839 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The rear pelvis is no longer open between the skirts, but the back silhouette is still
+  simpler than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

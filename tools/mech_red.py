@@ -341,6 +341,12 @@ def build():
                       rot=(0, -8 * side, 0)))
     add(bevel_box("ab_rib_backing", (0.48, 0.025, 0.42), (0, -0.345, 2.76), 0.01, "red_dark"))
     add(bevel_box("ab_lower_plate", (0.28, 0.08, 0.12), (0, -0.42, 2.50), 0.02, "red_dark"))
+    add(bevel_box("pelvis_rear_plate", (0.34, 0.08, 0.22), (0, 0.30, 2.16), 0.03, "red_dark",
+                  cutouts=[(0.14, 0.16, 0.06, 0.0, 0.0, 0.0)]))
+    add(bevel_box("pelvis_rear_backing", (0.16, 0.04, 0.08), (0, 0.25, 2.16), 0.008, "frame"))
+    add(bevel_box("pelvis_rear_bar", (0.10, 0.02, 0.02), (0, 0.36, 2.16), 0.004, "steel"))
+    add(bolt("pelvis_rear_bolt_l", -0.12, 0.36, 2.24, r=0.014, h=0.014))
+    add(bolt("pelvis_rear_bolt_r", 0.12, 0.36, 2.24, r=0.014, h=0.014))
     add(bolt("ab_lower_bolt_a", -0.10, -0.47, 2.50, r=0.014, h=0.014))
     add(bolt("ab_lower_bolt_b", 0.10, -0.47, 2.50, r=0.014, h=0.014))
     for i, z in enumerate((2.58, 2.70, 2.82, 2.94), start=1):
