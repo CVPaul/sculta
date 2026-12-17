@@ -682,6 +682,9 @@ def build():
         add(cyl("knee_hinge_in_" + tag, 0.10, 0.04, (x - 0.24 * side, 0, 1.30), "x", "frame", segs=24))
         add(cyl("knee_hinge_bolt_" + tag, 0.028, 0.06, (x + 0.265 * side, 0, 1.30), "x", "steel", segs=14))
         add(bevel_box("knee_trim_" + tag, (0.18, 0.04, 0.10), (x, -0.365, 1.28), 0.02, "red_dark"))
+        add(bevel_box("knee_rear_plate_" + tag, (0.28, 0.06, 0.30), (x, 0.24, 1.30), 0.02, "red_dark",
+                      cutouts=[(0.10, 0.20, 0.12, 0.0, 0.0, 0.0)]))
+        add(bevel_box("knee_rear_bar_" + tag, (0.07, 0.015, 0.015), (x, 0.215, 1.30), 0.004, "steel"))
         add(loft_round("shin_" + tag, [
             (0.34, 0.21, 0.23, 0.00),
             (0.50, 0.24, 0.25, 0.00),
@@ -719,6 +722,9 @@ def build():
         add(bolt("shin_cuff_bolt_a_" + tag, 0.54 * side - 0.10, -0.465, 0.46, r=0.014, h=0.014))
         add(bolt("shin_cuff_bolt_b_" + tag, 0.54 * side + 0.10, -0.465, 0.46, r=0.014, h=0.014))
         add(bevel_box("calf_" + tag, (0.30, 0.14, 0.38), (0.54 * side, 0.32, 0.82), 0.04, "frame"))
+        add(bevel_box("calf_rear_plate_" + tag, (0.30, 0.06, 0.30), (0.54 * side, 0.43, 0.84), 0.02, "red_dark",
+                      cutouts=[(0.10, 0.20, 0.12, 0.0, 0.0, 0.0)]))
+        add(bevel_box("calf_rear_bar_" + tag, (0.07, 0.015, 0.015), (0.54 * side, 0.405, 0.84), 0.004, "steel"))
         add(sphere("ankle_" + tag, 0.17, (0.54 * side, 0, 0.32), "frame"))
         add(bevel_box("ankle_guard_" + tag, (0.28, 0.22, 0.18), (0.54 * side, -0.10, 0.26), 0.04, "red",
                       cutouts=[(0.10, 0.20, 0.06, 0.0, 0.0, 0.0)]))
@@ -914,9 +920,11 @@ def rig(part_names, pose_test=False):
         shin = [
             f"knee_ball_{tag}", f"knee_guard_{tag}",
             f"knee_venting_backing_{tag}", f"knee_inner_bar_{tag}", f"knee_side_plate_{tag}", f"knee_trim_{tag}",
+            f"knee_rear_plate_{tag}", f"knee_rear_bar_{tag}",
             f"knee_cuff_top_{tag}", f"knee_cuff_bolt_a_{tag}", f"knee_cuff_bolt_b_{tag}",
             f"shin_plate_{tag}", f"shin_layer_{tag}", f"shin_venting_backing_{tag}",
             f"shin_inner_bar_{tag}1", f"shin_inner_bar_{tag}2", f"calf_{tag}", f"shin_bolt_a_{tag}",
+            f"calf_rear_plate_{tag}", f"calf_rear_bar_{tag}",
             f"shin_side_base_{tag}", f"shin_side_plate_{tag}", f"shin_side_bolt_a_{tag}", f"shin_side_bolt_b_{tag}",
             f"shin_side_vent_backing_{tag}", f"shin_side_vent_bar_{tag}",
             f"shin_side_inner_base_{tag}", f"shin_side_inner_plate_{tag}",

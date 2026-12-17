@@ -1108,6 +1108,19 @@ unchanged.
 - Both thigh and shin now have real side vents through layered armor, but the legs still lack
   the reference's dense mechanical construction. Still a blockout, not 1:1.
 
+## Round 72 — rear knee and calf armor with real openings (v0.88)
+
+- Added a rear knee plate (0.28 × 0.06 × 0.30 m at y 0.24, z 1.30 m) and a rear calf plate
+  (0.30 × 0.06 × 0.30 m at y 0.43, z 0.84 m), each with a 0.10 × 0.20 × 0.12 m through-opening
+  and a steel cross-bar. The knee ball and black calf show through the slots. A rear studio
+  render was checked to confirm the plates sit correctly.
+- The model is now **514 parts**; rig checks report **12 joints, 513 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`7bea4196…f435ec13`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **542 parts** (513 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- Rear leg coverage is improved, but the back of the torso is still a large plain shell and
+  most legs remain simple shapes. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
