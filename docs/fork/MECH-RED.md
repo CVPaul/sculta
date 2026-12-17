@@ -2137,6 +2137,17 @@ unchanged.
 - The collar/chest junction now has visible hoses, but the torso shape is still simpler than
   the reference. Still a blockout, not 1:1.
 
+## Round 154 — lower pec trim plates (v0.170)
+
+- Added a red_dark trim plate under each pectoral plate (0.40 × 0.03 × 0.04 m at
+  x ±0.40, y −0.565, z 3.12 m, rotated 8°) with two steel bolts. Static with the torso.
+- The model is now **968 parts**; rig checks report **12 joints, 967 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`97d07f23…f45c54fa`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **996 parts** (967 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The pecs now have a lower edge trim, but the chest still lacks the reference's sculpted
+  armor. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

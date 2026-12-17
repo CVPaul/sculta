@@ -414,6 +414,9 @@ def build():
         add(plate_xz("pec_" + tag, mirrored(pec_pts, side), 0.14, (0.40 * side, -0.50, 3.40), "red", 0.04,
                       cutouts=[(0.12, 0.09, 0.22, 0.12 * side, -0.06, 0.0)]))
         add(bevel_box("pec_seam_" + tag, (0.50, 0.02, 0.014), (0.40 * side, -0.582, 3.35), 0.004, "frame", rot=(0, -8 * side, 0)))
+        add(bevel_box("pec_lower_trim_" + tag, (0.40, 0.03, 0.04), (0.40 * side, -0.565, 3.12), 0.008, "red_dark", rot=(0, -8 * side, 0)))
+        add(bolt("pec_lower_trim_bolt_a_" + tag, 0.40 * side - 0.14, -0.59, 3.12, r=0.014, h=0.014))
+        add(bolt("pec_lower_trim_bolt_b_" + tag, 0.40 * side + 0.14, -0.59, 3.12, r=0.014, h=0.014))
         add(bevel_box("pec_line_" + tag, (0.012, 0.02, 0.32), (0.62 * side, -0.578, 3.42), 0.004, "frame"))
         add(bevel_box("pec_hatch_backing_" + tag, (0.13, 0.04, 0.10), (0.52 * side, -0.435, 3.34), 0.01, "frame"))
         add(bevel_box("pec_hatch_bar_" + tag, (0.11, 0.02, 0.018), (0.52 * side, -0.575, 3.34), 0.004, "steel"))
