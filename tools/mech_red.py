@@ -648,6 +648,8 @@ def build():
         add(bevel_box("cheek_" + tag, (0.075, 0.16, 0.18), (0.20 * side, -0.12, 4.02), 0.03, "red"))
         add(bevel_box("cheek_armor_" + tag, (0.08, 0.10, 0.20), (0.20 * side, -0.26, 4.06), 0.025, "red",
                       cutouts=[(0.035, 0.16, 0.06, 0.0, 0.0, 0.02)]))
+        add(bolt("cheek_armor_bolt_a_" + tag, 0.20 * side, -0.315, 3.99, r=0.010, h=0.010))
+        add(bolt("cheek_armor_bolt_b_" + tag, 0.20 * side, -0.315, 4.15, r=0.010, h=0.010))
         add(bevel_box("cheek_vent_backing_" + tag, (0.04, 0.03, 0.08), (0.20 * side, -0.215, 4.08), 0.006, "frame"))
         add(bevel_box("cheek_vent_bar_" + tag, (0.02, 0.02, 0.04), (0.20 * side, -0.325, 4.08), 0.004, "steel"))
         add(bevel_box("eye_socket_" + tag, (0.13, 0.04, 0.075), (0.082 * side, -0.282, 4.09), 0.012, "black", rot=(0, -14 * side, 0)))
@@ -1359,7 +1361,8 @@ def rig(part_names, pose_test=False):
         "jaw_r", "jaw_l", "face_bolt_r", "face_bolt_l", "face_vent_r", "face_vent_l",
         "chin_vent", "chin_slat_a", "chin_slat_b", "ear_ring_r", "ear_ring_l",
         "face_bar_r", "face_bar_l", "head_fin_r", "head_fin_l",
-        "visor_hood", "cheek_armor_r", "cheek_armor_l", "cheek_vent_backing_r", "cheek_vent_backing_l",
+        "visor_hood", "cheek_armor_r", "cheek_armor_l", "cheek_armor_bolt_a_r", "cheek_armor_bolt_b_r",
+        "cheek_armor_bolt_a_l", "cheek_armor_bolt_b_l", "cheek_vent_backing_r", "cheek_vent_backing_l",
         "cheek_vent_bar_r", "cheek_vent_bar_l", "eye_rim_top_r", "eye_rim_top_l",
         "eye_rim_bottom_r", "eye_rim_bottom_l",
         "mouth_frame_top", "mouth_frame_bottom", "mouth_frame_side_r", "mouth_frame_side_l",

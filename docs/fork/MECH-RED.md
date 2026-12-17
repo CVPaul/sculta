@@ -2660,6 +2660,17 @@ unchanged.
   remains a blockout relative to the reference, especially in overall silhouette and head/chest
   sculpture; still not 1:1.
 
+## Round 201 — cheek armor bolts (v0.217)
+
+- Added two small steel bolts on each cheek armor plate, above and below the vent. All are in
+  the head carries.
+- The model is now **1154 parts**; rig checks report **12 joints, 1153 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`a816b327…3ccba2bb`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1182 parts** (1153 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The cheeks now have fasteners, but the head silhouette is still simpler than the reference.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
