@@ -3,7 +3,8 @@
     python tools/desert_scene.py
 
 The mech pipe's dark studio ground is removed; a 160 m sand plane, smooth
-lofted dunes, low-poly rocks and small shrubs are appended. Environment parts
+lofted dunes, low-poly rocks and small shrubs are appended. The ground and
+dunes sample the tileable sand detail map. Environment parts
 are not in the mech rig, so the pose file only moves the mecha. The ground top
 is z=0, the same level the mech's feet reach after the stride's root drop.
 """
@@ -16,8 +17,8 @@ MECH = os.path.join(ROOT, "sandbox", "mechR.pipe")
 OUT = os.path.join(ROOT, "sandbox", "desert.pipe")
 
 MATERIALS = {
-    "desert_sand": "color=(0.74, 0.58, 0.38), metallic=0.0, roughness=0.90",
-    "desert_sand_far": "color=(0.66, 0.50, 0.32), metallic=0.0, roughness=0.92",
+    "desert_sand": 'color=(0.76, 0.60, 0.40), metallic=0.0, roughness=0.90, texture="sandbox/sand.png"',
+    "desert_sand_far": 'color=(0.68, 0.52, 0.34), metallic=0.0, roughness=0.92, texture="sandbox/sand.png"',
     "desert_rock": "color=(0.28, 0.24, 0.20), metallic=0.0, roughness=0.80",
     "desert_shrub": "color=(0.22, 0.21, 0.11), metallic=0.0, roughness=0.95",
 }
@@ -60,6 +61,7 @@ def dune(name, cx, cy, sx, sy, h, key, power=2.1, n=28, segs=64):
     return (
         f"{name} = loft([\n" + ",\n".join(secs) + f"\n], segs={segs})\n"
         f"  | smooth(40)\n"
+        f"  | unwrap(tile={v(max(max(sx, sy) / 8.0, 0.5))})\n"
         f'  | mat("{name}", {MATERIALS[key]})\n'
         f"  | move({v(cx)}, {v(cy)}, 0)"
     )
@@ -100,6 +102,7 @@ def main():
     parts = list(mech_parts)
     parts.append(
         "desert_ground = box(160.0, 160.0, 0.20)\n"
+        "  | unwrap(tile=20.0)\n"
         f'  | mat("desert_ground", {MATERIALS["desert_sand"]})\n'
         "  | move(0, 0, -0.10)"
     )

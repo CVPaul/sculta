@@ -306,6 +306,24 @@ unchanged.
   as a stylised backdrop; clouds are softer and sparser than the reference, and the model is
   still a blockout. This is a first look in target daylight, not the reference shot.
 
+## Round 16 — wind-rippled sand detail (v0.33 env)
+
+- New `tools/sand_texture.py` writes `sandbox/sand.png`, a 1024×1024 greyscale detail
+  map (0.45 MB): periodic wind ripples (skewed sine with integer wave numbers), FFT-filtered
+  broad/mid/fine noise, fine grain and sparse dark/light grit. The existing warm sand
+  material colours are kept and the map multiplies them, so the overall sand tone changes
+  only slightly.
+- `tools/desert_scene.py` now puts `unwrap` on the 160 m ground (tile 20, about 8 m per
+  repeat) and on all eight dunes (tile = longest axis / 8 m, minimum 0.5). `desert.pipe`
+  remains 307 parts; `eval --strict --scene` exits 0, with UV charts generated for the
+  ground and dunes.
+- The hero still `sandbox/mechR-desert.png` (1024², 1.29 MB) was re-rendered with the same
+  camera, sky, rig and exposure as round 15. The ground and dunes now carry visible ripples
+  and grit and no obvious tiling seam. Evaluate/render both exit 0.
+- This is still a greyscale colour detail map: no normal map, no strong albedo colour
+  variation or pebbles, and the ripples get noisy at distance. The clouds are still softer
+  than the reference and the model is still a blockout. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
