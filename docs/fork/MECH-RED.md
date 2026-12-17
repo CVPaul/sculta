@@ -2414,6 +2414,17 @@ unchanged.
 - The scope now has turrets, but it is small and not very visible in the hero view. Still a
   blockout, not 1:1.
 
+## Round 178 — gun foregrip (v0.194)
+
+- Added a black foregrip under the gun barrel shroud, with a frame mount and a steel end cap.
+  All are in `GUN_PARTS` and move with the gun hand.
+- The model is now **1078 parts**; rig checks report **12 joints, 1077 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`d1d49b56…118e8f98`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1106 parts** (1077 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The gun has a foregrip now, but it is partly hidden in the hero view. Still a blockout, not
+  1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

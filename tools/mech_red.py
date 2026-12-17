@@ -1006,6 +1006,9 @@ def build():
     add(cyl("gun_scope_turret_top", 0.022, 0.05, (gx, gy - 0.02, 1.88), "z", "steel", segs=16))
     add(cyl("gun_scope_turret_side", 0.020, 0.05, (gx - 0.055, gy - 0.02, 1.80), "x", "steel", segs=16))
     add(torus("gun_scope_lens_rim", 0.034, 0.006, (gx, gy - 0.10, 1.80), "steel", axis="y", segs=24, rings=10))
+    add(bevel_box("gun_foregrip_mount", (0.10, 0.10, 0.08), (gx, gy - 0.12, 1.12), 0.015, "frame"))
+    add(cyl("gun_foregrip", 0.028, 0.20, (gx, gy - 0.18, 1.04), "z", "black", segs=16))
+    add(cyl("gun_foregrip_cap", 0.034, 0.03, (gx, gy - 0.18, 0.93), "z", "steel", segs=16))
     add(cyl("gun_side_scope", 0.035, 0.28, (gx - 0.20, gy - 0.06, 1.48), "z", "frame", segs=20))
     add(cyl("gun_side_scope_cap", 0.045, 0.05, (gx - 0.20, gy - 0.06, 1.64), "z", "steel", segs=20))
 
@@ -1272,6 +1275,7 @@ GUN_PARTS = [
     "gun_mag", "gun_mag_rib_a", "gun_mag_rib_b", "gun_mag_rib_c",
     "gun_grip", "gun_ejection_port", "gun_charging_handle", "gun_charging_knob",
     "gun_scope", "gun_scope_lens", "gun_scope_turret_top", "gun_scope_turret_side", "gun_scope_lens_rim",
+    "gun_foregrip_mount", "gun_foregrip", "gun_foregrip_cap",
     "gun_vent_backing", "gun_vent_bar_a", "gun_vent_bar_b", "gun_vent_bar_c",
     "gun_side_scope", "gun_side_scope_cap",
     "gun_trigger_guard_bottom", "gun_trigger_guard_front", "gun_trigger",
