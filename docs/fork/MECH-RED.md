@@ -1909,6 +1909,18 @@ unchanged.
 - The thigh now has a rear plate, but the leg silhouette is still simpler than the reference.
   Still a blockout, not 1:1.
 
+## Round 135 — inner thigh plates (v0.151)
+
+- Added a red_dark inner thigh plate on each inner side (0.06 × 0.20 × 0.26 m at 0.29 m
+  inboard, z 1.70 m) with a real through-slot (0.12 × 0.10 × 0.12 m), black backing and steel
+  bar. All are in the thigh carries.
+- The model is now **860 parts**; rig checks report **12 joints, 859 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`195eb4cf…e70c7e1b`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **888 parts** (859 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The inner thigh now has a plate, though it is largely hidden from the hero angle. Still a
+  blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
