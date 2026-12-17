@@ -1458,6 +1458,19 @@ unchanged.
 - The outer shoulder bay is taller now, but the shoulder interior is still shallower than the
   reference. Still a blockout, not 1:1.
 
+## Round 99 — outer shoulder bay extended down toward the armpit (v0.115)
+
+- Added an outer-shell cutout (0.18 × 0.28 × 0.13 m at local (−0.30, −0.32, 0.355)) extending
+  the tall outer shoulder bay down to about z 3.17 m, enlarged the black backing to
+  0.13 × 0.06 × 0.68 m (centre z 3.47), and added a lower steel hose and crossbar. The hose and
+  bar are in the upper-arm carries.
+- The model is now **660 parts**; rig checks report **12 joints, 659 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`b6cc5594…f288911f`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **688 parts** (659 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The outer shoulder bay now runs from near the top down toward the armpit with hoses exposed,
+  but the shoulder still lacks the reference's shaped inner armor. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
