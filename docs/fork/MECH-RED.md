@@ -608,6 +608,19 @@ unchanged.
   patches; it is still far from the reference's painted metal finish and the underlying shapes
   remain blockout-level.
 
+## Round 36 — brighter matte red and stronger sunlight (v0.52)
+
+- Raised the red paint base back to **(0.60, 0.155, 0.105)** while keeping the added wear
+  coverage; ORM roughness is **0.49** (was 0.52) and base metallic **0.20** (was 0.18), so the
+  paint stays matte but recovers some brightness and a little warm sheen.
+- Hero lighting changed to `--key 2.15 --fill 0.07 --exposure -0.80 --env 0.50
+  --white-balance 5100`; the mech is visibly warmer and brighter than round 35, and the sand
+  and sky lift slightly as well. Both `red_wear.png` and `red_wear_orm.png` were regenerated;
+  the hero was re-rendered and the local comparison rebuilt.
+- `eval` and `render` exit 0. Model geometry and rig were not changed (still **399 parts**,
+  **12 joints / 398 driven**). The result is closer in temperature and brightness than round 35
+  but still flatter than the reference's sunlit red; shapes remain blockout-level.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

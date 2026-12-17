@@ -119,7 +119,7 @@ def main():
     fine = noise(1.7)
     grain = noise(0.75)
 
-    base_red = np.array([0.56, 0.145, 0.105])
+    base_red = np.array([0.60, 0.155, 0.105])
     bright = 1.0 + 0.095 * large + 0.045 * mid + 0.018 * fine + 0.012 * grain
     colour = np.clip(base_red[None, None, :] * bright[..., None], 0.0, 1.0)
 
@@ -144,14 +144,14 @@ def main():
     colour = np.clip(colour, 0.0, 1.0)
 
     # ---- ORM: roughness in G, metallic in B -------------------------------------
-    roughness = 0.52 + 0.05 * large + 0.03 * mid + 0.02 * fine
+    roughness = 0.49 + 0.05 * large + 0.03 * mid + 0.02 * fine
     roughness += 0.18 * grime + 0.05 * speck
     roughness = roughness * (1.0 - chip_alpha) + 0.32 * chip_alpha
     roughness = roughness * (1.0 - scratch_alpha) + 0.32 * scratch_alpha
     roughness += 0.05 * chip_edge
     roughness = np.clip(roughness, 0.20, 0.90)
 
-    metallic = 0.18 + 0.035 * large + 0.025 * mid - 0.08 * grime
+    metallic = 0.20 + 0.035 * large + 0.025 * mid - 0.08 * grime
     metallic = metallic * (1.0 - chip_alpha) + 0.74 * chip_alpha
     metallic = metallic * (1.0 - scratch_alpha) + 0.58 * scratch_alpha
     metallic = np.clip(metallic, 0.0, 0.92)
