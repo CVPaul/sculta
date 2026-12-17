@@ -2086,6 +2086,19 @@ unchanged.
 - The arm remains simpler than the reference, and the raised pose shows the shoulder shells
   rotating with the arm rather than staying fixed. Still a blockout, not 1:1.
 
+## Round 150 — fixed shoulder socket rings (v0.166)
+
+- Added a static red_dark ring around each shoulder socket (major r 0.22 m, tube r 0.03 m at
+  x 0.98·side, z 3.52 m) and a steel bearing ring inside it (major r 0.17 m, tube r 0.015 m).
+  Both are static with the torso, so they stay put while the shoulder shell rotates with the
+  upper arm. Re-ran the raised-arm test to confirm.
+- The model is now **954 parts**; rig checks report **12 joints, 953 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`00ca419f…4cd9cdac`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **982 parts** (953 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The fixed socket rings help the raised-arm gap, but the shoulder shells still rotate with the
+  arm; this remains a structural difference from a real shoulder rig. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
