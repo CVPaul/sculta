@@ -1266,6 +1266,9 @@ def rig(part_names, pose_test=False):
             f"upper_arm_hose_{tag}", f"upper_arm_clamp_{tag}",
             f"bicep_inner_bar_a_{tag}", f"bicep_inner_bar_b_{tag}",
         ]
+        # Shoulder shells, sockets and pad armor stay fixed on the torso; only the arm rotates.
+        upper = [n for n in upper if not (n.startswith("pad_") or n.startswith("shoulder_")
+                                         or n.startswith("socket_") or n.startswith("pauldron_"))]
         fore = [
             f"elbow_ball_{tag}", f"elbow_guard_{tag}", f"forearm_plate_{tag}",
             f"elbow_vent_backing_{tag}", f"elbow_vent_bar_{tag}",

@@ -2099,6 +2099,20 @@ unchanged.
 - The fixed socket rings help the raised-arm gap, but the shoulder shells still rotate with the
   arm; this remains a structural difference from a real shoulder rig. Still a blockout, not 1:1.
 
+## Round 151 — shoulder shells fixed to the torso (v0.167)
+
+- Moved all shoulder shells, pad armor, sockets and pad hardware out of the upper-arm carries;
+  they now stay static on the torso. Only the upper-arm loft/plates/cuffs/hoses rotate with the
+  shoulder joint. Rig still reports **12 joints, 953 driven parts**; model remains **954 parts**.
+- Re-checked the raised-arm pose with the new rig: the shells and socket rings stay fixed while
+  the arms rotate inside them, which removes the previous "whole shoulder turns" artifact. The
+  rest pose is unchanged (preview/rest SHA `00ca419f…4cd9cdac`); the stride pose SHA is now
+  `7cce4fa9…288feb`. Strict eval, rest and stride renders exit 0. `desert.pipe` stays **982
+  parts** (953 mech + 29 env) and the 1024 hero plus local comparison were rebuilt; eval and
+  render exit 0.
+- The shoulder now behaves more like a real socket, though the shells are still primitive and
+  the arm can lift out of the shell at extreme angles. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
