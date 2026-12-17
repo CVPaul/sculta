@@ -582,6 +582,12 @@ def build():
         add(bevel_box("pad_face_vent_bar_b_" + tag, (0.14, 0.02, 0.02), (1.16 * side, -0.43, 3.70), 0.004, "steel"))
         add(bevel_box("pad_face_vent_bridge_backing_" + tag, (0.12, 0.04, 0.14), (1.29 * side, -0.20, 3.66), 0.01, "frame"))
         add(bevel_box("pad_face_vent_bridge_bar_" + tag, (0.08, 0.02, 0.02), (1.28 * side, -0.43, 3.66), 0.004, "steel"))
+        add(cyl("pad_face_vent_piston_" + tag, 0.025, 0.20, (1.16 * side, -0.26, 3.66), "z", "steel", segs=18))
+        add(cyl("pad_face_vent_collar_a_" + tag, 0.04, 0.03, (1.16 * side, -0.26, 3.56), "z", "frame", segs=20))
+        add(cyl("pad_face_vent_collar_b_" + tag, 0.04, 0.03, (1.16 * side, -0.26, 3.76), "z", "frame", segs=20))
+        add(tube("pad_face_vent_hose_" + tag, [
+            (1.10 * side, -0.29, 3.62), (1.16 * side, -0.31, 3.66), (1.22 * side, -0.29, 3.70),
+        ], 0.014, "steel"))
         lip_pts = [(-0.17, -0.075), (0.13, -0.085), (0.19, 0.015), (0.12, 0.080),
                    (-0.14, 0.075), (-0.20, 0.015)]
         add(plate_xz("pad_lip_" + tag, mirrored(lip_pts, side), 0.10, (1.16 * side, -0.31, 3.53), "red_dark", 0.03,
@@ -988,6 +994,8 @@ def rig(part_names, pose_test=False):
             f"pad_cut_backing_{tag}", f"pad_upper_vent_backing_{tag}", f"pad_upper_vent_bar_{tag}",
             f"pad_face_vent_backing_{tag}", f"pad_face_vent_bar_a_{tag}", f"pad_face_vent_bar_b_{tag}",
             f"pad_face_vent_bridge_backing_{tag}", f"pad_face_vent_bridge_bar_{tag}",
+            f"pad_face_vent_piston_{tag}", f"pad_face_vent_collar_a_{tag}", f"pad_face_vent_collar_b_{tag}",
+            f"pad_face_vent_hose_{tag}",
             f"pad_back_vent_backing_{tag}", f"pad_back_vent_bar_a_{tag}", f"pad_back_vent_bar_b_{tag}",
             f"pad_inner_backing_{tag}", f"pad_inner_hose_{tag}", f"pad_lower_backing_{tag}",
             f"pad_lower_hose_{tag}", f"pad_outer_shell_{tag}", f"pad_bay_hose_a_{tag}",

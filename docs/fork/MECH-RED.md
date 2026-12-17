@@ -1397,6 +1397,18 @@ unchanged.
 - The shoulder front and outer bay are now connected, but the cavity is still shallow relative
   to the reference's deep open shoulder interiors. Still a blockout, not 1:1.
 
+## Round 94 — piston, collars and hose inside the shoulder cavity (v0.110)
+
+- Added a vertical steel piston (r 0.025 m, length 0.20 m) at y −0.26, z 3.66 m inside each
+  shoulder front cavity, two frame collars above/below it, and a curved steel hose; all are in
+  the upper-arm carries.
+- The model is now **644 parts**; rig checks report **12 joints, 643 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`90180fe5…15a303ce`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **672 parts** (643 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The shoulder cavity has a piston, collars and a hose behind its bars, but the interior is
+  still shallow and mostly hidden. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
