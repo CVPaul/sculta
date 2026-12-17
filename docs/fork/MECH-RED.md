@@ -1496,6 +1496,21 @@ unchanged.
 - The shoulder has more mechanical layering now, but the interior remains simplified versus the
   reference. Still a blockout, not 1:1.
 
+## Round 102 — real head cheek and temple vents (v0.118)
+
+- Checked the shoulder lower edge against the upper arm in the rest and stride renders; no
+  visible collision.
+- Cut a real opening through each cheek armor (0.035 × 0.16 × 0.06 m at local z +0.02) and
+  through each temple (0.10 × 0.12 × 0.035 m at local y −0.04, z −0.02), with black backing and
+  steel bars; all new pieces are in the head carries.
+- The model is now **682 parts**; rig checks report **12 joints, 681 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`68cf669a…ba54982b`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **710 parts** (681 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A head close crop
+  confirmed the new openings.
+- The head has real cheek and temple vents now, but its overall shape is still simpler than
+  the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

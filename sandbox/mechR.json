@@ -226,8 +226,10 @@
         "brow_wing_l",
         "temple_r",
         "temple_l",
-        "temple_slot_r",
-        "temple_slot_l",
+        "temple_slot_backing_r",
+        "temple_slot_backing_l",
+        "temple_slot_bar_r",
+        "temple_slot_bar_l",
         "jaw_r",
         "jaw_l",
         "face_bolt_r",
@@ -246,8 +248,10 @@
         "visor_hood",
         "cheek_armor_r",
         "cheek_armor_l",
-        "cheek_vent_r",
-        "cheek_vent_l"
+        "cheek_vent_backing_r",
+        "cheek_vent_backing_l",
+        "cheek_vent_bar_r",
+        "cheek_vent_bar_l"
       ],
       "parent": "pelvis"
     },

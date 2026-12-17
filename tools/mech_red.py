@@ -498,8 +498,10 @@ def build():
         add(bolt("face_bolt_" + tag, 0.155 * side, -0.33, 4.16, r=0.015, h=0.02))
         add(bevel_box("face_vent_" + tag, (0.035, 0.02, 0.06), (0.14 * side, -0.30, 4.04), 0.008, "black"))
         add(bevel_box("cheek_" + tag, (0.075, 0.16, 0.18), (0.20 * side, -0.12, 4.02), 0.03, "red"))
-        add(bevel_box("cheek_armor_" + tag, (0.08, 0.10, 0.20), (0.20 * side, -0.26, 4.06), 0.025, "red"))
-        add(bevel_box("cheek_vent_" + tag, (0.035, 0.02, 0.06), (0.20 * side, -0.32, 4.08), 0.008, "black"))
+        add(bevel_box("cheek_armor_" + tag, (0.08, 0.10, 0.20), (0.20 * side, -0.26, 4.06), 0.025, "red",
+                      cutouts=[(0.035, 0.16, 0.06, 0.0, 0.0, 0.02)]))
+        add(bevel_box("cheek_vent_backing_" + tag, (0.04, 0.03, 0.08), (0.20 * side, -0.215, 4.08), 0.006, "frame"))
+        add(bevel_box("cheek_vent_bar_" + tag, (0.02, 0.02, 0.04), (0.20 * side, -0.325, 4.08), 0.004, "steel"))
         add(bevel_box("eye_socket_" + tag, (0.13, 0.04, 0.075), (0.082 * side, -0.282, 4.09), 0.012, "black", rot=(0, -14 * side, 0)))
         add(bevel_box("eye_" + tag, (0.09, 0.028, 0.032), (0.082 * side, -0.303, 4.09), 0.008, "glow", rot=(0, -14 * side, 0)))
         add(cyl("ear_" + tag, 0.085, 0.075, (0.245 * side, 0.02, 4.06), "x", "frame"))
@@ -507,8 +509,10 @@ def build():
         add(torus("ear_ring_" + tag, 0.070, 0.012, (0.292 * side, 0.02, 4.06), "red_dark", axis="x", segs=32, rings=14))
         add(bevel_box("head_fin_" + tag, (0.035, 0.16, 0.14), (0.185 * side, 0.10, 4.30), 0.02, "red_dark", rot=(-20, 0, 0)))
         add(bevel_box("brow_wing_" + tag, (0.16, 0.10, 0.055), (0.10 * side, -0.265, 4.17), 0.02, "red", rot=(0, -10 * side, 0)))
-        add(bevel_box("temple_" + tag, (0.06, 0.24, 0.16), (0.235 * side, 0.0, 4.14), 0.025, "red"))
-        add(bevel_box("temple_slot_" + tag, (0.03, 0.12, 0.035), (0.268 * side, -0.04, 4.12), 0.008, "frame"))
+        add(bevel_box("temple_" + tag, (0.06, 0.24, 0.16), (0.235 * side, 0.0, 4.14), 0.025, "red",
+                      cutouts=[(0.10, 0.12, 0.035, 0.0, -0.04, -0.02)]))
+        add(bevel_box("temple_slot_backing_" + tag, (0.03, 0.14, 0.06), (0.22 * side, -0.04, 4.12), 0.006, "frame"))
+        add(bevel_box("temple_slot_bar_" + tag, (0.012, 0.10, 0.02), (0.272 * side, -0.04, 4.12), 0.004, "steel"))
     add(bevel_box("nose_ridge", (0.075, 0.16, 0.16), (0, -0.245, 4.18), 0.025, "red"))
     add(bevel_box("forehead", (0.10, 0.16, 0.20), (0, -0.255, 4.20), 0.03, "red"))
     add(bevel_box("mouth_vent", (0.22, 0.06, 0.045), (0, -0.286, 4.00), 0.012, "black"))
@@ -1006,11 +1010,13 @@ def rig(part_names, pose_test=False):
         "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
         "nose_ridge", "forehead", "mouth_vent", "mouth_slat_1", "mouth_slat_2",
         "mouth_slat_3", "crest_base", "brow_wing_r", "brow_wing_l",
-        "temple_r", "temple_l", "temple_slot_r", "temple_slot_l",
+        "temple_r", "temple_l", "temple_slot_backing_r", "temple_slot_backing_l",
+        "temple_slot_bar_r", "temple_slot_bar_l",
         "jaw_r", "jaw_l", "face_bolt_r", "face_bolt_l", "face_vent_r", "face_vent_l",
         "chin_vent", "chin_slat_a", "chin_slat_b", "ear_ring_r", "ear_ring_l",
         "face_bar_r", "face_bar_l", "head_fin_r", "head_fin_l",
-        "visor_hood", "cheek_armor_r", "cheek_armor_l", "cheek_vent_r", "cheek_vent_l",
+        "visor_hood", "cheek_armor_r", "cheek_armor_l", "cheek_vent_backing_r", "cheek_vent_backing_l",
+        "cheek_vent_bar_r", "cheek_vent_bar_l",
     ])
 
     for tag, side in (("r", 1), ("l", -1)):
