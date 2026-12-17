@@ -323,6 +323,9 @@ def build():
     add(plate_xz("ab_transition", [(-0.18, -0.06), (0.18, -0.06), (0.22, 0.04),
                                    (0.10, 0.10), (-0.10, 0.10), (-0.22, 0.04)],
                  0.10, (0, -0.50, 3.03), "red_dark", 0.025))
+    add(bevel_box("ab_transition_seam", (0.018, 0.02, 0.10), (0, -0.56, 3.03), 0.004, "frame"))
+    add(bolt("ab_transition_bolt_a", -0.12, -0.55, 3.04, r=0.016, h=0.02))
+    add(bolt("ab_transition_bolt_b", 0.12, -0.55, 3.04, r=0.016, h=0.02))
     for side, tag in ((1, "r"), (-1, "l")):
         add(bevel_box("ab_link_side_" + tag, (0.18, 0.08, 0.10), (0.34 * side, -0.48, 3.04), 0.02, "red_dark",
                       rot=(0, -8 * side, 0)))
@@ -398,6 +401,7 @@ def build():
                                (0.10, 0.20, 0.025, 0.0, 0.0, -0.02),
                                (0.10, 0.20, 0.025, 0.0, 0.0, -0.12)]))
         add(bevel_box("chest_side_backing_" + tag, (0.10, 0.04, 0.30), (0.80 * side, -0.25, 3.36), 0.008, "frame"))
+        add(bevel_box("chest_side_lower_trim_" + tag, (0.14, 0.05, 0.03), (0.80 * side, -0.40, 3.18), 0.008, "red_dark"))
         for j, z in enumerate((3.44, 3.34, 3.24), start=1):
             add(bevel_box(f"chest_side_slat_{tag}{j}", (0.12, 0.03, 0.025), (0.80 * side, -0.42, z), 0.006, "steel"))
         add(bolt("bolt_pec_a_" + tag, 0.62 * side, -0.578, 3.60))

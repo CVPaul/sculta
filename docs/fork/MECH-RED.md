@@ -1599,6 +1599,18 @@ unchanged.
 - The chest/abdomen junction now has a layered transition plate, but the torso shape is still
   simpler than the reference. Still a blockout, not 1:1.
 
+## Round 110 — transition-plate seam and chest-grille trim (v0.126)
+
+- Added a vertical frame seam (0.018 × 0.02 × 0.10 m at y −0.56, z 3.03 m) and two steel
+  bolts to the chest-abdomen transition plate, and a red_dark lower trim strip under each chest
+  side grille (0.14 × 0.05 × 0.03 m at y −0.40, z 3.18 m). All are static with the torso.
+- The model is now **715 parts**; rig checks report **12 joints, 714 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`ea11dd33…6d33711a`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **743 parts** (714 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The transition plate and chest grille have finishing seams and bolts, but the torso shape is
+  still simpler than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
