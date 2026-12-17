@@ -2026,6 +2026,18 @@ unchanged.
 - The upper-arm/shoulder junction now has a ring, but the joint is still simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 145 — armpit guards under the shoulders (v0.161)
+
+- Added a red_dark guard under each shoulder at the armpit (0.16 × 0.20 × 0.18 m at
+  x ±0.82, y −0.28, z 3.22 m) with a real through-slot, black backing and steel bar. Static
+  with the torso.
+- The model is now **928 parts**; rig checks report **12 joints, 927 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`29422799…f398338f`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **956 parts** (927 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The armpit now has a guard, though it is partly hidden by the shoulders in the hero view.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

@@ -723,6 +723,10 @@ def build():
         add(cyl("pad_rim_bolt_a_" + tag, 0.02, 0.02, (1.49 * side, 0.0, 3.60), "x", "steel", segs=14))
         add(cyl("pad_rim_bolt_b_" + tag, 0.02, 0.02, (1.49 * side, 0.0, 3.68), "x", "steel", segs=14))
         add(cyl("pad_rim_bolt_c_" + tag, 0.02, 0.02, (1.49 * side, 0.0, 3.76), "x", "steel", segs=14))
+        add(bevel_box("shoulder_armpit_guard_" + tag, (0.16, 0.20, 0.18), (0.82 * side, -0.28, 3.22), 0.03, "red_dark",
+                      cutouts=[(0.10, 0.16, 0.06, 0.0, 0.0, 0.0)]))
+        add(bevel_box("shoulder_armpit_backing_" + tag, (0.10, 0.04, 0.08), (0.82 * side, -0.23, 3.22), 0.008, "frame"))
+        add(bevel_box("shoulder_armpit_bar_" + tag, (0.08, 0.02, 0.02), (0.82 * side, -0.335, 3.22), 0.004, "steel"))
         add(bevel_box("pad_outer_vent_" + tag, (0.03, 0.24, 0.10), (1.49 * side, 0.0, 3.72), 0.008, "frame"))
         add(bevel_box("pad_outer_slat_a_" + tag, (0.012, 0.16, 0.02), (1.512 * side, 0.0, 3.745), 0.004, "steel"))
         add(bevel_box("pad_outer_slat_b_" + tag, (0.012, 0.16, 0.02), (1.512 * side, 0.0, 3.695), 0.004, "steel"))
