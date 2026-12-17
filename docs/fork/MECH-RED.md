@@ -1675,6 +1675,18 @@ unchanged.
 - The ankle now has visible hinges and guard trim, but the ankle/shin transition is still
   simpler than the reference. Still a blockout, not 1:1.
 
+## Round 116 — boot cuff and ankle gasket (v0.132)
+
+- Added a red_dark boot cuff torus around the lower shin (major r 0.22 m, tube r 0.035 m at
+  z 0.44 m) and a black ankle gasket torus (major r 0.17 m, tube r 0.025 m at z 0.38 m). The
+  cuff is in the shin carries; the gasket is in the ankle carries.
+- The model is now **755 parts**; rig checks report **12 joints, 754 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`3c7a207b…71888305`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **783 parts** (754 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The ankle/shin transition now has cuff and gasket rings, but the lower leg remains simpler
+  than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
