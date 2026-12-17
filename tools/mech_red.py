@@ -340,6 +340,9 @@ def build():
         add(bevel_box("ab_link_side_" + tag, (0.18, 0.08, 0.10), (0.34 * side, -0.48, 3.04), 0.02, "red_dark",
                       rot=(0, -8 * side, 0)))
     add(bevel_box("ab_rib_backing", (0.48, 0.025, 0.42), (0, -0.345, 2.76), 0.01, "red_dark"))
+    add(bevel_box("ab_lower_plate", (0.28, 0.08, 0.12), (0, -0.42, 2.50), 0.02, "red_dark"))
+    add(bolt("ab_lower_bolt_a", -0.10, -0.47, 2.50, r=0.014, h=0.014))
+    add(bolt("ab_lower_bolt_b", 0.10, -0.47, 2.50, r=0.014, h=0.014))
     for i, z in enumerate((2.58, 2.70, 2.82, 2.94), start=1):
         add(bevel_box(f"ab_rib_{i}", (0.54, 0.12, 0.08), (0, -0.31, z), 0.025, "frame",
                       cutouts=[(0.04, 0.20, 0.05, -0.16, 0.0, 0.0),

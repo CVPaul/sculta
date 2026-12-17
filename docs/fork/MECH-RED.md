@@ -1859,6 +1859,18 @@ unchanged.
 - The waist and chest-side framing are now richer, but the torso silhouette is still simpler
   than the reference. Still a blockout, not 1:1.
 
+## Round 131 — lower abdomen plate (v0.147)
+
+- Added a red_dark lower abdomen plate (0.28 × 0.08 × 0.12 m at y −0.42, z 2.50 m) with two
+  steel bolts, between the lowest rib and the codpiece top. Static with the torso.
+- The model is now **835 parts**; rig checks report **12 joints, 834 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`4b0d4e77…2d7b8803`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **863 parts** (834 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A pelvis close crop
+  confirmed the new plate and bolts.
+- The lower abdomen is filled in, but the waist silhouette is still simpler than the reference.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
