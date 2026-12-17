@@ -1573,6 +1573,20 @@ unchanged.
 - The chest side now has real grille slots, but the chest-abdomen transition still lacks the
   reference's organic shaping. Still a blockout, not 1:1.
 
+## Round 108 — real slots through the abdomen ribs (v0.124)
+
+- Added a red_dark backing plate behind the abdomen ribs (0.48 × 0.025 × 0.42 m at y −0.345,
+  z 2.76 m) and cut three real vertical slots through each of the four black ribs
+  (0.04 × 0.20 × 0.05 m at x ±0.16 and 0). The backing is static with the torso. The rib gaps
+  now read as red between black bars, giving the chest-abdomen transition a stronger color and
+  depth.
+- The model is now **707 parts**; rig checks report **12 joints, 706 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`ecca0fa4…6fc944bc`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **735 parts** (706 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The abdomen now has red visible through real rib slots, but the torso shape remains simpler
+  than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
