@@ -374,9 +374,10 @@ def build():
         add(bevel_box("pec_under_slat_a_" + tag, (0.10, 0.015, 0.012), (0.58 * side, -0.595, 3.242), 0.004, "steel"))
         add(bevel_box("pec_under_slat_b_" + tag, (0.10, 0.015, 0.012), (0.58 * side, -0.595, 3.200), 0.004, "steel"))
         add(bevel_box("flank_" + tag, (0.18, 0.42, 0.42), (0.73 * side, -0.04, 3.05), 0.06, "red",
-                      cutouts=[(0.07, 0.14, 0.26, 0.01, -0.17, -0.01)]))
-        add(bevel_box("flank_backing_" + tag, (0.06, 0.04, 0.24), (0.735 * side, -0.16, 3.04), 0.01, "frame"))
-        add(bevel_box("flank_inner_slat_" + tag, (0.018, 0.016, 0.19), (0.735 * side, -0.235, 3.04), 0.004, "steel"))
+                      cutouts=[(0.12, 0.20, 0.32, 0.015, -0.20, -0.01)]))
+        add(bevel_box("flank_backing_" + tag, (0.10, 0.06, 0.28), (0.74 * side, -0.12, 3.04), 0.01, "frame"))
+        add(bevel_box("flank_inner_slat_" + tag, (0.016, 0.02, 0.26), (0.72 * side, -0.235, 3.04), 0.004, "steel"))
+        add(bevel_box("flank_inner_slat_b_" + tag, (0.016, 0.02, 0.26), (0.76 * side, -0.235, 3.04), 0.004, "steel"))
         add(bevel_box("chest_upper_" + tag, (0.28, 0.10, 0.10), (0.52 * side, -0.52, 3.82), 0.03, "red_dark", rot=(0, -10 * side, 0)))
         add(bolt("chest_upper_bolt_" + tag, 0.63 * side, -0.585, 3.82, r=0.018, h=0.02))
 

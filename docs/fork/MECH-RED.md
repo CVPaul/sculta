@@ -909,6 +909,19 @@ unchanged.
 - The bay now connects down into the guard, but the passage is still narrow and mostly black
   rather than a deep exposed mechanical bay. Still a blockout, not 1:1.
 
+## Round 57 — larger boolean slots in the chest flanks (v0.73)
+
+- Enlarged each flank cutter from 0.07 × 0.14 × 0.26 m to **0.12 × 0.20 × 0.32 m** at local
+  (0.015, −0.20, −0.01), making the vertical side slots deeper, wider and taller. The black
+  backing grew to 0.10 × 0.06 × 0.28 m and now two steel inner slats (x ±0.72/0.76 m) sit in
+  the slot instead of one.
+- The model is now **442 parts**; rig checks report **12 joints, 441 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`72e4f3f0…71313fcf`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **470 parts** (441 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The flank slots are larger but still narrow vertical grilles; the reference's open side
+  mechanical volumes remain missing. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

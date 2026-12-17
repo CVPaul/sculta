@@ -109,6 +109,8 @@
         "exhaust_r",
         "flank_backing_l",
         "flank_backing_r",
+        "flank_inner_slat_b_l",
+        "flank_inner_slat_b_r",
         "flank_inner_slat_l",
         "flank_inner_slat_r",
         "flank_l",
