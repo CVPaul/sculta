@@ -2403,6 +2403,17 @@ unchanged.
 - The magazine has ribs now, but it is mostly hidden in the hero view. Still a blockout, not
   1:1.
 
+## Round 177 — scope turrets and lens rim (v0.193)
+
+- Added top and side steel adjustment turrets on the gun scope and a steel rim around the scope
+  lens. All are in `GUN_PARTS` and move with the gun hand.
+- The model is now **1075 parts**; rig checks report **12 joints, 1074 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`3e98d0eb…dc8687b0`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1103 parts** (1074 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The scope now has turrets, but it is small and not very visible in the hero view. Still a
+  blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

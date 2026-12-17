@@ -1003,6 +1003,9 @@ def build():
     add(bevel_box("gun_trigger", (0.025, 0.03, 0.06), (gx, gy - 0.04, 1.68), 0.007, "steel"))
     add(bevel_box("gun_scope", (0.06, 0.12, 0.12), (gx, gy - 0.02, 1.80), 0.02, "red_dark"))
     add(cyl("gun_scope_lens", 0.030, 0.02, (gx, gy - 0.09, 1.80), "y", "glow", segs=20))
+    add(cyl("gun_scope_turret_top", 0.022, 0.05, (gx, gy - 0.02, 1.88), "z", "steel", segs=16))
+    add(cyl("gun_scope_turret_side", 0.020, 0.05, (gx - 0.055, gy - 0.02, 1.80), "x", "steel", segs=16))
+    add(torus("gun_scope_lens_rim", 0.034, 0.006, (gx, gy - 0.10, 1.80), "steel", axis="y", segs=24, rings=10))
     add(cyl("gun_side_scope", 0.035, 0.28, (gx - 0.20, gy - 0.06, 1.48), "z", "frame", segs=20))
     add(cyl("gun_side_scope_cap", 0.045, 0.05, (gx - 0.20, gy - 0.06, 1.64), "z", "steel", segs=20))
 
@@ -1268,7 +1271,7 @@ GUN_PARTS = [
     "gun_band_a", "gun_band_b", "gun_barrel_ring_c", "gun_barrel_ring_d", "gun_muzzle_ring",
     "gun_mag", "gun_mag_rib_a", "gun_mag_rib_b", "gun_mag_rib_c",
     "gun_grip", "gun_ejection_port", "gun_charging_handle", "gun_charging_knob",
-    "gun_scope", "gun_scope_lens",
+    "gun_scope", "gun_scope_lens", "gun_scope_turret_top", "gun_scope_turret_side", "gun_scope_lens_rim",
     "gun_vent_backing", "gun_vent_bar_a", "gun_vent_bar_b", "gun_vent_bar_c",
     "gun_side_scope", "gun_side_scope_cap",
     "gun_trigger_guard_bottom", "gun_trigger_guard_front", "gun_trigger",
