@@ -1750,6 +1750,18 @@ unchanged.
 - The codpiece now has layered plates and bolts, but the pelvis silhouette is still simpler
   than the reference. Still a blockout, not 1:1.
 
+## Round 122 — pelvis side plates and bolts (v0.138)
+
+- Added a red_dark pelvis side plate on each side (0.10 × 0.22 × 0.26 m at x ±0.29, y −0.12,
+  z 2.20 m) with a steel bolt (r 0.016 m at x ±0.345, z 2.28 m). All are static with the
+  pelvis.
+- The model is now **789 parts**; rig checks report **12 joints, 788 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`4f91402c…65955eae`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **817 parts** (788 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The pelvis now has side plates between the codpiece and hip skirts, but the pelvis silhouette
+  is still simpler than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
