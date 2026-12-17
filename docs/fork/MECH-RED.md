@@ -2238,6 +2238,18 @@ unchanged.
 - The shins now have a cross seam and an outer seam, but leg proportions remain different from
   the reference. Still a blockout, not 1:1.
 
+## Round 163 — backpack rear braces (v0.179)
+
+- Added a red_dark vertical brace along each rear edge of the backpack (0.05 × 0.04 × 0.40 m
+  at x ±0.36, y 0.72, z 3.34 m) with a steel bolt at the upper end. Static with the torso.
+- The model is now **1018 parts**; rig checks report **12 joints, 1017 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`c7485067…e5fe1f76`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1046 parts** (1017 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the braces.
+- The backpack now has an edge frame, but the back silhouette remains simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
