@@ -496,29 +496,42 @@ pub struct Emitter {
     /// Emitted intensity per channel, candela-ish, before the falloff term.
     pub rgb: [f32; 3],
     pub range: f32,
+    pub normal: Vec3,
+    material: u32,
 }
 
-/// How many emitters a frame will carry. Four is enough for a visor, a chest core and two
-/// practicals, and it is the number the shading loop can afford per pixel.
-const MAX_EMITTERS: usize = 4;
+/// Point-sampled patches, not an area-light integral. Keep independent practicals in the
+/// budget, but cap each shared material id so a long set strip cannot starve the entire mecha.
+const MAX_EMITTERS: usize = 32;
+const MAX_PER_MATERIAL: usize = 8;
 
-/// Turn emissive triangles into lights.
-///
-/// A Lambertian emitter of luminance `L` and area `A` has intensity `L * A`, which is the whole
-/// model - no fudge factor, and it is why a small panel at 1.7 is dim enough to leave the frame
-/// alone while the practical at 26 actually lights its wall. Triangles are merged when they are
-/// close and the same colour, so a four-triangle visor does not become four lights.
+/// Turn emissive triangles into bounded, point-sampled practicals.
+/// A Lambertian surface of radiance `L` over area `A` has far-field intensity `L * A / pi`.
+/// This retains that approximation, not an area-light integral or an indirect bounce solve.
+/// Clusters keep near-identical position, colour, facing direction and material index, so the
+/// two sides of a glowing box cannot cancel each other's normals. Thirty-two patches is the
+/// global ceiling and each material gets eight, not every emitter in a large or dense scene.
+#[cfg(test)]
 fn gather_emitters(tris: &[([[f32; 3]; 3], [f32; 3], [f32; 3])]) -> Vec<Emitter> {
+    let input: Vec<_> = tris.iter().map(|(p, c, n)| (*p, *c, *n, 0)).collect();
+    gather_emitters_with_materials(&input)
+}
+
+fn gather_emitters_with_materials(
+    tris: &[([[f32; 3]; 3], [f32; 3], [f32; 3], u32)],
+) -> Vec<Emitter> {
     struct Cluster {
         pos: Vec3,
         normal: Vec3,
         color: Vec3,
         area: f64,
         weight: f64,
+        material: u32,
     }
     let mut clusters: Vec<Cluster> = Vec::new();
-    for (corners, emissive, face_n) in tris.iter() {
+    for (corners, emissive, face_n, material) in tris.iter() {
         let lum = 0.2126 * emissive[0] + 0.7152 * emissive[1] + 0.0722 * emissive[2];
+        // This radiance already includes material strength and the shot dimmer.
         if !lum.is_finite() || lum < 0.35 {
             continue;
         }
@@ -535,17 +548,13 @@ fn gather_emitters(tris: &[([[f32; 3]; 3], [f32; 3], [f32; 3])]) -> Vec<Emitter>
         for cl in clusters.iter_mut() {
             let close = (cl.pos * (1.0 / cl.weight) - centre).len() < 0.30;
             let same = (cl.color * (1.0 / cl.weight) - Vec3::new(
-                emissive[0] as f64,
-                emissive[1] as f64,
-                emissive[2] as f64,
-            ))
-            .len()
-                < 0.35 * (1.0 + lum as f64);
-            if close && same {
-                cl.pos = cl.pos + centre * area;
-                cl.normal = cl.normal + n * area;
-                cl.color = cl.color
-                    + Vec3::new(emissive[0] as f64, emissive[1] as f64, emissive[2] as f64) * area;
+                emissive[0] as f64, emissive[1] as f64, emissive[2] as f64,
+            )).len() < 0.35 * (1.0 + lum as f64);
+            let facing = cl.normal.dot(n) > 0.94 * (cl.normal.len() * n.len());
+            if close && same && facing && cl.material == *material {
+                cl.pos += centre * area;
+                cl.normal += n * area;
+                cl.color += Vec3::new(emissive[0] as f64, emissive[1] as f64, emissive[2] as f64) * area;
                 cl.weight += area;
                 cl.area += area;
                 merged = true;
@@ -556,49 +565,90 @@ fn gather_emitters(tris: &[([[f32; 3]; 3], [f32; 3], [f32; 3])]) -> Vec<Emitter>
             clusters.push(Cluster {
                 pos: centre * area,
                 normal: n * area,
-                color: Vec3::new(emissive[0] as f64, emissive[1] as f64, emissive[2] as f64)
-                    * area,
+                color: Vec3::new(emissive[0] as f64, emissive[1] as f64, emissive[2] as f64) * area,
                 area,
                 weight: area,
+                material: *material,
             });
         }
     }
-
     let mut lights: Vec<(f64, Emitter)> = Vec::new();
     for cl in clusters {
         let w = cl.weight.max(1e-9);
-        let pos = cl.pos * (1.0 / w);
-        let mut normal = cl.normal * (1.0 / w);
+        let pos = cl.pos / w;
+        let mut normal = cl.normal / w;
         if normal.len() < 1e-6 {
             continue;
         }
         normal = normal.normalized();
-        let color = cl.color * (1.0 / w) * emissive_gain() as f64;
-        // Stand the emitter just off its own surface so its own face cannot shadow it. This is the
-        // same trick a lamp needs when it sits in a recess.
+        // The input triangle already carries material strength and the shot dimmer.
+        let color = cl.color / w;
         let at = pos + normal * 0.02;
-        // A panel that emits with radiance L over A behaves, from far enough away, as a point of
-        // intensity L*A. Radiance here is `emissive`, already linear.
+        // A Lambertian patch's radiant intensity is L * A / pi. This is its far-field
+        // point approximation, not a cosine-disc area integral or a global bounce solve.
         let intensity = color * (cl.area / std::f64::consts::PI);
         let peak = intensity.len() as f32;
         if !peak.is_finite() || peak <= 1e-6 {
             continue;
         }
-        // Range follows the emitted power: a dim sticker is allowed to touch one neighbouring plate,
-        // not the whole hangar, and the falloff is what makes it read as a small source.
         let range = (1.2 + 2.2 * peak.sqrt()).clamp(1.2, 6.0);
-        lights.push((
-            peak as f64,
-            Emitter {
-                pos: at,
-                rgb: [intensity.x as f32, intensity.y as f32, intensity.z as f32],
-                range,
-            },
-        ));
+        lights.push((peak as f64, Emitter {
+            pos: at,
+            rgb: [intensity.x as f32, intensity.y as f32, intensity.z as f32],
+            normal,
+            range,
+            material: cl.material,
+        }));
     }
     lights.sort_by(|a, b| b.0.total_cmp(&a.0));
-    lights.into_iter().take(MAX_EMITTERS).map(|(_, l)| l).collect()
+    let mut per_material = std::collections::BTreeMap::<u32, usize>::new();
+    let mut out = Vec::new();
+    for (_, light) in lights {
+        let n = per_material.entry(light.material).or_default();
+        if *n >= MAX_PER_MATERIAL {
+            continue;
+        }
+        *n += 1;
+        out.push(light);
+        if out.len() == MAX_EMITTERS {
+            break;
+        }
+    }
+    out
 }
+
+/// Keep one entry per source, including a declined map. Filtering failures out would shift a
+/// later practical onto another lamp's shadow. The perspective map approximates a front-facing
+/// point-sampled patch; it does not replace area-light occlusion or indirect bounce lighting.
+fn gather_emitter_shadows(
+    mesh: &PolyMesh,
+    lights: &[Emitter],
+    resolution: usize,
+) -> Vec<Option<LampShadow>> {
+    lights
+        .iter()
+        .map(|e| {
+            if !e.rgb.iter().all(|v| v.is_finite()) || e.normal.len_sq() <= 0.5 {
+                return None;
+            }
+            let mut map = LampShadow::build_aimed_with_res(
+                mesh,
+                e.pos,
+                e.normal,
+                155.0,
+                e.range,
+                resolution.clamp(64, 192),
+            )?;
+            map.bias = map.bias.min(0.0012);
+            Some(map)
+        })
+        .collect()
+}
+
+fn emitter_shadow_visibility(maps: &[Option<LampShadow>], index: usize, point: Vec3, n: Vec3) -> f32 {
+    maps.get(index).and_then(|s| s.as_ref()).map_or(1.0, |s| s.visibility(point, n))
+}
+
 
 /// Scale every emissive surface in the render.
 ///
@@ -862,6 +912,7 @@ fn shade_pbr(
     shadow: Option<&ShadowMap>,
     lamp_shadows: &[Option<LampShadow>],
     spot_shadows: &[Option<LampShadow>],
+    emitter_shadows: &[Option<LampShadow>],
 ) -> [f32; 3] {
     let m = metallic.clamp(0.0, 1.0) as f32;
     let rough = (roughness as f32).clamp(0.04, 1.0);
@@ -1022,10 +1073,10 @@ fn shade_pbr(
     // Emissive surfaces light their neighbours. This is the cheapest half of global illumination
     // and the half that shows: without it a visor at 1.7 glows and the plate beside it stays flat,
     // which is the one thing in a frame of this mecha that no amount of material work can hide.
-    // They cast no shadow, so they have to stay small sources - a visor lighting a cheek from two
-    // centimetres is fine; an emitter asked to light a whole hangar would leak through everything.
+    // Outward cosine and a per-patch perspective shadow map keep light on the emitting
+    // side and stop armour between the practical and the receiver from being ignored.
     EMITTERS.with(|e| {
-        for emit in e.borrow().iter() {
+        for (ei, emit) in e.borrow().iter().enumerate() {
             let to = emit.pos - point;
             let dist = to.len();
             if dist >= emit.range as f64 || dist < 1e-4 {
@@ -1039,16 +1090,22 @@ fn shade_pbr(
             let t = (dist / emit.range as f64).powi(4) as f32;
             let window = (1.0 - t).max(0.0).powi(2);
             let d = dist as f32;
-            let att = window / (d * d + 0.05);
+            let panel_cos = (-ldir).dot(emit.normal).max(0.0) as f32;
+            if panel_cos <= 1e-4 {
+                continue;
+            }
+            let att = window / (d * d + 0.05)
+                * emitter_shadow_visibility(emitter_shadows, ei, point, n);
             if att <= 1e-6 {
                 continue;
             }
+            let scale = panel_cos * att;
             let spec = ggx_specular(n, view, ldir, f0, rough);
             let kd = 1.0 - m;
             for i in 0..3 {
                 let e = emit.rgb[i];
                 acc[i] +=
-                    base[i] * kd * ndl * e * att * std::f32::consts::FRAC_1_PI + spec[i] * e * att;
+                    base[i] * kd * ndl * e * scale * std::f32::consts::FRAC_1_PI + spec[i] * e * scale;
             }
         }
     });
@@ -4419,6 +4476,161 @@ mod look_at_camera_tests {
     }
 
     #[test]
+    fn an_emissive_panel_does_not_light_its_own_back() {
+        set_light_gain(0.0, 0.0, 0.0);
+        let tri = |n| {
+            let emit = gather_emitters(&[([[0.0,0.0,0.5],[0.05,0.0,0.5],[0.0,0.05,0.5]],[200.0;3],n)]);
+            assert_eq!(emit.len(), 1, "one positive-area source must survive selection");
+            EMITTERS.with(|e| *e.borrow_mut() = emit);
+            shade_pbr(Vec3::ZERO, Vec3::Z, Vec3::Z, Vec3::Y, Vec3::X, [0.8;3], 0.0, 0.9,
+                [0.0;3], None, &[], &[], &[])
+        };
+        assert!(tri([-Vec3::Z.x as f32, 0.0, -Vec3::Z.z as f32])[0] > 0.01);
+        assert!(tri([Vec3::Z.x as f32, 0.0, Vec3::Z.z as f32])[0] < 1e-6);
+        clear_light_gain();
+    }
+
+    #[test]
+    fn an_opaque_plate_casts_a_shadow_from_the_practical() {
+        set_light_gain(0.0, 0.0, 0.0);
+        let mut mesh = make_box(3.0,3.0,0.02,0);
+        mesh.translate(Vec3::new(0.0,0.0,-0.01));
+        let mut blocker = make_box(0.5,0.5,0.02,0);
+        blocker.translate(Vec3::new(0.0,0.0,0.25));
+        mesh.append_mesh(&blocker);
+        let emit = gather_emitters(&[([[0.0,0.0,0.5],[0.05,0.0,0.5],[0.0,0.05,0.5]],[200.0;3],[0.0,0.0,-1.0])]);
+        let maps = gather_emitter_shadows(&mesh, &emit, 192);
+        assert_eq!(maps.len(), 1, "every retained practical needs an aligned shadow entry");
+        EMITTERS.with(|e| *e.borrow_mut() = emit);
+        let use_shadow = |map: Option<Vec<Option<LampShadow>>>| {
+            if let Some(maps) = &map {
+                assert_eq!(emitter_shadow_visibility(maps, 0, Vec3::ZERO, Vec3::Z), 0.0);
+            }
+            shade_pbr(Vec3::ZERO, Vec3::Z, Vec3::Z, Vec3::Y, Vec3::X, [0.8;3], 0.0, 0.9,
+                [0.0;3], None, &[], &[], map.as_deref().unwrap_or(&[]))
+        };
+        let open = use_shadow(None);
+        let blocked = use_shadow(Some(maps));
+        assert!(open[0] > 0.01 && blocked[0] < open[0] * 0.1, "open {open:?}, blocked {blocked:?}");
+
+        // The aligned case cannot catch a swapped field-of-view and range argument. Use an
+        // inclined source, too: its receiver is outside a mistakenly clamped 5-degree map,
+        // but well inside the requested 155-degree map and physically behind the opaque cube.
+        let mut tilted_mesh = make_box(3.0, 3.0, 0.02, 0);
+        let mut tilted_blocker = make_box(0.6, 0.6, 0.6, 0);
+        tilted_blocker.translate(Vec3::new(0.5, 0.0, 0.5));
+        tilted_mesh.append_mesh(&tilted_blocker);
+        let inclined = Emitter {
+            pos: Vec3::new(0.0, 0.0, 1.0),
+            rgb: [20.0; 3],
+            range: 4.0,
+            normal: Vec3::new(1.0, 0.0, -0.1).normalized(),
+            material: 0,
+        };
+        let destination = Vec3::new(1.0, 0.0, 0.0);
+        let angle = (destination - inclined.pos).normalized().dot(inclined.normal).acos().to_degrees();
+        let inclined_maps = gather_emitter_shadows(&tilted_mesh, &[inclined], 192);
+        let visibility = emitter_shadow_visibility(&inclined_maps, 0, destination, Vec3::Z);
+        assert!(angle > 5.0 && angle < 77.5, "angled fixture lost its diagnostic range: {angle}");
+        assert_eq!(visibility, 0.0, "inclined practical did not see its opaque blocker ({angle} degrees)");
+        clear_light_gain();
+    }
+
+    #[test]
+    fn the_sides_of_a_glowing_box_do_not_cancel_each_other() {
+        let mut lamp = make_box(1.0,1.0,1.0,0);
+        lamp.translate(Vec3::new(0.0,0.0,1.0));
+        clear_emissive_gain();
+        let mut tris = Vec::new();
+        for fi in 0..lamp.faces.len() {
+            let n = lamp.face_normal(fi);
+            let normal = [n.x as f32, n.y as f32, n.z as f32];
+            for tri in lamp.triangulate_face(fi) {
+                let points = tri.map(|vi| {
+                    let p = lamp.verts[vi];
+                    [p.x as f32, p.y as f32, p.z as f32]
+                });
+                tris.push((points, [20.0; 3], normal, 77));
+            }
+        }
+        let emit = gather_emitters_with_materials(&tris);
+        assert!(emit.len() >= 4, "opposed facets must not cancel: {emit:?}");
+        assert!(emit.iter().any(|e| e.normal.z < -0.99), "missing downward illumination: {emit:?}");
+        assert!(emit.iter().any(|e| e.normal.z > 0.99), "missing upward facet: {emit:?}");
+    }
+
+    #[test]
+    fn a_large_set_strip_cannot_consume_all_materials_budget() {
+        clear_emissive_gain();
+        let mut tris = Vec::new();
+        let same_rgb = [20.0,20.0,20.0];
+        for i in 0..40 {
+            let x = i as f32 * 2.0;
+            tris.push(([[x,0.0,0.0],[x+0.01,0.0,0.0],[x,0.01,0.0]], same_rgb, [0.0,0.0,1.0], 7));
+        }
+        tris.push(([[0.0,0.0,0.5],[0.01,0.0,0.5],[0.0,0.01,0.5]], same_rgb, [0.0,0.0,-1.0], 42));
+        let emit = gather_emitters_with_materials(&tris);
+        assert!(emit.iter().filter(|e| e.material == 42).count() >= 1);
+        assert!(emit.iter().filter(|e| e.material == 7).count() <= MAX_PER_MATERIAL);
+        assert!(emit.len() <= MAX_EMITTERS);
+    }
+
+    #[test]
+    fn a_box_shaped_practical_lights_and_occludes_in_a_full_frame() {
+        clear_point_lights();
+        clear_spot_lights();
+        set_shutter(1, 0.0);
+        set_light_gain(0.0, 0.0, 0.0);
+        let ground = |blocked: bool| {
+            let mut mesh = make_box(3.0,3.0,0.05,0);
+            mesh.translate(Vec3::new(0.0,0.0,-0.025));
+            mesh.assign_material(crate::mesh::Material {
+                name: "test-floor".into(),
+                color: [0.7,0.7,0.7,1.0],
+                roughness: 0.9,
+                ..crate::mesh::Material::default()
+            }, None);
+            let mut lamp = make_box(0.40,0.035,0.04,0);
+            // Assign on the lamp before append_mesh remaps its own material slot. A box's
+            // op_id is an operation tag, never a material binding.
+            lamp.assign_material(crate::mesh::Material {
+                name: "box-practical".into(),
+                emissive: [1.0,0.7,0.3],
+                emissive_strength: 20.0,
+                ..crate::mesh::Material::default()
+            }, None);
+            lamp.translate(Vec3::new(0.0,-0.5,0.8));
+            mesh.append_mesh(&lamp);
+            if blocked {
+                // A broad plate keeps the entire soft-shadow kernel within the blocker.
+                // A narrow strip would measure legitimate penumbra instead of missing shadows.
+                let mut blocker = make_box(0.50,0.30,0.08,0);
+                // This placement blocks the source-to-floor ray, not the camera-to-floor ray.
+                blocker.translate(Vec3::new(0.0,-0.25,0.4));
+                mesh.append_mesh(&blocker);
+            }
+            let cam = Camera {
+                eye: [0.0,0.0,4.0], target: [0.0;3], up: [0.0,1.0,0.0],
+                width: 128, height: 128, ortho_height: Some(3.0), fov_y_degrees: None,
+            };
+            let projected = Frame::new(&cam, &mesh).expect("fixture camera").project(Vec3::ZERO);
+            HDR_CAPTURE.with(|c| c.set(true));
+            render_camera_png_bytes(&mesh, &cam).expect("full practical render");
+            let hdr = CAPTURED_HDR.with(|c| c.take()).expect("integrated HDR capture");
+            HDR_CAPTURE.with(|c| c.set(false));
+            let x = projected[0] as usize;
+            let y = projected[1] as usize;
+            let p = (y * cam.width + x) * 3;
+            hdr[p..p+3].iter().sum::<f32>() / 3.0
+        };
+        let open = ground(false);
+        let blocked = ground(true);
+        assert!(open > 1e-5, "the complete lamp-to-receiver path is dark: {open}");
+        assert!(blocked < open * 0.5, "per-pixel shadow missing: open {open}, blocked {blocked}");
+        clear_light_gain();
+    }
+
+    #[test]
     fn a_block_casts_a_shadow_but_does_not_darken_the_whole_plate() {
         // Two failure modes were hit while building this, and both are caught here:
         // a shadow map that is never consulted (no shadow at all) and a bias pointing
@@ -4674,14 +4886,18 @@ mod look_at_camera_tests {
             [1.0, 0.0, 0.0],
             [0.0, 0.0, 1.0],
         ];
-        let tri = [(face, [1.0, 0.55, 0.20], [0.0, -1.0, 0.0])];
+        let raw = [1.0, 0.55, 0.20];
+        let normal = [0.0, -1.0, 0.0];
         clear_emissive_gain();
-        let base = gather_emitters(&tri);
+        // This helper receives prepared radiance. Apply the shot dimmer exactly where the real
+        // material -> RenderTri path does, rather than asking collection to apply it a second time.
+        let base_input = [(face, raw.map(|v| v * emissive_gain()), normal)];
+        let base = gather_emitters(&base_input);
         assert_eq!(base.len(), 1);
         set_emissive_gain(2.5);
-        let hot = gather_emitters(&tri);
-        clear_emissive_gain();
-        assert!(hot.len() == 1);
+        let hot_input = [(face, raw.map(|v| v * emissive_gain()), normal)];
+        let hot = gather_emitters(&hot_input);
+        assert_eq!(hot.len(), 1);
         assert!(
             (hot[0].rgb[0] / base[0].rgb[0] - 2.5).abs() < 1e-4,
             "gain 2.5 gave {:.3}x the light",
@@ -4689,12 +4905,124 @@ mod look_at_camera_tests {
         );
         // Zero is allowed and means "the practicals are off", not "black frame".
         set_emissive_gain(0.0);
-        assert!(gather_emitters(&tri).is_empty(), "gain 0 still lit the room");
+        let off_input = [(face, raw.map(|v| v * emissive_gain()), normal)];
+        assert!(gather_emitters(&off_input).is_empty(), "gain 0 still lit the room");
         // Garbage must not become a black or an infinite frame.
         set_emissive_gain(f32::NAN);
         assert!((emissive_gain() - 1.0).abs() < 1e-6, "NaN gain was not refused");
         clear_emissive_gain();
         assert!((emissive_gain() - 1.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn the_render_path_applies_emissive_gain_once_to_sources_and_pixels() {
+        struct RestoreRenderState;
+        impl Drop for RestoreRenderState {
+            fn drop(&mut self) {
+                HDR_CAPTURE.with(|c| c.set(false));
+                CAPTURED_HDR.with(|c| *c.borrow_mut() = None);
+                CAPTURED_ZBUF.with(|c| *c.borrow_mut() = None);
+                EMITTERS.with(|e| e.borrow_mut().clear());
+                clear_emissive_gain();
+                clear_point_lights();
+                clear_spot_lights();
+                clear_env_sources();
+                clear_env_map();
+                clear_light_gain();
+                set_fog_density(0.0);
+                set_shutter(1, 0.0);
+                set_shutter_pan(0.0);
+                set_lens(Lens::default());
+            }
+        }
+        let _restore = RestoreRenderState;
+
+        // Exercise material -> prepare_render_tris -> gather_emitters -> shade_pbr, not a
+        // reconstructed triangle input. Everything except the direct emissive term is dark so
+        // the captured pixel measures the same prepared radiance as the retained practicals.
+        clear_point_lights();
+        clear_spot_lights();
+        clear_env_sources();
+        // A zero map also bypasses the analytic sky's sun-disc term, which is not scaled by the
+        // environment gain. The directly visible patch therefore contains no residual key or sky.
+        set_env_map(crate::env::EnvMap::uniform([0.0; 3]));
+        set_light_gain(0.0, 0.0, 0.0);
+        set_fog_density(0.0);
+        set_shutter(1, 0.0);
+        set_shutter_pan(0.0);
+        set_lens(Lens::default());
+
+        // At this size each face's two triangle centroids are within the production merge radius,
+        // so the six faces retain one patch per orientation rather than hitting the eight-patch cap.
+        let mut mesh = make_box(0.4, 0.4, 0.4, 0);
+        mesh.assign_material(crate::mesh::Material {
+            name: "pipeline-emissive".into(),
+            color: [0.0, 0.0, 0.0, 1.0],
+            roughness: 1.0,
+            emissive: [1.0, 0.6, 0.3],
+            emissive_strength: 2.0,
+            ..crate::mesh::Material::default()
+        }, None);
+        let material = u32::from(mesh.faces[0].mat_id);
+        let camera = Camera {
+            eye: [0.0, -4.0, 0.0],
+            target: [0.0; 3],
+            up: [0.0, 0.0, 1.0],
+            width: 64,
+            height: 64,
+            ortho_height: Some(1.0),
+            fov_y_degrees: None,
+        };
+        // Sample the centre of the outward -Y face through the actual camera projection.
+        let projected = Frame::new(&camera, &mesh)
+            .expect("pipeline camera")
+            .project(Vec3::new(0.0, -0.2, 0.0));
+        let x = projected[0] as usize;
+        let y = projected[1] as usize;
+        assert!(x < camera.width && y < camera.height, "visible emitter projected outside the frame");
+
+        let capture = |gain: f32| -> (Vec<Emitter>, [f32; 3]) {
+            set_emissive_gain(gain);
+            HDR_CAPTURE.with(|c| c.set(true));
+            render_camera_png_bytes(&mesh, &camera).expect("real emissive pipeline render");
+            let hdr = CAPTURED_HDR.with(|c| c.take()).expect("scene-linear capture");
+            HDR_CAPTURE.with(|c| c.set(false));
+            let sources = EMITTERS.with(|e| e.borrow().clone());
+            let p = (y * camera.width + x) * 3;
+            (sources, [hdr[p], hdr[p + 1], hdr[p + 2]])
+        };
+
+        let (base, base_pixel) = capture(1.0);
+        let (hot, hot_pixel) = capture(2.0);
+        assert_eq!(base.len(), 6, "a six-faced emissive box must retain six orientation groups");
+        assert_eq!(hot.len(), base.len(), "gain changed the retained emitter grouping");
+        for (index, (before, after)) in base.iter().zip(&hot).enumerate() {
+            assert_eq!(before.material, material, "source lost its face material index");
+            assert_eq!(after.material, before.material);
+            assert_eq!(after.pos, before.pos, "gain moved practical {index}");
+            assert_eq!(after.normal, before.normal, "gain changed practical {index}'s orientation");
+            for channel in 0..3 {
+                let expected = before.rgb[channel] * 2.0;
+                let tolerance = expected.abs().max(1.0) * 2e-5;
+                assert!(
+                    (after.rgb[channel] - expected).abs() <= tolerance,
+                    "practical {index} channel {channel}: gain 2 gave {} against {expected}",
+                    after.rgb[channel]
+                );
+            }
+        }
+        assert!(base_pixel.iter().all(|v| v.is_finite() && *v > 0.0), "dark direct pixel: {base_pixel:?}");
+        for channel in 0..3 {
+            let expected = base_pixel[channel] * 2.0;
+            assert!(
+                (hot_pixel[channel] - expected).abs() <= expected.abs().max(1.0) * 2e-5,
+                "direct linear HDR channel {channel}: {base_pixel:?} -> {hot_pixel:?}"
+            );
+        }
+
+        let (off, off_pixel) = capture(0.0);
+        assert!(off.is_empty(), "gain 0 retained derived sources: {off:?}");
+        assert_eq!(off_pixel, [0.0; 3], "gain 0 left direct emission visible");
     }
 
     #[test]
@@ -4727,6 +5055,8 @@ mod look_at_camera_tests {
                         pos: *pos,
                         rgb: *rgb,
                         range: *range,
+                        normal: -Vec3::Z,
+                        material: 0,
                     })
                     .collect();
             });
@@ -4741,6 +5071,7 @@ mod look_at_camera_tests {
                 0.6,
                 [0.0; 3],
                 None,
+                &[],
                 &[],
                 &[],
             )
@@ -4946,6 +5277,7 @@ mod look_at_camera_tests {
                 0.9,
                 [0.0; 3],
                 None,
+                &[],
                 &[],
                 &[],
             )[0]
@@ -5780,6 +6112,7 @@ fn render_framebuffer(
         verts: [usize; 3],
         blend_slot: usize,
         face_n: Vec3,
+    emit_source: u32,
         corner_n: [Vec3; 3],
         is_smooth: bool,
         /// Base colour at each corner, so vertex colours blend across the triangle.
@@ -5923,6 +6256,7 @@ fn render_framebuffer(
                     blend_slot,
                     face_n: n,
                     corner_n: [n0, n1, n2],
+                    emit_source: u32::from(f.mat_id),
                     is_smooth,
                     base: corners.map(corner_rgb),
                     emissive: emissive_rgb,
@@ -5946,6 +6280,7 @@ fn render_framebuffer(
                     blend_slot,
                     face_n: n,
                     corner_n: [n, n, n],
+                    emit_source: u32::from(f.mat_id),
                     is_smooth: false,
                     base: [base_rgb; 3],
                     emissive: emissive_rgb,
@@ -6086,26 +6421,28 @@ fn render_framebuffer(
                 .iter()
                 .map(|s| LampShadow::build_for_spot_with_res(mesh, s, shadow_res))
                 .collect();
-            // Emitters come from the triangles that actually emit, rebuilt per frame because the rig
-            // moves them. They are not in the lamp list on purpose: they carry colour, and they get
-            // no shadow map - a 3 cm visor lighting a cheek needs no depth map, and one map per
-            // emitter would cost more than the light is worth.
-            {
-                let mut emit_input: Vec<([[f32; 3]; 3], [f32; 3], [f32; 3])> =
-                    Vec::with_capacity(8);
-                for t in &tris {
-                    if t.emissive[0] <= 0.0 && t.emissive[1] <= 0.0 && t.emissive[2] <= 0.0 {
-                        continue;
-                    }
-                    let corners = [
-                        [mesh.verts[t.verts[0]].x as f32, mesh.verts[t.verts[0]].y as f32, mesh.verts[t.verts[0]].z as f32],
-                        [mesh.verts[t.verts[1]].x as f32, mesh.verts[t.verts[1]].y as f32, mesh.verts[t.verts[1]].z as f32],
-                        [mesh.verts[t.verts[2]].x as f32, mesh.verts[t.verts[2]].y as f32, mesh.verts[t.verts[2]].z as f32],
-                    ];
-                    emit_input.push((corners, t.emissive, [t.face_n.x as f32, t.face_n.y as f32, t.face_n.z as f32]));                }
-                let found = gather_emitters(&emit_input);
-                EMITTERS.with(|e| *e.borrow_mut() = found);
+            // Point-sampled practicals: bounded per material, aligned by source ordinal.
+            // Each has an outward cosine and a perspective shadow map. These are not
+            // area-light integrals or full global illumination.
+            let mut emit_input: Vec<([[f32; 3]; 3], [f32; 3], [f32; 3], u32)> =
+                Vec::with_capacity(8);
+            for t in &tris {
+                if t.emissive[0] <= 0.0 && t.emissive[1] <= 0.0 && t.emissive[2] <= 0.0 {
+                    continue;
+                }
+                let corners = [
+                    [mesh.verts[t.verts[0]].x as f32, mesh.verts[t.verts[0]].y as f32, mesh.verts[t.verts[0]].z as f32],
+                    [mesh.verts[t.verts[1]].x as f32, mesh.verts[t.verts[1]].y as f32, mesh.verts[t.verts[1]].z as f32],
+                    [mesh.verts[t.verts[2]].x as f32, mesh.verts[t.verts[2]].y as f32, mesh.verts[t.verts[2]].z as f32],
+                ];
+                let normal = [t.face_n.x as f32, t.face_n.y as f32, t.face_n.z as f32];
+                emit_input.push((corners, t.emissive, normal, t.emit_source));
             }
+            let found = gather_emitters_with_materials(&emit_input);
+            EMITTERS.with(|e| *e.borrow_mut() = found);
+
+            let lights = EMITTERS.with(|e| e.borrow().clone());
+            let emitter_shadows = gather_emitter_shadows(mesh, &lights, shadow_res);
 
             let paint_frame = |t: &RenderTri| {
                 frame.filter(|f| f.perspective && (t.base[0] != t.base[1] || t.base[1] != t.base[2]))
@@ -6136,7 +6473,11 @@ fn render_framebuffer(
                 // Vertex-painted faces keep the dedicated paint path: it blends corner
                 // colours in display space, which is what --scene previews of painted
                 // glTF meshes expect, and it is not what this path reproduces.
-                let per_pixel = (shadow.is_some() || t.tex.is_some() || t.normal_tex.is_some() || t.orm_tex.is_some())
+                let per_pixel = (shadow.is_some()
+                    || emitter_shadows.iter().any(|s| s.is_some())
+                    || t.tex.is_some()
+                    || t.normal_tex.is_some()
+                    || t.orm_tex.is_some())
                     && paint_frame(t).is_none();
                 let inv_z = match frame {
                     Some(f) if f.perspective => [
@@ -6251,6 +6592,7 @@ fn render_framebuffer(
                             shadow.as_ref(),
                             &lamp_shadows,
                 &spot_shadows,
+                &emitter_shadows,
                         );
                         // Scene-linear out; the resolve pass applies exposure and the
                         // tone curve once for the whole frame.
@@ -6300,6 +6642,7 @@ fn render_framebuffer(
                             shadow.as_ref(),
                             &lamp_shadows,
                 &spot_shadows,
+                &emitter_shadows,
                         ))
                         .map(|v| v as f32)
                     };
@@ -6333,6 +6676,7 @@ fn render_framebuffer(
                             shadow.as_ref(),
                             &lamp_shadows,
                 &spot_shadows,
+                &emitter_shadows,
                         ))
                         .map(|v| v as f32)
                     };
@@ -6423,6 +6767,7 @@ fn render_framebuffer(
                             shadow.as_ref(),
                             &lamp_shadows,
                 &spot_shadows,
+                &emitter_shadows,
                         ))
                         .map(|v| v as f32)
                     };

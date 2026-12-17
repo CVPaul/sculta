@@ -1,28 +1,30 @@
 # Sculta 距 Blender 的具体差距
 
 每条都标了**证据**（代码位置或实测），没验证的一律标「待核实」。
-判据是 EEVEE，不是 Cycles：我们要的是"实时但要电影感"，不是离线路径追踪。
+判据是 EEVEE 的图像与材质能力，不是 Cycles；这不是纯 CPU 实时性能或功能完整性声明。
 
 ## 一、渲染（主要差距，也是我们的主战场）
 
 | 能力 | Blender / EEVEE | Sculta 现状 | 证据 |
 |---|---|---|---|
-| 逐像素 PBR（GGX 高光） | 有 | **无**，按面着色 | `render.rs` 着色路径只有 per-face 分支 |
-| 贴图采样（albedo/normal/rough/metal/emissive） | 有 | **无** | `render.rs` 内无 UV / texel 相关代码；UV 只存在于导出的 `.glb` |
-| 阴影 | shadow map | **无** | 全文件无 shadow 相关实现 |
+| 逐像素 PBR（GGX 高光） | 有 | **有**，PBR 路径透视正确插值；仍保留 Gouraud / 顶点色等 8-bit 分支 | `shade_pbr`、`raster_tri_shaded`、逐像素 UV / 法线求值 |
+| 贴图采样（albedo/normal/ORM） | 有 | **有**：基色、切线空间法线 / `normal_scale`、粗糙度 / 金属度 ORM；**emissive 纹理尚未在这条渲染路径采样** | `prepare_render_tris` 与 `shade_pbr` 调用点的 `tex / normal_tex / orm_tex` |
+| 阴影 | shadow map | **有**：主光正交图、点光 / 聚光透视图、保留发光 patch 的透视图；含 PCF / 接触硬化近似，不是光追或级联阴影 | `ShadowMap`、`LampShadow`、`gather_emitter_shadows` |
 | 环境光遮蔽 | SSAO / 光线追踪 AO | **有（SSAO-lite）** | `apply_ssao_and_silhouettes`，SIMD 4-wide |
-| 环境光照（IBL / HDRI） | 有 | **无**，只有半球光近似 | 着色里固定半球 + 主光 + 轮廓光 |
-| 全局光照 | EEVEE 有近似的 | **无** | — |
-| 线性色彩 + 色调映射 | 有，视图变换可配 | **无**，帧缓冲是 `Vec<u8>` | `struct Framebuffer { rgb: Vec<u8>, … }` |
-| HDR / 16-bit 输出 | OpenEXR | **无**，只出 8-bit PNG | 同上 |
-| 抗锯齿 | TAA | **有**，8×8 超采样 | `render.rs:906` 附近 |
+| 环境光照（IBL / HDRI） | 有 | **有**：Radiance RGBE，背景 / 反射 / 漫反射共用环境；粗糙度 mip 是近似，不是逐微表面波瓣的预滤波 | `EnvMap`、`diffuse_irradiance`、`MILESTONES.md` P1 的 5-tap 白炉测试记录 |
+| 全局光照 | EEVEE 有近似的 | **有受控局部近似**：外法线 / 朝向聚类的点采样发光 patch，L·A/π，**全局 32、每材质 8**；不是面积光积分或完整漫反射间接 GI | `gather_emitters_with_materials` 与对齐的 emitter shadow slices |
+| 线性色彩 + 色调映射 | 有，视图变换可配 | **有**：f32 场景线性 HDR、曝光、ACES、sRGB，以及线性光里的 bloom / 快门积分 | `Framebuffer.hdr`、resolve / shutter 路径 |
+| HDR / 16-bit 输出 | OpenEXR | **内部有 f32 线性 HDR；对外仍是 8-bit PNG，没有 OpenEXR** | `HDR_CAPTURE / CAPTURED_HDR` 与 PNG 输出；内部缓冲不等于 EXR 导出 |
+| 抗锯齿 | TAA | **没有已验证的 TAA**；不能再引用旧文未经验证的“8×8 超采样” | 当前 `TriCoverage` / 光栅路径；无 8×8 或 TAA 验收记录 |
 | 任意机位 | 有 | **有** | `Camera { eye, target, up, fov_y_degrees }` |
-| 景深 | 有 | **无** | — |
-| 运动模糊 | 有 | **无** | — |
-| 多光源 | 有 | **部分**（主光 + 半球 + 轮廓，写死） | — |
+| 景深 | 有 | **有**：透视机位的薄透镜 gather，在线性 HDR 中做；不是完整镜头 / 散景模拟 | `Lens`、`apply_dof_vp` |
+| 运动模糊 | 有 | **有**：平移 / 旋转机位的有限子帧，在线性辐亮度中积分；采样不足仍会重影 | `set_shutter`、`set_shutter_pan` |
+| 多光源 | 有 | **有**：主光 / 补光、点光、聚光、解析软箱与有预算的发光 patch | `shade_pbr` 与各 light 收集路径 |
+| 透明 / 透射 | 有近似折射与混合 | **部分**：alpha / transmission 进入排序混合；**不是能量守恒的物理折射，也没有穿过介质后的发光传输** | `prepare_render_tris` 的 alpha 计算与 `blend` |
+| 刚体骨架与运动 | 有骨骼、蒙皮、IK | **有刚体部件层级、关节 / 关键帧；无蒙皮、脚部 IK 或接地求解** | `rig.rs`、`Scene::pose_in_place`，P4 弯腿验证的限制说明 |
 
-**排序**：贴图 → 逐像素着色 → 阴影 → IBL → 线性色彩/色调映射 → 景深/运动模糊。
-理由：前两项决定"模型看起来有没有材质"，后两项决定"画面像不像摄影"。
+**后续排序**：面积光与多次漫反射、物理透射 / 介质内光传输 → 更精确的 IBL 预滤波与抗锯齿 → 同场景图像对比。
+这里说的是画质和材质里程，不是把纯 CPU 软件渲染包装成 EEVEE 级实时性能。
 
 ## 二、建模（差距比想象的小）
 
@@ -35,11 +37,10 @@
 | 曲线（bezier/NURBS） | 有 | **部分**（`spec --topic curves`） | 待核实：是否能直接转实体 |
 | 雕刻 | 有 | **无** | — |
 | 重拓扑 | 有 | **无**（上游列为 deferred） | `ROADMAP.md` |
-| 骨架 / 蒙皮 / 形变键 / 动画 | 有 | **无**（上游列为配套应用） | `ROADMAP.md` |
+| 骨架 / 蒙皮 / 形变键 / 动画 | 有 | **刚体 rig 已有**；无角色蒙皮 / 形变键，关节动画已有但无脚部 IK / 接地求解 | `rig.rs`、P4 刚体关节与弯腿验证 |
 | 程序化节点 | 有（几何节点） | **部分**（pipe 语言 + `def` 宏 + 列表推导） | `sculta-lang` |
 
-结论：**建模侧不需要追**。真正挡住画面的是渲染侧。雕刻和动画是另一个物种的问题，
-短期不碰。
+结论：**建模侧不需要全面追**。当前主要差距仍在渲染侧。雕刻、角色蒙皮与非刚体角色动画是另一个量级的问题，短期不碰。
 
 ## 三、IO
 
@@ -53,13 +54,13 @@
 
 ## 四、我对"追平 Blender"的判断
 
-不追平的：雕刻、绑定、动画、材质节点编辑器。那些是另一个量级的产品。
-要追平的：**渲染器**。而且不需要追到 Cycles 的水平——EEVEE 那一档就够让
-`filmcore` 那条片子从"demo"变成"能看"。
+不追平的：雕刻、角色蒙皮、非刚体角色动画、材质节点编辑器。那些是另一个量级的产品。
+要继续追的是**渲染图像与材质质量**，判据是 EEVEE 那一档，不是 Cycles，也不是纯 CPU 实时性能或"功能完整"声明。
 
-一个可量化的验收目标（写进 `MILESTONES.md` P1）：
+已经有一个真实、可量化的 BRDF 数值校验（`MILESTONES.md` P1）：
 
-> 同一个 `.glb`，Sculta 渲染出来的图和 three.js 渲染的图，逐像素平均色差
-> ΔE < 5，且高光位置一致。
->
-> 现在做不到，因为 Sculta 根本没有贴图采样和逐像素着色。
+> `tools/refcheck.py` 用独立蒙特卡洛积分检查同一套微表面 BRDF，再套同样的 ACES + sRGB；
+> 均匀环境下 0.5 反照率镜面金属的平均 **ΔE 为 3.78**。这还推动了 split-sum LUT 的能量修正。
+
+**这条证据的边界**：它不是同一场景、同一相机的 Blender / EEVEE 截图对比，不能据此说画面已经追平。
+同一 `.glb` 与 three.js / EEVEE 在明确场景与机位下的图像验收仍待做；旧的"因为没有逐像素管线所以无法比较"已经不符合现状。
