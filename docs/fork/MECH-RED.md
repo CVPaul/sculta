@@ -1292,6 +1292,19 @@ unchanged.
 - The open hand has more articulated finger detail, but the fingers remain boxy and the gun
   grip contact still relies on the bridge block. Still a blockout, not 1:1.
 
+## Round 86 — grip finger wraps and a two-segment thumb (v0.102)
+
+- Added a steel thumb joint (r 0.03 m, length 0.06 m), a second thumb segment
+  (0.075 × 0.065 × 0.10 m) and its red armor on the open hand. On the gun hand, added wrap
+  segments under/around the grip bridge for all four fingers, each with red armor. All new
+  pieces are in the forearm carries.
+- The model is now **607 parts**; rig checks report **12 joints, 606 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`95407ca3…5613fdb0`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **635 parts** (606 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The gripping fingers now wrap the bridge and the open thumb has a second segment, but the
+  hands are still simple box-built shapes. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
