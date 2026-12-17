@@ -2113,6 +2113,19 @@ unchanged.
 - The shoulder now behaves more like a real socket, though the shells are still primitive and
   the arm can lift out of the shell at extreme angles. Still a blockout, not 1:1.
 
+## Round 152 — fixed under-shoulder rings and liners (v0.168)
+
+- Added a static red_dark ring under each shoulder shell (major r 0.30 m, tube r 0.03 m at
+  x 1.08·side, z 3.33 m) and a black inner liner ring inside it (major r 0.27 m, tube
+  r 0.015 m at z 3.32 m). Both are static on the torso; the raised-arm test was rerun and they
+  stay put under the shells.
+- The model is now **958 parts**; rig checks report **12 joints, 957 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`430ca56f…598c1bc6`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **986 parts** (957 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The under-shoulder rings close the lower look a little, but the arm can still expose the
+  empty shell at high angles. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

@@ -624,6 +624,8 @@ def build():
         add(cyl("shoulder_axle_" + tag, 0.18, 0.34, (0.98 * side, 0, 3.52), "x", "frame"))
         add(torus("shoulder_socket_ring_" + tag, 0.22, 0.03, (0.98 * side, 0, 3.52), "red_dark", axis="x", segs=40, rings=16))
         add(torus("shoulder_socket_bearing_" + tag, 0.17, 0.015, (0.99 * side, 0, 3.52), "steel", axis="x", segs=40, rings=16))
+        add(torus("shoulder_under_ring_" + tag, 0.30, 0.03, (1.08 * side, 0.0, 3.33), "red_dark", axis="z", segs=40, rings=16))
+        add(torus("shoulder_under_liner_" + tag, 0.27, 0.015, (1.08 * side, 0.0, 3.32), "frame", axis="z", segs=40, rings=16))
         add(bevel_box("socket_" + tag, (0.28, 0.42, 0.40), (0.86 * side, 0, 3.54), 0.05, "frame"))
         add(pauldron_cap("pauldron_" + tag, side, 1.04, 3.56, power=2.6,
                          cutouts=[(0.12, 0.28, 0.18, -0.10, -0.32, 0.12),
