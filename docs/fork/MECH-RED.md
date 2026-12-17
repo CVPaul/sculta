@@ -2649,6 +2649,17 @@ unchanged.
 - The brow wings now have fasteners, but the head silhouette is still simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 200 — chin bolts (v0.216)
+
+- Added two small steel bolts on the chin plate. Both are in the head carries.
+- The model is now **1150 parts**; rig checks report **12 joints, 1149 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`f5e7bf91…58867375`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1178 parts** (1149 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- Round 200 milestone: 1,150 parts, 29 hoses, 230+ bolts and dozens of layered plates. The model
+  remains a blockout relative to the reference, especially in overall silhouette and head/chest
+  sculpture; still not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

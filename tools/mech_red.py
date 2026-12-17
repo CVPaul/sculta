@@ -634,6 +634,8 @@ def build():
     add(bevel_box("brow", (0.37, 0.16, 0.10), (0, -0.21, 4.23), 0.045, "red"))
     add(bevel_box("visor_hood", (0.34, 0.10, 0.05), (0, -0.305, 4.18), 0.02, "red_dark"))
     add(bevel_box("chin", (0.25, 0.12, 0.08), (0, -0.22, 3.94), 0.03, "red_dark"))
+    add(bolt("chin_bolt_a", -0.08, -0.285, 3.94, r=0.012, h=0.012))
+    add(bolt("chin_bolt_b", 0.08, -0.285, 3.94, r=0.012, h=0.012))
     add(bevel_box("chin_vent", (0.12, 0.03, 0.04), (0, -0.285, 3.915), 0.008, "black"))
     add(bevel_box("chin_slat_a", (0.07, 0.015, 0.012), (0, -0.305, 3.925), 0.004, "steel"))
     add(bevel_box("chin_slat_b", (0.07, 0.015, 0.012), (0, -0.305, 3.905), 0.004, "steel"))
