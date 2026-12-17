@@ -1084,6 +1084,18 @@ unchanged.
 - The knee/ankle transitions have trim layers now, but the legs still lack the reference's
   dense mechanical articulation. Still a blockout, not 1:1.
 
+## Round 70 — real vents through the outer shin armor (v0.86)
+
+- Cut matching real slots through each outer shin armor stack: the red_dark base
+  (0.12 × 0.10 × 0.18 m) and the red outer plate (0.12 × 0.08 × 0.16 m). Added a black
+  backing and a steel bar inside each slot; the pieces are in the shin carries.
+- The model is now **502 parts**; rig checks report **12 joints, 501 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`013989ee…a94bfd9b`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **530 parts** (501 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The outer shins now have real side openings through layered armor, but the leg still lacks
+  the reference's heavy layered mechanical construction. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
