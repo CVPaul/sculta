@@ -2671,6 +2671,16 @@ unchanged.
 - The cheeks now have fasteners, but the head silhouette is still simpler than the reference.
   Still a blockout, not 1:1.
 
+## Round 202 — neck ring bolts (v0.218)
+
+- Added two steel bolts on the sides of the neck ring. Static with the torso/neck assembly.
+- The model is now **1156 parts**; rig checks report **12 joints, 1155 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`6e38efdc…7b6fa326`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1184 parts** (1155 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The neck ring now has side fasteners, but they are largely hidden by the head/collar. Still a
+  blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

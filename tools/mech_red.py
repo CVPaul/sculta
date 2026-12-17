@@ -609,6 +609,8 @@ def build():
     head_start = len(parts)
     add(cyl("neck", 0.14, 0.24, (0, 0, 3.96), "z", "frame"))
     add(cyl("neck_ring", 0.155, 0.04, (0, 0, 3.90), "z", "steel"))
+    add(cyl("neck_ring_bolt_r", 0.012, 0.02, (0.17, 0, 3.90), "x", "steel", segs=12))
+    add(cyl("neck_ring_bolt_l", 0.012, 0.02, (-0.17, 0, 3.90), "x", "steel", segs=12))
     add(torus("neck_gasket", 0.175, 0.022, (0, 0, 3.895), "frame", axis="z", segs=32, rings=14))
     add(torus("neck_bellows_a", 0.16, 0.018, (0, 0, 3.93), "frame", axis="z", segs=32, rings=14))
     add(torus("neck_bellows_b", 0.16, 0.018, (0, 0, 3.965), "frame", axis="z", segs=32, rings=14))
