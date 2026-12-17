@@ -1357,6 +1357,19 @@ unchanged.
 - The rifle stock now has a red side plate and cheek rest, but much of it is hidden behind the
   arm in the hero view and the gun remains simplified. Still a blockout, not 1:1.
 
+## Round 91 — a large real vent in each shoulder front plate (v0.107)
+
+- Added a second local cutout to each red shoulder front plate: a 0.18 × 0.12 × 0.20 m
+  opening at local (0, −0.08), with a black backing and two steel bars. The pieces are in the
+  upper-arm carries.
+- The model is now **632 parts**; rig checks report **12 joints, 631 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`fff644d0…69cb3800`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **660 parts** (631 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The shoulder front now has real upper and lower vents, but the shoulder interior is still
+  shallow and the reference's large open cavities remain out of reach. Still a blockout, not
+  1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
