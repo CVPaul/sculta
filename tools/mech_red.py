@@ -369,7 +369,8 @@ def build():
     jaw_pts = [(-0.035, -0.075), (0.045, -0.055), (0.065, 0.055), (0.005, 0.075), (-0.055, 0.02)]
     for side, tag in ((1, "r"), (-1, "l")):
         add(plate_xz("jaw_" + tag, mirrored(jaw_pts, side), 0.08, (0.17 * side, -0.27, 4.00), "red_dark", 0.02))
-        add(bolt("face_bolt_" + tag, 0.13 * side, -0.30, 4.16, r=0.015, h=0.02))
+        add(bevel_box("face_bar_" + tag, (0.045, 0.07, 0.16), (0.155 * side, -0.285, 4.12), 0.02, "red"))
+        add(bolt("face_bolt_" + tag, 0.155 * side, -0.33, 4.16, r=0.015, h=0.02))
         add(bevel_box("face_vent_" + tag, (0.035, 0.02, 0.06), (0.14 * side, -0.30, 4.04), 0.008, "black"))
         add(bevel_box("cheek_" + tag, (0.075, 0.16, 0.18), (0.20 * side, -0.12, 4.02), 0.03, "red"))
         add(bevel_box("eye_socket_" + tag, (0.13, 0.04, 0.075), (0.082 * side, -0.282, 4.09), 0.012, "black", rot=(0, -14 * side, 0)))
@@ -668,6 +669,7 @@ def rig(part_names, pose_test=False):
         "temple_r", "temple_l", "temple_slot_r", "temple_slot_l",
         "jaw_r", "jaw_l", "face_bolt_r", "face_bolt_l", "face_vent_r", "face_vent_l",
         "chin_vent", "chin_slat_a", "chin_slat_b", "ear_ring_r", "ear_ring_l", "crest_edge",
+        "face_bar_r", "face_bar_l",
     ])
 
     for tag, side in (("r", 1), ("l", -1)):

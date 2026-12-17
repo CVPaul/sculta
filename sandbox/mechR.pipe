@@ -654,10 +654,16 @@ jaw_r = extrude2d([(-0.0350,-0.0750), (0.0450,-0.0550), (0.0650,0.0550), (0.0050
   | rot(90, 0, 0)
   | move(0.1700, -0.2700, 4.0000)
 
+face_bar_r = box(0.0450, 0.0700, 0.1600)
+  | bevel(all, 0.0200, 2)
+  | unwrap(tile=0.256)
+  | mat("face_bar_r", color=(1.0, 1.0, 1.0), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png")
+  | move(0.1550, -0.2850, 4.1200)
+
 face_bolt_r = cylinder(0.0150, 0.0200, segs=12)
   | mat("face_bolt_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
   | rot(90, 0, 0)
-  | move(0.1300, -0.3000, 4.1600)
+  | move(0.1550, -0.3300, 4.1600)
 
 face_vent_r = box(0.0350, 0.0200, 0.0600)
   | bevel(all, 0.0080, 2)
@@ -721,10 +727,16 @@ jaw_l = extrude2d([(0.0550,0.0200), (-0.0050,0.0750), (-0.0650,0.0550), (-0.0450
   | rot(90, 0, 0)
   | move(-0.1700, -0.2700, 4.0000)
 
+face_bar_l = box(0.0450, 0.0700, 0.1600)
+  | bevel(all, 0.0200, 2)
+  | unwrap(tile=0.256)
+  | mat("face_bar_l", color=(1.0, 1.0, 1.0), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png")
+  | move(-0.1550, -0.2850, 4.1200)
+
 face_bolt_l = cylinder(0.0150, 0.0200, segs=12)
   | mat("face_bolt_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
   | rot(90, 0, 0)
-  | move(-0.1300, -0.3000, 4.1600)
+  | move(-0.1550, -0.3300, 4.1600)
 
 face_vent_l = box(0.0350, 0.0200, 0.0600)
   | bevel(all, 0.0080, 2)

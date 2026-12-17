@@ -428,6 +428,19 @@ unchanged.
 - The face is still a single dark box with eye slits and a mouth grille; the new rings and
   strips are fine details on an otherwise simple head. Still a blockout, not 1:1.
 
+## Round 24 — red face bars around the visor (v0.41)
+
+- Added a red vertical face bar to each outer edge of the dark faceplate (x ±0.155 m,
+  0.045 × 0.07 × 0.16 m, z 4.04..4.20 m). The steel face bolts moved onto the bars. The dark
+  area is now visually a central visor framed by red side bars rather than one wide black
+  rectangle. The bars are in the head carry list.
+- The model is now **347 parts**; rig checks report **12 joints, 346 driven parts**. Rigged rest
+  render equals the unrigged preview SHA-256 (`76ae214a…b794654`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` is regenerated at **374 parts** (346 mech + 28 env) and the 1024
+  hero was re-rendered; eval and render exit 0.
+- The underlying faceplate is still a single dark box; there are no separate visor housing,
+  cheek/visor seams or lips, and the bars are simple bevelled boxes. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

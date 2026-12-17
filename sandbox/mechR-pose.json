@@ -185,7 +185,9 @@
         "chin_slat_b",
         "ear_ring_r",
         "ear_ring_l",
-        "crest_edge"
+        "crest_edge",
+        "face_bar_r",
+        "face_bar_l"
       ],
       "parent": "pelvis"
     },
