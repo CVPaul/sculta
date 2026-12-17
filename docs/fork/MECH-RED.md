@@ -591,6 +591,23 @@ unchanged.
 - These are still tubes and small boxes attached to a simplified waist and core; the
   reference's dense layered mechanical volume is not there yet. Still a blockout, not 1:1.
 
+## Round 35 — matte, more worn red paint (v0.51)
+
+- Reworked `tools/red_wear.py`: the base red moved from (0.60, 0.115, 0.075) to
+  **(0.56, 0.145, 0.105)** — darker and less saturated. Paint wear increased: 16 chip clusters
+  (was 14) with larger radii, 180 scattered chips (was 140), plus 50 elongated scuff strokes.
+  Grime starts earlier and darkens more (0.90/0.70/0.46 vs 0.95/0.75/0.42), and the exposed
+  metal is slightly darker.
+- ORM now makes the paint substantially more matte: base roughness **0.52** (was 0.42), base
+  metallic **0.18** (was 0.26); chip/scratch roughness ~0.32 and metallic ~0.74/0.58. Both
+  `red` and `red_mid` parts share the regenerated `red_wear.png` / `red_wear_orm.png`, so the
+  shoulder shells, thighs and chest all lose their greasy highlights.
+- The hero was re-rendered with the new maps: `eval` and `render` exit 0. The local comparison
+  was rebuilt. Model geometry/rig were not changed (399 parts, rig 398 driven).
+- The result is darker and more matte than the reference, with visible grey chips and dirty
+  patches; it is still far from the reference's painted metal finish and the underlying shapes
+  remain blockout-level.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

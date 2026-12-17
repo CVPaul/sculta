@@ -8,6 +8,7 @@ periodic; chips and scratches are drawn wrapped over a 3x3 tile and cropped,
 so the textures can repeat without hard seams. The mean is deliberately close
 to the old flat red so exposure does not have to change.
 """
+import math
 import os
 
 import numpy as np
@@ -49,7 +50,7 @@ def main():
     # ---- paint chips: clustered scuffs plus scattered spots --------------------
     chips = tile_mask()
     dc = ImageDraw.Draw(chips)
-    clusters = [(RNG.uniform(0, W), RNG.uniform(0, W), RNG.integers(6, 18)) for _ in range(14)]
+    clusters = [(RNG.uniform(0, W), RNG.uniform(0, W), RNG.integers(6, 18)) for _ in range(16)]
 
     def chip(x, y, rx, ry):
         def one(d, cx, cy):
@@ -61,11 +62,23 @@ def main():
         for _ in range(count):
             cx = (gx + RNG.normal(0, 0.055 * W)) % W
             cy = (gy + RNG.normal(0, 0.055 * W)) % W
-            rx = RNG.uniform(1.0, 5.0)
+            rx = RNG.uniform(1.2, 6.5)
             chip(cx, cy, rx, rx * RNG.uniform(0.25, 0.9))
-    for _ in range(140):
-        rx = RNG.uniform(0.8, 3.2)
+    for _ in range(180):
+        rx = RNG.uniform(0.8, 3.8)
         chip(RNG.uniform(0, W), RNG.uniform(0, W), rx, rx * RNG.uniform(0.3, 1.0))
+    for _ in range(50):
+        x, y = RNG.uniform(0, W), RNG.uniform(0, W)
+        angle = RNG.uniform(0, math.pi)
+        length = RNG.uniform(5, 18)
+        width = int(RNG.integers(3, 8))
+        x2 = x + length * math.cos(angle)
+        y2 = y + length * math.sin(angle)
+
+        def scuff(d, cx, cy):
+            d.line([cx, cy, x2 + (cx - x), y2 + (cy - y)], fill=255, width=width)
+
+        wrapped_offsets(dc, x, y, scuff)
 
     # ---- scratches and gouges ---------------------------------------------------
     scratches = tile_mask()
@@ -106,17 +119,17 @@ def main():
     fine = noise(1.7)
     grain = noise(0.75)
 
-    base_red = np.array([0.60, 0.115, 0.075])
+    base_red = np.array([0.56, 0.145, 0.105])
     bright = 1.0 + 0.095 * large + 0.045 * mid + 0.018 * fine + 0.012 * grain
     colour = np.clip(base_red[None, None, :] * bright[..., None], 0.0, 1.0)
 
     grime_noise = noise(70.0) * 0.7 + noise(18.0) * 0.3
-    grime = np.clip((grime_noise - 0.95) / 0.75, 0.0, 1.0)
-    colour *= 1.0 - 0.42 * grime[..., None]
+    grime = np.clip((grime_noise - 0.90) / 0.70, 0.0, 1.0)
+    colour *= 1.0 - 0.46 * grime[..., None]
     colour += np.array([0.030, 0.018, 0.009])[None, None, :] * grime[..., None]
     colour *= 1.0 - 0.35 * speck[..., None]
 
-    metal = np.array([0.47, 0.48, 0.51])[None, None, :] + 0.04 * fine[..., None]
+    metal = np.array([0.45, 0.46, 0.48])[None, None, :] + 0.04 * fine[..., None]
     chip_alpha = np.clip(chip * 1.25, 0.0, 1.0)
     colour = colour * (1.0 - chip_alpha[..., None]) + metal * chip_alpha[..., None]
     colour *= 1.0 - 0.26 * chip_edge[..., None]
@@ -131,16 +144,16 @@ def main():
     colour = np.clip(colour, 0.0, 1.0)
 
     # ---- ORM: roughness in G, metallic in B -------------------------------------
-    roughness = 0.42 + 0.05 * large + 0.03 * mid + 0.02 * fine
-    roughness += 0.16 * grime + 0.05 * speck
-    roughness = roughness * (1.0 - chip_alpha) + 0.31 * chip_alpha
-    roughness = roughness * (1.0 - scratch_alpha) + 0.30 * scratch_alpha
+    roughness = 0.52 + 0.05 * large + 0.03 * mid + 0.02 * fine
+    roughness += 0.18 * grime + 0.05 * speck
+    roughness = roughness * (1.0 - chip_alpha) + 0.32 * chip_alpha
+    roughness = roughness * (1.0 - scratch_alpha) + 0.32 * scratch_alpha
     roughness += 0.05 * chip_edge
-    roughness = np.clip(roughness, 0.18, 0.88)
+    roughness = np.clip(roughness, 0.20, 0.90)
 
-    metallic = 0.26 + 0.035 * large + 0.025 * mid - 0.10 * grime
-    metallic = metallic * (1.0 - chip_alpha) + 0.78 * chip_alpha
-    metallic = metallic * (1.0 - scratch_alpha) + 0.62 * scratch_alpha
+    metallic = 0.18 + 0.035 * large + 0.025 * mid - 0.08 * grime
+    metallic = metallic * (1.0 - chip_alpha) + 0.74 * chip_alpha
+    metallic = metallic * (1.0 - scratch_alpha) + 0.58 * scratch_alpha
     metallic = np.clip(metallic, 0.0, 0.92)
 
     out_dir = os.path.join(ROOT, "sandbox")
