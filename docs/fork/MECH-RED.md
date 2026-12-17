@@ -2617,6 +2617,17 @@ unchanged.
 - The lower chest now has fasteners, but the chest remains simpler than the reference's
   sculpted armor. Still a blockout, not 1:1.
 
+## Round 197 — inner upper chest layer bolts (v0.213)
+
+- Added a second bolt on the inner end of each tilted upper chest layer plate, pairing with the
+  outer bolt. Static with the torso.
+- The model is now **1144 parts**; rig checks report **12 joints, 1143 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`eaaf264b…addceb9a`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1172 parts** (1143 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- Both ends of the upper chest layer now have fasteners, but the chest remains simpler than the
+  reference's sculpted armor. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
