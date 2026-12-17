@@ -1956,6 +1956,17 @@ unchanged.
 - The upper arm now has a lower cuff, but the arm silhouette is still simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 139 — forearm lower cuffs (v0.155)
+
+- Added a red_dark lower forearm cuff above each wrist (0.40 × 0.40 × 0.06 m at z 2.04 m) with
+  two steel bolts. All are in the forearm carries.
+- The model is now **888 parts**; rig checks report **12 joints, 887 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`c52cb0d9…3e98f7d8`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **916 parts** (887 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The forearm/wrist junction now has a lower cuff, but the arm silhouette remains simpler than
+  the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
