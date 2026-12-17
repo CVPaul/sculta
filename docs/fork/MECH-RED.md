@@ -1687,6 +1687,19 @@ unchanged.
 - The ankle/shin transition now has cuff and gasket rings, but the lower leg remains simpler
   than the reference. Still a blockout, not 1:1.
 
+## Round 117 — lower shin plate with a real slot (v0.133)
+
+- Added a red_dark lower shin plate (0.26 × 0.10 × 0.16 m at y −0.36, z 0.60 m) with a real
+  through-slot (0.10 × 0.16 × 0.05 m), black backing and a steel bar. All are in the shin
+  carries.
+- The model is now **761 parts**; rig checks report **12 joints, 760 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`89dd8393…fc43df03`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **789 parts** (760 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A lower-leg close
+  crop confirmed the new plate and slot.
+- The lower shin now has a layered front plate, but the shin silhouette still remains simpler
+  than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
