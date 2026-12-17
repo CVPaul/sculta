@@ -1622,6 +1622,19 @@ unchanged.
 - The shoulder outer rim now has fasteners, but the shoulder silhouette is still simpler than
   the reference. Still a blockout, not 1:1.
 
+## Round 112 — foot side vents and toe side plates (v0.128)
+
+- Cut a real side vent through each foot shell (0.25 × 0.18 × 0.05 m at local x 0.11·side,
+  y −0.08, z 0.03), with black backing and a steel bar, and added a red_dark side plate on each
+  toe (0.04 × 0.24 × 0.10 m). All are in the ankle carries and use the foot rotation.
+- The model is now **727 parts**; rig checks report **12 joints, 726 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`ad6886ed…794d9862`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **755 parts** (726 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A foot close crop
+  confirmed the new vent and toe plate.
+- The feet have more mechanical side detail, but the foot silhouette is still simple compared
+  with the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

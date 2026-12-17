@@ -920,7 +920,11 @@ def build():
         add(bevel_box("ankle_window_bar_" + tag, (0.08, 0.02, 0.012), (0.54 * side, -0.22, 0.26), 0.004, "steel"))
         foot_rot = (0, 0, 8.0 * side)
         add(bevel_box("sole_" + tag, (0.44, 0.82, 0.12), (0.55 * side, -0.14, 0.06), 0.03, "black", rot=foot_rot))
-        add(bevel_box("foot_" + tag, (0.42, 0.60, 0.22), (0.55 * side, -0.10, 0.20), 0.08, "red", rot=foot_rot))
+        add(bevel_box("foot_" + tag, (0.42, 0.60, 0.22), (0.55 * side, -0.10, 0.20), 0.08, "red", rot=foot_rot,
+                      cutouts=[(0.25, 0.18, 0.05, 0.11 * side, -0.08, 0.03)]))
+        add(bevel_box("foot_vent_backing_" + tag, (0.04, 0.20, 0.08), (0.60 * side, -0.18, 0.23), 0.01, "frame", rot=foot_rot))
+        add(bevel_box("foot_vent_bar_" + tag, (0.015, 0.16, 0.02), (0.78 * side, -0.18, 0.23), 0.004, "steel", rot=foot_rot))
+        add(bevel_box("toe_side_" + tag, (0.04, 0.24, 0.10), (0.79 * side, -0.46, 0.16), 0.012, "red_dark", rot=foot_rot))
         add(bevel_box("toe_" + tag, (0.44, 0.40, 0.18), (0.55 * side, -0.43, 0.14), 0.06, "red", rot=foot_rot))
         add(bevel_box("toe_ridge_" + tag, (0.30, 0.16, 0.05), (0.55 * side, -0.50, 0.24), 0.03, "red_dark", rot=foot_rot))
         add(bevel_box("heel_cap_" + tag, (0.26, 0.10, 0.14), (0.55 * side, 0.34, 0.16), 0.03, "red_dark", rot=foot_rot))
@@ -1166,6 +1170,7 @@ def rig(part_names, pose_test=False):
         ankle = [
             f"ankle_guard_{tag}", f"ankle_window_bar_{tag}", f"sole_{tag}", f"foot_{tag}", f"toe_{tag}",
             f"toe_ridge_{tag}", f"heel_{tag}", f"heel_cap_{tag}", f"instep_{tag}",
+            f"foot_vent_backing_{tag}", f"foot_vent_bar_{tag}", f"toe_side_{tag}",
         ]
         joint(f"thigh_{tag}", [1, 0, 0], [0.47 * side, 0, 2.20 + LEG_LIFT + SHIN_LIFT], [-45, 75], thigh)
         joint(f"shin_{tag}", [1, 0, 0], [0.52 * side, 0, 1.29 + SHIN_LIFT], [0, 115], shin,

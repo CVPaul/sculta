@@ -610,7 +610,10 @@
         "toe_ridge_r",
         "heel_r",
         "heel_cap_r",
-        "instep_r"
+        "instep_r",
+        "foot_vent_backing_r",
+        "foot_vent_bar_r",
+        "toe_side_r"
       ],
       "parent": "shin_r"
     },
@@ -945,7 +948,10 @@
         "toe_ridge_l",
         "heel_l",
         "heel_cap_l",
-        "instep_l"
+        "instep_l",
+        "foot_vent_backing_l",
+        "foot_vent_bar_l",
+        "toe_side_l"
       ],
       "parent": "shin_l"
     }
