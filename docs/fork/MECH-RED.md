@@ -1933,6 +1933,18 @@ unchanged.
 - The rear thigh has hoses now, but the leg silhouette remains simpler than the reference.
   Still a blockout, not 1:1.
 
+## Round 137 — rear shin hoses and clamps (v0.153)
+
+- Added two short steel hoses per lower shin, from the rear of the calf down toward the ankle
+  area, each with a black clamp. They stay in the shin carries and do not cross the ankle.
+- The model is now **876 parts**; rig checks report **12 joints, 875 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`c1fa9af9…a9635938`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **904 parts** (875 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the hoses and clamps.
+- The rear lower leg has hoses now, but the leg silhouette remains simpler than the reference.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
