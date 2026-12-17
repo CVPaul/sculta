@@ -767,6 +767,20 @@ unchanged.
 - The bay reaches down near the shoulder guard, but the opening is still a framed louver and the
   interior is not a deep open cavity. Still a blockout, not 1:1.
 
+## Round 47 — open shoulder bays replace the louvers (v0.63)
+
+- Removed all four horizontal slats from each shoulder bay. Added a third steel hose at the
+  centre, a diagonal steel brace across the bay, and red_dark trim bars on the left and right
+  edges (the previous top/bottom trims remain, making a full frame). The bay now shows three
+  hoses, a vertical piston and a diagonal brace instead of a grille.
+- All new parts are in the upper-arm carries; the model remains **424 parts**, rig checks
+  report **12 joints, 423 driven parts**. A fresh unrigged preview matches the rigged rest
+  render (`91f5e5b1…747d8bea`); strict eval, rest and stride renders exit 0. `desert.pipe`
+  remains **452 parts** (423 mech + 29 env) and the 1024 hero plus local comparison were
+  rebuilt; eval and render exit 0.
+- The bay is open and framed, but still shallow; the reference's deep shoulder cavities and
+  larger mechanical volume are not there yet. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
