@@ -741,6 +741,18 @@ unchanged.
 - The shoulder now has its largest opening so far, but it is still a tall louvered slot with a
   flat backing rather than a deep mechanical bay; still a blockout far from 1:1.
 
+## Round 45 — hoses, piston and edge trims inside the shoulder bays (v0.61)
+
+- Inside each shoulder bay: added two steel hoses (x ±1.35/1.425 m, behind the grille slats),
+  a vertical steel piston (x ±1.39 m, y −0.385 m, z 3.55..3.77 m) and red_dark trim bars at the
+  top and bottom of the opening. All new parts are in the upper-arm carries.
+- The model is now **422 parts**; rig checks report **12 joints, 421 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`91d4159a…5863588`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **450 parts** (421 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The bay now has hoses and a piston behind three bars, but it is still a narrow framed slot,
+  not the reference's deep open shoulder cavity. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
