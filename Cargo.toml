@@ -8,6 +8,7 @@ members = [
     "crates/sculta-server",
     "crates/sculta-wasm",
     "crates/sculta-print",
+    "crates/sculta-area-light",
     "crates/sculta-cad",
 ]
 default-members = [

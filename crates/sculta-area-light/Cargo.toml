@@ -1,0 +1,12 @@
+[package]
+name = "sculta-area-light"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Opt-in finite-rectangle solid-angle geometry for Sculta; not a shading integrator"
+
+[dependencies]
+
+[lints]
+workspace = true

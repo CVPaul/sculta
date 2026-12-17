@@ -13,6 +13,7 @@
 | 环境光遮蔽 | SSAO / 光线追踪 AO | **有（SSAO-lite）** | `apply_ssao_and_silhouettes`，SIMD 4-wide |
 | 环境光照（IBL / HDRI） | 有 | **有**：Radiance RGBE，背景 / 反射 / 漫反射共用环境；粗糙度 mip 是近似，不是逐微表面波瓣的预滤波 | `EnvMap`、`diffuse_irradiance`、`MILESTONES.md` P1 的 5-tap 白炉测试记录 |
 | 全局光照 | EEVEE 有近似的 | **有受控局部近似**：外法线 / 朝向聚类的点采样发光 patch，L·A/π，**全局 32、每材质 8**；不是面积光积分或完整漫反射间接 GI | `gather_emitters_with_materials` 与对齐的 emitter shadow slices |
+| 有限面积发光几何 | 有面光源 | **只有 opt-in 几何底座**：精确平行矩形立体角已由独立数值积分测试；倾斜矩形尚拒绝，且未接入生产着色、阴影、间接 GI 或物理透射 | [`sculta-area-light`](../../crates/sculta-area-light/src/lib.rs)；生产 `shade_pbr` 尚未调用 |
 | 线性色彩 + 色调映射 | 有，视图变换可配 | **有**：f32 场景线性 HDR、曝光、ACES、sRGB，以及线性光里的 bloom / 快门积分 | `Framebuffer.hdr`、resolve / shutter 路径 |
 | HDR / 16-bit 输出 | OpenEXR | **内部有 f32 线性 HDR；对外仍是 8-bit PNG，没有 OpenEXR** | `HDR_CAPTURE / CAPTURED_HDR` 与 PNG 输出；内部缓冲不等于 EXR 导出 |
 | 抗锯齿 | TAA | **没有已验证的 TAA**；不能再引用旧文未经验证的“8×8 超采样” | 当前 `TriCoverage` / 光栅路径；无 8×8 或 TAA 验收记录 |
