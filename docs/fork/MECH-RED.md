@@ -2072,6 +2072,20 @@ unchanged.
 - The forearm now has front, side, rear and inner layers plus hoses, but the arm silhouette
   remains simpler than the reference. Still a blockout, not 1:1.
 
+## Round 149 — raised-arm clearance check and upper arm mid rings (v0.165)
+
+- Rendered a temporary raised-arm pose (upper_arm_r −55°, upper_arm_l +45°) to a temp file.
+  The shoulder shells/rings move with the upper-arm joint and the armpit guards stay static;
+  no gross intersection was visible. The test pose is not committed.
+- Added a red_dark mid ring around each upper arm (major r 0.285 m, tube r 0.025 m at
+  x 1.10·side, y −0.02, z 3.24 m). Both are in the upper-arm carries.
+- The model is now **950 parts**; rig checks report **12 joints, 949 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`a7965cc8…3324e2ea`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **978 parts** (949 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The arm remains simpler than the reference, and the raised pose shows the shoulder shells
+  rotating with the arm rather than staying fixed. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

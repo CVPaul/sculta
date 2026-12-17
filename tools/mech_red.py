@@ -778,6 +778,7 @@ def build():
         add(bevel_box("bicep_inner_bar_b_" + tag, (0.014, 0.02, 0.12), (1.15 * side, -0.305, 3.06), 0.003, "steel"))
         add(sphere("elbow_ball_" + tag, 0.22, (1.08 * side, 0, 2.78), "frame"))
         add(bevel_box("upper_arm_cuff_lower_" + tag, (0.28, 0.34, 0.06), (1.10 * side, 0.0, 2.86), 0.02, "red_dark"))
+        add(torus("upper_mid_ring_" + tag, 0.285, 0.025, (1.10 * side, -0.02, 3.24), "red_dark", axis="z", segs=32, rings=14))
         add(torus("upper_top_ring_" + tag, 0.19, 0.03, (1.03 * side, 0.0, 3.46), "red_dark", axis="z", segs=32, rings=14))
         add(bolt("upper_top_bolt_a_" + tag, 1.03 * side - 0.10, -0.22, 3.46, r=0.014, h=0.014))
         add(bolt("upper_top_bolt_b_" + tag, 1.03 * side + 0.10, -0.22, 3.46, r=0.014, h=0.014))
@@ -1258,7 +1259,7 @@ def rig(part_names, pose_test=False):
             f"upper_rear_hose_{tag}1", f"upper_rear_hose_{tag}2", f"upper_rear_clamp_{tag}1",
             f"upper_rear_clamp_{tag}2",
             f"bicep_plate_{tag}", f"bicep_venting_backing_{tag}",
-            f"upper_arm_cuff_lower_{tag}", f"upper_arm_cuff_bolt_a_{tag}", f"upper_arm_cuff_bolt_b_{tag}",
+            f"upper_arm_cuff_lower_{tag}", f"upper_mid_ring_{tag}", f"upper_arm_cuff_bolt_a_{tag}", f"upper_arm_cuff_bolt_b_{tag}",
             f"upper_top_ring_{tag}", f"upper_top_bolt_a_{tag}", f"upper_top_bolt_b_{tag}",
             f"upper_arm_hose_{tag}", f"upper_arm_clamp_{tag}",
             f"bicep_inner_bar_a_{tag}", f"bicep_inner_bar_b_{tag}",
