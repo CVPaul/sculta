@@ -526,7 +526,10 @@
         "thigh_side_vent_backing_r",
         "thigh_side_vent_bar_r",
         "thigh_bolt_a_r",
-        "thigh_bolt_b_r"
+        "thigh_bolt_b_r",
+        "thigh_lower_plate_r",
+        "thigh_lower_backing_r",
+        "thigh_lower_bar_r"
       ],
       "parent": "pelvis"
     },
@@ -887,7 +890,10 @@
         "thigh_side_vent_backing_l",
         "thigh_side_vent_bar_l",
         "thigh_bolt_a_l",
-        "thigh_bolt_b_l"
+        "thigh_bolt_b_l",
+        "thigh_lower_plate_l",
+        "thigh_lower_backing_l",
+        "thigh_lower_bar_l"
       ],
       "parent": "pelvis"
     },

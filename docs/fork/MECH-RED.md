@@ -1724,6 +1724,19 @@ unchanged.
 - The knee now has upper and lower cuffs, but the lower-leg/joint silhouette is still simpler
   than the reference. Still a blockout, not 1:1.
 
+## Round 120 — lower thigh plate (v0.136)
+
+- Added a red_dark lower thigh plate (0.26 × 0.08 × 0.14 m at y −0.34, z 1.45 m) with a real
+  through-slot (0.10 × 0.16 × 0.05 m), black backing and steel bar. All are in the thigh
+  carries.
+- The model is now **779 parts**; rig checks report **12 joints, 778 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`a2586a32…2e27296b`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **807 parts** (778 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A knee close crop
+  confirmed the new plate.
+- The thigh now extends down to the knee cuff with an extra plate, but the leg silhouette is
+  still simpler than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

@@ -960,6 +960,10 @@ def build():
         add(bolt("shin_bolt_b_" + tag, 0.54 * side, -0.44, 0.60))
         add(bolt("thigh_bolt_a_" + tag, x, -0.405, 1.84))
         add(bolt("thigh_bolt_b_" + tag, x, -0.39, 1.46))
+        add(bevel_box("thigh_lower_plate_" + tag, (0.26, 0.08, 0.14), (x, -0.34, 1.45), 0.02, "red_dark",
+                      cutouts=[(0.10, 0.16, 0.05, 0.0, 0.0, 0.0)]))
+        add(bevel_box("thigh_lower_backing_" + tag, (0.12, 0.04, 0.08), (x, -0.28, 1.45), 0.008, "frame"))
+        add(bevel_box("thigh_lower_bar_" + tag, (0.08, 0.02, 0.02), (x, -0.395, 1.45), 0.004, "steel"))
 
     stay_prefixes = (
         "knee_", "shin_", "calf_", "ankle_", "sole_", "foot_", "toe_",
@@ -1177,7 +1181,8 @@ def rig(part_names, pose_test=False):
             f"thigh_venting_backing_{tag}", f"thigh_inner_bar_{tag}1", f"thigh_inner_bar_{tag}2",
             f"thigh_side_{tag}", f"thigh_side_plate_{tag}", f"thigh_side_bolt_a_{tag}",
             f"thigh_side_bolt_b_{tag}", f"thigh_side_vent_backing_{tag}", f"thigh_side_vent_bar_{tag}",
-            f"thigh_bolt_a_{tag}", f"thigh_bolt_b_{tag}",
+            f"thigh_bolt_a_{tag}", f"thigh_bolt_b_{tag}", f"thigh_lower_plate_{tag}",
+            f"thigh_lower_backing_{tag}", f"thigh_lower_bar_{tag}",
         ]
         shin = [
             f"knee_ball_{tag}", f"knee_guard_{tag}",
