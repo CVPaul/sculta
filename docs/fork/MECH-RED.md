@@ -1121,6 +1121,20 @@ unchanged.
 - Rear leg coverage is improved, but the back of the torso is still a large plain shell and
   most legs remain simple shapes. Still a blockout, not 1:1.
 
+## Round 73 — real vents cut into the backpack (v0.89)
+
+- Cut three real vents through the red_dark backpack: a central 0.22 × 0.36 × 0.24 m opening
+  at local z −0.14 and two lower side openings (0.12 × 0.36 × 0.08 m at local z −0.25). Added
+  black backing plates inside and steel bars across them (central vent uses two bars; side
+  vents use one each). The three openings sit below/between the existing exhaust stacks.
+- The model is now **521 parts**; rig checks report **12 joints, 520 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`5b1618e6…ffae1fc7`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **549 parts** (520 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. The rear studio
+  render was checked and shows the new vents in place.
+- The backpack now has real vents, but the broad upper back shell is still smooth and the
+  torso back below the backpack is largely bare. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

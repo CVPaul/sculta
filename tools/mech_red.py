@@ -426,7 +426,17 @@ def build():
         add(bevel_box("collar_wing_" + tag, (0.16, 0.30, 0.24), (0.31 * side, -0.06, 3.86), 0.04, "red"))
         add(bevel_box("collar_wing_trim_" + tag, (0.18, 0.06, 0.18), (0.31 * side, -0.22, 3.88), 0.02, "red_dark"))
 
-    add(bevel_box("backpack", (0.82, 0.28, 0.60), (0, 0.57, 3.34), 0.06, "red_dark"))
+    add(bevel_box("backpack", (0.82, 0.28, 0.60), (0, 0.57, 3.34), 0.06, "red_dark",
+                  cutouts=[(0.22, 0.36, 0.24, 0.0, 0.0, -0.14),
+                           (0.12, 0.36, 0.08, 0.27, 0.0, -0.25),
+                           (0.12, 0.36, 0.08, -0.27, 0.0, -0.25)]))
+    add(bevel_box("backpack_vent_backing_c", (0.24, 0.04, 0.26), (0, 0.50, 3.20), 0.008, "frame"))
+    add(bevel_box("backpack_vent_backing_r", (0.14, 0.04, 0.10), (0.27, 0.50, 3.09), 0.008, "frame"))
+    add(bevel_box("backpack_vent_backing_l", (0.14, 0.04, 0.10), (-0.27, 0.50, 3.09), 0.008, "frame"))
+    add(bevel_box("backpack_vent_bar_ca", (0.18, 0.02, 0.02), (0, 0.68, 3.26), 0.004, "steel"))
+    add(bevel_box("backpack_vent_bar_cb", (0.18, 0.02, 0.02), (0, 0.68, 3.14), 0.004, "steel"))
+    add(bevel_box("backpack_vent_bar_r", (0.10, 0.02, 0.018), (0.27, 0.68, 3.09), 0.004, "steel"))
+    add(bevel_box("backpack_vent_bar_l", (0.10, 0.02, 0.018), (-0.27, 0.68, 3.09), 0.004, "steel"))
     add(bevel_box("backpack_top", (0.56, 0.24, 0.10), (0, 0.57, 3.67), 0.03, "red"))
     for side, tag in ((1, "r"), (-1, "l")):
         add(cyl("exhaust_" + tag, 0.10, 0.42, (0.27 * side, 0.72, 3.36), "z", "frame"))
