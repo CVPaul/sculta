@@ -364,8 +364,9 @@ def build():
         (4.27, 0.21, 0.23, 0.00),
         (4.34, 0.11, 0.13, 0.00),
     ], (0, -0.015, 0), "red", power=2.4, n=24, segs=64, smooth=42))
-    add(bevel_box("faceplate", (0.33, 0.14, 0.26), (0, -0.215, 4.08), 0.045, "frame"))
+    add(bevel_box("faceplate", (0.33, 0.14, 0.16), (0, -0.215, 4.13), 0.045, "frame"))
     add(bevel_box("brow", (0.37, 0.16, 0.10), (0, -0.21, 4.23), 0.045, "red"))
+    add(bevel_box("visor_hood", (0.34, 0.10, 0.05), (0, -0.305, 4.18), 0.02, "red_dark"))
     add(bevel_box("chin", (0.25, 0.12, 0.08), (0, -0.22, 3.94), 0.03, "red_dark"))
     add(bevel_box("chin_vent", (0.12, 0.03, 0.04), (0, -0.285, 3.915), 0.008, "black"))
     add(bevel_box("chin_slat_a", (0.07, 0.015, 0.012), (0, -0.305, 3.925), 0.004, "steel"))
@@ -377,6 +378,8 @@ def build():
         add(bolt("face_bolt_" + tag, 0.155 * side, -0.33, 4.16, r=0.015, h=0.02))
         add(bevel_box("face_vent_" + tag, (0.035, 0.02, 0.06), (0.14 * side, -0.30, 4.04), 0.008, "black"))
         add(bevel_box("cheek_" + tag, (0.075, 0.16, 0.18), (0.20 * side, -0.12, 4.02), 0.03, "red"))
+        add(bevel_box("cheek_armor_" + tag, (0.08, 0.10, 0.20), (0.20 * side, -0.26, 4.06), 0.025, "red"))
+        add(bevel_box("cheek_vent_" + tag, (0.035, 0.02, 0.06), (0.20 * side, -0.32, 4.08), 0.008, "black"))
         add(bevel_box("eye_socket_" + tag, (0.13, 0.04, 0.075), (0.082 * side, -0.282, 4.09), 0.012, "black", rot=(0, -14 * side, 0)))
         add(bevel_box("eye_" + tag, (0.09, 0.028, 0.032), (0.082 * side, -0.303, 4.09), 0.008, "glow", rot=(0, -14 * side, 0)))
         add(cyl("ear_" + tag, 0.085, 0.075, (0.245 * side, 0.02, 4.06), "x", "frame"))
@@ -673,6 +676,7 @@ def rig(part_names, pose_test=False):
         "jaw_r", "jaw_l", "face_bolt_r", "face_bolt_l", "face_vent_r", "face_vent_l",
         "chin_vent", "chin_slat_a", "chin_slat_b", "ear_ring_r", "ear_ring_l",
         "face_bar_r", "face_bar_l", "head_fin_r", "head_fin_l",
+        "visor_hood", "cheek_armor_r", "cheek_armor_l", "cheek_vent_r", "cheek_vent_l",
     ])
 
     for tag, side in (("r", 1), ("l", -1)):

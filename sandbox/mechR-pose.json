@@ -191,7 +191,12 @@
         "face_bar_r",
         "face_bar_l",
         "head_fin_r",
-        "head_fin_l"
+        "head_fin_l",
+        "visor_hood",
+        "cheek_armor_r",
+        "cheek_armor_l",
+        "cheek_vent_r",
+        "cheek_vent_l"
       ],
       "parent": "pelvis"
     },

@@ -523,6 +523,20 @@ unchanged.
   detail. The gun arm is closer to the body and the open hand is larger from round 28. Still a
   blockout, not 1:1.
 
+## Round 30 — visor band, brow hood and cheek armor (v0.46)
+
+- Shortened the dark faceplate from 0.26 m to **0.16 m** in height (center moved to z=4.13 m),
+  so it now covers the eye band only; the red helmet shell and mouth grille show below it.
+- Added a red_dark brow hood (0.34 × 0.10 × 0.05 m) just above the eyes and red cheek armor
+  plates at the outer edges with a small dark vent each. The new pieces are in the head carries.
+- The model is now **370 parts**; rig checks report **12 joints, 369 driven parts**. Rigged rest
+  render equals the unrigged preview SHA-256 (`3f55946a…b3a34b97`); strict eval, rest and stride
+  renders exit 0. `desert.pipe` is regenerated at **398 parts** (369 mech + 29 env) and the 1024
+  hero plus local comparison were rebuilt; eval and render exit 0.
+- The visor band, hood and cheek plates are still simple boxes with a dark rectangle instead of
+  a sculpted lens/housing; the face is more helmet-like but not reference-level. Still a
+  blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
