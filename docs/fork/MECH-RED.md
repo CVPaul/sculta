@@ -1945,6 +1945,17 @@ unchanged.
 - The rear lower leg has hoses now, but the leg silhouette remains simpler than the reference.
   Still a blockout, not 1:1.
 
+## Round 138 — upper arm lower cuffs (v0.154)
+
+- Added a red_dark lower upper-arm cuff above each elbow (0.28 × 0.34 × 0.06 m at z 2.86 m)
+  with two steel bolts. All are in the upper-arm carries.
+- The model is now **882 parts**; rig checks report **12 joints, 881 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`886898ea…bf648d54`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **910 parts** (881 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The upper arm now has a lower cuff, but the arm silhouette is still simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

@@ -445,6 +445,9 @@
         "upper_plate_r",
         "bicep_plate_r",
         "bicep_venting_backing_r",
+        "upper_arm_cuff_lower_r",
+        "upper_arm_cuff_bolt_a_r",
+        "upper_arm_cuff_bolt_b_r",
         "bicep_inner_bar_a_r",
         "bicep_inner_bar_b_r"
       ],
@@ -816,6 +819,9 @@
         "upper_plate_l",
         "bicep_plate_l",
         "bicep_venting_backing_l",
+        "upper_arm_cuff_lower_l",
+        "upper_arm_cuff_bolt_a_l",
+        "upper_arm_cuff_bolt_b_l",
         "bicep_inner_bar_a_l",
         "bicep_inner_bar_b_l"
       ],

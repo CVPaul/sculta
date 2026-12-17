@@ -755,6 +755,9 @@ def build():
         add(bevel_box("bicep_inner_bar_a_" + tag, (0.014, 0.02, 0.12), (1.05 * side, -0.305, 3.06), 0.003, "steel"))
         add(bevel_box("bicep_inner_bar_b_" + tag, (0.014, 0.02, 0.12), (1.15 * side, -0.305, 3.06), 0.003, "steel"))
         add(sphere("elbow_ball_" + tag, 0.22, (1.08 * side, 0, 2.78), "frame"))
+        add(bevel_box("upper_arm_cuff_lower_" + tag, (0.28, 0.34, 0.06), (1.10 * side, 0.0, 2.86), 0.02, "red_dark"))
+        add(bolt("upper_arm_cuff_bolt_a_" + tag, 1.10 * side - 0.10, -0.18, 2.86, r=0.014, h=0.014))
+        add(bolt("upper_arm_cuff_bolt_b_" + tag, 1.10 * side + 0.10, -0.18, 2.86, r=0.014, h=0.014))
         add(bevel_box("elbow_guard_" + tag, (0.16, 0.32, 0.30), (1.29 * side, -0.02, 2.77), 0.05, "red",
                       cutouts=[(0.08, 0.20, 0.16, 0.0, 0.0, 0.0)]))
         add(bevel_box("elbow_vent_backing_" + tag, (0.10, 0.04, 0.18), (1.29 * side, -0.10, 2.77), 0.008, "frame"))
@@ -1206,6 +1209,7 @@ def rig(part_names, pose_test=False):
             f"shoulder_guard_trim_{tag}", f"shoulder_piston_{tag}", f"shoulder_hose_{tag}",
             f"pad_outer_vent_{tag}", f"pad_outer_slat_a_{tag}", f"pad_outer_slat_b_{tag}",
             f"upper_plate_{tag}", f"bicep_plate_{tag}", f"bicep_venting_backing_{tag}",
+            f"upper_arm_cuff_lower_{tag}", f"upper_arm_cuff_bolt_a_{tag}", f"upper_arm_cuff_bolt_b_{tag}",
             f"bicep_inner_bar_a_{tag}", f"bicep_inner_bar_b_{tag}",
         ]
         fore = [
