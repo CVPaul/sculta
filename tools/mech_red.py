@@ -1033,6 +1033,11 @@ def build():
                       cutouts=[(0.12, 0.10, 0.12, 0.0, 0.0, 0.0)]))
         add(bevel_box("thigh_inner_backing_" + tag, (0.04, 0.12, 0.14), (x - 0.26 * side, 0.0, 1.70), 0.008, "frame"))
         add(bevel_box("thigh_inner_bar_" + tag, (0.015, 0.08, 0.02), (x - 0.335 * side, 0.0, 1.70), 0.004, "steel"))
+        for k, xo in enumerate((-0.08, 0.08), start=1):
+            add(tube(f"thigh_rear_hose_{tag}{k}", [
+                (x + xo, 0.36, 1.70), (x + xo * 0.6, 0.33, 1.58), (x + xo * 0.4, 0.31, 1.48),
+            ], 0.014, "steel"))
+            add(bevel_box(f"thigh_rear_clamp_{tag}{k}", (0.03, 0.05, 0.05), (x + xo * 0.8, 0.34, 1.64), 0.008, "frame"))
 
     stay_prefixes = (
         "knee_", "shin_", "calf_", "ankle_", "sole_", "foot_", "toe_",
@@ -1255,6 +1260,8 @@ def rig(part_names, pose_test=False):
             f"thigh_rear_plate_{tag}", f"thigh_rear_backing_{tag}", f"thigh_rear_bar_{tag}",
             f"thigh_rear_bolt_a_{tag}", f"thigh_rear_bolt_b_{tag}",
             f"thigh_inner_plate_{tag}", f"thigh_inner_backing_{tag}", f"thigh_inner_bar_{tag}",
+            f"thigh_rear_hose_{tag}1", f"thigh_rear_hose_{tag}2", f"thigh_rear_clamp_{tag}1",
+            f"thigh_rear_clamp_{tag}2",
         ]
         shin = [
             f"knee_ball_{tag}", f"knee_guard_{tag}",

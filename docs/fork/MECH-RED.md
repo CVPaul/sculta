@@ -1921,6 +1921,18 @@ unchanged.
 - The inner thigh now has a plate, though it is largely hidden from the hero angle. Still a
   blockout, not 1:1.
 
+## Round 136 — rear thigh hoses and clamps (v0.152)
+
+- Added two short steel hoses per thigh, from the rear thigh plate toward the area above the
+  knee, each with a black clamp. They stay in the thigh carries and do not cross the knee.
+- The model is now **868 parts**; rig checks report **12 joints, 867 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`0d3ad8ea…c584b58f`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **896 parts** (867 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the hoses and clamps.
+- The rear thigh has hoses now, but the leg silhouette remains simpler than the reference.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

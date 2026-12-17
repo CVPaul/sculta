@@ -602,7 +602,11 @@
         "thigh_rear_bolt_b_r",
         "thigh_inner_plate_r",
         "thigh_inner_backing_r",
-        "thigh_inner_bar_r"
+        "thigh_inner_bar_r",
+        "thigh_rear_hose_r1",
+        "thigh_rear_hose_r2",
+        "thigh_rear_clamp_r1",
+        "thigh_rear_clamp_r2"
       ],
       "parent": "pelvis"
     },
@@ -974,7 +978,11 @@
         "thigh_rear_bolt_b_l",
         "thigh_inner_plate_l",
         "thigh_inner_backing_l",
-        "thigh_inner_bar_l"
+        "thigh_inner_bar_l",
+        "thigh_rear_hose_l1",
+        "thigh_rear_hose_l2",
+        "thigh_rear_clamp_l1",
+        "thigh_rear_clamp_l2"
       ],
       "parent": "pelvis"
     },
