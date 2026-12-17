@@ -1267,6 +1267,19 @@ unchanged.
 - The wrist/hand junction now has visible hinges and a real vent, but the hands still lack the
   reference's articulated mechanical fingers. Still a blockout, not 1:1.
 
+## Round 84 — finger armor and a gun-grip bridge (v0.100)
+
+- Added red_dark armor plates on the lower and tip segments of all four open-hand fingers
+  and a black grip bridge (0.22 × 0.12 × 0.14 m at x 1.21·side, y −0.38, z 1.76 m) between
+  the left hand and the rifle grip, closing the lateral gap found when checking the grip.
+  The pieces are in the forearm carries.
+- The model is now **584 parts**; rig checks report **12 joints, 583 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`8aafdfc7…5d3af446`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **612 parts** (583 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The hand has more armor and the left hand now bridges to the gun, but the fingers are still
+  simple boxes and the rifle grip is not convincingly articulated. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

@@ -390,7 +390,15 @@
         "finger_armor_r1",
         "finger_armor_r2",
         "finger_armor_r3",
-        "finger_armor_r4"
+        "finger_armor_r4",
+        "finger_lower_armor_r1",
+        "finger_lower_armor_r2",
+        "finger_lower_armor_r3",
+        "finger_lower_armor_r4",
+        "finger_tip_armor_r1",
+        "finger_tip_armor_r2",
+        "finger_tip_armor_r3",
+        "finger_tip_armor_r4"
       ],
       "parent": "upper_arm_r"
     },
@@ -648,6 +656,7 @@
         "finger_grip_armor_l2",
         "finger_grip_armor_l3",
         "finger_grip_armor_l4",
+        "hand_grip_bridge_l",
         "gun_receiver",
         "gun_stock",
         "gun_top_rail",

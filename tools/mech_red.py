@@ -659,6 +659,8 @@ def build():
                 add(cyl(f"finger_joint_{tag}{j}", 0.032, 0.08, (1.10 * side, -0.03 + yo, 1.605), "x", "steel", segs=12))
                 add(cyl(f"finger_joint2_{tag}{j}", 0.028, 0.07, (1.10 * side, -0.03 + yo, 1.475), "x", "steel", segs=12))
                 add(bevel_box(f"finger_armor_{tag}{j}", (0.06, 0.022, 0.11), (1.10 * side, -0.073 + yo, 1.685), 0.011, "red_dark"))
+                add(bevel_box(f"finger_lower_armor_{tag}{j}", (0.055, 0.02, 0.10), (1.10 * side, -0.06 + yo, 1.56), 0.01, "red_dark"))
+                add(bevel_box(f"finger_tip_armor_{tag}{j}", (0.045, 0.018, 0.08), (1.10 * side, -0.06 + yo, 1.43), 0.008, "red_dark"))
             add(bevel_box("thumb_" + tag, (0.085, 0.075, 0.22), (1.02 * side, -0.20, 1.74), 0.022, "frame", rot=(-15, 0, 0)))
             add(bevel_box("thumb_armor_" + tag, (0.06, 0.022, 0.12), (1.02 * side, -0.245, 1.74), 0.011, "red_dark", rot=(-15, 0, 0)))
             add(bevel_box("hand_plate_" + tag, (0.05, 0.22, 0.18), (1.27 * side, -0.03, 1.80), 0.02, "red",
@@ -678,6 +680,7 @@ def build():
             add(bevel_box("hand_vent_backing_" + tag, (0.03, 0.10, 0.12), (1.195 * side, hand_y, 1.80), 0.006, "frame"))
             add(bevel_box("hand_vent_bar_" + tag, (0.02, 0.07, 0.02), (1.255 * side, hand_y, 1.80), 0.004, "steel"))
             add(bevel_box("knuckle_plate_" + tag, (0.20, 0.04, 0.09), (1.10 * side, hand_y - 0.15, 1.74), 0.02, "red_dark"))
+            add(bevel_box("hand_grip_bridge_" + tag, (0.22, 0.12, 0.14), (1.21 * side, -0.38, 1.76), 0.02, "frame"))
 
     # ---------------------------------------------------------------- rifle (screen-left hand)
     gx = -1.32
@@ -977,10 +980,13 @@ def rig(part_names, pose_test=False):
             fore += [f"finger_joint_r{i}" for i in range(1, 5)]
             fore += [f"finger_joint2_r{i}" for i in range(1, 5)]
             fore += [f"finger_armor_r{i}" for i in range(1, 5)]
+            fore += [f"finger_lower_armor_r{i}" for i in range(1, 5)]
+            fore += [f"finger_tip_armor_r{i}" for i in range(1, 5)]
         else:
             fore += ["thumb_grip_l", "thumb_grip_armor_l"]
             fore += [f"finger_grip_l{i}" for i in range(1, 5)]
             fore += [f"finger_grip_armor_l{i}" for i in range(1, 5)]
+            fore += ["hand_grip_bridge_l"]
             fore += GUN_PARTS
         joint(f"upper_arm_{tag}", [0, 1, 0], [1.03 * side, 0, 3.52 + LEG_LIFT + SHIN_LIFT - TORSO_DROP], [-75, 35], upper)
         joint(f"forearm_{tag}", [0, 1, 0], [1.08 * side, 0, 2.78 + LEG_LIFT + SHIN_LIFT - TORSO_DROP], [0, 115], fore,
