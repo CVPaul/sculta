@@ -479,14 +479,15 @@ def build():
         ], 0.014, "steel"))
         add(bevel_box("pad_bay_trim_left_" + tag, (0.022, 0.06, 0.28), (1.334 * side, -0.43, 3.58), 0.006, "red_dark"))
         add(bevel_box("pad_bay_trim_right_" + tag, (0.022, 0.06, 0.30), (1.446 * side, -0.43, 3.65), 0.006, "red_dark"))
-        add(bevel_box("pad_top_vent_" + tag, (0.20, 0.035, 0.06), (1.16 * side, -0.463, 3.84), 0.01, "frame"))
-        add(bevel_box("pad_top_slat_a_" + tag, (0.14, 0.015, 0.012), (1.16 * side, -0.485, 3.855), 0.004, "steel"))
-        add(bevel_box("pad_top_slat_b_" + tag, (0.14, 0.015, 0.012), (1.16 * side, -0.485, 3.825), 0.004, "steel"))
+        add(bevel_box("pad_top_vent_backing_" + tag, (0.18, 0.05, 0.06), (1.16 * side, -0.34, 3.84), 0.01, "frame"))
+        add(bevel_box("pad_top_slat_a_" + tag, (0.14, 0.015, 0.012), (1.16 * side, -0.46, 3.855), 0.004, "steel"))
+        add(bevel_box("pad_top_slat_b_" + tag, (0.14, 0.015, 0.012), (1.16 * side, -0.46, 3.825), 0.004, "steel"))
         pad_plate_pts = [
             (-0.16, -0.13), (0.14, -0.15), (0.19, -0.02), (0.14, 0.14),
             (-0.10, 0.15), (-0.18, 0.05),
         ]
-        add(plate_xz("pad_plate_" + tag, pad_plate_pts, 0.10, (1.16 * side, -0.39, 3.74), "red", 0.04))
+        add(plate_xz("pad_plate_" + tag, pad_plate_pts, 0.10, (1.16 * side, -0.39, 3.74), "red", 0.04,
+                      cutouts=[(0.18, 0.05, 0.20, 0.0, 0.10, 0.0)]))
         lip_pts = [(-0.17, -0.075), (0.13, -0.085), (0.19, 0.015), (0.12, 0.080),
                    (-0.14, 0.075), (-0.20, 0.015)]
         add(plate_xz("pad_lip_" + tag, mirrored(lip_pts, side), 0.10, (1.16 * side, -0.31, 3.53), "red_dark", 0.03))
@@ -759,7 +760,7 @@ def rig(part_names, pose_test=False):
             f"pad_bay_hose_b_{tag}", f"pad_bay_hose_c_{tag}", f"pad_bay_piston_{tag}",
             f"pad_bay_brace_{tag}", f"pad_bay_trim_top_{tag}", f"pad_bay_trim_bottom_{tag}",
             f"pad_bay_trim_left_{tag}", f"pad_bay_trim_right_{tag}",
-            f"pad_top_vent_{tag}", f"pad_top_slat_a_{tag}", f"pad_top_slat_b_{tag}",
+            f"pad_top_vent_backing_{tag}", f"pad_top_slat_a_{tag}", f"pad_top_slat_b_{tag}",
             f"pad_lip_{tag}", f"pad_lip_slot_{tag}", f"pad_frame_{tag}",
             f"pad_vent_{tag}", f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"shoulder_guard_{tag}",
             f"shoulder_guard_trim_{tag}", f"shoulder_piston_{tag}", f"shoulder_hose_{tag}",

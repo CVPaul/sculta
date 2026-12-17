@@ -837,6 +837,20 @@ unchanged.
 - The shoulder now has a tall main bay plus a small upper vent, but both are still small framed
   openings rather than the reference's large irregular shoulder cavities. Still a blockout.
 
+## Round 52 — real vent cut through each shoulder front plate (v0.68)
+
+- Added a local cutout to each red front shoulder plate (`0.18 × 0.05 × 0.20 m` at local
+  (0, 0.10, 0)) so the upper front vent is now a real rectangle cut through the plate.
+- Removed the surface-mounted `pad_top_vent` box, added a black backing plate behind the cut
+  and moved the two steel slats back to y −0.46 m. The upper-arm carries now reference
+  `pad_top_vent_backing` instead of `pad_top_vent`.
+- The model remains **428 parts**; rig checks report **12 joints, 427 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`dd74387b…502bb6dc`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` remains **456 parts** (427 mech + 29 env) and the 1024
+  hero plus local comparison were rebuilt; eval and render exit 0.
+- The upper vent is now a real opening, but the shoulder still lacks the reference's large
+  irregular cavities. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
