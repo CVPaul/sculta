@@ -1241,6 +1241,18 @@ unchanged.
 - Elbows and forearms have more real depth now, but the arms still lack the reference's dense
   joint mechanics and layered surfaces. Still a blockout, not 1:1.
 
+## Round 82 — real vents through the forearm side armor (v0.98)
+
+- Cut two real horizontal slots through each red_dark forearm side plate
+  (0.14 × 0.22 × 0.035 m at local z ±0.08), removed the surface side slot boxes, and added a
+  black backing plus a steel bar in each. The pieces are in the forearm carries.
+- The model is now **565 parts**; rig checks report **12 joints, 564 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`52bc040f…527f09cd`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **593 parts** (564 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The forearms now have front, side and rear real vents, but the arms still lack the
+  reference's dense joint mechanics and layered surfaces. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
