@@ -264,7 +264,10 @@
         "mouth_frame_side_r",
         "mouth_frame_side_l",
         "ear_hose_r",
-        "ear_hose_l"
+        "ear_hose_l",
+        "neck_gasket",
+        "forehead_seam",
+        "crest_ridge"
       ],
       "parent": "pelvis"
     },

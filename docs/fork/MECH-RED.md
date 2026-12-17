@@ -1536,6 +1536,18 @@ unchanged.
 - The head has a mouth mask frame and jaw hoses now, but its overall shape is still simpler
   than the reference. Still a blockout, not 1:1.
 
+## Round 105 — helmet crest ridge, forehead seam and neck gasket (v0.121)
+
+- Added a black neck gasket torus (major r 0.175 m, tube r 0.022 m) at z 3.895 m, a red_dark
+  forehead seam (0.018 × 0.02 × 0.15 m at y −0.352, z 4.21 m) and a crest ridge on top of the
+  helmet (0.04 × 0.26 × 0.04 m at z 4.36 m). All are in the head carries.
+- The model is now **698 parts**; rig checks report **12 joints, 697 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`83ea5101…41042797`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **726 parts** (697 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The head/neck junction has a gasket, and the helmet has a seam and crest ridge, but the
+  overall head shape still remains simpler than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
