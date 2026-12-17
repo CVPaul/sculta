@@ -1072,6 +1072,18 @@ unchanged.
 - The legs are wider and read slightly heavier, but the body still has the reference's layered
   knee/shin construction and the surface detail is still sparse. Still a blockout, not 1:1.
 
+## Round 69 — knee and shin cuffs (v0.85)
+
+- Added a red_dark cuff above each knee guard (0.34 × 0.08 × 0.07 m at local z 1.56 m before
+  the shin lift) with two small bolts, and a red_dark cuff near the lower shin / ankle
+  (0.30 × 0.08 × 0.08 m at z 0.46 m) with two bolts. All are in the shin carries.
+- The model is now **498 parts**; rig checks report **12 joints, 497 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`461a0b3f…12b184e4`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **526 parts** (497 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The knee/ankle transitions have trim layers now, but the legs still lack the reference's
+  dense mechanical articulation. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

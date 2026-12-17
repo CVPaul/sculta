@@ -670,6 +670,9 @@ def build():
                       cutouts=[(0.10, 0.12, 0.30, 0.0, 0.03, 0.0)]))
         add(bevel_box("knee_venting_backing_" + tag, (0.12, 0.06, 0.14), (x, -0.15, 1.33), 0.01, "frame"))
         add(bevel_box("knee_inner_bar_" + tag, (0.016, 0.02, 0.10), (x, -0.275, 1.33), 0.004, "steel"))
+        add(bevel_box("knee_cuff_top_" + tag, (0.34, 0.08, 0.07), (x, -0.36, 1.56), 0.02, "red_dark"))
+        add(bolt("knee_cuff_bolt_a_" + tag, x - 0.12, -0.405, 1.56, r=0.014, h=0.014))
+        add(bolt("knee_cuff_bolt_b_" + tag, x + 0.12, -0.405, 1.56, r=0.014, h=0.014))
         add(bevel_box("knee_side_plate_" + tag, (0.035, 0.20, 0.20), (x + 0.21 * side, -0.20, 1.30), 0.012, "red_dark"))
         add(cyl("knee_hinge_out_" + tag, 0.10, 0.04, (x + 0.24 * side, 0, 1.30), "x", "frame", segs=24))
         add(cyl("knee_hinge_in_" + tag, 0.10, 0.04, (x - 0.24 * side, 0, 1.30), "x", "frame", segs=24))
@@ -704,6 +707,9 @@ def build():
         add(cyl("shin_side_bolt_b_" + tag, 0.018, 0.02, (0.54 * side + 0.36 * side, -0.09, 0.79), "x", "steel", segs=12))
         add(bevel_box("shin_side_inner_base_" + tag, (0.05, 0.24, 0.30), (0.54 * side - 0.30 * side, 0.0, 0.82), 0.018, "red_dark"))
         add(bevel_box("shin_side_inner_plate_" + tag, (0.03, 0.18, 0.22), (0.54 * side - 0.33 * side, -0.01, 0.84), 0.012, "red"))
+        add(bevel_box("shin_cuff_lower_" + tag, (0.30, 0.08, 0.08), (0.54 * side, -0.42, 0.46), 0.02, "red_dark"))
+        add(bolt("shin_cuff_bolt_a_" + tag, 0.54 * side - 0.10, -0.465, 0.46, r=0.014, h=0.014))
+        add(bolt("shin_cuff_bolt_b_" + tag, 0.54 * side + 0.10, -0.465, 0.46, r=0.014, h=0.014))
         add(bevel_box("calf_" + tag, (0.30, 0.14, 0.38), (0.54 * side, 0.32, 0.82), 0.04, "frame"))
         add(sphere("ankle_" + tag, 0.17, (0.54 * side, 0, 0.32), "frame"))
         add(bevel_box("ankle_guard_" + tag, (0.28, 0.22, 0.18), (0.54 * side, -0.10, 0.26), 0.04, "red",
@@ -900,10 +906,12 @@ def rig(part_names, pose_test=False):
         shin = [
             f"knee_ball_{tag}", f"knee_guard_{tag}",
             f"knee_venting_backing_{tag}", f"knee_inner_bar_{tag}", f"knee_side_plate_{tag}", f"knee_trim_{tag}",
+            f"knee_cuff_top_{tag}", f"knee_cuff_bolt_a_{tag}", f"knee_cuff_bolt_b_{tag}",
             f"shin_plate_{tag}", f"shin_layer_{tag}", f"shin_venting_backing_{tag}",
             f"shin_inner_bar_{tag}1", f"shin_inner_bar_{tag}2", f"calf_{tag}", f"shin_bolt_a_{tag}",
             f"shin_side_base_{tag}", f"shin_side_plate_{tag}", f"shin_side_bolt_a_{tag}", f"shin_side_bolt_b_{tag}",
             f"shin_side_inner_base_{tag}", f"shin_side_inner_plate_{tag}",
+            f"shin_cuff_lower_{tag}", f"shin_cuff_bolt_a_{tag}", f"shin_cuff_bolt_b_{tag}",
             f"knee_hinge_out_{tag}", f"knee_hinge_in_{tag}", f"knee_hinge_bolt_{tag}",            f"shin_bolt_b_{tag}",
         ]
         ankle = [
