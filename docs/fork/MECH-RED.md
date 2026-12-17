@@ -1227,6 +1227,20 @@ unchanged.
 - The forearms now have real layered vents, but the arms still lack the reference's dense
   mechanical joints and layered armor. Still a blockout, not 1:1.
 
+## Round 81 — elbow vents and forearm rear plates (v0.97)
+
+- Cut a real opening through each red elbow guard (0.08 × 0.20 × 0.16 m), with black backing
+  and a steel bar. Added a red_dark rear plate on each forearm (0.36 × 0.06 × 0.40 m at
+  y 0.39 m) with a 0.20 × 0.20 × 0.14 m through-vent, black backing and a steel bar. The
+  pieces are in the forearm carries.
+- The model is now **563 parts**; rig checks report **12 joints, 562 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`0d45f5d8…f936a47b`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **591 parts** (562 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. The rear render
+  confirms the forearm rear plates and their vents.
+- Elbows and forearms have more real depth now, but the arms still lack the reference's dense
+  joint mechanics and layered surfaces. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

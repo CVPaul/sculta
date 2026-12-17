@@ -611,7 +611,10 @@ def build():
         add(bevel_box("bicep_inner_bar_a_" + tag, (0.014, 0.02, 0.12), (1.05 * side, -0.305, 3.06), 0.003, "steel"))
         add(bevel_box("bicep_inner_bar_b_" + tag, (0.014, 0.02, 0.12), (1.15 * side, -0.305, 3.06), 0.003, "steel"))
         add(sphere("elbow_ball_" + tag, 0.22, (1.08 * side, 0, 2.78), "frame"))
-        add(bevel_box("elbow_guard_" + tag, (0.16, 0.32, 0.30), (1.29 * side, -0.02, 2.77), 0.05, "red"))
+        add(bevel_box("elbow_guard_" + tag, (0.16, 0.32, 0.30), (1.29 * side, -0.02, 2.77), 0.05, "red",
+                      cutouts=[(0.08, 0.20, 0.16, 0.0, 0.0, 0.0)]))
+        add(bevel_box("elbow_vent_backing_" + tag, (0.10, 0.04, 0.18), (1.29 * side, -0.10, 2.77), 0.008, "frame"))
+        add(bevel_box("elbow_vent_bar_" + tag, (0.07, 0.02, 0.02), (1.29 * side, -0.21, 2.77), 0.004, "steel"))
         add(loft_round("forearm_" + tag, [
             (1.97, 0.26, 0.28, -0.02),
             (2.10, 0.33, 0.36, -0.03),
@@ -630,6 +633,10 @@ def build():
         add(bevel_box("forearm_side_plate_" + tag, (0.06, 0.34, 0.44), (1.46 * side, -0.03, 2.30), 0.025, "red_dark"))
         add(bevel_box("forearm_side_slot_a_" + tag, (0.02, 0.22, 0.035), (1.495 * side, -0.03, 2.38), 0.008, "frame"))
         add(bevel_box("forearm_side_slot_b_" + tag, (0.02, 0.22, 0.035), (1.495 * side, -0.03, 2.22), 0.008, "frame"))
+        add(bevel_box("forearm_rear_plate_" + tag, (0.36, 0.06, 0.40), (1.10 * side, 0.39, 2.30), 0.02, "red_dark",
+                      cutouts=[(0.20, 0.20, 0.14, 0.0, 0.0, 0.0)]))
+        add(bevel_box("forearm_rear_backing_" + tag, (0.22, 0.04, 0.16), (1.10 * side, 0.35, 2.30), 0.008, "frame"))
+        add(bevel_box("forearm_rear_bar_" + tag, (0.17, 0.02, 0.02), (1.10 * side, 0.42, 2.30), 0.004, "steel"))
         add(bevel_box("forearm_cuff_" + tag, (0.40, 0.38, 0.10), (1.10 * side, -0.02, 2.64), 0.04, "red"))
         hand_y = -0.18 if side == -1 else -0.03
         wrist_y = -0.05 if side == -1 else -0.03
@@ -938,8 +945,10 @@ def rig(part_names, pose_test=False):
         ]
         fore = [
             f"elbow_ball_{tag}", f"elbow_guard_{tag}", f"forearm_plate_{tag}",
+            f"elbow_vent_backing_{tag}", f"elbow_vent_bar_{tag}",
             f"forearm_venting_backing_{tag}", f"forearm_inner_bar_a_{tag}", f"forearm_inner_bar_b_{tag}",
-            f"forearm_inner_bar_c_{tag}",
+            f"forearm_inner_bar_c_{tag}", f"forearm_rear_plate_{tag}", f"forearm_rear_backing_{tag}",
+            f"forearm_rear_bar_{tag}",
             f"forearm_side_plate_{tag}", f"forearm_side_slot_a_{tag}", f"forearm_side_slot_b_{tag}",
             f"forearm_cuff_{tag}", f"wrist_{tag}", f"wrist_guard_{tag}",
             f"wrist_guard_bolt_{tag}", f"hand_{tag}", f"hand_plate_{tag}",
