@@ -218,7 +218,7 @@ def pauldron_cap(name, side, at_x, at_z, x0=-0.16, x1=0.40, steps=14, n=30,
     )
 
 
-def plate_xz(name, pts, thickness, at, key, bevel_w=0.04, segs=2):
+def plate_xz(name, pts, thickness, at, key, bevel_w=0.04, segs=2, cutouts=None):
     """Extruded plate: local (x,y) -> world (x,z), thickness -> world Y.
 
     `pts` are CCW around the plate centre in local space. rot(90,0,0) maps local
@@ -227,9 +227,17 @@ def plate_xz(name, pts, thickness, at, key, bevel_w=0.04, segs=2):
     body = ", ".join(f"({v(x)},{v(y)})" for x, y in pts)
     x, y, z = at
     span = max(2.0 * max(max(abs(px), abs(py)) for px, py in pts), thickness)
+    cut_lines = ""
+    for item in cutouts or ():
+        csx, csy, csz, cx, cy, cz = item
+        cut_lines += (
+            f"  | cut(box({v(csx)}, {v(csy)}, {v(csz)}), "
+            f"at=({v(cx)}, {v(cy)}, {v(cz)}))\n"
+        )
     return (
         f"{name} = extrude2d([{body}], {v(-thickness / 2.0)}, {v(thickness / 2.0)})\n"
         f"  | bevel(all, {v(bevel_w)}, {segs})\n"
+        + cut_lines
         + mat(name, key, 1.6 * span)
         + f"\n  | rot(90, 0, 0)\n  | move({v(x)}, {v(y)}, {v(z)})"
     )
@@ -331,11 +339,12 @@ def build():
     ]
 
     for side, tag in ((1, "r"), (-1, "l")):
-        add(plate_xz("pec_" + tag, mirrored(pec_pts, side), 0.14, (0.40 * side, -0.50, 3.40), "red", 0.04))
+        add(plate_xz("pec_" + tag, mirrored(pec_pts, side), 0.14, (0.40 * side, -0.50, 3.40), "red", 0.04,
+                      cutouts=[(0.12, 0.09, 0.22, 0.12 * side, -0.06, 0.0)]))
         add(bevel_box("pec_seam_" + tag, (0.50, 0.02, 0.014), (0.40 * side, -0.582, 3.35), 0.004, "frame", rot=(0, -8 * side, 0)))
         add(bevel_box("pec_line_" + tag, (0.012, 0.02, 0.32), (0.62 * side, -0.578, 3.42), 0.004, "frame"))
-        add(bevel_box("pec_hatch_" + tag, (0.10, 0.02, 0.07), (0.52 * side, -0.58, 3.34), 0.01, "frame"))
-        add(bolt("pec_hatch_bolt_" + tag, 0.52 * side, -0.598, 3.34, r=0.016, h=0.014))
+        add(bevel_box("pec_hatch_backing_" + tag, (0.13, 0.04, 0.10), (0.52 * side, -0.435, 3.34), 0.01, "frame"))
+        add(bevel_box("pec_hatch_bar_" + tag, (0.11, 0.02, 0.018), (0.52 * side, -0.575, 3.34), 0.004, "steel"))
         add(bolt("pec_lower_a_" + tag, 0.66 * side, -0.578, 3.18))
         add(bolt("pec_lower_b_" + tag, 0.24 * side, -0.578, 3.16))
         add(bevel_box("pec_vent_frame_" + tag, (0.32, 0.06, 0.09), (0.45 * side, -0.55, 3.70), 0.018, "frame", rot=(0, -16 * side, 0)))

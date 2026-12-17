@@ -698,6 +698,22 @@ unchanged.
 - The recesses are narrow slots; the reference's larger open mechanical shoulder/torso volumes
   are still missing. Still a blockout, not 1:1.
 
+## Round 42 — real hatches cut through the chest plates (v0.58)
+
+- `plate_xz` now accepts optional local `cutouts`; after the bevel and before material/UV it
+  emits `| cut(box(...), at=(...))`.
+- Each red pec plate now has a 0.12 × 0.09 × 0.22 m cutter at local (0.12·side, −0.06, 0)
+  cutting a real rectangular hatch through the plate at the old `pec_hatch` position. The
+  surface hatch box and its steel bolt were removed; a black backing plate and a steel cross-bar
+  were inserted in the opening. Both are static root-carried parts.
+- The model remains **414 parts** (two old surface pieces per side replaced by two new inner
+  pieces); rig checks report **12 joints, 413 driven parts**. A fresh unrigged preview matches
+  the rigged rest render (`4063ed83…9adedb56`); strict eval, rest and stride renders exit 0.
+  `desert.pipe` is regenerated at **442 parts** (413 mech + 29 env) and the 1024 hero plus local
+  comparison were rebuilt; eval and render exit 0.
+- The hatches are small rectangular openings; the chest still lacks the reference's large
+  layered voids and dense mechanical inserts. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
