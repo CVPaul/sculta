@@ -2274,6 +2274,18 @@ unchanged.
 - The backpack rear now has an H-frame, but the back silhouette remains simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 166 — lowback seams (v0.182)
+
+- Added a vertical frame seam on each side of the lowback plate at x ±0.22 m and z 2.92 m, with
+  a steel bolt at the lower end. Static with the torso.
+- The model is now **1028 parts**; rig checks report **12 joints, 1027 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`ee7f3628…e136065d`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1056 parts** (1027 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the seams.
+- The lowback vent now has a frame, but the torso silhouette remains simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
