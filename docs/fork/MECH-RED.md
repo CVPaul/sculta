@@ -1318,6 +1318,20 @@ unchanged.
   still block-built and the trigger is not functionally aligned to a finger. Still a blockout,
   not 1:1.
 
+## Round 88 — real gun-shroud vents and a trigger finger (v0.104)
+
+- Cut three real slots through the red rifle shroud (0.12 × 0.20 × 0.025 m at local z
+  +0.08/0/−0.08), removed the surface `gun_vent` boxes, and added a black backing plus steel
+  bars. `GUN_PARTS` was updated so the new pieces follow the left forearm.
+- Added a black trigger-finger segment and red armor from the grip hand to the trigger
+  (left-hand carries), plus the gun trigger group from round 87.
+- The model is now **617 parts**; rig checks report **12 joints, 616 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`a182543a…1d2555c4`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **645 parts** (616 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The gun now has real shroud vents and a trigger finger, but the fingers/trigger contact is
+  still approximate and the rifle remains simpler than the reference. Still a blockout.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

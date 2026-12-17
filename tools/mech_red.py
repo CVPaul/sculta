@@ -685,6 +685,8 @@ def build():
                 add(bevel_box(f"finger_grip_wrap_{tag}{j}", (0.07, 0.05, 0.04), (1.22 * side, -0.44 + yo, 1.71), 0.015, "frame"))
                 add(bevel_box(f"finger_grip_wrap_armor_{tag}{j}", (0.055, 0.02, 0.03), (1.22 * side, -0.475 + yo, 1.71), 0.008, "red_dark"))
                 add(cyl(f"grip_finger_joint_{tag}{j}", 0.022, 0.045, (1.17 * side, -0.41 + yo, 1.73), "x", "steel", segs=14))
+            add(bevel_box("finger_trigger_" + tag, (0.08, 0.04, 0.04), (1.28 * side, -0.44, 1.68), 0.012, "frame"))
+            add(bevel_box("finger_trigger_armor_" + tag, (0.06, 0.018, 0.025), (1.28 * side, -0.465, 1.68), 0.006, "red_dark"))
             add(bevel_box("hand_plate_" + tag, (0.05, 0.20, 0.16), (1.225 * side, hand_y, 1.80), 0.02, "red",
                           cutouts=[(0.12, 0.08, 0.10, 0.0, 0.0, 0.0)]))
             add(bevel_box("hand_vent_backing_" + tag, (0.03, 0.10, 0.12), (1.195 * side, hand_y, 1.80), 0.006, "frame"))
@@ -698,10 +700,14 @@ def build():
     add(bevel_box("gun_receiver", (0.20, 0.34, 0.58), (gx, gy, 1.48), 0.04, "frame"))
     add(bevel_box("gun_stock", (0.14, 0.38, 0.24), (gx, gy + 0.22, 1.82), 0.03, "frame"))
     add(bevel_box("gun_top_rail", (0.09, 0.12, 0.66), (gx, gy + 0.02, 1.52), 0.02, "steel"))
-    add(bevel_box("gun_red_shroud", (0.22, 0.16, 0.50), (gx, gy - 0.17, 1.52), 0.035, "red_dark"))
-    add(bevel_box("gun_vent_a", (0.12, 0.02, 0.025), (gx, gy - 0.255, 1.60), 0.006, "frame"))
-    add(bevel_box("gun_vent_b", (0.12, 0.02, 0.025), (gx, gy - 0.255, 1.52), 0.006, "frame"))
-    add(bevel_box("gun_vent_c", (0.12, 0.02, 0.025), (gx, gy - 0.255, 1.44), 0.006, "frame"))
+    add(bevel_box("gun_red_shroud", (0.22, 0.16, 0.50), (gx, gy - 0.17, 1.52), 0.035, "red_dark",
+                  cutouts=[(0.12, 0.20, 0.025, 0.0, 0.0, 0.08),
+                           (0.12, 0.20, 0.025, 0.0, 0.0, 0.0),
+                           (0.12, 0.20, 0.025, 0.0, 0.0, -0.08)]))
+    add(bevel_box("gun_vent_backing", (0.14, 0.04, 0.32), (gx, gy - 0.25, 1.52), 0.008, "frame"))
+    add(bevel_box("gun_vent_bar_a", (0.11, 0.02, 0.02), (gx, gy - 0.265, 1.60), 0.004, "steel"))
+    add(bevel_box("gun_vent_bar_b", (0.11, 0.02, 0.02), (gx, gy - 0.265, 1.52), 0.004, "steel"))
+    add(bevel_box("gun_vent_bar_c", (0.11, 0.02, 0.02), (gx, gy - 0.265, 1.44), 0.004, "steel"))
     add(bevel_box("gun_red_side", (0.05, 0.34, 0.42), (gx - 0.12, gy, 1.42), 0.02, "red"))
     add(bevel_box("gun_side_inset", (0.03, 0.22, 0.24), (gx - 0.15, gy, 1.42), 0.01, "frame"))
     add(bevel_box("gun_side_rib", (0.03, 0.06, 0.20), (gx - 0.17, gy - 0.05, 1.42), 0.008, "steel"))
@@ -915,7 +921,8 @@ GUN_PARTS = [
     "gun_receiver", "gun_stock", "gun_top_rail", "gun_red_shroud", "gun_red_side",
     "gun_side_inset", "gun_side_rib", "gun_barrel_shroud", "gun_barrel", "gun_muzzle",
     "gun_band_a", "gun_band_b", "gun_mag", "gun_grip", "gun_scope", "gun_scope_lens",
-    "gun_vent_a", "gun_vent_b", "gun_vent_c", "gun_side_scope", "gun_side_scope_cap",
+    "gun_vent_backing", "gun_vent_bar_a", "gun_vent_bar_b", "gun_vent_bar_c",
+    "gun_side_scope", "gun_side_scope_cap",
     "gun_trigger_guard_bottom", "gun_trigger_guard_front", "gun_trigger",
 ]
 
@@ -1007,6 +1014,7 @@ def rig(part_names, pose_test=False):
             fore += [f"finger_grip_wrap_l{i}" for i in range(1, 5)]
             fore += [f"finger_grip_wrap_armor_l{i}" for i in range(1, 5)]
             fore += [f"grip_finger_joint_l{i}" for i in range(1, 5)]
+            fore += ["finger_trigger_l", "finger_trigger_armor_l"]
             fore += ["hand_grip_bridge_l"]
             fore += GUN_PARTS
         joint(f"upper_arm_{tag}", [0, 1, 0], [1.03 * side, 0, 3.52 + LEG_LIFT + SHIN_LIFT - TORSO_DROP], [-75, 35], upper)
