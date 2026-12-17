@@ -167,13 +167,17 @@ def pauldron(name, side, at_x, at_z, rise=0.56, r0=0.64, r1=0.48,
 
 
 def pauldron_cap(name, side, at_x, at_z, x0=-0.16, x1=0.40, steps=14, n=30,
-                 h_base=0.32, h_bump=0.10, b_base=0.34, b_bump=0.12, key="red"):
+                 h_base=0.32, h_bump=0.10, b_base=0.34, b_bump=0.12, key="red",
+                 power=2.0):
     """Solid shoulder cap lofted across the shoulder (X), arcing front-to-back.
 
     Local z becomes world X after rot(0,90,0); local x becomes -world Z, local y
     stays world Y. The bottom is the arch's closing chord, so the cap is solid and
     has no open underside for a low camera to look into.
     """
+    def se(val, p):
+        return math.copysign(abs(val) ** (2.0 / p), val)
+
     x_lo, x_hi = (x0, x1) if side > 0 else (-x1, -x0)
     secs = []
     for i in range(steps):
@@ -187,7 +191,7 @@ def pauldron_cap(name, side, at_x, at_z, x0=-0.16, x1=0.40, steps=14, n=30,
         outer = []
         for k in range(n):
             th = theta0 + (theta1 - theta0) * k / (n - 1)
-            outer.append((-(h * math.sin(th)), b * math.cos(th)))
+            outer.append((-(h * se(math.sin(th), power)), b * se(math.cos(th), power)))
         body = ", ".join(f"({v(x)},{v(y)})" for x, y in outer)
         secs.append(f"  ({v(z_local)}, [{body}])")
     return (
@@ -372,10 +376,10 @@ def build():
         add(sphere("shoulder_ball_" + tag, 0.26, (1.03 * side, 0, 3.52), "frame"))
         add(cyl("shoulder_axle_" + tag, 0.18, 0.34, (0.98 * side, 0, 3.52), "x", "frame"))
         add(bevel_box("socket_" + tag, (0.28, 0.42, 0.40), (0.86 * side, 0, 3.54), 0.05, "frame"))
-        add(pauldron_cap("pauldron_" + tag, side, 1.04, 3.56))
+        add(pauldron_cap("pauldron_" + tag, side, 1.04, 3.56, power=2.6))
         add(pauldron_cap("pad_top_" + tag, side, 1.04, 3.56, x0=0.0, x1=0.28,
                          steps=10, n=24, h_base=0.38, h_bump=0.10,
-                         b_base=0.36, b_bump=0.06, key="red_dark"))
+                         b_base=0.36, b_bump=0.06, key="red_dark", power=2.4))
         pad_plate_pts = [
             (-0.16, -0.13), (0.14, -0.15), (0.19, -0.02), (0.14, 0.14),
             (-0.10, 0.15), (-0.18, 0.05),
@@ -397,6 +401,9 @@ def build():
             (3.42, 0.17, 0.19, 0.00),
         ], (1.08 * side, 0, 0), "frame", power=3.0, n=18, segs=48, smooth=40))
         add(bevel_box("upper_plate_" + tag, (0.16, 0.32, 0.44), (1.30 * side, -0.02, 3.07), 0.05, "red"))
+        add(bevel_box("bicep_plate_" + tag, (0.30, 0.08, 0.26), (1.10 * side, -0.255, 3.06), 0.04, "red"))
+        add(bevel_box("bicep_slot_a_" + tag, (0.028, 0.03, 0.15), (1.05 * side, -0.30, 3.06), 0.008, "frame"))
+        add(bevel_box("bicep_slot_b_" + tag, (0.028, 0.03, 0.15), (1.15 * side, -0.30, 3.06), 0.008, "frame"))
         add(sphere("elbow_ball_" + tag, 0.22, (1.08 * side, 0, 2.78), "frame"))
         add(bevel_box("elbow_guard_" + tag, (0.16, 0.32, 0.30), (1.29 * side, -0.02, 2.77), 0.05, "red"))
         add(loft_round("forearm_" + tag, [
@@ -622,7 +629,8 @@ def rig(part_names, pose_test=False):
             f"pad_frame_{tag}",
             f"pad_vent_{tag}", f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"shoulder_guard_{tag}",
             f"pad_outer_vent_{tag}", f"pad_outer_slat_a_{tag}", f"pad_outer_slat_b_{tag}",
-            f"upper_plate_{tag}",
+            f"upper_plate_{tag}", f"bicep_plate_{tag}", f"bicep_slot_a_{tag}",
+            f"bicep_slot_b_{tag}",
         ]
         fore = [
             f"elbow_ball_{tag}", f"elbow_guard_{tag}", f"forearm_plate_{tag}",

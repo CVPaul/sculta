@@ -324,6 +324,23 @@ unchanged.
   variation or pebbles, and the ripples get noisy at distance. The clouds are still softer
   than the reference and the model is still a blockout. Not 1:1.
 
+## Round 17 — squared shoulder shells and bicep armor (v0.34)
+
+- `pauldron_cap` now takes a superellipse `power`: the main cap uses 2.6 and the top ridge 2.4
+  instead of the old ellipse (2.0), so the transverse arch has squarer shoulders and flatter
+  top/side transitions. The front plate, vent and outer rim sit on the new surface without
+  obvious burial.
+- Added a red front bicep plate on each upper arm (0.30 × 0.08 × 0.26 m) with two dark
+  vertical slots; all four new pieces are in the upper-arm carry list. The model is now
+  **286 parts**; rig checks report **12 joints, 285 driven parts**.
+- Rest check: rigged rest SHA-256 equals the unrigged preview (`99db9584…4d5ee38`); strict eval,
+  rest and stride renders exit 0. `desert.pipe` was regenerated with the new model
+  (**313 parts**: 285 mech + 28 env) and the 1024 hero still was re-rendered; both eval and
+  render exit 0. The stride root drop stays −0.082114725 m.
+- The shoulder is squarer but still one smooth shell plus thin panels; the reference's thick
+  overlapping plates and real cut-outs are still missing. The bicep plates are simple boxes.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
