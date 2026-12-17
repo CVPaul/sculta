@@ -1001,6 +1001,20 @@ unchanged.
 - The knees now have visible side hinges and the ankles a real window, but the legs still lack
   the reference's full mechanical structure and proportions. Still a blockout, not 1:1.
 
+## Round 64 — real openings in the hip skirts (v0.80)
+
+- Cut each red hip skirt and its red_dark front trim with matching openings (skirt
+  0.06 × 0.26 × 0.16 m at local y −0.16; trim 0.06 × 0.20 × 0.16 m at local 0), removed the
+  surface `hip_skirt_slot` boxes, and added a black backing plus a steel bar inside.
+- Added a red_dark outer hip skirt plate (0.035 × 0.28 × 0.30 m at x 0.785·side, z 2.17 m) and
+  two steel side bolts. The new pieces are in the thigh carries.
+- The model is now **486 parts**; rig checks report **12 joints, 485 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`63b5056e…66e20da3`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **514 parts** (485 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The hip skirts now have real windows and an outer layer, but the leg length/proportion is
+  still off and the hip mechanism is far simpler than the reference. Still a blockout.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
