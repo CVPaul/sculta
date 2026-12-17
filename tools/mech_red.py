@@ -481,6 +481,8 @@ def build():
     add(cyl("neck", 0.14, 0.24, (0, 0, 3.96), "z", "frame"))
     add(cyl("neck_ring", 0.155, 0.04, (0, 0, 3.90), "z", "steel"))
     add(torus("neck_gasket", 0.175, 0.022, (0, 0, 3.895), "frame", axis="z", segs=32, rings=14))
+    add(torus("neck_bellows_a", 0.16, 0.018, (0, 0, 3.93), "frame", axis="z", segs=32, rings=14))
+    add(torus("neck_bellows_b", 0.16, 0.018, (0, 0, 3.965), "frame", axis="z", segs=32, rings=14))
     add(loft_round("head", [
         (3.94, 0.17, 0.20, 0.00),
         (4.04, 0.23, 0.25, 0.00),
@@ -522,6 +524,8 @@ def build():
         add(tube("ear_hose_" + tag, [
             (0.24 * side, -0.08, 4.02), (0.21 * side, -0.18, 4.00), (0.18 * side, -0.26, 3.99),
         ], 0.012, "steel"))
+        add(bevel_box("ear_bracket_" + tag, (0.05, 0.12, 0.12), (0.235 * side, 0.07, 4.03), 0.015, "red_dark"))
+        add(cyl("ear_bracket_bolt_" + tag, 0.015, 0.02, (0.268 * side, 0.07, 4.03), "x", "steel", segs=12))
     add(bevel_box("nose_ridge", (0.075, 0.16, 0.16), (0, -0.245, 4.18), 0.025, "red"))
     add(bevel_box("forehead", (0.10, 0.16, 0.20), (0, -0.255, 4.20), 0.03, "red"))
     add(bevel_box("forehead_seam", (0.018, 0.02, 0.15), (0, -0.352, 4.21), 0.005, "red_dark"))
@@ -1034,7 +1038,9 @@ def rig(part_names, pose_test=False):
         "cheek_vent_bar_r", "cheek_vent_bar_l", "eye_rim_top_r", "eye_rim_top_l",
         "eye_rim_bottom_r", "eye_rim_bottom_l",
         "mouth_frame_top", "mouth_frame_bottom", "mouth_frame_side_r", "mouth_frame_side_l",
-        "ear_hose_r", "ear_hose_l", "neck_gasket", "forehead_seam", "crest_ridge",
+        "ear_hose_r", "ear_hose_l", "neck_gasket", "neck_bellows_a", "neck_bellows_b",
+        "forehead_seam", "crest_ridge", "ear_bracket_r", "ear_bracket_l",
+        "ear_bracket_bolt_r", "ear_bracket_bolt_l",
     ])
 
     for tag, side in (("r", 1), ("l", -1)):

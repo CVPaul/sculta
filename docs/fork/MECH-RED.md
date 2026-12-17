@@ -1548,6 +1548,19 @@ unchanged.
 - The head/neck junction has a gasket, and the helmet has a seam and crest ridge, but the
   overall head shape still remains simpler than the reference. Still a blockout, not 1:1.
 
+## Round 106 — ear brackets and neck bellows (v0.122)
+
+- Added a red_dark bracket and steel bolt behind each ear, and two black neck bellows rings
+  (major r 0.16 m, tube r 0.018 m at z 3.93/3.965 m). All are in the head carries. Checked the
+  head/collar junction in rest and stride; the bellows rings rotate with the head and show no
+  visible interference with the static collar.
+- The model is now **704 parts**; rig checks report **12 joints, 703 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`60cefe6c…84dffe99`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **732 parts** (703 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The head now has ear brackets and a bellows neck, but the overall silhouette is still simpler
+  than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

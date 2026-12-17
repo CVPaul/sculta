@@ -266,8 +266,14 @@
         "ear_hose_r",
         "ear_hose_l",
         "neck_gasket",
+        "neck_bellows_a",
+        "neck_bellows_b",
         "forehead_seam",
-        "crest_ridge"
+        "crest_ridge",
+        "ear_bracket_r",
+        "ear_bracket_l",
+        "ear_bracket_bolt_r",
+        "ear_bracket_bolt_l"
       ],
       "parent": "pelvis"
     },
