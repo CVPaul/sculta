@@ -582,6 +582,10 @@ def build():
         add(tube("pad_face_vent_diag_" + tag, [
             (1.09 * side, -0.20, 3.61), (1.16 * side, -0.24, 3.72), (1.23 * side, -0.20, 3.85),
         ], 0.015, "steel"))
+        add(bevel_box("pad_face_trim_top_" + tag, (0.26, 0.05, 0.025), (1.16 * side, -0.45, 3.885), 0.008, "red_dark"))
+        add(bevel_box("pad_face_trim_bottom_" + tag, (0.26, 0.05, 0.025), (1.16 * side, -0.45, 3.585), 0.008, "red_dark"))
+        add(bevel_box("pad_face_trim_in_" + tag, (0.025, 0.05, 0.32), (1.035 * side, -0.45, 3.735), 0.008, "red_dark"))
+        add(bevel_box("pad_face_trim_out_" + tag, (0.025, 0.05, 0.32), (1.285 * side, -0.45, 3.735), 0.008, "red_dark"))
         add(bevel_box("pad_face_vent_backing_" + tag, (0.20, 0.04, 0.14), (1.16 * side, -0.20, 3.66), 0.01, "frame"))
         add(bevel_box("pad_face_vent_bar_a_" + tag, (0.14, 0.02, 0.02), (1.16 * side, -0.43, 3.62), 0.004, "steel"))
         add(bevel_box("pad_face_vent_bar_b_" + tag, (0.14, 0.02, 0.02), (1.16 * side, -0.43, 3.70), 0.004, "steel"))
@@ -999,6 +1003,8 @@ def rig(part_names, pose_test=False):
             f"pad_cut_backing_{tag}", f"pad_upper_vent_backing_{tag}", f"pad_upper_vent_bar_{tag}",
             f"pad_face_vent_backing_{tag}", f"pad_face_vent_bar_a_{tag}", f"pad_face_vent_bar_b_{tag}",
             f"pad_face_vent_tall_backing_{tag}", f"pad_face_vent_diag_{tag}",
+            f"pad_face_trim_top_{tag}", f"pad_face_trim_bottom_{tag}", f"pad_face_trim_in_{tag}",
+            f"pad_face_trim_out_{tag}",
             f"pad_face_vent_bridge_backing_{tag}", f"pad_face_vent_bridge_bar_{tag}",
             f"pad_face_vent_piston_{tag}", f"pad_face_vent_collar_a_{tag}", f"pad_face_vent_collar_b_{tag}",
             f"pad_face_vent_hose_{tag}",

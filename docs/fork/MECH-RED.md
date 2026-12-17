@@ -1434,6 +1434,18 @@ unchanged.
 - The shoulder opening is wider and the diagonal stay adds interior structure, but the cavity
   is still shallower than the reference's deep open shoulder. Still a blockout, not 1:1.
 
+## Round 97 — red_dark trim frame around the shoulder front opening (v0.113)
+
+- Added four red_dark trim bars around each tall shoulder front opening: top and bottom
+  (0.26 × 0.05 × 0.025 m at y −0.45, z 3.885/3.585 m) and inner/outer (0.025 × 0.05 × 0.32 m
+  at x 1.035/1.285·side, z 3.735 m). All are in the upper-arm carries.
+- The model is now **656 parts**; rig checks report **12 joints, 655 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`ac26c41f…2a060c29`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **684 parts** (655 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The shoulder opening now has a thick trim frame, but its interior is still shallow. Still a
+  blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
