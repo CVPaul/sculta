@@ -488,6 +488,10 @@ def build():
         add(bevel_box("collar_side_" + tag, (0.30, 0.22, 0.12), (0.30 * side, -0.20, 3.82), 0.04, "red"))
         add(bevel_box("collar_wing_" + tag, (0.16, 0.30, 0.24), (0.31 * side, -0.06, 3.86), 0.04, "red"))
         add(bevel_box("collar_wing_trim_" + tag, (0.18, 0.06, 0.18), (0.31 * side, -0.22, 3.88), 0.02, "red_dark"))
+        add(tube("collar_chest_hose_" + tag, [
+            (0.32 * side, -0.40, 3.82), (0.37 * side, -0.48, 3.72), (0.40 * side, -0.53, 3.62),
+        ], 0.016, "steel"))
+        add(bevel_box("collar_chest_clamp_" + tag, (0.04, 0.05, 0.05), (0.37 * side, -0.48, 3.72), 0.01, "frame"))
 
     add(bevel_box("backpack", (0.82, 0.28, 0.60), (0, 0.57, 3.34), 0.06, "red_dark",
                   cutouts=[(0.22, 0.36, 0.24, 0.0, 0.0, -0.14),
