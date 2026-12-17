@@ -1096,6 +1096,18 @@ unchanged.
 - The outer shins now have real side openings through layered armor, but the leg still lacks
   the reference's heavy layered mechanical construction. Still a blockout, not 1:1.
 
+## Round 71 — real vents through the outer thigh armor (v0.87)
+
+- Cut matching real slots through each outer thigh stack: the red_dark base
+  (0.16 × 0.08 × 0.16 m) and red outer plate (0.16 × 0.06 × 0.14 m). Added black backing and
+  a steel bar inside each slot; the pieces are in the thigh carries.
+- The model is now **506 parts**; rig checks report **12 joints, 505 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`2a0a5a0b…7053f9ac`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **534 parts** (505 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- Both thigh and shin now have real side vents through layered armor, but the legs still lack
+  the reference's dense mechanical construction. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

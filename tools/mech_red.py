@@ -657,8 +657,12 @@ def build():
         add(bevel_box("thigh_venting_backing_" + tag, (0.15, 0.06, 0.18), (x, -0.27, 1.55), 0.01, "frame"))
         for j, xo in enumerate((-0.055, 0.055), start=1):
             add(bevel_box(f"thigh_inner_bar_{tag}{j}", (0.012, 0.02, 0.14), (x + xo, -0.345, 1.55), 0.003, "steel"))
-        add(bevel_box("thigh_side_" + tag, (0.08, 0.22, 0.30), (x + 0.30 * side, 0.0, 1.72), 0.025, "red_dark"))
-        add(bevel_box("thigh_side_plate_" + tag, (0.035, 0.18, 0.24), (x + 0.34 * side, -0.01, 1.74), 0.014, "red"))
+        add(bevel_box("thigh_side_" + tag, (0.08, 0.22, 0.30), (x + 0.30 * side, 0.0, 1.72), 0.025, "red_dark",
+                      cutouts=[(0.16, 0.08, 0.16, 0.0, 0.0, 0.0)]))
+        add(bevel_box("thigh_side_plate_" + tag, (0.035, 0.18, 0.24), (x + 0.34 * side, -0.01, 1.74), 0.014, "red",
+                      cutouts=[(0.16, 0.06, 0.14, 0.0, 0.0, -0.02)]))
+        add(bevel_box("thigh_side_vent_backing_" + tag, (0.05, 0.10, 0.18), (x + 0.275 * side, 0.0, 1.72), 0.008, "frame"))
+        add(bevel_box("thigh_side_vent_bar_" + tag, (0.015, 0.02, 0.12), (x + 0.32 * side, 0.0, 1.72), 0.004, "steel"))
         add(cyl("thigh_side_bolt_a_" + tag, 0.018, 0.02, (x + 0.365 * side, -0.08, 1.82), "x", "steel", segs=12))
         add(cyl("thigh_side_bolt_b_" + tag, 0.018, 0.02, (x + 0.365 * side, -0.08, 1.66), "x", "steel", segs=12))
         add(sphere("knee_ball_" + tag, 0.21, (x, 0, 1.29), "frame"))
@@ -904,7 +908,7 @@ def rig(part_names, pose_test=False):
             f"thigh_plate_{tag}", f"thigh_layer_{tag}",
             f"thigh_venting_backing_{tag}", f"thigh_inner_bar_{tag}1", f"thigh_inner_bar_{tag}2",
             f"thigh_side_{tag}", f"thigh_side_plate_{tag}", f"thigh_side_bolt_a_{tag}",
-            f"thigh_side_bolt_b_{tag}",
+            f"thigh_side_bolt_b_{tag}", f"thigh_side_vent_backing_{tag}", f"thigh_side_vent_bar_{tag}",
             f"thigh_bolt_a_{tag}", f"thigh_bolt_b_{tag}",
         ]
         shin = [
