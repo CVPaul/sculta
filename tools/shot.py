@@ -24,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOT = os.path.join(ROOT, "sandbox", "shot")
 SHOT_B = os.path.join(ROOT, "sandbox", "shotB")
 SHOT_C = os.path.join(ROOT, "sandbox", "shotC")
+SHOT_D = os.path.join(ROOT, "sandbox", "shotD")
 FPS = 24
 SECONDS = 12.0
 
@@ -326,9 +327,51 @@ CFG_C = {
 }
 
 
+# ---------------------------------------------------------------- shot D
+#
+# A low-angle push-in on the chest and head. Shot C is an 85 mm close-up on the visor;
+# this one starts wider, from below the shoulder line at 70 mm, and closes onto the
+# chest core and pauldrons while the right arm comes up. Same take as C, different
+# coverage: the machine reads as tall because the horizon sits low and the camera keeps
+# rising through the move. The near practical is dimmed from 45 to 24 because its specular
+# hotspot sat on the arm in the low framing and pulled the eye off the face.
+KEYS_D = [
+    (0.0, (-2.30, -5.55, 1.33), (0.0, 0.0, 2.72), 28.8),
+    (0.9, (-2.05, -5.35, 1.45), (0.0, 0.0, 2.80), 28.8),
+    (1.8, (-1.58, -4.90, 1.62), (0.0, 0.0, 2.90), 28.8),
+    (2.8, (-1.08, -3.95, 1.87), (0.0, 0.0, 3.00), 28.8),
+]
+SECONDS_D = 2.8
+LAMPS_D = [
+    (0.9, -3.2, 7.2, 150.0, 8.5),
+    (2.2, -4.6, 1.2, 24.0, 9.0),
+    (0.0, 4.2, 3.4, 21.0, 9.5),
+]
+CFG_D = {
+    "name": "shotD",
+    "dir": SHOT_D,
+    "keys": KEYS_D,
+    "seconds": SECONDS_D,
+    "focal": 70,
+    "fstop": 2.8,
+    "sensor": 36,
+    "fog": 0.010,
+    # The low framing puts the chest core and visor on the centre axis and the floor lamp
+    # behind the arm. At shot C's -1.66/3.2 the core clipped 0.53% of the frame and the
+    # mid-move black level fell to 7.81%. -1.78 and emissive 1.8 hold every sampled worst
+    # frame inside both bands with margin (black 8.28-17.53%, highlight 0.36-0.49%).
+    "exposure": -1.78,
+    "env": 0.30,
+    "lamps": LAMPS_D,
+    "key": 1.05,
+    "fill": 0.30,
+    "emissive": 1.8,
+}
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--shot", default="a", choices=["a", "b", "c"])
+    ap.add_argument("--shot", default="a", choices=["a", "b", "c", "d"])
     ap.add_argument("--frames", type=int, default=0)
     ap.add_argument("--width", type=int, default=0)
     ap.add_argument("--height", type=int, default=0)
@@ -341,6 +384,10 @@ def main():
     elif args.shot == "c":
         CFG = CFG_C
         frames = args.frames or int(SECONDS_C * FPS)
+        width, height = args.width or 848, args.height or 356
+    elif args.shot == "d":
+        CFG = CFG_D
+        frames = args.frames or int(SECONDS_D * FPS)
         width, height = args.width or 848, args.height or 356
     else:
         frames = args.frames or int(SECONDS * FPS)
