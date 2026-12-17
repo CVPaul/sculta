@@ -652,6 +652,23 @@ unchanged.
 - The shoulders still have no true dark seam or cut-through opening; the upper vents are still
   small boxes. Still a blockout, not 1:1.
 
+## Round 39 — real boolean vents cut into the outer shoulder shells (v0.55)
+
+- `pauldron_cap` now accepts an optional `cutouts` list; each entry emits
+  `| cut(box(sx, sy, sz), at=(cx, cy, cz))` in the cap's local frame before material/UV
+  assignment. This is the first real Boolean cut in the red-mecha generator.
+- Each red_mid outer shoulder shell now has a 0.12 × 0.12 × 0.10 m rectangular pocket cut
+  into its lower outer front (local at (−0.05, −0.40, 0.35)), plus a black backing plate inside
+  the pocket (in the upper-arm carries). The pocket is a real recessed opening, not a surface
+  box; the preceding upper-front vents from round 38 remain.
+- The model is now **408 parts**; rig checks report **12 joints, 407 driven parts**. Strict
+  `sculta eval --strict --scene` and the restored render both exit 0. A fresh unrigged preview
+  matches the rigged rest render (`f8817a50…49995d`); stride render exit 0. `desert.pipe` is
+  regenerated at **436 parts** (407 mech + 29 env) and the 1024 hero plus local comparison were
+  rebuilt.
+- Only two small pockets now exist; the shoulder still lacks the reference's large open
+  mechanical voids and thick layered plates. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
