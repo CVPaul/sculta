@@ -551,6 +551,9 @@ def build():
     add(bevel_box("backpack_rear_rail", (0.66, 0.03, 0.02), (0, 0.73, 3.55), 0.006, "frame"))
     add(bolt("backpack_rear_rail_bolt_a", -0.30, 0.75, 3.55, r=0.014, h=0.014))
     add(bolt("backpack_rear_rail_bolt_b", 0.30, 0.75, 3.55, r=0.014, h=0.014))
+    add(bevel_box("backpack_rear_spine", (0.06, 0.03, 0.24), (0, 0.73, 3.43), 0.008, "frame"))
+    add(bolt("backpack_rear_spine_bolt_a", 0, 0.75, 3.52, r=0.014, h=0.014))
+    add(bolt("backpack_rear_spine_bolt_b", 0, 0.75, 3.34, r=0.014, h=0.014))
     for side, tag in ((1, "r"), (-1, "l")):
         add(cyl("backpack_top_stack_" + tag, 0.055, 0.10, (0.20 * side, 0.60, 3.72), "z", "frame", segs=20))
         add(torus("backpack_top_ring_" + tag, 0.064, 0.012, (0.20 * side, 0.60, 3.775), "steel", axis="z", segs=24, rings=12))

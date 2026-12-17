@@ -2262,6 +2262,18 @@ unchanged.
 - The backpack rear now reads as a framed panel, but the back silhouette remains simpler than
   the reference. Still a blockout, not 1:1.
 
+## Round 165 — backpack rear spine (v0.181)
+
+- Added a black vertical spine on the backpack rear between the top rail and the central vent
+  (0.06 × 0.03 × 0.24 m at y 0.73, z 3.43 m), with two steel bolts. Static with the torso.
+- The model is now **1024 parts**; rig checks report **12 joints, 1023 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`1f9dc6e3…7a6db947`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1052 parts** (1023 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the spine.
+- The backpack rear now has an H-frame, but the back silhouette remains simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
