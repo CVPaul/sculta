@@ -1446,6 +1446,18 @@ unchanged.
 - The shoulder opening now has a thick trim frame, but its interior is still shallow. Still a
   blockout, not 1:1.
 
+## Round 98 — outer shoulder bay extended upward (v0.114)
+
+- Added an outer-shell cutout (0.14 × 0.28 × 0.13 m at local (0.16, −0.32, 0.355)) extending
+  the tall outer shoulder bay upward to roughly z 3.79 m. The existing backing and hoses
+  already cover this height, so no new parts were needed.
+- The model stays **656 parts**; rig checks report **12 joints, 655 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`dcddc3b1…caabd4dc`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` remains **684 parts** (655 mech + 29 env) and the 1024
+  hero plus local comparison were rebuilt; eval and render exit 0.
+- The outer shoulder bay is taller now, but the shoulder interior is still shallower than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
