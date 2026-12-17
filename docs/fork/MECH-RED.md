@@ -951,6 +951,18 @@ unchanged.
 - The leg slots are now real openings, but they are still small; the legs remain simple shells
   compared with the reference's layered armor and exposed knees. Still a blockout, not 1:1.
 
+## Round 60 — cut an opening in each knee guard and add side plates (v0.76)
+
+- Cut a central 0.10 × 0.12 × 0.30 m opening through each red knee guard at local (0, 0.03, 0),
+  backed it with black and a single steel bar, and added a red_dark knee side plate at
+  (x + 0.21·side, −0.20, 1.30). The new parts are in the shin joint carries.
+- The model is now **452 parts**; rig checks report **12 joints, 451 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`7c2060c5…b8d30f8a`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **480 parts** (451 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The knees now have a real window and a side plate, but the leg armor remains blocky and the
+  reference's layered knee mechanism is not there. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

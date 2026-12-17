@@ -412,6 +412,9 @@
       "carries": [
         "knee_ball_r",
         "knee_guard_r",
+        "knee_venting_backing_r",
+        "knee_inner_bar_r",
+        "knee_side_plate_r",
         "knee_trim_r",
         "shin_plate_r",
         "shin_layer_r",
@@ -634,6 +637,9 @@
       "carries": [
         "knee_ball_l",
         "knee_guard_l",
+        "knee_venting_backing_l",
+        "knee_inner_bar_l",
+        "knee_side_plate_l",
         "knee_trim_l",
         "shin_plate_l",
         "shin_layer_l",
