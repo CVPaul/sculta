@@ -13,7 +13,7 @@
 | 环境光遮蔽 | SSAO / 光线追踪 AO | **有（SSAO-lite）** | `apply_ssao_and_silhouettes`，SIMD 4-wide |
 | 环境光照（IBL / HDRI） | 有 | **有**：Radiance RGBE，背景 / 反射 / 漫反射共用环境；粗糙度 mip 是近似，不是逐微表面波瓣的预滤波 | `EnvMap`、`diffuse_irradiance`、`MILESTONES.md` P1 的 5-tap 白炉测试记录 |
 | 全局光照 | EEVEE 有近似的 | **有受控局部近似**：外法线 / 朝向聚类的点采样发光 patch，L·A/π，**全局 32、每材质 8**；不是面积光积分或完整漫反射间接 GI | `gather_emitters_with_materials` 与对齐的 emitter shadow slices |
-| 有限面积发光几何 | 有面光源 | **只有 opt-in 几何底座**：精确平行矩形立体角已由独立数值积分测试；倾斜矩形尚拒绝，且未接入生产着色、阴影、间接 GI 或物理透射 | [`sculta-area-light`](../../crates/sculta-area-light/src/lib.rs)；生产 `shade_pbr` 尚未调用 |
+| 有限面积发光几何 | 有面光源 | **只有 opt-in 几何与数值系数底座**：精确平行矩形立体角未改，新增当前点 patch 约定的漫反射系数；2/4 点自适应 Gauss–Legendre，非精确通用面积光。倾斜矩形仍拒绝，未接入生产着色、面积阴影、间接 GI 或物理透射 | [`sculta-area-light`](../../crates/sculta-area-light/src/lib.rs)、[独立系数测试](../../crates/sculta-area-light/tests/diffuse_coefficient.rs)；生产 `shade_pbr` 尚未调用 |
 | 线性色彩 + 色调映射 | 有，视图变换可配 | **有**：f32 场景线性 HDR、曝光、ACES、sRGB，以及线性光里的 bloom / 快门积分 | `Framebuffer.hdr`、resolve / shutter 路径 |
 | HDR / 16-bit 输出 | OpenEXR | **内部有 f32 线性 HDR；对外仍是 8-bit PNG，没有 OpenEXR** | `HDR_CAPTURE / CAPTURED_HDR` 与 PNG 输出；内部缓冲不等于 EXR 导出 |
 | 抗锯齿 | TAA | **没有已验证的 TAA**；不能再引用旧文未经验证的“8×8 超采样” | 当前 `TriCoverage` / 光栅路径；无 8×8 或 TAA 验收记录 |
@@ -24,8 +24,18 @@
 | 透明 / 透射 | 有近似折射与混合 | **部分**：alpha / transmission 进入排序混合；**不是能量守恒的物理折射，也没有穿过介质后的发光传输** | `prepare_render_tris` 的 alpha 计算与 `blend` |
 | 刚体骨架与运动 | 有骨骼、蒙皮、IK | **有刚体部件层级、关节 / 关键帧；无蒙皮、脚部 IK 或接地求解** | `rig.rs`、`Scene::pose_in_place`，P4 弯腿验证的限制说明 |
 
+**有限面积底座仍不是 EEVEE 面光源**：新系数复用严格平行矩形 / 法线绕序 / 半球校验，
+把旧点 patch 的 `L·dA/π`、接收 Lambertian `1/π`、接收与出射两个余弦、range window、
+`r²+0.05 m²` 软化与 `+normal·0.02 m` stand-off 积到同一约定；已准备发光色的
+`emissive_strength × emissive_gain()` 仍只应用一次。它按每单位已准备源辐亮度给出当前
+Sculta 校准系数，不是普适单位 irradiance，不含 base / metallic / GGX。
+uniform visibility 只是旧质心对照用的常数，不是真面积阴影。求积最多 65,536 叶单元，
+2/4 点差是**误差估计而非截断不连续处的严格数学界**；独立 16→128 中点细化、远场 / 小
+patch 与近场实测见 `MILESTONES.md`。保留一个矩形点云不等于每个 patch 都被一致积分。
+
 **后续排序**：面积光与多次漫反射、物理透射 / 介质内光传输 → 更精确的 IBL 预滤波与抗锯齿 → 同场景图像对比。
-这里说的是画质和材质里程，不是把纯 CPU 软件渲染包装成 EEVEE 级实时性能。
+这里说的是画质和材质里程，不是把纯 CPU 软件渲染包装成 EEVEE 级实时性能。现有 50 ms
+时序断言附近宿主敏感且余量很低；本次也没有生成电影帧或做画质 / 性能完成验收。
 
 ## 二、建模（差距比想象的小）
 

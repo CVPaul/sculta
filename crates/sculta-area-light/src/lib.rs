@@ -1,8 +1,9 @@
-//! Opt-in, geometry-only solid angles for finite rectangular emitters.
+//! Opt-in solid angles and a narrowly scoped diffuse coefficient for rectangular emitters.
 //!
-//! This crate deliberately does **not** implement an area-light shader, visibility,
-//! shadows, reflection, refraction, diffuse GI, or transmission through dielectrics.
-//! It has no renderer dependency and is not part of the workspace `default-members`.
+//! This crate deliberately does **not** implement an area-light shader, area shadows,
+//! reflection, refraction, diffuse GI, or transmission through dielectrics. The diffuse
+//! coefficient is a numerical integration helper, not an integration into `shade_pbr`.
+//! This crate has no renderer dependency and is not part of the workspace `default-members`.
 //!
 //! The first supported domain is intentionally narrow: a valid planar rectangle whose
 //! plane is parallel to the receiver plane. For a nonzero result, the emitting face
@@ -13,8 +14,12 @@
 //! bounding boxes. A geometrically valid back-facing or exactly edge-on emitter
 //! contributes exactly zero instead of illuminating its back.
 //!
-//! Coordinates are in metres, angles in steradians, and all arithmetic is `f64`.
-//! Relative comparisons use `1e-9`; geometrically degenerate input is an error rather
+//! Coordinates are in metres, solid angles in steradians, and all arithmetic is `f64`.
+//! The diffuse coefficient additionally reproduces the current renderer's *numeric*
+//! `0.02 m` source stand-off, `0.05` distance-softening denominator, range window, and
+//! evaluation cut-offs. It is a per-unit-prepared-radiance calibration coefficient, not a
+//! universally valid physical unit or an indirect-lighting solution.
+//! Relative geometry comparisons use `1e-9`; degenerate input is an error rather
 //! than a source of NaN or arbitrary illumination.
 
 use std::error::Error;
@@ -107,6 +112,9 @@ pub enum GeometryError {
     ReceiverCoincidentWithCorner(usize),
     UnsupportedNonParallel,
     OutsideReceiverHemisphere,
+    InvalidSourceRange,
+    InvalidUniformVisibility,
+    IntegrationDidNotConverge,
     NumericalFailure,
 }
 
@@ -139,6 +147,16 @@ impl fmt::Display for GeometryError {
             Self::OutsideReceiverHemisphere => write!(
                 f,
                 "a nonzero result requires every source corner in the receiver's positive normal hemisphere"
+            ),
+            Self::InvalidSourceRange => {
+                write!(f, "source_range must be finite and strictly positive")
+            }
+            Self::InvalidUniformVisibility => {
+                write!(f, "uniform_visibility must be finite and in 0.0..=1.0")
+            }
+            Self::IntegrationDidNotConverge => write!(
+                f,
+                "the deterministic diffuse integral exceeded its 65536-cell error-estimate budget"
             ),
             Self::NumericalFailure => write!(
                 f,
@@ -255,6 +273,357 @@ pub fn rectangle_solid_angle(
     } else {
         Err(GeometryError::NumericalFailure)
     }
+}
+
+/// The production point-sampled emissive patch is moved this far along its emitting normal.
+pub const SOURCE_STANDOFF_METERS: f64 = 0.02;
+/// The raw numeric constant in the production `distance_squared + 0.05` denominator.
+pub const DISTANCE_SOFTENING: f64 = 0.05;
+/// Absolute part of the accepted Gauss-Legendre integration error-estimate budget.
+pub const DIFFUSE_ABSOLUTE_ERROR_TOLERANCE: f64 = 1.0e-30;
+/// Relative part of the accepted Gauss-Legendre integration error-estimate budget.
+pub const DIFFUSE_RELATIVE_ERROR_TOLERANCE: f64 = 1.0e-10;
+
+/// A diffuse scalar coefficient and its deterministic integration diagnostics.
+///
+/// `value` multiplies each channel of already prepared emissive radiance `L` (including
+/// material strength and the shot's emissive gain), then the receiver's linear base colour
+/// and `(1-metallic)`. It already contains both production factors of `1/pi` and the
+/// supplied uniform visibility. `estimated_absolute_error` is the summed difference
+/// between two- and four-point Gauss-Legendre rules, not a mathematical proof certificate.
+/// Neither that estimate nor this value includes a future renderer's shadow, geometry,
+/// f32-rounding, or point-budget errors. `leaf_cells` makes the work auditable.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct DiffuseCoefficient {
+    pub value: f64,
+    pub estimated_absolute_error: f64,
+    pub leaf_cells: usize,
+}
+
+#[derive(Clone, Copy, Debug)]
+struct IntegralCell {
+    x0: f64,
+    x1: f64,
+    y0: f64,
+    y1: f64,
+    coarse: f64,
+    fine: f64,
+}
+
+impl IntegralCell {
+    fn value(self) -> f64 {
+        self.fine
+    }
+
+    fn error_estimate(self) -> f64 {
+        (self.fine - self.coarse).abs()
+    }
+}
+
+/// Integrates the current production point-sampled emissive-patch *diffuse scalar* over
+/// a finite, stand-off-shifted rectangle, per unit of prepared emissive radiance.
+///
+/// For each infinitesimal source patch `dA`, the current convention is
+/// `dI = L*dA/pi` and, before receiver base colour and metallic,
+///
+/// `dC = visibility * N.L * cos_emit * window / (distance^2 + 0.05) * dI / pi`.
+///
+/// `window = max(1-(distance/source_range)^4, 0)^2`. The returned value is the
+/// integral of `dC/L`, with every source patch moved by `+emitting_normal*0.02 m`, just
+/// like the production centroid patch. The same `distance < 1e-4`, distance/range,
+/// cosine `<= 1e-4`, and attenuation `<= 1e-6` early-outs are evaluated per patch. Use
+/// `diffuse_rgb = base_linear * (1-metallic) * prepared_emissive_rgb * coefficient.value`.
+/// No emissive strength/gain is applied here. GGX is deliberately excluded.
+///
+/// `uniform_visibility` is one already evaluated scalar in `0..=1` shared by every source
+/// patch. It permits a like-for-like comparison with one current centroid shadow value;
+/// it is **not area-shadow integration**. Shadows varying across the rectangle, indirect
+/// bounces, transmission/refraction, and specular area lobes remain unimplemented.
+///
+/// This is deterministic adaptive numerical integration, not a closed-form solution. Each
+/// cell is evaluated by independent two- and four-point Gauss-Legendre tensor-product rules;
+/// their absolute difference is its conservative local *error estimate*. Refinement stops
+/// only when the summed estimate is at most `1e-30 + 1e-10*value`, or when the 65536-leaf
+/// budget is exhausted with [`GeometryError::IntegrationDidNotConverge`]. Discontinuous
+/// production cut-offs can defeat any smooth-rule estimate, so this field is not represented
+/// as a rigorous bound; an independent midpoint-refinement suite checks realistic cases.
+///
+/// Domain, one-sidedness, winding, finite-value, and rectangle validation are exactly the
+/// existing [`rectangle_solid_angle`] gate. Tilted/nonparallel receiver planes still return
+/// [`GeometryError::UnsupportedNonParallel`]. If the 0.02 m stand-off moves a front-facing
+/// source onto or beyond the receiver plane, all parallel patches have zero receiving
+/// cosine under the production clamp, so the coefficient is exactly zero.
+#[allow(
+    clippy::too_many_lines,
+    reason = "the two-quadrature refinement keeps its numeric controls together"
+)]
+pub fn rectangle_diffuse_coefficient(
+    receiver_point: Vec3,
+    receiver_normal: Vec3,
+    corners: [Vec3; 4],
+    emitting_normal: Vec3,
+    source_range: f64,
+    uniform_visibility: f64,
+) -> Result<DiffuseCoefficient, GeometryError> {
+    // Reuse the complete public geometry gate so no coefficient-only domain can drift away
+    // from the solid-angle implementation. Exact back/edge-on results remain exact zero.
+    let solid_angle = rectangle_solid_angle(
+        receiver_point,
+        receiver_normal,
+        corners,
+        emitting_normal,
+    )?;
+    if !source_range.is_finite() || source_range <= 0.0 {
+        return Err(GeometryError::InvalidSourceRange);
+    }
+    if !uniform_visibility.is_finite()
+        || !(0.0..=1.0).contains(&uniform_visibility)
+    {
+        return Err(GeometryError::InvalidUniformVisibility);
+    }
+    if solid_angle == 0.0 || uniform_visibility == 0.0 {
+        return Ok(DiffuseCoefficient {
+            value: 0.0,
+            estimated_absolute_error: 0.0,
+            leaf_cells: 0,
+        });
+    }
+
+    // The gate above has already validated this same input. Retrieving its local axes is
+    // cheaper and safer than duplicating a subtly different rectangle validator here.
+    let rectangle = validate_rectangle(corners, emitting_normal)?;
+    let separation = rectangle.normal.dot(receiver_point.sub(rectangle.corners[0]));
+    let effective_height = separation - SOURCE_STANDOFF_METERS;
+    if effective_height <= 0.0 {
+        return Ok(DiffuseCoefficient {
+            value: 0.0,
+            estimated_absolute_error: 0.0,
+            leaf_cells: 0,
+        });
+    }
+
+    // The stand-off follows the source normal, towards the receiver for a front-facing
+    // source. In the local source plane only radial distance enters this parallel kernel.
+    let standoff_corner = rectangle.corners[0]
+        .add(rectangle.normal.scale(SOURCE_STANDOFF_METERS));
+    let relative = standoff_corner.sub(receiver_point);
+    let v = rectangle.normal.cross(rectangle.u);
+    let initial_x = relative.dot(rectangle.u);
+    let initial_y = relative.dot(v);
+    if !effective_height.is_finite()
+        || !initial_x.is_finite()
+        || !initial_y.is_finite()
+    {
+        return Err(GeometryError::NonFinite("diffuse local coordinates"));
+    }
+    let initial = integrate_cell(
+        initial_x,
+        initial_x + rectangle.width,
+        initial_y,
+        initial_y + rectangle.height,
+        effective_height,
+        source_range,
+        uniform_visibility,
+    )?;
+    let mut cells = vec![initial];
+
+    // Globally refine the largest error contribution first. This avoids distributing an
+    // absolute tolerance over tiny or thin patches before their coefficient is known.
+    const MAX_LEAF_CELLS: usize = 65_536;
+    loop {
+        let value = cells.iter().map(|cell| cell.value()).sum::<f64>();
+        let error_estimate =
+            cells.iter().map(|cell| cell.error_estimate()).sum::<f64>();
+        if !value.is_finite() || !error_estimate.is_finite() {
+            return Err(GeometryError::NonFinite("diffuse coefficient"));
+        }
+        if error_estimate
+            <= DIFFUSE_ABSOLUTE_ERROR_TOLERANCE
+                + DIFFUSE_RELATIVE_ERROR_TOLERANCE * value
+        {
+            return Ok(DiffuseCoefficient {
+                value,
+                estimated_absolute_error: error_estimate,
+                leaf_cells: cells.len(),
+            });
+        }
+        if cells.len() >= MAX_LEAF_CELLS {
+            return Err(GeometryError::IntegrationDidNotConverge);
+        }
+        let (split_index, _) = cells
+            .iter()
+            .enumerate()
+            .max_by(|(_, left), (_, right)| {
+                left.error_estimate().total_cmp(&right.error_estimate())
+            })
+            .expect("a nonconverged integral always has a cell to split");
+        let cell = cells.swap_remove(split_index);
+        let (left, right) = if cell.x1 - cell.x0 >= cell.y1 - cell.y0 {
+            let middle = cell.x0 + 0.5 * (cell.x1 - cell.x0);
+            (
+                integrate_cell(
+                    cell.x0,
+                    middle,
+                    cell.y0,
+                    cell.y1,
+                    effective_height,
+                    source_range,
+                    uniform_visibility,
+                )?,
+                integrate_cell(
+                    middle,
+                    cell.x1,
+                    cell.y0,
+                    cell.y1,
+                    effective_height,
+                    source_range,
+                    uniform_visibility,
+                )?,
+            )
+        } else {
+            let middle = cell.y0 + 0.5 * (cell.y1 - cell.y0);
+            (
+                integrate_cell(
+                    cell.x0,
+                    cell.x1,
+                    cell.y0,
+                    middle,
+                    effective_height,
+                    source_range,
+                    uniform_visibility,
+                )?,
+                integrate_cell(
+                    cell.x0,
+                    cell.x1,
+                    middle,
+                    cell.y1,
+                    effective_height,
+                    source_range,
+                    uniform_visibility,
+                )?,
+            )
+        };
+        cells.push(left);
+        cells.push(right);
+    }
+}
+
+fn integrate_cell(
+    x0: f64,
+    x1: f64,
+    y0: f64,
+    y1: f64,
+    height: f64,
+    source_range: f64,
+    visibility: f64,
+) -> Result<IntegralCell, GeometryError> {
+    if !((x1 - x0) * (y1 - y0)).is_finite() || x1 <= x0 || y1 <= y0 {
+        return Err(GeometryError::NonFinite("diffuse integration cell"));
+    }
+    const TWO_POINT_NODES: [f64; 1] = [0.5773502691896258];
+    const TWO_POINT_WEIGHTS: [f64; 1] = [1.0];
+    const FOUR_POINT_NODES: [f64; 4] = [
+        0.1834346424956498,
+        0.5255324099163290,
+        0.7966664774136267,
+        0.9602898564975363,
+    ];
+    const FOUR_POINT_WEIGHTS: [f64; 4] = [
+        0.3626837833783620,
+        0.3137066458778873,
+        0.2223810344533745,
+        0.1012285362903763,
+    ];
+    let coarse = gauss_legendre_cell(
+        x0,
+        x1,
+        y0,
+        y1,
+        height,
+        source_range,
+        visibility,
+        &TWO_POINT_NODES,
+        &TWO_POINT_WEIGHTS,
+    );
+    let fine = gauss_legendre_cell(
+        x0,
+        x1,
+        y0,
+        y1,
+        height,
+        source_range,
+        visibility,
+        &FOUR_POINT_NODES,
+        &FOUR_POINT_WEIGHTS,
+    );
+    if !coarse.is_finite() || !fine.is_finite() {
+        return Err(GeometryError::NonFinite("diffuse quadrature"));
+    }
+    Ok(IntegralCell {
+        x0,
+        x1,
+        y0,
+        y1,
+        coarse,
+        fine,
+    })
+}
+
+#[allow(
+    clippy::too_many_arguments,
+    reason = "cell geometry, kernel calibration and tensor rule are independent numeric inputs"
+)]
+fn gauss_legendre_cell(
+    x0: f64,
+    x1: f64,
+    y0: f64,
+    y1: f64,
+    height: f64,
+    source_range: f64,
+    visibility: f64,
+    nodes: &[f64],
+    weights: &[f64],
+) -> f64 {
+    let x_middle = x0 + 0.5 * (x1 - x0);
+    let y_middle = y0 + 0.5 * (y1 - y0);
+    let x_half_width = 0.5 * (x1 - x0);
+    let y_half_width = 0.5 * (y1 - y0);
+    let mut sum = 0.0;
+    for (x_index, x_node) in nodes.iter().enumerate() {
+        for x_sign in [-1.0, 1.0] {
+            let x = x_middle + x_sign * x_half_width * x_node;
+            for (y_index, y_node) in nodes.iter().enumerate() {
+                for y_sign in [-1.0, 1.0] {
+                    let y = y_middle + y_sign * y_half_width * y_node;
+                    let radius = (x * x + y * y + height * height).sqrt();
+                    sum += production_density(radius, height, source_range, visibility)
+                        * weights[x_index]
+                        * weights[y_index];
+                }
+            }
+        }
+    }
+    sum * x_half_width * y_half_width
+}
+
+/// Scalar density per unit prepared radiance. Keeping the two cosines visible here makes
+/// the two production `1/pi` factors (patch intensity and receiver diffusion) explicit.
+fn production_density(radius: f64, height: f64, range: f64, visibility: f64) -> f64 {
+    if radius >= range || radius < 1.0e-4 {
+        return 0.0;
+    }
+    let receiving_cosine = height / radius;
+    let emitting_cosine = receiving_cosine;
+    if receiving_cosine <= 1.0e-4 || emitting_cosine <= 1.0e-4 {
+        return 0.0;
+    }
+    let window = (1.0 - (radius / range).powi(4)).max(0.0).powi(2);
+    let attenuation = window / (radius * radius + DISTANCE_SOFTENING) * visibility;
+    if attenuation <= 1.0e-6 {
+        return 0.0;
+    }
+    receiving_cosine * emitting_cosine * attenuation
+        / (std::f64::consts::PI * std::f64::consts::PI)
 }
 
 fn validate_rectangle(
