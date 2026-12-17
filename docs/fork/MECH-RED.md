@@ -1215,6 +1215,18 @@ unchanged.
 - The biceps now have real layered vents, but the arms still lack the reference's jointed,
   multi-layer mechanical construction. Still a blockout, not 1:1.
 
+## Round 80 — real vents through the forearm plates (v0.96)
+
+- Cut three real vertical slots through each forearm plate (0.035 × 0.20 × 0.30 m at local
+  x −0.12, 0, +0.12), removed the surface `forearm_slot` boxes, and added black backing plus a
+  steel bar in each slot. The pieces are in the forearm carries.
+- The model is now **553 parts**; rig checks report **12 joints, 552 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`10c54921…7fd05e54`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **581 parts** (552 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The forearms now have real layered vents, but the arms still lack the reference's dense
+  mechanical joints and layered armor. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

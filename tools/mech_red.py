@@ -619,9 +619,14 @@ def build():
             (2.55, 0.34, 0.36, -0.02),
             (2.68, 0.27, 0.29, 0.00),
         ], (1.10 * side, 0, 0), "red", power=3.0, n=18, segs=64, smooth=40))
-        add(bevel_box("forearm_plate_" + tag, (0.42, 0.10, 0.52), (1.10 * side, -0.40, 2.30), 0.045, "red_dark"))
-        for j, xo in enumerate((-0.12, 0.0, 0.12), start=1):
-            add(bevel_box(f"forearm_slot_{tag}{j}", (0.035, 0.03, 0.30), (1.10 * side + xo, -0.455, 2.30), 0.008, "frame"))
+        add(bevel_box("forearm_plate_" + tag, (0.42, 0.10, 0.52), (1.10 * side, -0.40, 2.30), 0.045, "red_dark",
+                      cutouts=[(0.035, 0.20, 0.30, -0.12, 0.0, 0.0),
+                               (0.035, 0.20, 0.30, 0.0, 0.0, 0.0),
+                               (0.035, 0.20, 0.30, 0.12, 0.0, 0.0)]))
+        add(bevel_box("forearm_venting_backing_" + tag, (0.33, 0.05, 0.32), (1.10 * side, -0.34, 2.30), 0.008, "frame"))
+        add(bevel_box("forearm_inner_bar_a_" + tag, (0.022, 0.02, 0.24), (1.10 * side - 0.12, -0.46, 2.30), 0.004, "steel"))
+        add(bevel_box("forearm_inner_bar_b_" + tag, (0.022, 0.02, 0.24), (1.10 * side, -0.46, 2.30), 0.004, "steel"))
+        add(bevel_box("forearm_inner_bar_c_" + tag, (0.022, 0.02, 0.24), (1.10 * side + 0.12, -0.46, 2.30), 0.004, "steel"))
         add(bevel_box("forearm_side_plate_" + tag, (0.06, 0.34, 0.44), (1.46 * side, -0.03, 2.30), 0.025, "red_dark"))
         add(bevel_box("forearm_side_slot_a_" + tag, (0.02, 0.22, 0.035), (1.495 * side, -0.03, 2.38), 0.008, "frame"))
         add(bevel_box("forearm_side_slot_b_" + tag, (0.02, 0.22, 0.035), (1.495 * side, -0.03, 2.22), 0.008, "frame"))
@@ -933,7 +938,8 @@ def rig(part_names, pose_test=False):
         ]
         fore = [
             f"elbow_ball_{tag}", f"elbow_guard_{tag}", f"forearm_plate_{tag}",
-            f"forearm_slot_{tag}1", f"forearm_slot_{tag}2", f"forearm_slot_{tag}3",
+            f"forearm_venting_backing_{tag}", f"forearm_inner_bar_a_{tag}", f"forearm_inner_bar_b_{tag}",
+            f"forearm_inner_bar_c_{tag}",
             f"forearm_side_plate_{tag}", f"forearm_side_slot_a_{tag}", f"forearm_side_slot_b_{tag}",
             f"forearm_cuff_{tag}", f"wrist_{tag}", f"wrist_guard_{tag}",
             f"wrist_guard_bolt_{tag}", f"hand_{tag}", f"hand_plate_{tag}",
