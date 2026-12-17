@@ -2015,6 +2015,17 @@ unchanged.
 - The wrist has a collar now, but the hand/wrist junction is still simpler than the reference.
   Still a blockout, not 1:1.
 
+## Round 144 — shoulder-base rings (v0.160)
+
+- Added a red_dark torus ring around each upper-arm root (major r 0.19 m, tube r 0.03 m at
+  z 3.46 m) with two steel bolts on the front. All are in the upper-arm carries.
+- The model is now **922 parts**; rig checks report **12 joints, 921 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`ed957536…3a7a262b`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **950 parts** (921 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The upper-arm/shoulder junction now has a ring, but the joint is still simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
