@@ -669,6 +669,20 @@ unchanged.
 - Only two small pockets now exist; the shoulder still lacks the reference's large open
   mechanical voids and thick layered plates. Still a blockout, not 1:1.
 
+## Round 40 — larger shoulder cutouts with grille slats (v0.56)
+
+- Enlarged the Boolean pocket in each red_mid outer shoulder shell from 0.12 × 0.12 × 0.10 m to
+  0.14 × 0.14 × 0.12 m (local at (−0.04, −0.40, 0.345)) and enlarged the black backing to
+  0.11 × 0.06 × 0.12 m. Added two steel grille slats inside the pocket at x ±1.38 m, y −0.445 m,
+  z 3.57/3.63 m; the slats are in the upper-arm carries.
+- The model is now **412 parts**; rig checks report **12 joints, 411 driven parts**.
+  `eval --strict --scene`, a fresh unrigged preview and the rigged rest render all pass;
+  preview/rest SHA-256 is `ff0d43a3…86a5ba`, stride render exit 0. `desert.pipe` is regenerated
+  at **440 parts** (411 mech + 29 env) and the 1024 hero plus local comparison were rebuilt;
+  eval and render exit 0.
+- The pockets are larger but still two small vents, not the reference's large dark shoulder
+  interiors; the model is still a blockout far from 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
