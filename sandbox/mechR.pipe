@@ -7546,6 +7546,16 @@ ankle_guard_r = box(0.2800, 0.2200, 0.1800)
   | mat("ankle_guard_r", color=(1.0, 1.0, 1.0), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png")
   | move(0.5400, -0.1000, 0.2600)
 
+ankle_guard_bolt_a_r = cylinder(0.0130, 0.0130, segs=12)
+  | mat("ankle_guard_bolt_a_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(0.4500, -0.2250, 0.2600)
+
+ankle_guard_bolt_b_r = cylinder(0.0130, 0.0130, segs=12)
+  | mat("ankle_guard_bolt_b_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(0.6300, -0.2250, 0.2600)
+
 ankle_window_bar_r = box(0.0800, 0.0200, 0.0120)
   | bevel(all, 0.0040, 2)
   | mat("ankle_window_bar_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
@@ -8310,6 +8320,16 @@ ankle_guard_l = box(0.2800, 0.2200, 0.1800)
   | unwrap(tile=0.448)
   | mat("ankle_guard_l", color=(1.0, 1.0, 1.0), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png")
   | move(-0.5400, -0.1000, 0.2600)
+
+ankle_guard_bolt_a_l = cylinder(0.0130, 0.0130, segs=12)
+  | mat("ankle_guard_bolt_a_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(-0.6300, -0.2250, 0.2600)
+
+ankle_guard_bolt_b_l = cylinder(0.0130, 0.0130, segs=12)
+  | mat("ankle_guard_bolt_b_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(90, 0, 0)
+  | move(-0.4500, -0.2250, 0.2600)
 
 ankle_window_bar_l = box(0.0800, 0.0200, 0.0120)
   | bevel(all, 0.0040, 2)

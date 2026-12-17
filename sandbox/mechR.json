@@ -907,6 +907,8 @@
       ],
       "carries": [
         "ankle_guard_r",
+        "ankle_guard_bolt_a_r",
+        "ankle_guard_bolt_b_r",
         "ankle_window_bar_r",
         "ankle_guard_trim_r",
         "boot_gasket_r",
@@ -1293,6 +1295,8 @@
       ],
       "carries": [
         "ankle_guard_l",
+        "ankle_guard_bolt_a_l",
+        "ankle_guard_bolt_b_l",
         "ankle_window_bar_l",
         "ankle_guard_trim_l",
         "boot_gasket_l",

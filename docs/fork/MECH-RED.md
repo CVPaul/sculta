@@ -2467,6 +2467,18 @@ unchanged.
 - The knee guard now has fasteners, but the leg silhouette is still simpler than the reference.
   Still a blockout, not 1:1.
 
+## Round 183 — ankle guard bolts (v0.199)
+
+- Added two steel bolts on the front of each ankle guard, one on each side of the window. All
+  are in the ankle carries. (The carries names were added before the definitions; the generator
+  caught the missing parts and the definitions were added before checks.)
+- The model is now **1096 parts**; rig checks report **12 joints, 1095 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`17675037…16e7dfbf`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1124 parts** (1095 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The ankle guard now has fasteners, but the foot silhouette is still simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
