@@ -2148,6 +2148,18 @@ unchanged.
 - The pecs now have a lower edge trim, but the chest still lacks the reference's sculpted
   armor. Still a blockout, not 1:1.
 
+## Round 155 — inner upper arm plates (v0.171)
+
+- Added a red_dark inner upper arm plate per arm (0.05 × 0.26 × 0.30 m at x 0.82·side,
+  y −0.02, z 3.07 m) with a real through-slot (0.12 × 0.10 × 0.12 m), black backing and steel
+  bar. All are in the upper-arm carries.
+- The model is now **974 parts**; rig checks report **12 joints, 973 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`6fa1f778…311b2043`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1002 parts** (973 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The inner upper arm now has a plate, but it is mostly hidden in the hero view. Still a
+  blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
