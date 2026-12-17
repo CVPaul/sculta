@@ -293,12 +293,16 @@ def build():
         add(cyl("hip_axle_" + tag, 0.16, 0.22, (0.47 * side, 0, 2.20), "x", "frame"))
         add(bevel_box("hip_skirt_" + tag, (0.20, 0.36, 0.42), (0.66 * side, 0, 2.20), 0.05, "red",
                       cutouts=[(0.06, 0.26, 0.16, 0.0, -0.16, 0.0),
-                               (0.08, 0.20, 0.16, 0.0, 0.08, 0.0)]))
+                               (0.08, 0.20, 0.16, 0.0, 0.08, 0.0),
+                               (0.16, 0.08, 0.16, 0.05, 0.0, -0.03)]))
         add(bevel_box("hip_skirt_trim_" + tag, (0.22, 0.06, 0.30), (0.66 * side, -0.20, 2.20), 0.02, "red_dark",
                       cutouts=[(0.06, 0.20, 0.16, 0.0, 0.0, 0.0)]))
         add(bevel_box("hip_skirt_backing_" + tag, (0.07, 0.05, 0.17), (0.66 * side, -0.02, 2.20), 0.01, "frame"))
         add(bevel_box("hip_skirt_bar_" + tag, (0.055, 0.02, 0.018), (0.66 * side, -0.12, 2.20), 0.004, "steel"))
-        add(bevel_box("hip_skirt_plate_" + tag, (0.035, 0.28, 0.30), (0.785 * side, 0.0, 2.17), 0.014, "red_dark"))
+        add(bevel_box("hip_skirt_plate_" + tag, (0.035, 0.28, 0.30), (0.785 * side, 0.0, 2.17), 0.014, "red_dark",
+                      cutouts=[(0.10, 0.06, 0.14, 0.0, 0.0, 0.0)]))
+        add(bevel_box("hip_skirt_side_backing_" + tag, (0.04, 0.10, 0.18), (0.69 * side, 0.0, 2.17), 0.008, "frame"))
+        add(bevel_box("hip_skirt_side_bar_" + tag, (0.02, 0.02, 0.12), (0.78 * side, 0.0, 2.17), 0.004, "steel"))
         add(cyl("hip_skirt_bolt_a_" + tag, 0.018, 0.02, (0.81 * side, -0.08, 2.28), "x", "steel", segs=12))
         add(cyl("hip_skirt_bolt_b_" + tag, 0.018, 0.02, (0.81 * side, -0.08, 2.06), "x", "steel", segs=12))
         add(bevel_box("hip_skirt_rear_plate_" + tag, (0.18, 0.05, 0.30), (0.66 * side, 0.21, 2.20), 0.018, "red_dark",
@@ -954,6 +958,7 @@ def rig(part_names, pose_test=False):
             f"hip_skirt_trim_{tag}", f"hip_skirt_backing_{tag}", f"hip_skirt_bar_{tag}",
             f"hip_skirt_plate_{tag}", f"hip_skirt_bolt_a_{tag}", f"hip_skirt_bolt_b_{tag}",
             f"hip_skirt_rear_plate_{tag}", f"hip_skirt_rear_backing_{tag}", f"hip_skirt_rear_bar_{tag}",
+            f"hip_skirt_side_backing_{tag}", f"hip_skirt_side_bar_{tag}",
             f"thigh_plate_{tag}", f"thigh_layer_{tag}",
             f"thigh_venting_backing_{tag}", f"thigh_inner_bar_{tag}1", f"thigh_inner_bar_{tag}2",
             f"thigh_side_{tag}", f"thigh_side_plate_{tag}", f"thigh_side_bolt_a_{tag}",

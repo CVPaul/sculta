@@ -1191,6 +1191,18 @@ unchanged.
 - The rear hips now have layered armor and real vents, but the waist sides and legs still lack
   the reference's dense mechanical construction. Still a blockout, not 1:1.
 
+## Round 78 — real vents through the hip side armor (v0.94)
+
+- Cut matching real side slots into each hip skirt (0.16 × 0.08 × 0.16 m at local
+  (0.05, 0, −0.03)) and its red_dark outer plate (0.10 × 0.06 × 0.14 m). Added black backing
+  and a steel bar inside; the pieces are in the thigh carries.
+- The model is now **549 parts**; rig checks report **12 joints, 548 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`22f13c6e…6103ac8e`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **577 parts** (548 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The hip skirts now have front, rear and side real vents, but the waist sides and the legs
+  remain far denser in the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
