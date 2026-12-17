@@ -491,6 +491,23 @@ unchanged.
   much larger cloud masses, lower helmet mounting, wider hands, longer gun arm and finer panel
   density all remain open; this is still a blockout far from 1:1.
 
+## Round 28 — larger articulated open hand and closer gun arm (v0.44)
+
+- Open hand: the palm box is larger (0.30 × 0.34 × 0.26 m), each finger now has upper, lower and
+  tip segments with two steel hinge pins, the fingers are spaced wider (y ±0.12 m), the thumb is
+  larger and tilted 15°, and the hand/knuckle plates are enlarged. Eight new tip/joint parts
+  are in the `forearm_r` carries; 365 parts total, rig checks report **12 joints, 364 driven
+  parts**.
+- Pose: the gun-side upper arm changed from +6° to −2° and its forearm from +8° to +2°, bringing
+  the rifle closer to the body. The root drop and leg solve are unchanged. The stride render
+  shows the gun in front of the left leg and the larger open hand hanging beside the right thigh.
+- Rigged rest equals the unrigged preview SHA-256 (`2cb81016…0e7493`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **393 parts** (364 mech + 29 env) and
+  the 1024 hero was re-rendered; eval and render exit 0. The local comparison image was rebuilt
+  with this hero.
+- The hand is still built from boxes and pins, the fingers do not curl independently and the
+  gun arm is still limited to a single shoulder/elbow axis pair. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

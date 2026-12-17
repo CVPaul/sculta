@@ -457,18 +457,21 @@ def build():
         add(cyl("wrist_" + tag, 0.14, 0.08, (1.10 * side, wrist_y, 1.92), "z", "frame"))
         add(bevel_box("wrist_guard_" + tag, (0.30, 0.30, 0.09), (1.10 * side, wrist_y, 1.94), 0.04, "red_dark"))
         add(cyl("wrist_guard_bolt_" + tag, 0.020, 0.018, (1.10 * side, wrist_y - 0.16, 1.94), "y", "steel", segs=12))
-        add(bevel_box("hand_" + tag, (0.23, 0.28, 0.22), (1.10 * side, hand_y, 1.80), 0.04, "frame"))
+        hand_size = (0.30, 0.34, 0.26) if side == 1 else (0.23, 0.28, 0.22)
+        add(bevel_box("hand_" + tag, hand_size, (1.10 * side, hand_y, 1.80), 0.04, "frame"))
         if side == 1:
-            for j, yo in enumerate((-0.09, -0.03, 0.03, 0.09), start=1):
-                add(bevel_box(f"finger_upper_{tag}{j}", (0.065, 0.055, 0.13), (1.10 * side, -0.03 + yo, 1.69), 0.018, "frame"))
-                add(bevel_box(f"finger_lower_{tag}{j}", (0.060, 0.050, 0.12), (1.10 * side, -0.03 + yo, 1.57), 0.016, "frame"))
-                add(cyl(f"finger_joint_{tag}{j}", 0.03, 0.075, (1.10 * side, -0.03 + yo, 1.63), "x", "steel", segs=12))
-                add(bevel_box(f"finger_armor_{tag}{j}", (0.052, 0.02, 0.09), (1.10 * side, -0.070 + yo, 1.70), 0.01, "red_dark"))
-            add(bevel_box("thumb_" + tag, (0.07, 0.06, 0.16), (1.01 * side, -0.17, 1.76), 0.018, "frame"))
-            add(bevel_box("thumb_armor_" + tag, (0.05, 0.02, 0.10), (1.01 * side, -0.205, 1.76), 0.01, "red_dark"))
-            add(bevel_box("hand_plate_" + tag, (0.05, 0.20, 0.16), (1.225 * side, -0.03, 1.80), 0.02, "red"))
-            add(bevel_box("knuckle_plate_" + tag, (0.22, 0.05, 0.10), (1.10 * side, -0.185, 1.74), 0.02, "red_dark"))
-            add(cyl("knuckle_bolt_" + tag, 0.018, 0.016, (1.10 * side, -0.22, 1.74), "y", "steel", segs=12))
+            for j, yo in enumerate((-0.12, -0.04, 0.04, 0.12), start=1):
+                add(bevel_box(f"finger_upper_{tag}{j}", (0.075, 0.06, 0.15), (1.10 * side, -0.03 + yo, 1.68), 0.02, "frame"))
+                add(bevel_box(f"finger_lower_{tag}{j}", (0.068, 0.055, 0.14), (1.10 * side, -0.03 + yo, 1.545), 0.018, "frame"))
+                add(bevel_box(f"finger_tip_{tag}{j}", (0.056, 0.046, 0.12), (1.10 * side, -0.03 + yo, 1.415), 0.016, "frame"))
+                add(cyl(f"finger_joint_{tag}{j}", 0.032, 0.08, (1.10 * side, -0.03 + yo, 1.605), "x", "steel", segs=12))
+                add(cyl(f"finger_joint2_{tag}{j}", 0.028, 0.07, (1.10 * side, -0.03 + yo, 1.475), "x", "steel", segs=12))
+                add(bevel_box(f"finger_armor_{tag}{j}", (0.06, 0.022, 0.11), (1.10 * side, -0.073 + yo, 1.685), 0.011, "red_dark"))
+            add(bevel_box("thumb_" + tag, (0.085, 0.075, 0.22), (1.02 * side, -0.20, 1.74), 0.022, "frame", rot=(-15, 0, 0)))
+            add(bevel_box("thumb_armor_" + tag, (0.06, 0.022, 0.12), (1.02 * side, -0.245, 1.74), 0.011, "red_dark", rot=(-15, 0, 0)))
+            add(bevel_box("hand_plate_" + tag, (0.05, 0.22, 0.18), (1.27 * side, -0.03, 1.80), 0.02, "red"))
+            add(bevel_box("knuckle_plate_" + tag, (0.30, 0.05, 0.10), (1.10 * side, -0.195, 1.74), 0.02, "red_dark"))
+            add(cyl("knuckle_bolt_" + tag, 0.018, 0.016, (1.10 * side, -0.225, 1.74), "y", "steel", segs=12))
         else:
             for j, yo in enumerate((-0.08, -0.02, 0.04, 0.10), start=1):
                 add(bevel_box(f"finger_grip_{tag}{j}", (0.07, 0.075, 0.08), (1.10 * side, -0.42 + yo, 1.77), 0.02, "frame"))
@@ -618,8 +621,8 @@ POSE_CHANNELS = [
     ("head", 8.0),
     ("upper_arm_r", -10.0),
     ("forearm_r", 14.0),
-    ("upper_arm_l", 6.0),
-    ("forearm_l", 8.0),
+    ("upper_arm_l", -2.0),
+    ("forearm_l", 2.0),
     ("thigh_l", STRIDE_L_THIGH),
     ("shin_l", STRIDE_L_SHIN),
     ("ankle_l", STRIDE_L_ANKLE),
@@ -691,7 +694,9 @@ def rig(part_names, pose_test=False):
             fore += ["knuckle_bolt_r", "thumb_r", "thumb_armor_r"]
             fore += [f"finger_upper_r{i}" for i in range(1, 5)]
             fore += [f"finger_lower_r{i}" for i in range(1, 5)]
+            fore += [f"finger_tip_r{i}" for i in range(1, 5)]
             fore += [f"finger_joint_r{i}" for i in range(1, 5)]
+            fore += [f"finger_joint2_r{i}" for i in range(1, 5)]
             fore += [f"finger_armor_r{i}" for i in range(1, 5)]
         else:
             fore += ["thumb_grip_l", "thumb_grip_armor_l"]
