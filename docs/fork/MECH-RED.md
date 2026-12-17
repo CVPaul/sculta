@@ -270,6 +270,21 @@ unchanged.
   with two slits, the crest has no fine ribs, and the reference's many small helmet pieces are
   still missing. Not 1:1.
 
+## Round 14 — jaw plates and outer shoulder vents (v0.32)
+
+- Face: added a red_dark angular jaw plate on each side of the mouth, two steel face bolts at
+  the upper faceplate, and two dark side vents on the lower face. The jaw plates are small
+  `plate_xz` pieces and sit in front of the cheek plate faces.
+- Shoulders: added a dark outer-side vent block on each shoulder rim with two thin steel
+  slats, giving the outer edge a readable cut-out from the 3/4 view. The whole group is in the
+  upper-arm carry list; the head pieces are in the head carries.
+- The model is now **280 parts**; rig checks report **12 joints, 279 driven parts** (only the
+  ground is undriven). Rigged rest render equals the unrigged preview SHA-256
+  (`5cecf8c8…3cad0a`); strict eval, rest and stride renders all exit 0. The stride root drop is
+  still −0.082114725 m.
+- The face and outer shoulder now have more pieces, but they are still coarse compared to the
+  reference's dense panel breaks. Still a blockout far from 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

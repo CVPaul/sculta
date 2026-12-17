@@ -149,7 +149,13 @@
         "temple_r",
         "temple_l",
         "temple_slot_r",
-        "temple_slot_l"
+        "temple_slot_l",
+        "jaw_r",
+        "jaw_l",
+        "face_bolt_r",
+        "face_bolt_l",
+        "face_vent_r",
+        "face_vent_l"
       ],
       "parent": "pelvis"
     },
@@ -182,6 +188,9 @@
         "pad_slat_a_r",
         "pad_slat_b_r",
         "shoulder_guard_r",
+        "pad_outer_vent_r",
+        "pad_outer_slat_a_r",
+        "pad_outer_slat_b_r",
         "upper_plate_r"
       ],
       "parent": "pelvis"
@@ -350,6 +359,9 @@
         "pad_slat_a_l",
         "pad_slat_b_l",
         "shoulder_guard_l",
+        "pad_outer_vent_l",
+        "pad_outer_slat_a_l",
+        "pad_outer_slat_b_l",
         "upper_plate_l"
       ],
       "parent": "pelvis"

@@ -339,7 +339,11 @@ def build():
     add(bevel_box("faceplate", (0.33, 0.14, 0.26), (0, -0.215, 4.08), 0.045, "frame"))
     add(bevel_box("brow", (0.37, 0.16, 0.10), (0, -0.21, 4.23), 0.045, "red"))
     add(bevel_box("chin", (0.25, 0.12, 0.08), (0, -0.22, 3.94), 0.03, "red_dark"))
+    jaw_pts = [(-0.035, -0.075), (0.045, -0.055), (0.065, 0.055), (0.005, 0.075), (-0.055, 0.02)]
     for side, tag in ((1, "r"), (-1, "l")):
+        add(plate_xz("jaw_" + tag, mirrored(jaw_pts, side), 0.08, (0.17 * side, -0.27, 4.00), "red_dark", 0.02))
+        add(bolt("face_bolt_" + tag, 0.13 * side, -0.30, 4.16, r=0.015, h=0.02))
+        add(bevel_box("face_vent_" + tag, (0.035, 0.02, 0.06), (0.14 * side, -0.30, 4.04), 0.008, "black"))
         add(bevel_box("cheek_" + tag, (0.075, 0.16, 0.18), (0.20 * side, -0.12, 4.02), 0.03, "red"))
         add(bevel_box("eye_socket_" + tag, (0.13, 0.04, 0.075), (0.082 * side, -0.282, 4.09), 0.012, "black", rot=(0, -14 * side, 0)))
         add(bevel_box("eye_" + tag, (0.09, 0.028, 0.032), (0.082 * side, -0.303, 4.09), 0.008, "glow", rot=(0, -14 * side, 0)))
@@ -378,6 +382,9 @@ def build():
         ]
         add(plate_xz("pad_plate_" + tag, pad_plate_pts, 0.10, (1.16 * side, -0.39, 3.74), "red", 0.04))
         add(bevel_box("pad_rim_" + tag, (0.07, 0.40, 0.30), (1.45 * side, 0.0, 3.68), 0.03, "red_dark"))
+        add(bevel_box("pad_outer_vent_" + tag, (0.03, 0.24, 0.10), (1.49 * side, 0.0, 3.72), 0.008, "frame"))
+        add(bevel_box("pad_outer_slat_a_" + tag, (0.012, 0.16, 0.02), (1.512 * side, 0.0, 3.745), 0.004, "steel"))
+        add(bevel_box("pad_outer_slat_b_" + tag, (0.012, 0.16, 0.02), (1.512 * side, 0.0, 3.695), 0.004, "steel"))
         add(bevel_box("pad_frame_" + tag, (0.27, 0.05, 0.13), (1.30 * side, -0.43, 3.68), 0.02, "red_dark"))
         add(bevel_box("pad_vent_" + tag, (0.20, 0.04, 0.085), (1.30 * side, -0.455, 3.68), 0.012, "frame"))
         add(bevel_box("pad_slat_a_" + tag, (0.15, 0.015, 0.012), (1.30 * side, -0.48, 3.70), 0.004, "steel"))
@@ -605,6 +612,7 @@ def rig(part_names, pose_test=False):
         "nose_ridge", "forehead", "mouth_vent", "mouth_slat_1", "mouth_slat_2",
         "mouth_slat_3", "crest_base", "crest_fin", "brow_wing_r", "brow_wing_l",
         "temple_r", "temple_l", "temple_slot_r", "temple_slot_l",
+        "jaw_r", "jaw_l", "face_bolt_r", "face_bolt_l", "face_vent_r", "face_vent_l",
     ])
 
     for tag, side in (("r", 1), ("l", -1)):
@@ -613,6 +621,7 @@ def rig(part_names, pose_test=False):
             f"pauldron_{tag}", f"pad_rim_{tag}", f"pad_plate_{tag}", f"pad_top_{tag}",
             f"pad_frame_{tag}",
             f"pad_vent_{tag}", f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"shoulder_guard_{tag}",
+            f"pad_outer_vent_{tag}", f"pad_outer_slat_a_{tag}", f"pad_outer_slat_b_{tag}",
             f"upper_plate_{tag}",
         ]
         fore = [
