@@ -1787,6 +1787,18 @@ unchanged.
 - The backpack top now has stacks and hoses, but much of the back hardware is still simple.
   Still a blockout, not 1:1.
 
+## Round 125 — rear waist manifold and hip hoses (v0.141)
+
+- Added a black rear waist manifold (0.30 × 0.08 × 0.12 m at y 0.44, z 2.70 m) and two steel
+  hoses running from it down to the rear hip skirts. Both are static with the torso.
+- The model is now **808 parts**; rig checks report **12 joints, 807 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`e0a52efd…ab05cc2d`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **836 parts** (808 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the manifold and hip hoses.
+- The rear waist now has a manifold and hoses, but the back silhouette is still simpler than
+  the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
