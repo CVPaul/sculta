@@ -1635,6 +1635,20 @@ unchanged.
 - The feet have more mechanical side detail, but the foot silhouette is still simple compared
   with the reference. Still a blockout, not 1:1.
 
+## Round 113 — toe/foot seam, sole side plate and toe lip (v0.129)
+
+- Added a black toe/foot seam bar (0.40 × 0.035 × 0.04 m at y −0.34, z 0.21 m), a red sole
+  side plate (0.03 × 0.72 × 0.08 m at x 0.79·side, y −0.14, z 0.06 m) and a steel toe lip
+  (0.34 × 0.02 × 0.04 m at y −0.64, z 0.08 m). All are in the ankle carries with the foot
+  rotation.
+- The model is now **733 parts**; rig checks report **12 joints, 732 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`9174c0fc…6982bc7d`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **761 parts** (732 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A foot close crop
+  confirmed the seam, side plate and toe lip.
+- The feet now have seam, sole and lip detail, but the foot silhouette remains simple. Still a
+  blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

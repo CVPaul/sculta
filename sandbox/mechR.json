@@ -613,7 +613,10 @@
         "instep_r",
         "foot_vent_backing_r",
         "foot_vent_bar_r",
-        "toe_side_r"
+        "toe_side_r",
+        "toe_foot_seam_r",
+        "sole_side_plate_r",
+        "toe_lip_r"
       ],
       "parent": "shin_r"
     },
@@ -951,7 +954,10 @@
         "instep_l",
         "foot_vent_backing_l",
         "foot_vent_bar_l",
-        "toe_side_l"
+        "toe_side_l",
+        "toe_foot_seam_l",
+        "sole_side_plate_l",
+        "toe_lip_l"
       ],
       "parent": "shin_l"
     }
