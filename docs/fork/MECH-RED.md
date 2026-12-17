@@ -1799,6 +1799,18 @@ unchanged.
 - The rear waist now has a manifold and hoses, but the back silhouette is still simpler than
   the reference. Still a blockout, not 1:1.
 
+## Round 126 — back-shoulder mounts and hoses (v0.142)
+
+- Added a black mount between backpack and each shoulder rear (0.12 × 0.10 × 0.16 m at
+  x ±0.70, y 0.50, z 3.55 m) and a steel hose from the backpack side to the mount. Static with
+  the torso; a rear render confirmed they are visible in the gap.
+- The model is now **812 parts**; rig checks report **12 joints, 811 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`2a41dea2…4227ea7b`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **840 parts** (811 mech + 29 env) and
+  the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The back now has visible shoulder-side conduits, but the back silhouette is still simpler
+  than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
