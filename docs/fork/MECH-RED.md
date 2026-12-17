@@ -119,6 +119,20 @@ unchanged.
   render both exited 0. The mech still reads as a clean red robot; it is far from the reference's
   layered, weathered finish.
 
+## Round 5 — layered leg armor (v0.18)
+
+- Thighs: replaced the rectangular plate and three slots with an 8-point cut plate, a smaller
+  6-point red_dark upper overlay, two short black slots and bolts moved back onto the new
+  surfaces. The side plate stays. The outer silhouette still comes from the loft; the plates
+  now step forward with a visible seam rather than sitting as one flat panel.
+- Shins: 9-point cut main plate with a 6-point red_dark top overlay, two short slots, and
+  bolts relocated to the new plate/overlay faces.
+- Knees: box guards replaced with a 7-point pointed shield plate; the small red_dark trim stays.
+- Feet: added a raised toe ridge and a red_dark heel cap on top of the existing splayed boot
+  assembly. No IK or leg rig yet.
+- The model is now **243 parts**. Strict eval and the 900×1100 review render both exit 0.
+  The shoulder shell, hand/finger detail, weathered materials and pose remain unfinished.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

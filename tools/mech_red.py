@@ -407,13 +407,26 @@ def build():
             (1.90, 0.33, 0.32, -0.01),
             (2.08, 0.28, 0.27, 0.00),
         ], (x, 0, 0), "red", power=4.2, n=20, segs=64, smooth=40))
-        add(bevel_box("thigh_plate_" + tag, (0.36, 0.10, 0.52), (x, -0.32, 1.64), 0.045, "red_dark"))
-        for j, xo in enumerate((-0.09, 0.0, 0.09), start=1):
-            add(bevel_box(f"thigh_slot_{tag}{j}", (0.03, 0.03, 0.26), (x + xo, -0.395, 1.68), 0.008, "frame"))
+        thigh_pts = [
+            (-0.15, -0.26), (0.15, -0.26), (0.21, -0.14), (0.22, 0.18),
+            (0.13, 0.28), (-0.13, 0.28), (-0.22, 0.18), (-0.21, -0.14),
+        ]
+        thigh_layer_pts = [
+            (-0.12, -0.13), (0.12, -0.13), (0.17, 0.00), (0.12, 0.14),
+            (-0.12, 0.14), (-0.17, 0.00),
+        ]
+        add(plate_xz("thigh_plate_" + tag, thigh_pts, 0.14, (x, -0.31, 1.65), "red", 0.05))
+        add(plate_xz("thigh_layer_" + tag, thigh_layer_pts, 0.10, (x, -0.345, 1.80), "red_dark", 0.035))
+        for j, xo in enumerate((-0.055, 0.055), start=1):
+            add(bevel_box(f"thigh_slot_{tag}{j}", (0.026, 0.03, 0.16), (x + xo, -0.395, 1.55), 0.007, "frame"))
         add(bevel_box("thigh_side_" + tag, (0.08, 0.22, 0.30), (x + 0.30 * side, 0.0, 1.72), 0.025, "red_dark"))
         add(sphere("knee_ball_" + tag, 0.21, (x, 0, 1.29), "frame"))
-        add(bevel_box("knee_guard_" + tag, (0.34, 0.20, 0.34), (x, -0.23, 1.30), 0.06, "red"))
-        add(bevel_box("knee_trim_" + tag, (0.20, 0.05, 0.13), (x, -0.35, 1.30), 0.02, "red_dark"))
+        knee_pts = [
+            (-0.16, -0.17), (0.16, -0.17), (0.20, 0.00), (0.10, 0.20),
+            (0.00, 0.26), (-0.10, 0.20), (-0.20, 0.00),
+        ]
+        add(plate_xz("knee_guard_" + tag, knee_pts, 0.20, (x, -0.24, 1.30), "red", 0.05))
+        add(bevel_box("knee_trim_" + tag, (0.18, 0.04, 0.10), (x, -0.365, 1.28), 0.02, "red_dark"))
         add(loft_round("shin_" + tag, [
             (0.34, 0.21, 0.23, 0.00),
             (0.50, 0.24, 0.25, 0.00),
@@ -422,9 +435,18 @@ def build():
             (1.10, 0.31, 0.30, 0.02),
             (1.22, 0.27, 0.27, 0.00),
         ], (0.54 * side, 0, 0), "red", power=4.0, n=20, segs=64, smooth=40))
-        add(bevel_box("shin_plate_" + tag, (0.38, 0.10, 0.56), (0.54 * side, -0.37, 0.76), 0.045, "red_dark"))
-        for j, xo in enumerate((-0.10, 0.0, 0.10), start=1):
-            add(bevel_box(f"shin_slot_{tag}{j}", (0.032, 0.03, 0.28), (0.54 * side + xo, -0.445, 0.81), 0.008, "frame"))
+        shin_pts = [
+            (-0.14, -0.30), (0.14, -0.30), (0.19, -0.18), (0.20, 0.12),
+            (0.10, 0.26), (0.00, 0.30), (-0.10, 0.26), (-0.20, 0.12), (-0.19, -0.18),
+        ]
+        shin_layer_pts = [
+            (-0.12, -0.10), (0.12, -0.10), (0.16, 0.02), (0.10, 0.15),
+            (-0.10, 0.15), (-0.16, 0.02),
+        ]
+        add(plate_xz("shin_plate_" + tag, shin_pts, 0.14, (0.54 * side, -0.36, 0.78), "red", 0.05))
+        add(plate_xz("shin_layer_" + tag, shin_layer_pts, 0.12, (0.54 * side, -0.39, 1.03), "red_dark", 0.04))
+        for j, xo in enumerate((-0.06, 0.06), start=1):
+            add(bevel_box(f"shin_slot_{tag}{j}", (0.026, 0.03, 0.20), (0.54 * side + xo, -0.44, 0.72), 0.007, "frame"))
         add(bevel_box("calf_" + tag, (0.30, 0.14, 0.38), (0.54 * side, 0.32, 0.82), 0.04, "frame"))
         add(sphere("ankle_ball_" + tag, 0.17, (0.54 * side, 0, 0.32), "frame"))
         add(bevel_box("ankle_guard_" + tag, (0.28, 0.22, 0.18), (0.54 * side, -0.10, 0.26), 0.04, "red"))
@@ -432,12 +454,14 @@ def build():
         add(bevel_box("sole_" + tag, (0.44, 0.82, 0.12), (0.55 * side, -0.14, 0.06), 0.03, "black", rot=foot_rot))
         add(bevel_box("foot_" + tag, (0.42, 0.60, 0.22), (0.55 * side, -0.10, 0.20), 0.08, "red", rot=foot_rot))
         add(bevel_box("toe_" + tag, (0.44, 0.40, 0.18), (0.55 * side, -0.43, 0.14), 0.06, "red", rot=foot_rot))
+        add(bevel_box("toe_ridge_" + tag, (0.30, 0.16, 0.05), (0.55 * side, -0.50, 0.24), 0.03, "red_dark", rot=foot_rot))
+        add(bevel_box("heel_cap_" + tag, (0.26, 0.10, 0.14), (0.55 * side, 0.34, 0.16), 0.03, "red_dark", rot=foot_rot))
         add(bevel_box("heel_" + tag, (0.34, 0.26, 0.20), (0.55 * side, 0.24, 0.14), 0.04, "frame", rot=foot_rot))
         add(bevel_box("instep_" + tag, (0.30, 0.26, 0.12), (0.55 * side, -0.02, 0.34), 0.04, "red_dark", rot=foot_rot))
-        add(bolt("shin_bolt_a_" + tag, 0.54 * side, -0.475, 1.02))
-        add(bolt("shin_bolt_b_" + tag, 0.54 * side, -0.475, 0.60))
-        add(bolt("thigh_bolt_a_" + tag, x, -0.44, 1.86))
-        add(bolt("thigh_bolt_b_" + tag, x, -0.44, 1.42))
+        add(bolt("shin_bolt_a_" + tag, 0.54 * side, -0.46, 1.02))
+        add(bolt("shin_bolt_b_" + tag, 0.54 * side, -0.44, 0.60))
+        add(bolt("thigh_bolt_a_" + tag, x, -0.405, 1.84))
+        add(bolt("thigh_bolt_b_" + tag, x, -0.39, 1.46))
 
     return "\n\n".join(parts) + "\n"
 
