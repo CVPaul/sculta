@@ -1015,6 +1015,22 @@ unchanged.
 - The hip skirts now have real windows and an outer layer, but the leg length/proportion is
   still off and the hip mechanism is far simpler than the reference. Still a blockout.
 
+## Round 65 — legs lengthened by raising the thighs/torso 0.12 m (v0.81)
+
+- Added `LEG_LIFT = 0.12`. After building, every part except the knee, shin, calf, ankle, sole,
+  foot, toe, heel, instep and ground groups is moved up 0.12 m. The hip, pelvis, torso, arms and
+  head rise; the lower legs and feet stay at their old height, so only the thighs get longer.
+- Rig pivots were moved up for head, upper arm, forearm and thigh; the shin/ankle pivots stay.
+  `leg_ankle_rise` now uses hip_z 2.32 m, and the stride was re-solved: ankle rises
+  0.087987943 m, root_z −0.087987943, right shin 29.778968°.
+- Part count is unchanged at **486**; rig checks report **12 joints, 485 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`cb834c85…79cabcbd`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` remains **514 parts** (485 mech + 29 env) and the 1024
+  hero plus local comparison were rebuilt; eval and render exit 0. The hero framing still fits
+  the taller figure.
+- The thighs are now 0.12 m longer; the torso/head still dominate and the proportions are only
+  modestly closer to the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

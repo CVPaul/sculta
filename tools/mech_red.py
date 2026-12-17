@@ -15,6 +15,7 @@ OUT_PIPE = "sandbox/mechR.pipe"
 OUT_RIG = "sandbox/mechR.json"
 OUT_POSE = "sandbox/mechR-pose.json"
 HEAD_DROP = 0.08
+LEG_LIFT = 0.12
 
 MATERIALS = {
     "red": 'color=(1.0, 1.0, 1.0), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png"',
@@ -719,10 +720,18 @@ def build():
         add(bolt("thigh_bolt_a_" + tag, x, -0.405, 1.84))
         add(bolt("thigh_bolt_b_" + tag, x, -0.39, 1.46))
 
+    stay_prefixes = (
+        "knee_", "shin_", "calf_", "ankle_", "sole_", "foot_", "toe_",
+        "heel_", "instep_", "ground",
+    )
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
+        if not name.startswith(stay_prefixes):
+            parts[i] = element + f"\n  | move(0, 0, {v(LEG_LIFT)})"
     return "\n\n".join(parts) + "\n"
 
 
-def leg_ankle_rise(thigh_deg, shin_deg, hip_z=2.20, knee_z=1.29, ankle_z=0.32):
+def leg_ankle_rise(thigh_deg, shin_deg, hip_z=2.20 + LEG_LIFT, knee_z=1.29, ankle_z=0.32):
     """How far the ankle rises when thigh and shin turn about X.
 
     With ankle = -(thigh + shin) the foot stays level; this is the vertical part
@@ -807,7 +816,7 @@ def rig(part_names, pose_test=False):
             item["parent"] = parent
         joints.append(item)
 
-    joint("head", [0, 0, 1], [0, 0, 3.90 - HEAD_DROP], [-40, 40], [
+    joint("head", [0, 0, 1], [0, 0, 3.90 - HEAD_DROP + LEG_LIFT], [-40, 40], [
         "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "ear_r",
         "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
         "nose_ridge", "forehead", "mouth_vent", "mouth_slat_1", "mouth_slat_2",
@@ -858,8 +867,8 @@ def rig(part_names, pose_test=False):
             fore += [f"finger_grip_l{i}" for i in range(1, 5)]
             fore += [f"finger_grip_armor_l{i}" for i in range(1, 5)]
             fore += GUN_PARTS
-        joint(f"upper_arm_{tag}", [0, 1, 0], [1.03 * side, 0, 3.52], [-75, 35], upper)
-        joint(f"forearm_{tag}", [0, 1, 0], [1.08 * side, 0, 2.78], [0, 115], fore,
+        joint(f"upper_arm_{tag}", [0, 1, 0], [1.03 * side, 0, 3.52 + LEG_LIFT], [-75, 35], upper)
+        joint(f"forearm_{tag}", [0, 1, 0], [1.08 * side, 0, 2.78 + LEG_LIFT], [0, 115], fore,
               parent=f"upper_arm_{tag}")
 
         thigh = [
@@ -885,7 +894,7 @@ def rig(part_names, pose_test=False):
             f"ankle_guard_{tag}", f"ankle_window_bar_{tag}", f"sole_{tag}", f"foot_{tag}", f"toe_{tag}",
             f"toe_ridge_{tag}", f"heel_{tag}", f"heel_cap_{tag}", f"instep_{tag}",
         ]
-        joint(f"thigh_{tag}", [1, 0, 0], [0.47 * side, 0, 2.20], [-45, 75], thigh)
+        joint(f"thigh_{tag}", [1, 0, 0], [0.47 * side, 0, 2.20 + LEG_LIFT], [-45, 75], thigh)
         joint(f"shin_{tag}", [1, 0, 0], [0.52 * side, 0, 1.29], [0, 115], shin,
               parent=f"thigh_{tag}")
         joint(f"ankle_{tag}", [1, 0, 0], [0.54 * side, 0, 0.32], [-45, 45], ankle,
