@@ -191,6 +191,30 @@
       多次漫反射 GI、透射 / 折射，亦未估计生产所需总采样数。**把保留的点 patch 换成一片
       矩形点云仍不是矩形积分面积光，只有每个保留 patch 都一致积分才谈得上下一步。**
       本阶段没有改生产渲染、电影帧或 GIF，也不做性能 / 电影品质完成承诺。
+- [x] **真实 renderer 的严格 opt-in 矩形漫反射桥（2026-12-17）**：`sculta-core` 新增无默认值的
+      `area-light-experiment` feature / optional dependency，并由线程局部 RAII guard 控制运行。
+      真实路径是 `render_framebuffer` 内联准备 `RenderTri` → emitter clustering / budget →
+      `shade_pbr`。仅当一个保留 cluster 恰好是**同一张原始四角面的完整两个三角形**且面积吻合时，
+      才附加原始有序 `f64` 四角 / Newell 法线和已准备 `L=cl.color/w`。旧 emitter RGB 仍是
+      `L*A/pi`，预算、真实 material id、聚类、点 GGX 和质心 shadow map 都不改。
+      对通过旧质心 early-out 的支持样本，只替换旧 centroid **diffuse**；积分已含两个 `1/pi`、
+      两侧 cosine、range、stand-off 和同一个 uniform visibility。没有 area GGX、逐面片阴影、
+      通用倾斜 / 多边形支持、多次 GI 或默认 CLI。非平行 / 畸形 / 不收敛显式记数并保留旧点路径，
+      不把混合场景冒充成全矩形积分。默认 feature-off 不链接新 crate；feature-on 但 guard-off
+      的重复 PNG / 线性 HDR / checksum 及 guard Drop 后渲染完全一致。
+      实渲夹具是生产 floor 和真实 box 的 0.40×0.035 m、-Z 底面（原角 z=.08，积分 stand-off 到
+      z=.06，未重复偏移），逐 RGB 核对 strength 800 × gain 1.25 的已准备 `L=[1000,700,300]`。
+      原始 HDR 对照的最大 f32 预期误差：96×64 为 `1.490e-8`、32×24 为 `7.451e-9`。
+      **性能明确不适用于正常工作**：96×64 单片 opt-in 实测 180.430 s，6144 次积分、22,777,766
+      leaf cells；32×24 仍实测 62.591 s，768 次、4,166,060 cells。没有放宽积分容差或生产阈值。
+      源审查显示每次 split 的三次线性 Vec sum/max 扫描产生 O(N²) bookkeeping（N=3758 时
+      21,178,209 次重复扫描，510,952 次新 density evaluation），尚未 profiler 定量或优化。
+      96×64 只在显式 `--ignored` 命名实验运行。完整实据、命令与剩余边界见
+      [`AREA-LIGHT-RENDER-EXPERIMENT.md`](AREA-LIGHT-RENDER-EXPERIMENT.md)。最终 routine feature
+      命令退出 0（3 passed / 1 ignored，lib 62.64 s）；全 workspace release/offline 测试退出 0，
+      普通 core 122 项与原 area-light 7+7 项全部通过；默认 release/offline build 退出 0，
+      普通 core dependency tree 不含新 crate。
+      这条只完成 opt-in 小场景实接，**不是** EEVEE 等效 renderer、全局 GI 或电影质量完成。
 
 **验收**
 

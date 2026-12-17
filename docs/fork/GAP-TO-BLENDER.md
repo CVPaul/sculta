@@ -12,8 +12,8 @@
 | 阴影 | shadow map | **有**：主光正交图、点光 / 聚光透视图、保留发光 patch 的透视图；含 PCF / 接触硬化近似，不是光追或级联阴影 | `ShadowMap`、`LampShadow`、`gather_emitter_shadows` |
 | 环境光遮蔽 | SSAO / 光线追踪 AO | **有（SSAO-lite）** | `apply_ssao_and_silhouettes`，SIMD 4-wide |
 | 环境光照（IBL / HDRI） | 有 | **有**：Radiance RGBE，背景 / 反射 / 漫反射共用环境；粗糙度 mip 是近似，不是逐微表面波瓣的预滤波 | `EnvMap`、`diffuse_irradiance`、`MILESTONES.md` P1 的 5-tap 白炉测试记录 |
-| 全局光照 | EEVEE 有近似的 | **有受控局部近似**：外法线 / 朝向聚类的点采样发光 patch，L·A/π，**全局 32、每材质 8**；不是面积光积分或完整漫反射间接 GI | `gather_emitters_with_materials` 与对齐的 emitter shadow slices |
-| 有限面积发光几何 | 有面光源 | **只有 opt-in 几何与数值系数底座**：精确平行矩形立体角未改，新增当前点 patch 约定的漫反射系数；2/4 点自适应 Gauss–Legendre，非精确通用面积光。倾斜矩形仍拒绝，未接入生产着色、面积阴影、间接 GI 或物理透射 | [`sculta-area-light`](../../crates/sculta-area-light/src/lib.rs)、[独立系数测试](../../crates/sculta-area-light/tests/diffuse_coefficient.rs)；生产 `shade_pbr` 尚未调用 |
+| 全局光照 | EEVEE 有近似的 | **默认只有受控局部点采样近似**：外法线 / 朝向聚类，L·A/π，**全局 32、每材质 8**；显式 feature + live guard 下仅符合条件的原矩形面替换局部 diffuse，仍不是完整漫反射间接 GI | `gather_emitters_with_materials`、`render/area_light.rs` 与对齐的 emitter shadow slices |
+| 有限面积发光几何 | 有面光源 | **有 opt-in 数值底座与受限真实 renderer 原型**：仅在 core 的 `area-light-experiment` feature 且线程局部 live guard 同时存在时，符合“一张原始四角面完整两个三角形”的保留 patch 才调用局限漫反射积分；默认 / 无 guard 仍点采样。无默认 CLI / 电影启用 / default-members 改动；倾斜 / 非矩形、面积阴影、area GGX、间接 GI、物理透射仍未实现。96×64 单帧实测 180.43 s，不是正常生产成本 | [`sculta-area-light`](../../crates/sculta-area-light/src/lib.rs)、[`render/area_light.rs`](../../crates/sculta-core/src/render/area_light.rs)、[实接记录](AREA-LIGHT-RENDER-EXPERIMENT.md) |
 | 线性色彩 + 色调映射 | 有，视图变换可配 | **有**：f32 场景线性 HDR、曝光、ACES、sRGB，以及线性光里的 bloom / 快门积分 | `Framebuffer.hdr`、resolve / shutter 路径 |
 | HDR / 16-bit 输出 | OpenEXR | **内部有 f32 线性 HDR；对外仍是 8-bit PNG，没有 OpenEXR** | `HDR_CAPTURE / CAPTURED_HDR` 与 PNG 输出；内部缓冲不等于 EXR 导出 |
 | 抗锯齿 | TAA | **没有已验证的 TAA**；不能再引用旧文未经验证的“8×8 超采样” | 当前 `TriCoverage` / 光栅路径；无 8×8 或 TAA 验收记录 |
@@ -24,7 +24,7 @@
 | 透明 / 透射 | 有近似折射与混合 | **部分**：alpha / transmission 进入排序混合；**不是能量守恒的物理折射，也没有穿过介质后的发光传输** | `prepare_render_tris` 的 alpha 计算与 `blend` |
 | 刚体骨架与运动 | 有骨骼、蒙皮、IK | **有刚体部件层级、关节 / 关键帧；无蒙皮、脚部 IK 或接地求解** | `rig.rs`、`Scene::pose_in_place`，P4 弯腿验证的限制说明 |
 
-**有限面积底座仍不是 EEVEE 面光源**：新系数复用严格平行矩形 / 法线绕序 / 半球校验，
+**有限面积数学底座与受限实接仍不是 EEVEE 面光源**：新系数复用严格平行矩形 / 法线绕序 / 半球校验，
 把旧点 patch 的 `L·dA/π`、接收 Lambertian `1/π`、接收与出射两个余弦、range window、
 `r²+0.05 m²` 软化与 `+normal·0.02 m` stand-off 积到同一约定；已准备发光色的
 `emissive_strength × emissive_gain()` 仍只应用一次。它按每单位已准备源辐亮度给出当前
@@ -32,6 +32,14 @@ Sculta 校准系数，不是普适单位 irradiance，不含 base / metallic / G
 uniform visibility 只是旧质心对照用的常数，不是真面积阴影。求积最多 65,536 叶单元，
 2/4 点差是**误差估计而非截断不连续处的严格数学界**；独立 16→128 中点细化、远场 / 小
 patch 与近场实测见 `MILESTONES.md`。保留一个矩形点云不等于每个 patch 都被一致积分。
+
+在前述数学底座之后，`area-light-experiment` 和 live guard 的组合现已走真实
+`RenderTri → emitter → shade_pbr → raster → 线性 HDR` 路径：仅替换合格者旧 centroid diffuse，
+保留旧 centroid GGX 和同一 scalar shadow visibility，source stand-off / strength / gain 均只一次。
+这是**新实接事实，不改写上述数学验证，也不扩大其定义域**。严格原始四角保留、`f64→f32`
+误差、默认 off / guard Drop 等价、fallback 计数与 32×24 / 96×64 实测见
+[`AREA-LIGHT-RENDER-EXPERIMENT.md`](AREA-LIGHT-RENDER-EXPERIMENT.md)。普通 feature 测试仍会跑
+32×24，但更重 96×64 只归 `--ignored` 命名实验，不能算作普通快速回归通过。
 
 **后续排序**：面积光与多次漫反射、物理透射 / 介质内光传输 → 更精确的 IBL 预滤波与抗锯齿 → 同场景图像对比。
 这里说的是画质和材质里程，不是把纯 CPU 软件渲染包装成 EEVEE 级实时性能。现有 50 ms

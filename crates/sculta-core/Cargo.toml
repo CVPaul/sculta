@@ -5,7 +5,12 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 
+[features]
+# Experimental finite-rectangle diffuse shading in the real renderer. No default feature.
+area-light-experiment = ["dep:sculta-area-light"]
+
 [dependencies]
+sculta-area-light = { path = "../sculta-area-light", optional = true }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 thiserror = "2.0"

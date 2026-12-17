@@ -13,6 +13,13 @@ use std::fs::File;
 use std::io::{BufWriter, Write};
 use std::path::Path;
 
+#[cfg(feature = "area-light-experiment")]
+mod area_light;
+#[cfg(feature = "area-light-experiment")]
+pub use area_light::{
+    begin_rectangle_diffuse_experiment, rectangle_diffuse_stats, RectangleDiffuseGuard,
+    RectangleDiffuseStats,
+};
 mod blend;
 mod camera;
 pub use camera::Camera;
@@ -520,6 +527,25 @@ fn gather_emitters(tris: &[([[f32; 3]; 3], [f32; 3], [f32; 3])]) -> Vec<Emitter>
 fn gather_emitters_with_materials(
     tris: &[([[f32; 3]; 3], [f32; 3], [f32; 3], u32)],
 ) -> Vec<Emitter> {
+    gather_emitters_impl(tris, None)
+}
+
+#[cfg(feature = "area-light-experiment")]
+fn gather_emitters_with_materials_and_faces(
+    tris: &[([[f32; 3]; 3], [f32; 3], [f32; 3], u32)],
+    mesh: &PolyMesh,
+    face_for_triangle: &[usize],
+) -> Vec<Emitter> {
+    assert_eq!(tris.len(), face_for_triangle.len());
+    gather_emitters_impl(tris, Some((mesh, face_for_triangle)))
+}
+
+fn gather_emitters_impl(
+    tris: &[([[f32; 3]; 3], [f32; 3], [f32; 3], u32)],
+    source_faces: Option<(&PolyMesh, &[usize])>,
+) -> Vec<Emitter> {
+    #[cfg(not(feature = "area-light-experiment"))]
+    let _ = source_faces;
     struct Cluster {
         pos: Vec3,
         normal: Vec3,
@@ -527,9 +553,23 @@ fn gather_emitters_with_materials(
         area: f64,
         weight: f64,
         material: u32,
+        #[cfg(feature = "area-light-experiment")]
+        rectangle: Option<area_light::RectangleProvenance>,
+    }
+    struct PendingEmitter {
+        peak: f64,
+        emitter: Emitter,
+        #[cfg(feature = "area-light-experiment")]
+        rectangle: Option<area_light::RectangleSource>,
     }
     let mut clusters: Vec<Cluster> = Vec::new();
-    for (corners, emissive, face_n, material) in tris.iter() {
+    for (triangle, (corners, emissive, face_n, material)) in tris.iter().enumerate() {
+        #[cfg(not(feature = "area-light-experiment"))]
+        let _ = triangle;
+        #[cfg(feature = "area-light-experiment")]
+        let mut rectangle = source_faces.and_then(|(mesh, faces)| {
+            area_light::face_provenance(mesh, *faces.get(triangle)?)
+        });
         let lum = 0.2126 * emissive[0] + 0.7152 * emissive[1] + 0.0722 * emissive[2];
         // This radiance already includes material strength and the shot dimmer.
         if !lum.is_finite() || lum < 0.35 {
@@ -557,6 +597,8 @@ fn gather_emitters_with_materials(
                 cl.color += Vec3::new(emissive[0] as f64, emissive[1] as f64, emissive[2] as f64) * area;
                 cl.weight += area;
                 cl.area += area;
+                #[cfg(feature = "area-light-experiment")]
+                area_light::RectangleProvenance::merge(&mut cl.rectangle, rectangle.take());
                 merged = true;
                 break;
             }
@@ -569,10 +611,12 @@ fn gather_emitters_with_materials(
                 area,
                 weight: area,
                 material: *material,
+                #[cfg(feature = "area-light-experiment")]
+                rectangle,
             });
         }
     }
-    let mut lights: Vec<(f64, Emitter)> = Vec::new();
+    let mut lights: Vec<PendingEmitter> = Vec::new();
     for cl in clusters {
         let w = cl.weight.max(1e-9);
         let pos = cl.pos / w;
@@ -592,27 +636,47 @@ fn gather_emitters_with_materials(
             continue;
         }
         let range = (1.2 + 2.2 * peak.sqrt()).clamp(1.2, 6.0);
-        lights.push((peak as f64, Emitter {
-            pos: at,
-            rgb: [intensity.x as f32, intensity.y as f32, intensity.z as f32],
-            normal,
-            range,
-            material: cl.material,
-        }));
+        #[cfg(feature = "area-light-experiment")]
+        let rectangle = cl.rectangle.and_then(|source| {
+            source.into_source(cl.area, color)
+        });
+        lights.push(PendingEmitter {
+            peak: peak as f64,
+            emitter: Emitter {
+                pos: at,
+                rgb: [intensity.x as f32, intensity.y as f32, intensity.z as f32],
+                normal,
+                range,
+                material: cl.material,
+            },
+            #[cfg(feature = "area-light-experiment")]
+            rectangle,
+        });
     }
-    lights.sort_by(|a, b| b.0.total_cmp(&a.0));
+    lights.sort_by(|a, b| b.peak.total_cmp(&a.peak));
     let mut per_material = std::collections::BTreeMap::<u32, usize>::new();
     let mut out = Vec::new();
-    for (_, light) in lights {
+    #[cfg(feature = "area-light-experiment")]
+    let mut rectangles = Vec::new();
+    for pending in lights {
+        let light = pending.emitter;
         let n = per_material.entry(light.material).or_default();
         if *n >= MAX_PER_MATERIAL {
             continue;
         }
         *n += 1;
+        #[cfg(feature = "area-light-experiment")]
+        rectangles.push(pending.rectangle);
         out.push(light);
         if out.len() == MAX_EMITTERS {
             break;
         }
+    }
+    #[cfg(feature = "area-light-experiment")]
+    if source_faces.is_some() {
+        area_light::install_sources(rectangles);
+    } else {
+        area_light::clear_sources();
     }
     out
 }
@@ -1094,12 +1158,31 @@ fn shade_pbr(
             if panel_cos <= 1e-4 {
                 continue;
             }
-            let att = window / (d * d + 0.05)
-                * emitter_shadow_visibility(emitter_shadows, ei, point, n);
+            let visibility = emitter_shadow_visibility(emitter_shadows, ei, point, n);
+            let att = window / (d * d + 0.05) * visibility;
             if att <= 1e-6 {
                 continue;
             }
             let scale = panel_cos * att;
+            #[cfg(feature = "area-light-experiment")]
+            if area_light::enabled() {
+                if let Some(area) = area_light::evaluate(
+                    ei, point, n, emit.range, visibility,
+                ) {
+                    // Replace only the old centroid diffuse term. Its already-shadowed
+                    // point GGX lobe is deliberately retained; this is not an area-specular
+                    // model. The area coefficient contains both 1/pi factors, both cosines,
+                    // windowing and the same scalar visibility, so none belongs here again.
+                    let spec = ggx_specular(n, view, ldir, f0, rough);
+                    let kd = 1.0 - m;
+                    let coefficient = area.coefficient as f32;
+                    for i in 0..3 {
+                        let diffuse = base[i] * kd * area.radiance[i] * coefficient;
+                        acc[i] += diffuse + spec[i] * emit.rgb[i] * scale;
+                    }
+                    continue;
+                }
+            }
             let spec = ggx_specular(n, view, ldir, f0, rough);
             let kd = 1.0 - m;
             for i in 0..3 {
@@ -6112,7 +6195,9 @@ fn render_framebuffer(
         verts: [usize; 3],
         blend_slot: usize,
         face_n: Vec3,
-    emit_source: u32,
+        emit_source: u32,
+        #[cfg(feature = "area-light-experiment")]
+        source_face: usize,
         corner_n: [Vec3; 3],
         is_smooth: bool,
         /// Base colour at each corner, so vertex colours blend across the triangle.
@@ -6257,6 +6342,8 @@ fn render_framebuffer(
                     face_n: n,
                     corner_n: [n0, n1, n2],
                     emit_source: u32::from(f.mat_id),
+                    #[cfg(feature = "area-light-experiment")]
+                    source_face: fi,
                     is_smooth,
                     base: corners.map(corner_rgb),
                     emissive: emissive_rgb,
@@ -6281,6 +6368,8 @@ fn render_framebuffer(
                     face_n: n,
                     corner_n: [n, n, n],
                     emit_source: u32::from(f.mat_id),
+                    #[cfg(feature = "area-light-experiment")]
+                    source_face: fi,
                     is_smooth: false,
                     base: [base_rgb; 3],
                     emissive: emissive_rgb,
@@ -6426,6 +6515,8 @@ fn render_framebuffer(
             // area-light integrals or full global illumination.
             let mut emit_input: Vec<([[f32; 3]; 3], [f32; 3], [f32; 3], u32)> =
                 Vec::with_capacity(8);
+            #[cfg(feature = "area-light-experiment")]
+            let mut emit_faces = Vec::with_capacity(8);
             for t in &tris {
                 if t.emissive[0] <= 0.0 && t.emissive[1] <= 0.0 && t.emissive[2] <= 0.0 {
                     continue;
@@ -6437,7 +6528,16 @@ fn render_framebuffer(
                 ];
                 let normal = [t.face_n.x as f32, t.face_n.y as f32, t.face_n.z as f32];
                 emit_input.push((corners, t.emissive, normal, t.emit_source));
+                #[cfg(feature = "area-light-experiment")]
+                emit_faces.push(t.source_face);
             }
+            #[cfg(feature = "area-light-experiment")]
+            let found = if area_light::enabled() {
+                gather_emitters_with_materials_and_faces(&emit_input, mesh, &emit_faces)
+            } else {
+                gather_emitters_with_materials(&emit_input)
+            };
+            #[cfg(not(feature = "area-light-experiment"))]
             let found = gather_emitters_with_materials(&emit_input);
             EMITTERS.with(|e| *e.borrow_mut() = found);
 

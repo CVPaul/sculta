@@ -61,6 +61,7 @@ dependencies = [
 name = "sculta-core"
 version = "0.4.8-dev"
 dependencies = [
+ "sculta-area-light",
  "serde",
  "serde_json",
  "smallvec",
