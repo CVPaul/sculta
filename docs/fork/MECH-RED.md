@@ -3552,6 +3552,18 @@ unchanged.
 - The core is smaller and warmer; the outer bezel is still larger than the reference's.
   Not 1:1.
 
+## Round 281 — slimmer forearms (v0.295)
+
+- Shape pass: reduced the forearm loft radii by 3 cm across all stations (max 0.37×0.39 →
+  0.34×0.36 m), leaving the outer/rear/inner armor plates still overlapping the surface. No
+  new parts.
+- Model remains **1313 parts**; rig **14 joints, 1312 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`3bd904e7…8941fa59`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1341 parts** (1312 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The forearms are slimmer; they still read as cylindrical barrels rather than the
+  reference's tapered, layered gauntlets. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
