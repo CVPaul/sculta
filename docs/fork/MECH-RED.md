@@ -3576,6 +3576,17 @@ unchanged.
 - Fingers read thicker and less wire-like, but the open hand is still too splayed and simple
   versus the reference's articulated hand. Not 1:1.
 
+## Round 283 — thicker thumbs and grip wraps (v0.297)
+
+- Shape pass: completed last round's finger work by thickening the thumb (0.085→0.095 m,
+  tip 0.075→0.085), thumb armor/grip blocks, and the four finger grip wraps
+  (0.07→0.08 m). No new parts.
+- Model remains **1313 parts**; rig **14 joints, 1312 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`35391991…c249c77d`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1341 parts** (1312 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The whole hand now has consistent thickness; finger articulation is still static. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
