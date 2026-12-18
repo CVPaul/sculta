@@ -2878,6 +2878,18 @@ unchanged.
 - The rear shoulder mount is now properly populated; the back silhouette remains simpler than
   the reference. Still a blockout, not 1:1.
 
+## Round 222 — backpack top rear rail (v0.237)
+
+- Added a horizontal steel rail at the rear edge of the backpack top (0.56 × 0.03 × 0.025 m at
+  y 0.68, z 3.78 m) with two steel bolts. Static with the torso.
+- The model is now **1221 parts**; rig checks report **12 joints, 1220 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`4dbb7446…53dec6fd`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1249 parts** (1220 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the rail.
+- The backpack top now has a rail, but the back silhouette remains simpler than the reference.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
