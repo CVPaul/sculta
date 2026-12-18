@@ -3833,6 +3833,17 @@ unchanged.
   and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The lower face is cleaner; the jaw frame is still busier than the reference. Not 1:1.
 
+## Round 304 — outer core bolts removed (v0.318)
+
+- Chest cleanup: removed the eight `core_outer_bolt_*` bolts around the shrunken core outer
+  ring, keeping the six inner bolts and side brackets. The bezel ring now reads cleaner.
+- Model is now **1286 parts**; rig **14 joints, 1285 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`f52e0be2…2398d511`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1314 parts** (1285 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The core housing is less studded; the chest still has much more small detail than the
+  reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
