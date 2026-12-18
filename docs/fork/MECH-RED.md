@@ -4730,6 +4730,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Legs open one degree wider with level feet; still not the reference's full V pose. Not 1:1.
 
+## Round 382 — shoulder-pad top shell squared to power 4.0 (v0.396)
+
+- Shape pass: `pad_top_*` cap exponent 3.8→4.0; the outer shell remains 3.5 (boolean limit) and
+  the pad tilt stays 10°. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`904d0b8a…11a81161`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Pad tops are a little flatter; top vents sit cleanly. Still softer than the reference.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
