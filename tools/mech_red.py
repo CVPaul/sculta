@@ -525,6 +525,7 @@ def build():
         add(bolt("collar_seam_bolt_top_" + tag, 0.24 * side, -0.43, 3.85, r=0.010, h=0.010))
     for side, tag in ((1, "r"), (-1, "l")):
         add(bevel_box("collar_side_" + tag, (0.30, 0.22, 0.12), (0.30 * side, -0.20, 3.82), 0.04, "red"))
+        add(cyl("collar_side_bolt_" + tag, 0.015, 0.02, (0.46 * side, -0.20, 3.84), "x", "steel", segs=12))
         add(bevel_box("collar_wing_" + tag, (0.16, 0.30, 0.24), (0.31 * side, -0.06, 3.86), 0.04, "red"))
         add(bevel_box("collar_wing_trim_" + tag, (0.18, 0.06, 0.18), (0.31 * side, -0.22, 3.88), 0.02, "red_dark"))
         add(tube("collar_chest_hose_" + tag, [
