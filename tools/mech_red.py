@@ -1462,7 +1462,7 @@ POSE_CHANNELS = [
     ("hip_roll_l", 6.0),
     ("upper_arm_r", -10.0),
     ("forearm_r", 20.0),
-    ("upper_arm_l", -4.0),
+    ("upper_arm_l", -12.0),
     ("forearm_l", 12.0),
     ("thigh_l", STRIDE_L_THIGH),
     ("shin_l", STRIDE_L_SHIN),
@@ -1610,7 +1610,7 @@ def rig(part_names, pose_test=False):
                      "gun_forearm_mount_bolt_l", "trigger_finger_joint_l"]
             fore += ["hand_grip_bridge_l"]
             fore += GUN_PARTS
-        joint(f"upper_arm_{tag}", [0, 1, 0], [1.03 * side, 0, 3.52 + LEG_LIFT + SHIN_LIFT - TORSO_DROP + SHIN_EXT + THIGH_EXT], [-75, 35], upper)
+        joint(f"upper_arm_{tag}", [1, 0, 0] if tag == "l" else [0, 1, 0], [1.03 * side, 0, 3.52 + LEG_LIFT + SHIN_LIFT - TORSO_DROP + SHIN_EXT + THIGH_EXT], [-75, 35], upper)
         joint(f"forearm_{tag}", [0, 1, 0], [1.08 * side, 0, 2.78 + LEG_LIFT + SHIN_LIFT - TORSO_DROP + SHIN_EXT + THIGH_EXT], [0, 115], fore,
               parent=f"upper_arm_{tag}")
 

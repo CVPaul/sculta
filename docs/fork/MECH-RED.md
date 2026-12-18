@@ -4394,6 +4394,18 @@ unchanged.
 - Hip skirts now flare like the reference; they clear the hands/gun. Pad/hip armor still
   simpler than the concept. Not 1:1.
 
+## Round 353 — gun arm pitched forward about X (v0.367)
+
+- Pose pass: the gun-arm shoulder (`upper_arm_l`) now uses an X axis instead of Y, with its
+  pose angle changed −4°→−12° so the whole gun arm pitches forward. First tried the same on
+  `upper_arm_r`, but that side is the free arm and it crossed the body; reverted. No new parts.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`88a4f580…2b08019a`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The gun arm now reaches slightly forward; gun muzzle still clears the ground. Arm still
+  lacks the reference's diagonal elbow bend. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
