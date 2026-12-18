@@ -6010,6 +6010,15 @@ unchanged.
   exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
 - Thumb hooks inward more like the reference claw; still clears palm/index. Not 1:1.
 
+## Round 505 — glowing eyes enlarged ~20% (v0.519)
+
+- Detail pass: `eye_*` box (0.10,0.028,0.028)→(0.12,0.028,0.034), about +20% X/Z; position,
+  material and 26° cant unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`e2225759…24deec75`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
+- Eye slits read wider/brighter in front; brow and mouth still clear. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

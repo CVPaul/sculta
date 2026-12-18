@@ -707,7 +707,7 @@ def build():
 
 
         add(bevel_box("eye_socket_" + tag, (0.145, 0.04, 0.070), (0.082 * side, -0.282, 4.09), 0.012, "black", rot=(0, -26 * side, 0)))
-        add(bevel_box("eye_" + tag, (0.10, 0.028, 0.028), (0.082 * side, -0.303, 4.09), 0.008, "glow", rot=(0, -26 * side, 0)))
+        add(bevel_box("eye_" + tag, (0.12, 0.028, 0.034), (0.082 * side, -0.303, 4.09), 0.008, "glow", rot=(0, -26 * side, 0)))
 
         add(cyl("ear_" + tag, 0.085, 0.075, (0.245 * side, 0.02, 4.06), "x", "frame"))
         add(cyl("ear_cap_" + tag, 0.05, 0.02, (0.288 * side, 0.02, 4.06), "x", "steel"))
