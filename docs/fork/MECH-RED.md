@@ -5517,6 +5517,18 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Rifle stock sits closer to the waist/chest; muzzle still clears ground and frame. Not 1:1.
 
+## Round 456 — chest core bezel/rings/glow shrunk in XZ (v0.470)
+
+- Proportion pass: `core_bezel`, `core_ring`, `core_outer_ring`, `core_glow`, `core_hot` and
+  `core_bolt_*` scaled 0.88 in X/Z about z=3.40; core keys, brackets and pipes unchanged.
+  No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`e57d53b4…edc60584`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Central light/ring reads smaller against the pec plates, closer to the reference's core
+  proportion; brackets still frame it. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

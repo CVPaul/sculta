@@ -1473,6 +1473,12 @@ def build():
             parts[i] += "\n  | move(1.10, 0, -1.927)"
             parts[i] += "\n  | scale(1.10, 1.10, 1.10)"
             parts[i] += "\n  | move(-1.10, 0, 1.927)"
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
+        if name.startswith(("core_bezel", "core_ring", "core_outer_ring", "core_glow", "core_hot", "core_bolt_")):
+            parts[i] += "\n  | move(0, 0, -3.40)"
+            parts[i] += "\n  | scale(0.88, 1, 0.88)"
+            parts[i] += "\n  | move(0, 0, 3.40)"
     return "\n\n".join(parts) + "\n"
 
 
