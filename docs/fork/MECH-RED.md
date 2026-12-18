@@ -5179,6 +5179,16 @@ unchanged.
 - Free arm hangs wider and still clears the thigh; silhouette is closer to the reference's
   open stance. Not 1:1.
 
+## Round 424 — gun shoulder pitched forward to −16° (v0.438)
+
+- Pose pass: `upper_arm_l` −12°→−16° (X axis), moving the gun arm 4° further forward; the
+  elbow stays −20° and the gun/free arm are otherwise unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`a40673a5…69163a66`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Gun arm reaches further forward; gun muzzle still clears the ground and thigh. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
