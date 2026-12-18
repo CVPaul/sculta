@@ -5209,6 +5209,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Rifle reads more diagonal across the left side; stock still meets the mount. Not 1:1.
 
+## Round 427 — rifle tilted to 24° (v0.441)
+
+- Shape pass: gun-body Y rotation about the forearm mount 20°→24°, angling the barrel further
+  outward/down; mount, hand and arm unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`83d7164e…3690cc725`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Rifle now sits diagonally across the left side; stock still reads as attached. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
