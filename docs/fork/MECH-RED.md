@@ -3109,6 +3109,17 @@ unchanged.
 - The sensor lens now has a retaining ring, but the back silhouette remains simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 243 — exhaust cap bolts (v0.258)
+
+- Added two small steel bolts on each backpack exhaust cap. Static with the torso.
+- The model is now **1276 parts**; rig checks report **12 joints, 1275 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`c8c58fe2…c5160af2`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1304 parts** (1275 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  was checked.
+- The exhaust caps now have fasteners, but they are small in the hero view. Still a blockout,
+  not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
