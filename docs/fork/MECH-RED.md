@@ -5974,6 +5974,15 @@ unchanged.
   Sky/hero script exit 0; picture retains blue breaks and warmer clouds with more structure.
 - Not 1:1.
 
+## Round 501 — pelvis front/codpiece group reduced 8% (v0.515)
+
+- Proportion pass: `pelvis_front` and `codpiece_*` scaled X/Z 0.92 about z=2.20; hip skirts,
+  thighs and pelvis side plates unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`8b5eabfd…b4d6035`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
+- Center groin plate is less dominant; leg root still covered. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

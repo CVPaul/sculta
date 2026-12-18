@@ -1500,6 +1500,12 @@ def build():
             parts[i] += f"\n  | move({v(-0.54 * side)}, 0, 0)"
             parts[i] += "\n  | scale(1.00, 1, 1)"
             parts[i] += f"\n  | move({v(0.54 * side)}, 0, 0)"
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
+        if name.startswith(("pelvis_front", "codpiece_")):
+            parts[i] += "\n  | move(0, 0, -2.20)"
+            parts[i] += "\n  | scale(0.92, 1, 0.92)"
+            parts[i] += "\n  | move(0, 0, 2.20)"
     return "\n\n".join(parts) + "\n"
 
 
