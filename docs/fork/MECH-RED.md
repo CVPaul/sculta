@@ -3456,6 +3456,19 @@ unchanged.
 - The shoulder vents are now a more visible reference feature, but the overall model is still
   a blockout. Not 1:1.
 
+## Round 273 — hip skirts moved outboard and angled lower edge (v0.287)
+
+- Shape pass: the thickened thighs had buried the hip skirt plates, so the outer skirt assembly
+  was moved out to x 0.915 m (plate, seam, bolts, side backing/bar) and a tilted lower flange
+  (0.035×0.25×0.09 m, −15°) was added at the skirt bottom. No other parts changed.
+- Model is now **1311 parts**; rig checks report **12 joints, 1310 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`071b5094…bf276984`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1339 parts** (1310 mech + 29 env);
+  the 1024 hero and local comparison were rebuilt; eval and render exit 0. An arms-raised pose
+  was rendered to confirm the hip skirt is attached and reads on the thigh.
+- The hip skirts now sit outside the thigh and have an angled lower edge, closer to the
+  reference; the arms still cover them in the default hero pose. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
