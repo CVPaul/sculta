@@ -519,6 +519,10 @@
         "waist_side_backing_r",
         "waist_side_bar_l",
         "waist_side_bar_r",
+        "waist_side_bolt_a_l",
+        "waist_side_bolt_a_r",
+        "waist_side_bolt_b_l",
+        "waist_side_bolt_b_r",
         "waist_side_plate_l",
         "waist_side_plate_r"
       ]

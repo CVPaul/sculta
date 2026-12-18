@@ -2789,6 +2789,17 @@ unchanged.
 - The thigh layer now has fasteners, but the leg silhouette is still simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 214 — waist side bolts (v0.229)
+
+- Added two steel bolts on the outer face of each waist side plate, above the slots. Static with
+  the torso.
+- The model is now **1200 parts**; rig checks report **12 joints, 1199 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`7d180e54…fc290f37`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1228 parts** (1199 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The waist side plates now have fasteners, but they are mostly hidden by the arms in the hero
+  view. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
