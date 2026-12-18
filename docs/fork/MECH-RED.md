@@ -5280,6 +5280,18 @@ unchanged.
 - Rifle is strongly diagonal; stock still sits at the forearm mount without a visible gap.
   Not 1:1.
 
+## Round 434 — gun 40° rejected; head pitch to −8° (v0.448)
+
+- Test/pass: gun tilt 36°→40° put the muzzle at/over the hero's left frame edge, so it was
+  returned to 36°. Head pitch then went −6°→−8° about neck z=4.0; the neck/collar were untouched.
+  No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`12f9ff02…696ccb8ac6`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Downward gaze is stronger; the rifle stays inside the hero frame. The studio pose render
+  crops the muzzle at this angle (view-only). Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

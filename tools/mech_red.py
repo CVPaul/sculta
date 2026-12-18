@@ -745,7 +745,7 @@ def build():
             parts[i] += f"\n  | move(0, 0, {v(4.15)})"
             parts[i] += "\n  | move(0, -0.06, 0.02)"
             parts[i] += "\n  | move(0, 0, -4.0)"
-            parts[i] += "\n  | rot(-6.0, 0, 0)"
+            parts[i] += "\n  | rot(-8.0, 0, 0)"
             parts[i] += "\n  | move(0, 0, 4.0)"
         parts[i] += f"\n  | move(0, 0, {v(-HEAD_DROP)})"
 
@@ -1455,7 +1455,7 @@ def build():
         if m and name.startswith("finger_") and not name.startswith(("finger_grip_", "finger_trigger_")):
             yj = (-0.15, -0.07, 0.01, 0.09)[int(m.group(1)) - 1]
             parts[i] += f"\n  | move(0, {v(-yj)}, {v(-1.72)})"
-            parts[i] += "\n  | rot(-6.0, 0, 0)"
+            parts[i] += "\n  | rot(-8.0, 0, 0)"
             parts[i] += f"\n  | move(0, {v(yj)}, {v(1.72)})"
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
