@@ -768,7 +768,7 @@ def build():
             ], 0.012, "steel"))
             add(bevel_box(f"pad_rear_clamp_{tag}{k}", (0.03, 0.05, 0.04), (1.15 * side + xo * 1.4, 0.35, 3.45), 0.008, "frame"))
         add(bevel_box("socket_" + tag, (0.28, 0.42, 0.40), (0.86 * side, 0, 3.54), 0.05, "frame"))
-        add(pauldron_cap("pauldron_" + tag, side, 1.04, 3.56, power=3.6,
+        add(pauldron_cap("pauldron_" + tag, side, 1.04, 3.56, power=3.8,
                          cutouts=[(0.12, 0.28, 0.18, -0.10, -0.32, 0.12),
                                   (0.12, 0.28, 0.17, -0.10, -0.32, 0.205)]))
         add(pauldron_cap("pad_top_" + tag, side, 1.04, 3.56, x0=0.0, x1=0.28,
