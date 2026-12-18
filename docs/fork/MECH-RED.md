@@ -5729,6 +5729,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Helmet/neck balance now reads closer to the reference's head-to-shoulder ratio. Not 1:1.
 
+## Round 476 — head narrowed and heightened (v0.490)
+
+- Proportion pass: head scale (1.47,1.47,1.44)→(1.35,1.35,1.55), about 8% narrower and 8%
+  taller, to match the reference's tall helmet; head height 0.09, pitch and y unchanged. No
+  new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`f9acb979…3ecdc828d`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Helmet is now taller/narrower, matching the reference's head silhouette better. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

@@ -741,7 +741,7 @@ def build():
         name = parts[i].split("=", 1)[0].strip()
         if not name.startswith("neck"):
             parts[i] += f"\n  | move(0, 0, {v(-4.15)})"
-            parts[i] += "\n  | scale(1.47, 1.47, 1.44)"
+            parts[i] += "\n  | scale(1.35, 1.35, 1.55)"
             parts[i] += f"\n  | move(0, 0, {v(4.15)})"
             parts[i] += "\n  | move(0, -0.06, 0.09)"
             parts[i] += "\n  | move(0, 0, -4.0)"
