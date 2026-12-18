@@ -1186,6 +1186,8 @@ def build():
         add(cyl("knee_hinge_in_" + tag, 0.10, 0.04, (x - 0.24 * side, 0, 1.30), "x", "frame", segs=24))
         add(cyl("knee_hinge_bolt_" + tag, 0.028, 0.06, (x + 0.265 * side, 0, 1.30), "x", "steel", segs=14))
         add(cyl("knee_hinge_bolt_in_" + tag, 0.028, 0.06, (x - 0.265 * side, 0, 1.30), "x", "steel", segs=14))
+        add(torus("knee_hinge_ring_out_" + tag, 0.072, 0.012, (x + 0.262 * side, 0, 1.30), "steel", axis="x", segs=24, rings=10))
+        add(torus("knee_hinge_ring_in_" + tag, 0.072, 0.012, (x - 0.262 * side, 0, 1.30), "steel", axis="x", segs=24, rings=10))
         add(bevel_box("knee_trim_" + tag, (0.18, 0.04, 0.10), (x, -0.365, 1.28), 0.02, "red_dark"))
         add(bevel_box("knee_rear_plate_" + tag, (0.28, 0.06, 0.30), (x, 0.24, 1.30), 0.02, "red_dark",
                       cutouts=[(0.10, 0.20, 0.12, 0.0, 0.0, 0.0)]))
@@ -1592,7 +1594,7 @@ def rig(part_names, pose_test=False):
             f"shin_lower_side_bar_{tag}", f"shin_lower_side_bolt_a_{tag}", f"shin_lower_side_bolt_b_{tag}", f"shin_rear_hose_{tag}1", f"shin_rear_hose_{tag}2",
             f"shin_rear_clamp_{tag}1", f"shin_rear_clamp_{tag}2", f"boot_cuff_{tag}", f"shin_cuff_bolt_a_{tag}", f"shin_cuff_bolt_b_{tag}",
             f"knee_hinge_out_{tag}", f"knee_hinge_in_{tag}", f"knee_hinge_bolt_{tag}",
-            f"knee_hinge_bolt_in_{tag}", f"shin_bolt_b_{tag}",
+            f"knee_hinge_bolt_in_{tag}", f"knee_hinge_ring_out_{tag}", f"knee_hinge_ring_in_{tag}", f"shin_bolt_b_{tag}",
             f"knee_cuff_lower_{tag}", f"knee_lower_bolt_a_{tag}", f"knee_lower_bolt_b_{tag}",
         ]
         ankle = [

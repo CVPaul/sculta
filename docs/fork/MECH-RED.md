@@ -3177,6 +3177,18 @@ unchanged.
 - The pod hose clamps now have fasteners, but they are small in the hero view. Still a
   blockout, not 1:1.
 
+## Round 249 — knee hinge rings (v0.264)
+
+- Added a steel ring around the outer and inner knee hinge faces, suggesting a bearing seat.
+  All four are in the shin carries. A carry registration edit initially missed; fixed and
+  re-ran the checks.
+- The model is now **1290 parts**; rig checks report **12 joints, 1289 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`153c7857…d3a1413e`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1318 parts** (1289 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The knee hinges now have bearing rings, but the leg silhouette remains simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
