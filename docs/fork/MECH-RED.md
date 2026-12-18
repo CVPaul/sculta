@@ -5472,6 +5472,17 @@ unchanged.
 - Open palm/fingers are larger and more prominent; wrist still meets the hand and the thigh
   clearance remains. Not 1:1.
 
+## Round 452 — wear map density increased one step (v0.466)
+
+- Material pass: scattered chips 200→220, scuff clusters 55→65, scratches 180→220, specks
+  430→480, and large cluster count 20→22; base colour and ORM logic otherwise unchanged. Wear
+  PNGs regenerated. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`d493a614…2364fe6`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Chips and scratches are denser, closer to the reference's heavily worn paint. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
