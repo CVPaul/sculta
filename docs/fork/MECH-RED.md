@@ -4259,6 +4259,16 @@ unchanged.
   and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Ankles are cleaner; the foot/ankle silhouette still reads simple. Not 1:1.
 
+## Round 341 — brow changed to dark red (v0.355)
+
+- Material pass: the `brow` bar changed from `red` to `red_dark`; geometry, size and position
+  unchanged. The eye slits now read more strongly against the visor shade.
+- Model remains **1176 parts**; rig **14 joints, 1175 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`e870c0c3…b2c3fdfd`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1204 parts** (1175 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The brow is less of a bright plank; the face still has more parts than the reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
