@@ -5822,6 +5822,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Helmet is now more faceted, matching the rest of the hard-surface shell. Not 1:1.
 
+## Round 485 — side-view verification; side camera added (v0.499)
+
+- Verification: added `sandbox/mechR-side-cam.json` (gun-side profile) and rendered
+  `sandbox/mechR-side.png` with the same studio lighting as the pose. No geometry change.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**; `desert.pipe` remains
+  **1198 parts**. Side check shows shoulder pad, gun arm, back mounts, hip skirt and ankle/foot
+  connectivity clean; no floating shells or visible gaps. Strict eval/render prior results
+  unchanged.
+- This is an evidence artifact for the long 1:1 pass, not a completion claim.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
