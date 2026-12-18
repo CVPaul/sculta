@@ -4049,6 +4049,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Head/chest ratio is closer; further growth risks a bobblehead look. Not 1:1.
 
+## Round 323 — upper-arm bolts removed (v0.337)
+
+- Arm cleanup: removed the eight front/rear upper-arm bolt parts (two `upper_rear_bolt`, two
+  `upper_seam_bolt` per side) and their upper-arm carries entries. Backing, seam, vent, hose
+  and cuff details remain.
+- Model is now **1218 parts**; rig **14 joints, 1217 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`e2914df7…f7e8eb0f`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1246 parts** (1217 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The upper arms are cleaner; they still lack the reference's sculpted plate transitions. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
