@@ -1410,6 +1410,12 @@ def build():
             parts[i] += f"\n  | move({v(-0.47 * side)}, 0, {v(-hip_pivot_z)})"
             parts[i] += f"\n  | rot(0, {v(-6.0 * side)}, 0)"
             parts[i] += f"\n  | move({v(0.47 * side)}, 0, {v(hip_pivot_z)})"
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
+        if name.startswith(("finger_", "thumb_")) and "_r" in name:
+            parts[i] += f"\n  | move(0, 0, {v(-1.72)})"
+            parts[i] += "\n  | scale(1, 1, 1.10)"
+            parts[i] += f"\n  | move(0, 0, {v(1.72)})"
     return "\n\n".join(parts) + "\n"
 
 

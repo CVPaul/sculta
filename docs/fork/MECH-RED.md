@@ -4453,6 +4453,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Knees are less pill-like; the guard silhouette is still simpler than the reference. Not 1:1.
 
+## Round 358 — free-hand fingers lengthened 10% (v0.372)
+
+- Detail pass: all `finger_*_r*` and `thumb_*_r*` parts (the open hand) scaled 1.10× in Z
+  about z 1.72, keeping the knuckle line attached while extending the fingers by about 3–4 cm.
+  Gun-hand fingers unchanged. No new parts.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`a6fd3d1f…baf7c1bf`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The open hand is more readable; fingers still point straight down rather than splayed. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
