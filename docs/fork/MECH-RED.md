@@ -4335,6 +4335,17 @@ unchanged.
 - The free hand clears the thigh a little more, closer to the reference open-hand silhouette;
   the arm is still nearly vertical. Not 1:1.
 
+## Round 348 — shoulder pads tilted outward 6° (v0.362)
+
+- Reference feature: all `pad_*` parts were rotated about each shoulder axis (x ±1.03,
+  z 3.55) by ±6° in Y, lowering the outer lip while keeping the inner edge nearly fixed.
+  This slopes the pauldrons like the reference; no new parts.
+- Model remains **1172 parts**; rig **14 joints, 1171 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`5f9c513f…0e1e4e20`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1200 parts** (1171 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The shoulder line now runs down and out; pads still overlap arms but no visible clash. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
