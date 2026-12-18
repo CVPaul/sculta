@@ -2724,6 +2724,17 @@ unchanged.
 - The outer shoulder now has a lower trim, but the overall silhouette remains simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 208 — gun shroud vents (v0.223)
+
+- Added a black vent backing plate and three steel grille bars on the front of the gun barrel
+  shroud. All are in `GUN_PARTS` and move with the gun hand.
+- The model is now **1178 parts**; rig checks report **12 joints, 1177 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`c30fd8a7…bfe37758`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1206 parts** (1177 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The barrel shroud now has grille detail, but it is partly hidden in the hero view. Still a
+  blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
