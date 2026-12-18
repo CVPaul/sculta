@@ -4698,6 +4698,17 @@ unchanged.
 - Hip armor and chest plates read crisper; the overall forms are still simpler than the
   reference. Not 1:1.
 
+## Round 379 — shoulder pads tilted to 10° (v0.393)
+
+- Shape pass: shoulder-pad tilt 9°→10°. The top rim still closes cleanly at 10°, while 11°
+  had exposed the inner opening, so 10° is the current clean limit. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`aee1dac7…bfb77499f`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Shoulders slope a touch more than the 9° state while staying closed; still less sloped than
+  the reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

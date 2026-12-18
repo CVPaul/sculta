@@ -1419,7 +1419,7 @@ def build():
         if name.startswith("pad_"):
             side = -1 if "_l" in name else 1
             parts[i] += f"\n  | move({v(-1.03 * side)}, 0, {v(-3.55)})"
-            parts[i] += f"\n  | rot(0, {v(9.0 * side)}, 0)"
+            parts[i] += f"\n  | rot(0, {v(10.0 * side)}, 0)"
             parts[i] += f"\n  | move({v(1.03 * side)}, 0, {v(3.55)})"
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
