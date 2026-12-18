@@ -5899,6 +5899,16 @@ unchanged.
   The new script runs eval_exit=0 and render_exit=0; the brighter key restores paint/chip
   detail under the overcast sky. Not 1:1.
 
+## Round 493 — sky blue gaps and brighter clouds (v0.507)
+
+- Environment pass: zenith (0.27,0.31,0.42)→(0.22,0.38,0.68), horizon→(1.05,1.00,0.90),
+  cloud threshold (0.10,0.95)→(0.14,0.98), clouds→(2.45,2.35,2.20), sun→(1.00,0.80,0.55).
+  HDR regenerated and hero rebuilt via `tools/render_mech_hero.sh`. Model unchanged.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**; `desert.pipe` **1198**.
+  Sky generator and hero script both exit 0; hero eval/render exit 0.
+- Background now has blue breaks and brighter warm clouds like the reference; model counts and
+  geometry untouched. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
