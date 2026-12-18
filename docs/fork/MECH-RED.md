@@ -3429,6 +3429,19 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The feet are shorter and less boot-like; they still are simple blocks. Not 1:1.
 
+## Round 271 — deeper, more forward chest (v0.285)
+
+- Shape pass: moved the chest loft section centers forward (z 3.14/3.34/3.55/3.72 offsets
+  −0.01/−0.02/−0.02/0.00 → −0.04/−0.06/−0.06/−0.03) and increased the base-front depth at
+  z 3.00 (y radius 0.42 → 0.46), so the chest projects further forward in profile. No new
+  parts.
+- Model remains **1307 parts**; rig **12 joints, 1306 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`0d2169e9…51adf131`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1335 parts** (1306 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The chest now has more forward mass; it still lacks the reference's sculpted chest armor.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
