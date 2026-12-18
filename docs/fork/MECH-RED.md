@@ -5800,6 +5800,18 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Chest reads more faceted/hard-surface; core and ports stay clean. Not 1:1.
 
+## Round 483 — limb loft powers hardened to 4.4 (v0.497)
+
+- Shape pass: upper-arm frame, forearm, thigh and shin loft powers 4.0→4.4, making the limb
+  shells consistent with the newly hardened chest/pads; all dimensions and plates unchanged.
+  No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`604d7320…716aa83d9`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Limbs read as harder plated shells, closer to the reference's panel look; guards still seat.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
