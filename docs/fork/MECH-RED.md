@@ -5136,6 +5136,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Helmet has a stronger downward gaze; the neck seam still reads clean. Not 1:1.
 
+## Round 420 — shoulder shells at 11°, top caps/trim kept at 10° (v0.434)
+
+- Shape pass: pad shells returned to 11° while `pad_top_*` caps and `pad_face_trim_top_*` stay
+  at 10°. The remaining small inner-top protrusion reads as a hinge/latch detail; the overall
+  pad slope is closer to the reference. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`079e6c38…d5c8e3c4`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Shoulders now slope a degree more; the top latch is small and reads as hardware. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
