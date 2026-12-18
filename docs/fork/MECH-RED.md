@@ -5623,6 +5623,18 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Muzzle points more downward; stock still meets the mount and clears the ground. Not 1:1.
 
+## Round 466 — pad shells tilted to 17°; finger-thickening test reverted (v0.480)
+
+- Test/pass: a finger X-thickness test (1.12 about the hand centre) exposed gaps between
+  finger armor and joints, so it was fully reverted. Pad shells then went 16°→17° with caps
+  and top trim still at 10°. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`e494736c…cf31cf`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Pad slope is closer to the reference wedge; the inner latch is at its readable limit. Fingers
+  remain as in Round 465. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
