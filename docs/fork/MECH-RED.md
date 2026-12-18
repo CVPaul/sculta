@@ -2968,6 +2968,18 @@ unchanged.
 - Both halves of the rear thigh plate now have fasteners, but the leg silhouette remains
   simpler than the reference. Still a blockout, not 1:1.
 
+## Round 230 — calf rear lower bolts (v0.245)
+
+- Added two steel bolts on the lower half of each rear calf plate, below the two upper bolts.
+  All are in the shin carries.
+- The model is now **1247 parts**; rig checks report **12 joints, 1246 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`95acc614…a04f3313`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1275 parts** (1246 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  was checked.
+- Both halves of the rear calf plate now have fasteners, but the leg silhouette remains simpler
+  than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
