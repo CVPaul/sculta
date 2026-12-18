@@ -425,8 +425,7 @@ def build():
     ], (0, 0, 0), "red", power=4.2, n=24, segs=80, smooth=32))
     add(plate_xz("chest_low", mirrored([(-0.30, -0.10), (0.30, -0.10), (0.40, 0.10), (-0.40, 0.10)], 1),
                  0.14, (0, -0.46, 3.07), "red_dark", 0.04))
-    add(bolt("chest_low_bolt_a", -0.18, -0.545, 3.07, r=0.014, h=0.014))
-    add(bolt("chest_low_bolt_b", 0.18, -0.545, 3.07, r=0.014, h=0.014))
+
 
     pec_pts = [
         (-0.28, -0.18), (-0.06, -0.32), (0.18, -0.28), (0.34, -0.14),
@@ -438,12 +437,10 @@ def build():
                       cutouts=[(0.12, 0.09, 0.22, 0.12 * side, -0.06, 0.0)]))
         add(bevel_box("pec_seam_" + tag, (0.50, 0.02, 0.014), (0.40 * side, -0.582, 3.35), 0.004, "frame", rot=(0, -8 * side, 0)))
         add(bevel_box("pec_lower_trim_" + tag, (0.40, 0.03, 0.04), (0.40 * side, -0.565, 3.12), 0.008, "red_dark", rot=(0, -8 * side, 0)))
-        add(bolt("pec_lower_trim_bolt_a_" + tag, 0.40 * side - 0.14, -0.59, 3.12, r=0.014, h=0.014))
-        add(bolt("pec_lower_trim_bolt_b_" + tag, 0.40 * side + 0.14, -0.59, 3.12, r=0.014, h=0.014))
+
         add(bevel_box("pec_line_" + tag, (0.012, 0.02, 0.32), (0.62 * side, -0.578, 3.42), 0.004, "frame"))
 
-        add(bolt("pec_lower_a_" + tag, 0.66 * side, -0.578, 3.18))
-        add(bolt("pec_lower_b_" + tag, 0.24 * side, -0.578, 3.16))
+
         add(bevel_box("pec_vent_frame_" + tag, (0.32, 0.06, 0.09), (0.45 * side, -0.60, 3.55), 0.018, "frame", rot=(0, -24 * side, 0)))
         add(bevel_box("pec_vent_" + tag, (0.25, 0.035, 0.05), (0.45 * side, -0.635, 3.55), 0.012, "glow", rot=(0, -24 * side, 0)))
         add(cyl("pec_port_frame_" + tag, 0.085, 0.06, (0.63 * side, -0.56, 3.62), "y", "frame"))
@@ -473,8 +470,7 @@ def build():
         add(bevel_box("side_waist_clamp_" + tag, (0.05, 0.05, 0.05), (0.645 * side, -0.28, 3.08), 0.01, "frame"))
         for j, z in enumerate((3.44, 3.34, 3.24), start=1):
             add(bevel_box(f"chest_side_slat_{tag}{j}", (0.12, 0.03, 0.025), (0.80 * side, -0.42, z), 0.006, "steel"))
-        add(bolt("bolt_pec_a_" + tag, 0.62 * side, -0.578, 3.60))
-        add(bolt("bolt_pec_b_" + tag, 0.20 * side, -0.578, 3.60))
+
 
         add(bevel_box("flank_" + tag, (0.18, 0.42, 0.42), (0.73 * side, -0.04, 3.05), 0.06, "red",
                       cutouts=[(0.12, 0.20, 0.32, 0.015, -0.20, -0.01)]))

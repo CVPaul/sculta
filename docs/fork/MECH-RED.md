@@ -3959,6 +3959,17 @@ unchanged.
 - The eye area is simpler; the overall face still has more bars than the reference's clean
   visor slit. Not 1:1.
 
+## Round 315 — chest bolts removed (v0.329)
+
+- Chest cleanup: removed 14 small bolt parts — two `chest_low_bolt`, four `pec_lower_trim_bolt`,
+  four `pec_lower` and four `bolt_pec` — leaving the six core inner bolts, the side brackets and
+  the port rings. The chest armor now reads as plates and seams instead of studs.
+- Model is now **1232 parts**; rig **14 joints, 1231 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`0fc9131c…8b6a0336`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1260 parts** (1231 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The chest is cleaner; it still lacks the reference's sculpted muscle plates. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
