@@ -5157,6 +5157,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Pad slope is now stronger; the top latch is larger but still reads as hardware. Not 1:1.
 
+## Round 422 — shoulder shells tilted to 13° (v0.436)
+
+- Shape pass: pad shell tilt 12°→13° while `pad_top_*` and `pad_face_trim_top_*` remain at
+  10°. The top latch grows but still reads as hardware. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`a40673a5…69163a66`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Pad slope is now clearly closer to the reference's wedge shoulders; 13° is a practical
+  limit before the latch dominates. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
