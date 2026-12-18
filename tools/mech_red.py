@@ -668,7 +668,8 @@ def build():
         (4.04, 0.23, 0.25, 0.00),
         (4.16, 0.25, 0.26, 0.00),
         (4.27, 0.23, 0.25, 0.00),
-        (4.34, 0.13, 0.14, 0.00),
+        (4.33, 0.18, 0.20, 0.00),
+        (4.39, 0.12, 0.14, 0.00),
     ], (0, -0.015, 0), "red", power=2.4, n=24, segs=64, smooth=42))
     add(bevel_box("faceplate", (0.33, 0.14, 0.16), (0, -0.215, 4.13), 0.045, "frame"))
     add(bevel_box("head_rear_plate", (0.26, 0.06, 0.16), (0, 0.20, 4.14), 0.02, "red_dark",
@@ -732,10 +733,10 @@ def build():
     add(bevel_box("forehead_seam", (0.018, 0.02, 0.15), (0, -0.352, 4.21), 0.005, "red_dark"))
     add(bolt("forehead_bolt_r", 0.075, -0.355, 4.25, r=0.014, h=0.014))
     add(bolt("forehead_bolt_l", -0.075, -0.355, 4.25, r=0.014, h=0.014))
-    add(bevel_box("crest_ridge", (0.04, 0.26, 0.04), (0, -0.01, 4.36), 0.012, "red_dark"))
-    add(bolt("crest_ridge_bolt_a", 0, -0.11, 4.385, r=0.010, h=0.010))
-    add(bolt("crest_ridge_bolt_b", 0, 0.0, 4.39, r=0.010, h=0.010))
-    add(bolt("crest_ridge_bolt_c", 0, 0.10, 4.385, r=0.010, h=0.010))
+    add(bevel_box("crest_ridge", (0.04, 0.26, 0.04), (0, -0.01, 4.41), 0.012, "red_dark"))
+    add(bolt("crest_ridge_bolt_a", 0, -0.11, 4.435, r=0.010, h=0.010))
+    add(bolt("crest_ridge_bolt_b", 0, 0.0, 4.44, r=0.010, h=0.010))
+    add(bolt("crest_ridge_bolt_c", 0, 0.10, 4.435, r=0.010, h=0.010))
     add(bevel_box("mouth_vent", (0.22, 0.06, 0.045), (0, -0.286, 4.00), 0.012, "black"))
     add(bevel_box("mouth_frame_top", (0.26, 0.04, 0.025), (0, -0.312, 4.025), 0.008, "red_dark"))
     add(bevel_box("mouth_frame_bottom", (0.24, 0.04, 0.025), (0, -0.312, 3.975), 0.008, "red_dark"))

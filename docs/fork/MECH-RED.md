@@ -3326,6 +3326,17 @@ unchanged.
 - The pauldron is now a broader slab, closer to the reference's flat shoulder shells, but the
   chest/backpack depth and head still need work; not 1:1.
 
+## Round 262 — taller head crown (v0.276)
+
+- Shape pass: raised the head crown (new intermediate loft point at z 4.33, top at 4.39; was
+  4.34) and moved the central crest ridge and its three bolts up to match. No new parts.
+- Model remains **1307 parts**; rig **12 joints, 1306 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`21a9384e…0f04200a`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1335 parts** (1306 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. A head crop and side view were checked.
+- The head is now wider and taller, but its structure is still much simpler than the
+  reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
