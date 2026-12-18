@@ -4628,6 +4628,17 @@ unchanged.
 - The rifle is more diagonal and closer to the reference carry; shoulder shells stay clean at
   9°. Not 1:1.
 
+## Round 373 — chest loft squared to power 5.0 (v0.387)
+
+- Shape pass: the main chest loft exponent raised 4.2→5.0, making the torso cross-section
+  flatter/slab-like like the reference; chest plates, core and collar unchanged. No new parts.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`874cc19f…575509cb`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Torso now reads a little more faceted; the front plates still sit on the shell. Chest still
+  lacks the reference's V-taper. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
