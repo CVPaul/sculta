@@ -3065,6 +3065,17 @@ unchanged.
 - The codpiece lower cap now has fasteners, but the pelvis region remains simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 239 — codpiece ridge bolts (v0.254)
+
+- Added two small steel bolts along the central codpiece ridge at z 2.14 and 2.26 m. Static
+  with the torso.
+- The model is now **1267 parts**; rig checks report **12 joints, 1266 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`d148e942…3e81fc45`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1295 parts** (1266 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The codpiece ridge now has fasteners, but the pelvis region remains simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
