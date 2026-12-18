@@ -690,6 +690,9 @@ def build():
     add(bolt("forehead_bolt_r", 0.075, -0.355, 4.25, r=0.014, h=0.014))
     add(bolt("forehead_bolt_l", -0.075, -0.355, 4.25, r=0.014, h=0.014))
     add(bevel_box("crest_ridge", (0.04, 0.26, 0.04), (0, -0.01, 4.36), 0.012, "red_dark"))
+    add(bolt("crest_ridge_bolt_a", 0, -0.11, 4.385, r=0.010, h=0.010))
+    add(bolt("crest_ridge_bolt_b", 0, 0.0, 4.39, r=0.010, h=0.010))
+    add(bolt("crest_ridge_bolt_c", 0, 0.10, 4.385, r=0.010, h=0.010))
     add(bevel_box("mouth_vent", (0.22, 0.06, 0.045), (0, -0.286, 4.00), 0.012, "black"))
     add(bevel_box("mouth_frame_top", (0.26, 0.04, 0.025), (0, -0.312, 4.025), 0.008, "red_dark"))
     add(bevel_box("mouth_frame_bottom", (0.24, 0.04, 0.025), (0, -0.312, 3.975), 0.008, "red_dark"))
@@ -1406,7 +1409,7 @@ def rig(part_names, pose_test=False):
         "eye_rim_bottom_r", "eye_rim_bottom_l",
         "mouth_frame_top", "mouth_frame_bottom", "mouth_frame_side_r", "mouth_frame_side_l",
         "ear_hose_r", "ear_hose_l", "neck_gasket", "neck_bellows_a", "neck_bellows_b",
-        "forehead_seam", "forehead_bolt_r", "forehead_bolt_l", "crest_ridge", "ear_bracket_r", "ear_bracket_l",
+        "forehead_seam", "forehead_bolt_r", "forehead_bolt_l", "crest_ridge", "crest_ridge_bolt_a", "crest_ridge_bolt_b", "crest_ridge_bolt_c", "ear_bracket_r", "ear_bracket_l",
         "ear_bracket_bolt_r", "ear_bracket_bolt_l",
         "head_rear_plate", "head_rear_backing", "head_rear_bar",
         "head_rear_bolt_a", "head_rear_bolt_b",

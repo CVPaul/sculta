@@ -2845,6 +2845,16 @@ unchanged.
 - The upper temples now have fasteners, but the head silhouette is still simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 219 — crest ridge bolts (v0.234)
+
+- Added three small steel bolts along the top central crest ridge. All are in the head carries.
+- The model is now **1214 parts**; rig checks report **12 joints, 1213 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`8dacff49…0afc63d6`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1242 parts** (1213 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The crest ridge now has fasteners, but they sit on top and are mostly hidden from the hero
+  view. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
