@@ -82,8 +82,8 @@ def main():
     )
 
     # Sky gradient and ground bounce.
-    zenith = np.array([0.16, 0.38, 0.95])
-    horizon = np.array([0.90, 1.02, 1.20])
+    zenith = np.array([0.27, 0.31, 0.42])
+    horizon = np.array([1.04, 0.97, 0.85])
     sand_horizon = np.array([0.58, 0.44, 0.29])
     sand_nadir = np.array([0.12, 0.08, 0.05])
     elev = np.clip(z, 0.0, 1.0)
@@ -103,12 +103,12 @@ def main():
     )
     n /= n.std() + 1e-12
     band = smoothstep(0.0, 0.04, 0.5 - vv) * smoothstep(0.0, 0.08, vv)
-    cloud = band * smoothstep(0.22, 1.02, n)
+    cloud = band * smoothstep(0.10, 0.95, n)
     # The renderer's equirect azimuth does not match the preview mapping one to
     # one, so do not carve a clear window at a guessed u: let clouds be scattered
     # across the whole sky and keep the coverage moderate instead.
     shade = 0.70 + 0.30 * smoothstep(-0.8, 1.0, fft_noise(rng, 16.0))
-    cloud_col = np.array([2.25, 2.28, 2.36])[None, None, :] * shade[..., None]
+    cloud_col = np.array([2.35, 2.22, 2.05])[None, None, :] * shade[..., None]
     colour = colour * (1.0 - cloud[..., None]) + cloud_col * cloud[..., None]
 
     # Soft sun along the camera-relative key direction.
@@ -124,7 +124,7 @@ def main():
     )
     dot = np.clip(dirs @ key_dir, 0.0, 1.0)
     sun = 0.25 * dot ** 8 + 7.0 * dot ** 200
-    colour += (z > 0.0)[..., None] * sun[..., None] * np.array([1.0, 0.80, 0.55])[None, None, :]
+    colour += (z > 0.0)[..., None] * sun[..., None] * np.array([1.0, 0.78, 0.52])[None, None, :]
 
     colour = np.clip(colour, 0.0, 1e6)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

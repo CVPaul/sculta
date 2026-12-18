@@ -5853,6 +5853,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Collar mass is slimmer around the neck; hose/clamp attachment still holds. Not 1:1.
 
+## Round 488 — overcast warm sky pass (v0.502)
+
+- Environment pass: `desert_sky.py` zenith (0.16,0.38,0.95)→(0.27,0.31,0.42), horizon
+  (0.90,1.02,1.20)→(1.04,0.97,0.85), cloud threshold (0.22,1.02)→(0.10,0.95), cloud colour
+  warmed to (2.35,2.22,2.05), sun warmed to (1.00,0.78,0.52). Sky HDR regenerated and hero
+  re-rendered. Model geometry unchanged.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**; `desert.pipe` **1198**.
+  Sky generation exit 0; hero eval/render exit 0. Cloud/overcast mood is closer to the
+  reference while the red paint stays readable. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
