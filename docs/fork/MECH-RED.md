@@ -4115,6 +4115,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Feet are less slab-like; they still read as simple blocks. Not 1:1.
 
+## Round 329 — shin bolts removed (v0.343)
+
+- Leg cleanup: removed the eight shin bolt parts (two `shin_seam_bolt`, two `shin_lower_bolt`
+  per side) and their shin carries entries. Seams, plates, vents, side bolts and knee bolts
+  remain.
+- Model is now **1194 parts**; rig **14 joints, 1193 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`8d1bd107…b97376d0`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1222 parts** (1193 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The shins are cleaner; they still lack the reference's layered calf armor. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

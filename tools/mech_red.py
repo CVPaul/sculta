@@ -1207,8 +1207,7 @@ def build():
         add(bevel_box("shin_seam_" + tag, (0.36, 0.02, 0.012), (0.54 * side, -0.435, 0.88), 0.004, "frame"))
         add(bevel_box("shin_side_seam_" + tag, (0.012, 0.02, 0.28), (0.70 * side, -0.435, 0.84), 0.004, "frame"))
         add(bolt("shin_side_seam_bolt_" + tag, 0.70 * side, -0.445, 0.72, r=0.012, h=0.012))
-        add(bolt("shin_seam_bolt_a_" + tag, 0.54 * side - 0.14, -0.445, 0.88, r=0.012, h=0.012))
-        add(bolt("shin_seam_bolt_b_" + tag, 0.54 * side + 0.14, -0.445, 0.88, r=0.012, h=0.012))
+
         add(bevel_box("shin_venting_backing_" + tag, (0.15, 0.06, 0.24), (0.54 * side, -0.32, 0.72), 0.01, "frame"))
         for j, xo in enumerate((-0.06, 0.06), start=1):
             add(bevel_box(f"shin_inner_bar_{tag}{j}", (0.012, 0.02, 0.18), (0.54 * side + xo, -0.395, 0.72), 0.003, "steel"))
@@ -1225,8 +1224,7 @@ def build():
         add(bevel_box("shin_cuff_lower_" + tag, (0.30, 0.08, 0.08), (0.54 * side, -0.42, 0.46), 0.02, "red_dark"))
         add(bevel_box("shin_lower_plate_" + tag, (0.26, 0.10, 0.16), (0.54 * side, -0.36, 0.60), 0.02, "red_dark",
                       cutouts=[(0.10, 0.16, 0.05, 0.0, 0.0, 0.0)]))
-        add(bolt("shin_lower_bolt_a_" + tag, 0.54 * side - 0.08, -0.42, 0.62, r=0.013, h=0.013))
-        add(bolt("shin_lower_bolt_b_" + tag, 0.54 * side + 0.08, -0.42, 0.62, r=0.013, h=0.013))
+
         add(bevel_box("shin_lower_seam_" + tag, (0.012, 0.02, 0.12), (0.54 * side, -0.425, 0.60), 0.004, "frame"))
         add(bevel_box("shin_lower_backing_" + tag, (0.12, 0.04, 0.09), (0.54 * side, -0.30, 0.60), 0.008, "frame"))
         add(bevel_box("shin_lower_bar_" + tag, (0.08, 0.02, 0.02), (0.54 * side, -0.415, 0.60), 0.004, "steel"))
@@ -1599,14 +1597,14 @@ def rig(part_names, pose_test=False):
             f"knee_venting_backing_{tag}", f"knee_inner_bar_{tag}", f"knee_side_plate_{tag}", f"knee_trim_{tag}",
             f"knee_rear_plate_{tag}", f"knee_rear_bar_{tag}",
             f"knee_cuff_top_{tag}", f"knee_cuff_bolt_a_{tag}", f"knee_cuff_bolt_b_{tag}",
-            f"shin_plate_{tag}", f"shin_layer_{tag}", f"shin_seam_{tag}", f"shin_seam_bolt_a_{tag}",
-            f"shin_seam_bolt_b_{tag}", f"shin_side_seam_{tag}", f"shin_side_seam_bolt_{tag}", f"shin_venting_backing_{tag}",
+            f"shin_plate_{tag}", f"shin_layer_{tag}", f"shin_seam_{tag}",
+            f"shin_side_seam_{tag}", f"shin_side_seam_bolt_{tag}", f"shin_venting_backing_{tag}",
             f"shin_inner_bar_{tag}1", f"shin_inner_bar_{tag}2", f"calf_{tag}", f"shin_bolt_a_{tag}",
             f"calf_rear_plate_{tag}", f"calf_rear_bolt_a_{tag}", f"calf_rear_bolt_b_{tag}", f"calf_rear_bolt_c_{tag}", f"calf_rear_bolt_d_{tag}", f"calf_rear_bar_{tag}",
             f"shin_side_base_{tag}", f"shin_side_plate_{tag}", f"shin_side_bolt_a_{tag}", f"shin_side_bolt_b_{tag}",
             f"shin_side_vent_backing_{tag}", f"shin_side_vent_bar_{tag}",
             f"shin_side_inner_base_{tag}", f"shin_side_inner_plate_{tag}",
-            f"shin_cuff_lower_{tag}", f"shin_lower_plate_{tag}", f"shin_lower_bolt_a_{tag}", f"shin_lower_bolt_b_{tag}", f"shin_lower_seam_{tag}", f"shin_lower_backing_{tag}",
+            f"shin_cuff_lower_{tag}", f"shin_lower_plate_{tag}", f"shin_lower_seam_{tag}", f"shin_lower_backing_{tag}",
             f"shin_lower_bar_{tag}", f"shin_lower_side_{tag}", f"shin_lower_side_backing_{tag}",
             f"shin_lower_side_bar_{tag}", f"shin_lower_side_bolt_a_{tag}", f"shin_lower_side_bolt_b_{tag}", f"shin_rear_hose_{tag}1", f"shin_rear_hose_{tag}2",
             f"shin_rear_clamp_{tag}1", f"shin_rear_clamp_{tag}2", f"boot_cuff_{tag}", f"shin_cuff_bolt_a_{tag}", f"shin_cuff_bolt_b_{tag}",
