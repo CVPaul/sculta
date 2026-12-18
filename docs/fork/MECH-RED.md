@@ -4900,6 +4900,17 @@ unchanged.
 - Chest has more front-to-back volume while the pectoral plates and core still read; the side
   profile is fuller. Not 1:1.
 
+## Round 398 — chest depth increased another 2 cm (v0.412)
+
+- Shape pass: chest loft depth radii 0.48/0.48/0.52/0.56/0.52/0.44 →
+  0.50/0.50/0.54/0.58/0.54/0.46; widths/heights and all plates unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`9e2e1cc9…852c6de5`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Chest volume is deeper again; core and pectoral plates still read. Further depth would start
+  burying the surface details. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
