@@ -3878,6 +3878,18 @@ unchanged.
 - Both elbows now have a slight bend; the hands are still static and the gun-hand grip is
   straight. Not 1:1.
 
+## Round 308 — red eye divider (v0.322)
+
+- Reference pass: the `eye_bridge` center was still emissive, making the eyes one continuous
+  yellow band. Changed it from `glow` to `red_dark`, so two separate slanted orange eyes now
+  read with a red center divider, as in the reference. No new parts.
+- Model remains **1286 parts**; rig **14 joints, 1285 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`ce5ca476…0984b76c`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1314 parts** (1285 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The visor now reads as two eyes; the helmet is still more angular than the reference's dome.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
