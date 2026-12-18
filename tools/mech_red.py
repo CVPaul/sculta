@@ -1374,6 +1374,16 @@ def build():
         name = element.split("=", 1)[0].strip()
         if name.startswith("pad_"):
             parts[i] += "\n  | scale(0.95, 1, 1)"
+    arm_stretch = (
+        "elbow_", "forearm_", "wrist_", "hand_", "finger_", "thumb_",
+        "knuckle_", "grip_", "trigger_", "gun_",
+    )
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
+        if name.startswith(arm_stretch):
+            parts[i] += "\n  | move(0, 0, -2.90)"
+            parts[i] += "\n  | scale(1, 1, 1.08)"
+            parts[i] += "\n  | move(0, 0, 2.90)"
     return "\n\n".join(parts) + "\n"
 
 

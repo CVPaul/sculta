@@ -3761,6 +3761,19 @@ unchanged.
   and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The face is cleaner; the helmet is still blockier than the reference's smooth dome. Not 1:1.
 
+## Round 298 — longer forearms/hands/gun (v0.312)
+
+- Proportion pass: the reference's hands hang lower. Stretched the forearm/wrist/hand/finger/
+  thumb/grip/trigger/elbow/gun group 8% in Z about the elbow (z 2.90 m), lowering the hands
+  and gun muzzle while leaving shoulder and upper arm untouched; the rig pivot stays at the
+  elbow. No new parts.
+- Model remains **1299 parts**; rig **14 joints, 1298 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`a1e8121e…2f34cb10`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1327 parts** (1298 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The hands now reach lower on the thighs and the gun is longer; the arms still lack the
+  reference's articulated wrist/finger pose. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
