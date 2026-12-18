@@ -1132,7 +1132,7 @@ def build():
         ]
         add(torus("thigh_top_cuff_" + tag, 0.31, 0.030, (0.54 * side, 0.0, 2.03), "red_dark", axis="z", segs=48, rings=16))
         add(torus("thigh_top_ring_" + tag, 0.315, 0.012, (0.54 * side, 0.0, 2.065), "steel", axis="z", segs=48, rings=16))
-        add(plate_xz("thigh_plate_" + tag, thigh_pts, 0.14, (x, -0.31, 1.65), "red", 0.05,
+        add(plate_xz("thigh_plate_" + tag, thigh_pts, 0.14, (x, -0.31, 1.65), "red", 0.04,
                       cutouts=[(0.026, 0.16, 0.20, -0.055, -0.10, 0.0),
                                (0.026, 0.16, 0.20, 0.055, -0.10, 0.0)]))
         add(plate_xz("thigh_layer_" + tag, thigh_layer_pts, 0.10, (x, -0.345, 1.80), "red_dark", 0.035))
@@ -1197,7 +1197,7 @@ def build():
             (-0.13, -0.10), (0.13, -0.10), (0.18, 0.02), (0.11, 0.15),
             (-0.11, 0.15), (-0.18, 0.02),
         ]
-        add(plate_xz("shin_plate_" + tag, shin_pts, 0.14, (0.54 * side, -0.36, 0.78), "red", 0.05,
+        add(plate_xz("shin_plate_" + tag, shin_pts, 0.14, (0.54 * side, -0.36, 0.78), "red", 0.04,
                       cutouts=[(0.026, 0.20, 0.20, -0.06, -0.06, 0.0),
                                (0.026, 0.20, 0.20, 0.06, -0.06, 0.0)]))
         add(plate_xz("shin_layer_" + tag, shin_layer_pts, 0.12, (0.54 * side, -0.39, 1.03), "red_dark", 0.04))
