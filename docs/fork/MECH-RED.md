@@ -4203,6 +4203,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Shoulder tops are flatter; the outer shells remain rounded. Not 1:1.
 
+## Round 336 — longer, narrower eye slits (v0.350)
+
+- Reference feature: eye sockets now 0.145×0.070 (was 0.13×0.075), glow eye slits 0.10×0.028
+  (was 0.09×0.032), both rotated ±26° (was ±22°). No new parts.
+- Model remains **1186 parts**; rig **14 joints, 1185 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`5d02e95c…4cf808ca`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1214 parts** (1185 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The eyes read as longer V-like slits; the surrounding brow/jaw remains more mechanical than
+  the reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
