@@ -5084,6 +5084,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Free hand hangs slightly forward and still clears the thigh. Not 1:1.
 
+## Round 415 — free elbow bent to −14° (v0.429)
+
+- Pose pass: `forearm_r` −10°→−14°; shoulder stays −14° outward. No other channels change.
+  No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`d5bb4a10…41c906a5`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Open hand now reaches a little further forward and still clears the thigh. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
