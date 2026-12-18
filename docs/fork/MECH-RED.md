@@ -3738,6 +3738,18 @@ unchanged.
 - Shin/thigh proportion is closer to the reference; legs still read as smooth barrels rather
   than layered armor. Not 1:1.
 
+## Round 296 — thigh-top armor cuffs (v0.310)
+
+- Shape pass: added a red armor cuff (torus radius 0.31 m, tube 0.030 m) and a thin steel
+  ring (0.315/0.012 m) around each thigh top at z 2.03/2.065 m, breaking the smooth
+  thigh-to-hip transition and adding a layered rim like the reference. Both are registered in
+  the thigh carries list.
+- Model is now **1309 parts**; rig **14 joints, 1308 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`3548bfc0…99a8683b`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1337 parts** (1308 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The thigh tops now read as segmented armor; the leg shells are still smooth. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

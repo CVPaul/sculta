@@ -1162,6 +1162,8 @@ def build():
             (-0.14, -0.13), (0.14, -0.13), (0.20, 0.00), (0.14, 0.14),
             (-0.14, 0.14), (-0.20, 0.00),
         ]
+        add(torus("thigh_top_cuff_" + tag, 0.31, 0.030, (0.54 * side, 0.0, 2.03), "red_dark", axis="z", segs=48, rings=16))
+        add(torus("thigh_top_ring_" + tag, 0.315, 0.012, (0.54 * side, 0.0, 2.065), "steel", axis="z", segs=48, rings=16))
         add(plate_xz("thigh_plate_" + tag, thigh_pts, 0.14, (x, -0.31, 1.65), "red", 0.05,
                       cutouts=[(0.026, 0.16, 0.20, -0.055, -0.10, 0.0),
                                (0.026, 0.16, 0.20, 0.055, -0.10, 0.0)]))
@@ -1593,6 +1595,7 @@ def rig(part_names, pose_test=False):
             f"hip_skirt_plate_{tag}", f"hip_skirt_lower_{tag}", f"hip_skirt_bolt_a_{tag}", f"hip_skirt_bolt_b_{tag}", f"hip_skirt_seam_{tag}", f"hip_skirt_seam_bolt_a_{tag}", f"hip_skirt_seam_bolt_b_{tag}",
             f"hip_skirt_rear_plate_{tag}", f"hip_skirt_rear_bolt_a_{tag}", f"hip_skirt_rear_bolt_b_{tag}", f"hip_skirt_rear_backing_{tag}", f"hip_skirt_rear_bar_{tag}",
             f"hip_skirt_side_backing_{tag}", f"hip_skirt_side_bar_{tag}",
+            f"thigh_top_cuff_{tag}", f"thigh_top_ring_{tag}",
             f"thigh_plate_{tag}", f"thigh_layer_{tag}", f"thigh_layer_bolt_a_{tag}", f"thigh_layer_bolt_b_{tag}", f"thigh_layer_seam_{tag}", f"thigh_seam_{tag}", f"thigh_seam_bolt_a_{tag}",
             f"thigh_seam_bolt_b_{tag}", f"thigh_side_seam_{tag}", f"thigh_side_seam_bolt_{tag}",
             f"thigh_venting_backing_{tag}", f"thigh_inner_bar_{tag}1", f"thigh_inner_bar_{tag}2",

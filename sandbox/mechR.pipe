@@ -9024,6 +9024,18 @@ thigh_r = loft([
   | move(0, 0, 0.1200)
   | move(0, 0, 0.0600)
 
+thigh_top_cuff_r = torus(0.3100, 0.0300, segs=48, rings=16)
+  | mat("thigh_top_cuff_r", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
+  | move(0.5400, 0.0000, 2.0300)
+  | move(0, 0, 0.1200)
+  | move(0, 0, 0.0600)
+
+thigh_top_ring_r = torus(0.3150, 0.0120, segs=48, rings=16)
+  | mat("thigh_top_ring_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(0.5400, 0.0000, 2.0650)
+  | move(0, 0, 0.1200)
+  | move(0, 0, 0.0600)
+
 thigh_plate_r = extrude2d([(-0.1700,-0.2600), (0.1700,-0.2600), (0.2400,-0.1400), (0.2500,0.1800), (0.1500,0.2800), (-0.1500,0.2800), (-0.2500,0.1800), (-0.2400,-0.1400)], -0.0700, 0.0700)
   | bevel(all, 0.0500, 2)
   | cut(box(0.0260, 0.1600, 0.2000), at=(-0.0550, -0.1000, 0.0000))
@@ -9938,6 +9950,18 @@ thigh_l = loft([
   | unwrap(tile=1.184)
   | mat("thigh_l", color=(1.0, 1.0, 1.0), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png")
   | move(-0.5200, 0.0000, 0.0000)
+  | move(0, 0, 0.1200)
+  | move(0, 0, 0.0600)
+
+thigh_top_cuff_l = torus(0.3100, 0.0300, segs=48, rings=16)
+  | mat("thigh_top_cuff_l", color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50)
+  | move(-0.5400, 0.0000, 2.0300)
+  | move(0, 0, 0.1200)
+  | move(0, 0, 0.0600)
+
+thigh_top_ring_l = torus(0.3150, 0.0120, segs=48, rings=16)
+  | mat("thigh_top_ring_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | move(-0.5400, 0.0000, 2.0650)
   | move(0, 0, 0.1200)
   | move(0, 0, 0.0600)
 
