@@ -5992,6 +5992,15 @@ unchanged.
   exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
 - Fingers are chunkier and still read as jointed segments; palm/thumb unchanged. Not 1:1.
 
+## Round 503 — thumb cross-sections thickened ~12% (v0.517)
+
+- Detail pass: thumb base/tip and armor pads widened in X/Y at creation (e.g. 0.095/0.075→
+  0.108/0.085), matching the Round-502 fingers; joints/positions unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`56f21357…9a61dca223`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
+- Thumb reads heavier and matches the claw; palm/wrist unchanged. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
