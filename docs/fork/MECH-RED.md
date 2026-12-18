@@ -2923,6 +2923,17 @@ unchanged.
 - Both halves of the waist side plates now have fasteners, but they are mostly hidden by the
   arms in the hero view. Still a blockout, not 1:1.
 
+## Round 226 — hip skirt seams (v0.241)
+
+- Added a vertical frame seam on each hip skirt outer plate (0.012 × 0.02 × 0.26 m at x
+  0.805·side, z 2.17 m) with two small steel bolts. All are in the thigh carries.
+- The model is now **1235 parts**; rig checks report **12 joints, 1234 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`f6561569…4d6f6b1e`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1263 parts** (1234 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The hip skirts now have seams and bolts, but they are mostly hidden by the arms in the hero
+  view. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
