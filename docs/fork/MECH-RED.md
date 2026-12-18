@@ -3279,6 +3279,19 @@ unchanged.
 - This is closer to the reference's single glowing visor than two independent eyes. Still far
   from 1:1, and the head silhouette remains simpler than the reference. Not complete.
 
+## Round 258 — broader, flatter shoulder tops (v0.272)
+
+- Shape pass: widened the pauldron top shell front-to-back (b_base 0.36 → 0.40, b_bump 0.06 →
+  0.10) and lowered/softened the dome slightly (h_base 0.38 → 0.36, h_bump 0.10 → 0.09), so the
+  shoulders read wider and flatter instead of tall and round. No new parts.
+- Model remains **1307 parts**; rig **12 joints, 1306 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`1671d6f3…0fb9c24f`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1335 parts** (1306 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front, back and side views were checked; no
+  new gaps or floating parts.
+- This is only a small silhouette step toward the reference's broad, flat pauldrons. The torso
+  and head still need shape work; not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
