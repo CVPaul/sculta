@@ -3360,6 +3360,18 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Thighs are bulkier; shins, knees and feet still need stronger sculpting. Not 1:1.
 
+## Round 265 — thicker shins (v0.279)
+
+- Shape pass: thickened the shin loft by about 2 cm (half-widths 0.21/0.24/0.28/0.32/0.31/0.27
+  → 0.23/0.26/0.30/0.34/0.33/0.29, front-back similarly), matching the heavier thighs. No new
+  parts.
+- Model remains **1307 parts**; rig **12 joints, 1306 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`d6b6a372…fc95fe0b`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1335 parts** (1306 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Legs now read heavier overall, but knees, feet and sculpted armor detail still lag the
+  reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
