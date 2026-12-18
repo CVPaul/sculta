@@ -4191,6 +4191,18 @@ unchanged.
 - Scratches and chipped paint are more visible, closer to the reference's used finish; the
   overall read is still cleaner/brighter than the concept art. Not 1:1.
 
+## Round 335 — shoulder top shells flattened (v0.349)
+
+- Shape pass: raised only the shoulder-top cap exponent from 3.4 to 3.8. Setting the outer
+  shell to 3.8 first produced a boolean-approximation error and strict eval rolled back
+  (`pad_outer_shell_r`, displaced tool), so that shell stays at 3.4 and the top alone is
+  flatter. No new parts.
+- Model remains **1186 parts**; rig **14 joints, 1185 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`4783f331…40e5bd9e`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1214 parts** (1185 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Shoulder tops are flatter; the outer shells remain rounded. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
