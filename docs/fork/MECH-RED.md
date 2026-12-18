@@ -5928,6 +5928,16 @@ unchanged.
   Hero script eval/render exit 0; muzzle and feet remain inside the frame.
 - Composition reads less cramped, closer to the reference's figure-to-environment ratio. Not 1:1.
 
+## Round 496 — helmet scaled down to 1.20/1.45 (v0.510)
+
+- Proportion pass: head (1.35,1.35,1.55)→(1.20,1.20,1.45), about 11% narrower and 6%
+  shorter; head height offset, pitch and neck unchanged. With the restored bulk, the head is
+  now closer to the reference's head-to-shoulder ratio. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`c2f9e615…6e82254`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
+- Head reads small under the wide shoulders; neck still seats. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
