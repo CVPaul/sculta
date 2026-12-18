@@ -1023,17 +1023,17 @@ def build():
         add(bevel_box("hand_" + tag, hand_size, (1.10 * side, hand_y, 1.80), 0.04, "frame"))
         if side == 1:
             for j, yo in enumerate((-0.12, -0.04, 0.04, 0.12), start=1):
-                add(bevel_box(f"finger_upper_{tag}{j}", (0.075, 0.06, 0.15), (1.10 * side, -0.03 + yo, 1.68), 0.02, "frame"))
-                add(bevel_box(f"finger_lower_{tag}{j}", (0.068, 0.055, 0.14), (1.10 * side, -0.03 + yo, 1.545), 0.018, "frame"))
-                add(bevel_box(f"finger_tip_{tag}{j}", (0.056, 0.046, 0.12), (1.10 * side, -0.03 + yo, 1.415), 0.016, "frame"))
+                add(bevel_box(f"finger_upper_{tag}{j}", (0.085, 0.06, 0.15), (1.10 * side, -0.03 + yo, 1.68), 0.02, "frame"))
+                add(bevel_box(f"finger_lower_{tag}{j}", (0.078, 0.055, 0.14), (1.10 * side, -0.03 + yo, 1.545), 0.018, "frame"))
+                add(bevel_box(f"finger_tip_{tag}{j}", (0.066, 0.046, 0.12), (1.10 * side, -0.03 + yo, 1.415), 0.016, "frame"))
                 add(cyl(f"finger_joint_{tag}{j}", 0.032, 0.08, (1.10 * side, -0.03 + yo, 1.605), "x", "steel", segs=12))
                 add(cyl(f"finger_joint2_{tag}{j}", 0.028, 0.07, (1.10 * side, -0.03 + yo, 1.475), "x", "steel", segs=12))
-                add(bevel_box(f"finger_armor_{tag}{j}", (0.06, 0.022, 0.11), (1.10 * side, -0.073 + yo, 1.685), 0.011, "red_dark"))
-                add(bevel_box(f"finger_lower_armor_{tag}{j}", (0.055, 0.02, 0.10), (1.10 * side, -0.06 + yo, 1.56), 0.01, "red_dark"))
-                add(bevel_box(f"finger_tip_armor_{tag}{j}", (0.045, 0.018, 0.08), (1.10 * side, -0.06 + yo, 1.43), 0.008, "red_dark"))
-                add(bevel_box(f"finger_joint_sleeve_a_{tag}{j}", (0.05, 0.022, 0.03), (1.10 * side, -0.075 + yo, 1.605), 0.006, "red_dark"))
-                add(bevel_box(f"finger_joint_sleeve_b_{tag}{j}", (0.048, 0.022, 0.028), (1.10 * side, -0.075 + yo, 1.475), 0.006, "red_dark"))
-                add(bevel_box(f"finger_tip_pad_{tag}{j}", (0.045, 0.045, 0.02), (1.10 * side, -0.06 + yo, 1.355), 0.006, "black"))
+                add(bevel_box(f"finger_armor_{tag}{j}", (0.07, 0.022, 0.11), (1.10 * side, -0.073 + yo, 1.685), 0.011, "red_dark"))
+                add(bevel_box(f"finger_lower_armor_{tag}{j}", (0.065, 0.02, 0.10), (1.10 * side, -0.06 + yo, 1.56), 0.01, "red_dark"))
+                add(bevel_box(f"finger_tip_armor_{tag}{j}", (0.055, 0.018, 0.08), (1.10 * side, -0.06 + yo, 1.43), 0.008, "red_dark"))
+                add(bevel_box(f"finger_joint_sleeve_a_{tag}{j}", (0.058, 0.022, 0.03), (1.10 * side, -0.075 + yo, 1.605), 0.006, "red_dark"))
+                add(bevel_box(f"finger_joint_sleeve_b_{tag}{j}", (0.056, 0.022, 0.028), (1.10 * side, -0.075 + yo, 1.475), 0.006, "red_dark"))
+                add(bevel_box(f"finger_tip_pad_{tag}{j}", (0.055, 0.045, 0.02), (1.10 * side, -0.06 + yo, 1.355), 0.006, "black"))
             add(bevel_box("thumb_" + tag, (0.085, 0.075, 0.22), (1.02 * side, -0.20, 1.74), 0.022, "frame", rot=(-15, 0, 0)))
             add(bevel_box("thumb_armor_" + tag, (0.06, 0.022, 0.12), (1.02 * side, -0.245, 1.74), 0.011, "red_dark", rot=(-15, 0, 0)))
             add(cyl("thumb_joint_" + tag, 0.03, 0.06, (1.02 * side, -0.22, 1.655), "x", "steel", segs=14))
@@ -1049,8 +1049,8 @@ def build():
             add(cyl("knuckle_bolt_" + tag, 0.018, 0.016, (1.10 * side, -0.225, 1.74), "y", "steel", segs=12))
         else:
             for j, yo in enumerate((-0.08, -0.02, 0.04, 0.10), start=1):
-                add(bevel_box(f"finger_grip_{tag}{j}", (0.07, 0.075, 0.08), (1.10 * side, -0.42 + yo, 1.77), 0.02, "frame"))
-                add(bevel_box(f"finger_grip_armor_{tag}{j}", (0.06, 0.02, 0.065), (1.10 * side, -0.468 + yo, 1.77), 0.008, "red_dark"))
+                add(bevel_box(f"finger_grip_{tag}{j}", (0.08, 0.075, 0.08), (1.10 * side, -0.42 + yo, 1.77), 0.02, "frame"))
+                add(bevel_box(f"finger_grip_armor_{tag}{j}", (0.07, 0.02, 0.065), (1.10 * side, -0.468 + yo, 1.77), 0.008, "red_dark"))
             add(bevel_box("thumb_grip_" + tag, (0.07, 0.07, 0.14), (0.99 * side, -0.46, 1.77), 0.02, "frame"))
             add(bevel_box("thumb_grip_armor_" + tag, (0.05, 0.02, 0.10), (0.99 * side, -0.505, 1.77), 0.01, "red_dark"))
             for j, yo in enumerate((-0.08, -0.02, 0.04, 0.10), start=1):
