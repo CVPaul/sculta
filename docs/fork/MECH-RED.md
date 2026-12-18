@@ -4803,6 +4803,17 @@ unchanged.
 - Shoulder shells are now hard slab armor; further squaring risks a boxy read, so 4.4 is the
   practical stop. Not 1:1.
 
+## Round 389 — leg lofts squared further (v0.403)
+
+- Shape pass: thigh loft exponent 4.2→4.6 and shin 4.0→4.4, making the leg cross-sections
+  more slab-like and consistent with the arms/shoulders. Leg plates, knees and ankles unchanged.
+  No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`eba838fc…7050af0d9`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Legs read more faceted while armor plates still fit; still softer than the reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
