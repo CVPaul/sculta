@@ -5938,6 +5938,16 @@ unchanged.
   exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
 - Head reads small under the wide shoulders; neck still seats. Not 1:1.
 
+## Round 497 — helmet scale set to 1.30/1.52 (v0.511)
+
+- Proportion pass: head (1.20,1.20,1.45)→(1.30,1.30,1.52), an 8% width / 5% height
+  compromise after comparing the two extremes; existing XY/Z proportions and neck/pitch
+  unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`b9ea4d2e…f4c5e2c`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
+- Helmet sits at the measured mid-point under the shoulder mass; neck fits. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
