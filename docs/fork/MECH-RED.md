@@ -4498,6 +4498,18 @@ unchanged.
 - Vents now read as vertical slots, closer to the reference; they are still small relative to
   the pad shells. Not 1:1.
 
+## Round 362 — open fingers tilted forward 6° (v0.376)
+
+- Detail pass: each open-hand right finger was rotated −6° about X around its own root
+  (y per finger, z 1.72), moving the straight-hanging fingers slightly toward the palm; the
+  palm and gun hand are unchanged. No new parts.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`dc067c62…b704512a`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Fingers now angle slightly forward instead of hanging plumb; no joint separation. Still a
+  straight finger pose, not a curled grasp. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

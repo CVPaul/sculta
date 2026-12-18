@@ -1422,6 +1422,14 @@ def build():
             parts[i] += "\n  | move(1.20, 0, -1.927)"
             parts[i] += "\n  | rot(0, 12.0, 0)"
             parts[i] += "\n  | move(-1.20, 0, 1.927)"
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
+        m = re.search(r"_r([1-4])$", name)
+        if m and name.startswith("finger_") and not name.startswith(("finger_grip_", "finger_trigger_")):
+            yj = (-0.15, -0.07, 0.01, 0.09)[int(m.group(1)) - 1]
+            parts[i] += f"\n  | move(0, {v(-yj)}, {v(-1.72)})"
+            parts[i] += "\n  | rot(-6.0, 0, 0)"
+            parts[i] += f"\n  | move(0, {v(yj)}, {v(1.72)})"
     return "\n\n".join(parts) + "\n"
 
 
