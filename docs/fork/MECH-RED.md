@@ -5603,6 +5603,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Rifle now hangs more vertically across the left side; stock still meets the mount. Not 1:1.
 
+## Round 464 — red base darkened a further ~9% (v0.478)
+
+- Material pass: `red_wear.py` base red (0.55,0.18,0.115)→(0.50,0.15,0.100); wear maps
+  regenerated; matte ORM and wear counts unchanged. No geometry/new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`08a9039a…2ca4bdce`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Paint reads deeper, closer to the reference's dark brick; chips remain bright metal. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
