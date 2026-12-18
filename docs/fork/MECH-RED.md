@@ -3372,6 +3372,17 @@ unchanged.
 - Legs now read heavier overall, but knees, feet and sculpted armor detail still lag the
   reference. Not 1:1.
 
+## Round 266 — larger knee guards (v0.280)
+
+- Shape pass: enlarged the knee guard polygon by about 3 cm in width/height (roughly ±0.18 →
+  ±0.23 wide, top 0.26 → 0.30 high), matching the heavier thighs and shins. No new parts.
+- Model remains **1307 parts**; rig **12 joints, 1306 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`0d3c1a6f…51abdd56`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1335 parts** (1306 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Knees are now more prominent; they still read as flat plates rather than the reference's
+  sculpted knee shells. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
