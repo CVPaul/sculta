@@ -2703,6 +2703,16 @@ unchanged.
 - The crest now has finished ends, though it is still subtle from the hero angle. Still a
   blockout, not 1:1.
 
+## Round 205 — shoulder crest bolts (v0.221)
+
+- Added three steel bolts along each shoulder top crest, front to back. Static with the torso.
+- The model is now **1168 parts**; rig checks report **12 joints, 1167 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`ea689de2…8af14e75`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1196 parts** (1167 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The crest now has fasteners, though they sit on top and are mostly hidden from the hero angle.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
