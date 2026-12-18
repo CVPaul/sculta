@@ -5582,6 +5582,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Chest broadness is closer to the reference ratio while collar/ports stay seated. Not 1:1.
 
+## Round 462 — chest section narrowed to 0.94 X (v0.476)
+
+- Proportion pass: chest-section X scale 0.97→0.94 (about 6% narrower than full width);
+  collar/ports/pads unchanged. No new parts.
+- Model remains **1170** parts; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`3596a668…dcdcf8dd`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Chest-to-pad ratio is closer to the reference; ports/collar still align. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
