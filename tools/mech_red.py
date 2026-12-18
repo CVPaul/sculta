@@ -1462,7 +1462,7 @@ def build():
         m = re.search(r"_r([1-4])$", name)
         if m and name.startswith("finger_") and not name.startswith(("finger_grip_", "finger_trigger_")):
             parts[i] += "\n  | move(0, 0.03, 0)"
-            parts[i] += "\n  | scale(1, 1.10, 1)"
+            parts[i] += "\n  | scale(1, 1.15, 1)"
             parts[i] += "\n  | move(0, -0.03, 0)"
     return "\n\n".join(parts) + "\n"
 

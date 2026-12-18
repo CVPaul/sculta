@@ -5292,6 +5292,16 @@ unchanged.
 - Downward gaze is stronger; the rifle stays inside the hero frame. The studio pose render
   crops the muzzle at this angle (view-only). Not 1:1.
 
+## Round 435 — free fingers spread further in Y (v0.449)
+
+- Detail pass: the Y-spread of right open-hand fingers 1.10→1.15 about the palm centre
+  y −0.03; palm, thumb and gun hand unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`e29d310f…3b584a`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Open fingers are now more clearly splayed like the reference hand; joints stay joined. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
