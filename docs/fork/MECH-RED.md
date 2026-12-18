@@ -4569,6 +4569,18 @@ unchanged.
 - Arm sections now look chunkier/faceted; armor plates still sit cleanly. Arms are still
   simpler than the reference. Not 1:1.
 
+## Round 368 — open fingers spread 10% in Y (v0.382)
+
+- Detail pass: right open-hand `finger_*_r1..4` parts scaled 1.10× in Y about the palm
+  centre y −0.03, spreading the four fingers apart and widening their cross-section slightly;
+  thumb, grip and gun hand unchanged. No new parts.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`3053fd2b…96f06c37`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The fingers are more separated, closer to the open hand in the reference; still no true
+  grasp. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
