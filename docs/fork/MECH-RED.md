@@ -4523,6 +4523,17 @@ unchanged.
 - Fingers now curl slightly toward the palm with joints still joined; the pose is still a
   loose open hand rather than a grasp. Not 1:1.
 
+## Round 364 — per-finger curl angles varied (v0.378)
+
+- Detail pass: open-hand fingers no longer share one curl angle. Finger 1–4 lower segments
+  bend −4/−5/−6/−7° about the first joint and tips add −7/−8/−9/−10° at the second, producing
+  a more natural fan of bends. Palm, thumb and gun hand unchanged. No new parts.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`2ad8f268…ca18c7ce`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The open hand reads slightly more organic; it is still a loose open hand, not a grasp. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
