@@ -5357,6 +5357,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Pads are now less cubic; vents and top trim still sit on the shells. Not 1:1.
 
+## Round 441 — thigh/shin loft powers softened to 4.0 (v0.455)
+
+- Shape pass: thigh loft power 4.8→4.0 and shin loft power 4.6→4.0; plates, knee parts,
+  joints, scales and all hardware unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`34b001ec…94d61d39`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Leg shells are rounder; knee/guard hardware still seats cleanly. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
