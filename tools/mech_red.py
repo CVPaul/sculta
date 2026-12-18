@@ -441,8 +441,7 @@ def build():
         add(bolt("pec_lower_trim_bolt_a_" + tag, 0.40 * side - 0.14, -0.59, 3.12, r=0.014, h=0.014))
         add(bolt("pec_lower_trim_bolt_b_" + tag, 0.40 * side + 0.14, -0.59, 3.12, r=0.014, h=0.014))
         add(bevel_box("pec_line_" + tag, (0.012, 0.02, 0.32), (0.62 * side, -0.578, 3.42), 0.004, "frame"))
-        add(bevel_box("pec_hatch_backing_" + tag, (0.13, 0.04, 0.10), (0.52 * side, -0.435, 3.34), 0.01, "frame"))
-        add(bevel_box("pec_hatch_bar_" + tag, (0.11, 0.02, 0.018), (0.52 * side, -0.575, 3.34), 0.004, "steel"))
+
         add(bolt("pec_lower_a_" + tag, 0.66 * side, -0.578, 3.18))
         add(bolt("pec_lower_b_" + tag, 0.24 * side, -0.578, 3.16))
         add(bevel_box("pec_vent_frame_" + tag, (0.32, 0.06, 0.09), (0.45 * side, -0.60, 3.55), 0.018, "frame", rot=(0, -24 * side, 0)))
@@ -476,9 +475,7 @@ def build():
             add(bevel_box(f"chest_side_slat_{tag}{j}", (0.12, 0.03, 0.025), (0.80 * side, -0.42, z), 0.006, "steel"))
         add(bolt("bolt_pec_a_" + tag, 0.62 * side, -0.578, 3.60))
         add(bolt("bolt_pec_b_" + tag, 0.20 * side, -0.578, 3.60))
-        add(bevel_box("pec_under_vent_" + tag, (0.14, 0.05, 0.08), (0.58 * side, -0.56, 3.22), 0.015, "frame"))
-        add(bevel_box("pec_under_slat_a_" + tag, (0.10, 0.015, 0.012), (0.58 * side, -0.595, 3.242), 0.004, "steel"))
-        add(bevel_box("pec_under_slat_b_" + tag, (0.10, 0.015, 0.012), (0.58 * side, -0.595, 3.200), 0.004, "steel"))
+
         add(bevel_box("flank_" + tag, (0.18, 0.42, 0.42), (0.73 * side, -0.04, 3.05), 0.06, "red",
                       cutouts=[(0.12, 0.20, 0.32, 0.015, -0.20, -0.01)]))
         add(bevel_box("flank_backing_" + tag, (0.10, 0.06, 0.28), (0.74 * side, -0.12, 3.04), 0.01, "frame"))

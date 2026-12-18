@@ -3925,6 +3925,17 @@ unchanged.
 - The helmet sides are rounder; the front face is still more mechanical than the reference.
   Not 1:1.
 
+## Round 312 — chest hatches and under-vents removed (v0.326)
+
+- Chest cleanup: removed ten small dark fittings — the per-side `pec_hatch_backing/bar` and
+  `pec_under_vent` plus its two slats — leaving the round ports, seams, glow slits and lower
+  trim. The pectoral area now reads as a cleaner armor plate.
+- Model is now **1252 parts**; rig **14 joints, 1251 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`2e7904eb…5a16a6d8`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1280 parts** (1251 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The chest is less busy; the torso still lacks the reference's sculpted surface. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
