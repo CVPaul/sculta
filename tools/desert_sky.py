@@ -98,8 +98,8 @@ def main():
     n = (
         1.00 * fft_noise(rng, 70.0)
         + 0.60 * fft_noise(rng, 24.0)
-        + 0.35 * fft_noise(rng, 9.0)
-        + 0.15 * fft_noise(rng, 3.5)
+        + 0.50 * fft_noise(rng, 9.0)
+        + 0.25 * fft_noise(rng, 3.5)
     )
     n /= n.std() + 1e-12
     band = smoothstep(0.0, 0.04, 0.5 - vv) * smoothstep(0.0, 0.08, vv)
@@ -107,7 +107,7 @@ def main():
     # The renderer's equirect azimuth does not match the preview mapping one to
     # one, so do not carve a clear window at a guessed u: let clouds be scattered
     # across the whole sky and keep the coverage moderate instead.
-    shade = 0.70 + 0.30 * smoothstep(-0.8, 1.0, fft_noise(rng, 16.0))
+    shade = 0.65 + 0.35 * smoothstep(-0.8, 1.0, fft_noise(rng, 16.0))
     cloud_col = np.array([2.45, 2.35, 2.20])[None, None, :] * shade[..., None]
     colour = colour * (1.0 - cloud[..., None]) + cloud_col * cloud[..., None]
 

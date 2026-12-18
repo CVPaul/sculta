@@ -5966,6 +5966,14 @@ unchanged.
   The sheet shows no new holes or broken joints; current back view uses the back-lit setup.
 - Evidence artifact for the ongoing 1:1 pass; not a completion claim.
 
+## Round 500 — cloud detail and contrast increased (v0.514)
+
+- Environment pass: cloud noise weights 9.0→0.50 and 3.5→0.25, cloud shade 0.70/0.30→
+  0.65/0.35; zenith/horizon/cloud colours unchanged. HDR regenerated; hero re-rendered.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**; `desert.pipe` **1198**.
+  Sky/hero script exit 0; picture retains blue breaks and warmer clouds with more structure.
+- Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
