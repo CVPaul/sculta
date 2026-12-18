@@ -646,6 +646,7 @@ def build():
         add(cyl("exhaust_cap_" + tag, 0.12, 0.06, (0.27 * side, 0.72, 3.60), "z", "steel"))
         add(bolt("exhaust_cap_bolt_a_" + tag, 0.21 * side, 0.72, 3.64, r=0.012, h=0.012))
         add(bolt("exhaust_cap_bolt_b_" + tag, 0.33 * side, 0.72, 3.64, r=0.012, h=0.012))
+        add(cyl("exhaust_vent_core_" + tag, 0.070, 0.02, (0.27 * side, 0.72, 3.635), "z", "frame", segs=20))
 
     # ---------------------------------------------------------------- neck / head
     head_start = len(parts)

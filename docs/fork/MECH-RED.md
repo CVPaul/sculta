@@ -3120,6 +3120,18 @@ unchanged.
 - The exhaust caps now have fasteners, but they are small in the hero view. Still a blockout,
   not 1:1.
 
+## Round 244 — exhaust vent cores (v0.259)
+
+- Added a dark circular vent core on top of each backpack exhaust cap, giving the cap a center
+  opening. Static with the torso.
+- The model is now **1278 parts**; rig checks report **12 joints, 1277 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`0c14920b…e244cfb2`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1306 parts** (1277 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  was checked.
+- The exhaust caps now read as openings, but the back silhouette remains simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

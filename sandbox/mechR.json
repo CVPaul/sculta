@@ -265,6 +265,8 @@
         "exhaust_cap_r",
         "exhaust_l",
         "exhaust_r",
+        "exhaust_vent_core_l",
+        "exhaust_vent_core_r",
         "flank_backing_l",
         "flank_backing_r",
         "flank_inner_hose_l",
