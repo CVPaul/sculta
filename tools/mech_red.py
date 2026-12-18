@@ -596,6 +596,8 @@ def build():
     add(bevel_box("backpack_top", (0.56, 0.24, 0.10), (0, 0.57, 3.67), 0.03, "red"))
     add(bevel_box("backpack_top_pod", (0.16, 0.18, 0.10), (0, 0.58, 3.72), 0.025, "red_dark"))
     add(bevel_box("backpack_top_pod_cap", (0.10, 0.04, 0.06), (0, 0.68, 3.72), 0.01, "frame"))
+    add(bolt("backpack_top_pod_bolt_r", 0.095, 0.62, 3.72, r=0.012, h=0.02))
+    add(bolt("backpack_top_pod_bolt_l", -0.095, 0.62, 3.72, r=0.012, h=0.02))
     add(bevel_box("backpack_top_rear_rail", (0.56, 0.03, 0.025), (0, 0.68, 3.78), 0.008, "steel"))
     add(bevel_box("backpack_top_rear_rail_cap_a", (0.03, 0.04, 0.05), (-0.29, 0.68, 3.78), 0.008, "steel"))
     add(bevel_box("backpack_top_rear_rail_cap_b", (0.03, 0.04, 0.05), (0.29, 0.68, 3.78), 0.008, "steel"))
