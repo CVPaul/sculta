@@ -4141,6 +4141,21 @@ unchanged.
 - Legs are now longer relative to the torso; the silhouette is closer to the reference's
   standing proportions, though the armor still reads simple. Not 1:1.
 
+## Round 331 — thighs lengthened 5%, cameras reframed (v0.345)
+
+- Proportion pass: scaled `thigh_*` and `hip_skirt_*` parts 1.05× in Z about the knee
+  (z `SHIN_KNEE_Z` 1.4324 m), lifting pelvis, torso, arms and head by `THIGH_EXT` = 0.0455 m.
+  Shin/calf/knee, ankle, feet and ground stayed fixed. Rebuilt hip/arm/head rig pivots and
+  `leg_ankle_rise`; solved root drop is now −0.0488 m.
+- Reframed both studio cameras to 35° FOV at target z 2.42 (previous framing clipped the feet)
+  and the desert hero camera to 39° FOV at target z 2.53.
+- Model remains **1194 parts**; rig **14 joints, 1193 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`c81f6d30…7b9bc202`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1222 parts** (1193 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The legs now read longer and more athletic; joint armor still lacks the reference's layered
+  detail. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
