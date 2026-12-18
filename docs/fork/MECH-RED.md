@@ -5948,6 +5948,15 @@ unchanged.
   exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
 - Helmet sits at the measured mid-point under the shoulder mass; neck fits. Not 1:1.
 
+## Round 498 — knee guard outline enlarged 8% (v0.512)
+
+- Detail pass: `knee_pts` scaled 1.08 about the knee centre (width 0.46→0.50, height
+  0.48→0.52); cutout/bolts/positions unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`75c8045d…5f7fab63`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
+- Kneecaps read larger against the thigh/shin; guards still seat on the joint. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
