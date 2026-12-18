@@ -5269,6 +5269,17 @@ unchanged.
 - Open hand advances a little further; still clears the thigh and reads as an open gesture.
   Not 1:1.
 
+## Round 433 — rifle tilted to 36° (v0.447)
+
+- Shape pass: gun-body Y rotation about the forearm mount 32°→36°, further increasing the
+  diagonal hold; mount, hand and arm unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`99e75027…4fe37d0`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Rifle is strongly diagonal; stock still sits at the forearm mount without a visible gap.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
