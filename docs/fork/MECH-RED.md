@@ -4346,6 +4346,18 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The shoulder line now runs down and out; pads still overlap arms but no visible clash. Not 1:1.
 
+## Round 349 — shoulder tilt 9°, bay side trims removed (v0.363)
+
+- Shape pass: raised the shoulder-pad tilt from 6° to 9° about the same shoulder axis.
+  The steeper tilt exposed the vertical `pad_bay_trim_left/right` bars above the pad; both
+  trims per side were removed (four parts total) and the pad profile is clean again.
+- Model is now **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`29979c50…f1766da9`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1196 parts** (1167 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The shoulder line slopes down and out more strongly, closer to the reference; the inner
+  bay is cleaner. Pads still overlap the upper arms. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

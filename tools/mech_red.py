@@ -820,8 +820,7 @@ def build():
         add(bevel_box("pad_bay_inner_wall_bar_a_" + tag, (0.012, 0.10, 0.02), (1.38 * side, -0.28, 3.60), 0.004, "steel"))
         add(bevel_box("pad_bay_inner_wall_bar_b_" + tag, (0.012, 0.10, 0.02), (1.38 * side, -0.28, 3.44), 0.004, "steel"))
 
-        add(bevel_box("pad_bay_trim_left_" + tag, (0.022, 0.06, 0.28), (1.334 * side, -0.43, 3.58), 0.006, "red_dark"))
-        add(bevel_box("pad_bay_trim_right_" + tag, (0.022, 0.06, 0.30), (1.446 * side, -0.43, 3.65), 0.006, "red_dark"))
+
         add(bevel_box("pad_top_vent_backing_" + tag, (0.18, 0.05, 0.06), (1.16 * side, -0.34, 3.84), 0.01, "frame"))
         add(bevel_box("pad_inner_backing_" + tag, (0.10, 0.06, 0.11), (1.27 * side, -0.30, 3.54), 0.01, "frame"))
         add(tube("pad_inner_hose_" + tag, [
@@ -1397,7 +1396,7 @@ def build():
         if name.startswith("pad_"):
             side = -1 if "_l" in name else 1
             parts[i] += f"\n  | move({v(-1.03 * side)}, 0, {v(-3.55)})"
-            parts[i] += f"\n  | rot(0, {v(6.0 * side)}, 0)"
+            parts[i] += f"\n  | rot(0, {v(9.0 * side)}, 0)"
             parts[i] += f"\n  | move({v(1.03 * side)}, 0, {v(3.55)})"
     return "\n\n".join(parts) + "\n"
 
@@ -1536,7 +1535,6 @@ def rig(part_names, pose_test=False):
             f"pad_bay_lower_bar_{tag}", f"pad_bay_inner_floor_{tag}", f"pad_bay_inner_wall_{tag}",
             f"pad_bay_inner_wall_backing_{tag}", f"pad_bay_inner_wall_bar_a_{tag}", f"pad_bay_inner_wall_bar_b_{tag}",
             f"pad_bay_trim_top_{tag}", f"pad_bay_trim_bottom_{tag}",
-            f"pad_bay_trim_left_{tag}", f"pad_bay_trim_right_{tag}",
             f"pad_top_vent_backing_{tag}", f"pad_top_slat_a_{tag}", f"pad_top_slat_b_{tag}",
             f"pad_lip_{tag}", f"pad_lip_slot_{tag}", f"pad_frame_{tag}",
             f"pad_vent_{tag}", f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"pad_slat_c_{tag}", f"shoulder_guard_{tag}",
