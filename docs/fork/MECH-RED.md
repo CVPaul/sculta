@@ -5031,6 +5031,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Shoulder mass is now close to the reference's broad pads; head/arm gaps still clean. Not 1:1.
 
+## Round 410 — chest section X scale restored to 1.00 (v0.424)
+
+- Proportion pass: chest-section X scale 0.96→1.00, fully restoring the torso's original
+  width after the shoulder pads; the 0.92/0.96 squeeze experiments are now fully unwound. No
+  new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`50582b2a…afa7f944`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Torso now has the intended full width; collar/plates still sit cleanly. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
