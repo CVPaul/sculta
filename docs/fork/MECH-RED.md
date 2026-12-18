@@ -4236,6 +4236,17 @@ unchanged.
 - Highlights are broader/softer, closer to the reference's matte paint; it is still cleaner
   and more saturated than the concept art. Not 1:1.
 
+## Round 339 — outer shoulder shells at power 3.5 (v0.353)
+
+- Shape pass: raised the outer shoulder-shell exponent from 3.4 to 3.5 (the shoulder top is
+  already 3.8). 3.8 on the outer shell previously failed boolean approximation; 3.5 passes
+  strict eval. No new parts.
+- Model remains **1180 parts**; rig **14 joints, 1179 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`c9ecce94…855fa0d1`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1208 parts** (1179 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Outer shoulder faces are slightly flatter; still rounder than the reference pads. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
