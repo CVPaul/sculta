@@ -3676,6 +3676,19 @@ unchanged.
 - The chest/shoulder width balance is closer to the reference; the torso is still blockier
   than the reference's sculpted chest and abdomen. Not 1:1.
 
+## Round 291 — shoulder pads narrowed 5% in X (v0.305)
+
+- Proportion pass: with the chest narrowed, the pauldrons read even wider. Applied
+  `scale(0.95, 1, 1)` to every `pad_*` shoulder component, pulling the pads slightly inward
+  without moving the arm/shoulder joint. No new parts.
+- Model remains **1313 parts**; rig **14 joints, 1312 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`fa450f6e…e179ac72`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1341 parts** (1312 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked; pads
+  still cover the shoulder balls.
+- Shoulder/head/chest balance is closer to the reference; the torso still lacks the
+  reference's sculpted surface. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

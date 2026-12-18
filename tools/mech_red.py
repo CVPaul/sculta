@@ -1368,6 +1368,10 @@ def build():
         name = element.split("=", 1)[0].strip()
         if not name.startswith(lower_stay):
             parts[i] = parts[i] + f"\n  | move(0, 0, {v(SHIN_LIFT)})"
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
+        if name.startswith("pad_"):
+            parts[i] += "\n  | scale(0.95, 1, 1)"
     return "\n\n".join(parts) + "\n"
 
 
