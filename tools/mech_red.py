@@ -726,7 +726,7 @@ def build():
         add(bevel_box("temple_" + tag, (0.06, 0.24, 0.16), (0.235 * side, 0.0, 4.14), 0.025, "red",
                       cutouts=[(0.10, 0.12, 0.035, 0.0, -0.04, -0.02)]))
         add(bevel_box("temple_upper_" + tag, (0.04, 0.14, 0.08), (0.23 * side, 0.02, 4.25), 0.015, "red_dark"))
-        add(bolt("temple_upper_bolt_" + tag, 0.25 * side, 0.02, 4.25, r=0.012, h=0.02))
+
         add(bevel_box("temple_slot_backing_" + tag, (0.03, 0.14, 0.06), (0.22 * side, -0.04, 4.12), 0.006, "frame"))
         add(bevel_box("temple_slot_bar_" + tag, (0.012, 0.10, 0.02), (0.272 * side, -0.04, 4.12), 0.004, "steel"))
         add(tube("ear_hose_" + tag, [
@@ -736,13 +736,13 @@ def build():
         add(cyl("ear_bracket_bolt_" + tag, 0.015, 0.02, (0.268 * side, 0.07, 4.03), "x", "steel", segs=12))
     add(bevel_box("nose_ridge", (0.075, 0.16, 0.16), (0, -0.245, 4.18), 0.025, "red"))
     add(bevel_box("forehead", (0.10, 0.16, 0.20), (0, -0.255, 4.20), 0.03, "red"))
-    add(bevel_box("forehead_seam", (0.018, 0.02, 0.15), (0, -0.352, 4.21), 0.005, "red_dark"))
-    add(bolt("forehead_bolt_r", 0.075, -0.355, 4.25, r=0.014, h=0.014))
-    add(bolt("forehead_bolt_l", -0.075, -0.355, 4.25, r=0.014, h=0.014))
+
+
+
     add(bevel_box("crest_ridge", (0.04, 0.26, 0.04), (0, -0.01, 4.41), 0.012, "red_dark"))
-    add(bolt("crest_ridge_bolt_a", 0, -0.11, 4.435, r=0.010, h=0.010))
-    add(bolt("crest_ridge_bolt_b", 0, 0.0, 4.44, r=0.010, h=0.010))
-    add(bolt("crest_ridge_bolt_c", 0, 0.10, 4.435, r=0.010, h=0.010))
+
+
+
     add(bevel_box("mouth_vent", (0.22, 0.06, 0.045), (0, -0.286, 4.00), 0.012, "black"))
     add(bevel_box("mouth_frame_top", (0.26, 0.04, 0.025), (0, -0.312, 4.025), 0.008, "red_dark"))
     add(bevel_box("mouth_frame_bottom", (0.24, 0.04, 0.025), (0, -0.312, 3.975), 0.008, "red_dark"))
@@ -1476,7 +1476,7 @@ def rig(part_names, pose_test=False):
         "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
         "nose_ridge", "forehead", "mouth_vent", "mouth_slat_1", "mouth_slat_2",
         "mouth_slat_3", "crest_base", "brow_wing_r", "brow_wing_l", "brow_wing_bolt_r", "brow_wing_bolt_l",
-        "temple_r", "temple_l", "temple_upper_r", "temple_upper_l", "temple_upper_bolt_r", "temple_upper_bolt_l", "temple_slot_backing_r", "temple_slot_backing_l",
+        "temple_r", "temple_l", "temple_upper_r", "temple_upper_l", "temple_slot_backing_r", "temple_slot_backing_l",
         "temple_slot_bar_r", "temple_slot_bar_l",
         "jaw_r", "jaw_l", "face_bolt_r", "face_bolt_l", "face_vent_r", "face_vent_l",
         "chin_vent", "chin_slat_a", "chin_slat_b", "ear_ring_r", "ear_ring_l",
@@ -1487,7 +1487,7 @@ def rig(part_names, pose_test=False):
         "eye_rim_bottom_r", "eye_rim_bottom_l",
         "mouth_frame_top", "mouth_frame_bottom", "mouth_frame_side_r", "mouth_frame_side_l",
         "ear_hose_r", "ear_hose_l", "neck_gasket", "neck_bellows_a", "neck_bellows_b",
-        "forehead_seam", "forehead_bolt_r", "forehead_bolt_l", "crest_ridge", "crest_ridge_bolt_a", "crest_ridge_bolt_b", "crest_ridge_bolt_c", "ear_bracket_r", "ear_bracket_l",
+        "crest_ridge", "ear_bracket_r", "ear_bracket_l",
         "ear_bracket_bolt_r", "ear_bracket_bolt_l",
         "head_rear_plate", "head_rear_backing", "head_rear_bar",
         "head_rear_bolt_a", "head_rear_bolt_b",

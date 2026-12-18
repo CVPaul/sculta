@@ -3714,6 +3714,17 @@ unchanged.
 - Emitters are more orange and less blown out; surface sculpt and head cleanliness still lag.
   Not 1:1.
 
+## Round 294 — cleaner forehead (v0.308)
+
+- Head cleanup: removed eight small central clutter parts — the forehead seam, two forehead
+  bolts, three crest-ridge bolts and two temple-upper bolts — so the enlarged helmet face reads
+  cleaner, closer to the reference's smooth dome. Their carries entries were removed too.
+- Model is now **1305 parts**; rig **14 joints, 1304 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`b6712122…0e200adb`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1333 parts** (1304 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The forehead is cleaner; the helmet is still more mechanical than the reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
