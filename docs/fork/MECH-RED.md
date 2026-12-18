@@ -3855,6 +3855,18 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The stance is more open; arms still hang straight and lack a bent-elbow action pose. Not 1:1.
 
+## Round 306 — left forearm bent inward (v0.320)
+
+- Pose pass: with `upper_arm_l` at −8°, the forearm hung too far out. Set `forearm_l` from
+  2° to 12°, bending the elbow so the open hand comes back toward the thigh, closer to the
+  reference's bent-arm stance. Pose only.
+- Model remains **1286 parts**; rig **14 joints, 1285 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`f52e0be2…2398d511`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1314 parts** (1285 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The open hand now reads as a bent arm; the gun arm is still straighter and the fingers are
+  static. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
