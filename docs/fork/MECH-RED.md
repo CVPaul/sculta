@@ -4225,6 +4225,17 @@ unchanged.
   and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The shoulder bays are less busy; the pad silhouette is unchanged. Not 1:1.
 
+## Round 338 — red paint made more matte (v0.352)
+
+- Material pass: `red` and `red_mid` roughness 0.44→0.50, metallic 0.32→0.28; `red_dark`
+  roughness 0.50→0.54, metallic 0.40→0.34. Base colours and textures unchanged.
+- Model remains **1180 parts**; rig **14 joints, 1179 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`dff65dd3…eea90279`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1208 parts** (1179 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Highlights are broader/softer, closer to the reference's matte paint; it is still cleaner
+  and more saturated than the concept art. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

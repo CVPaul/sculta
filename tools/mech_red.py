@@ -25,9 +25,9 @@ THIGH_STRETCH = 1.05
 THIGH_EXT = (2.08 + LEG_LIFT + SHIN_LIFT + SHIN_EXT - SHIN_KNEE_Z) * (THIGH_STRETCH - 1.0)
 
 MATERIALS = {
-    "red": 'color=(1.0, 1.0, 1.0), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png"',
-    "red_mid": 'color=(0.80, 0.80, 0.80), metallic=0.32, roughness=0.44, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png"',
-    "red_dark": 'color=(0.40, 0.06, 0.04), metallic=0.40, roughness=0.50',
+    "red": 'color=(1.0, 1.0, 1.0), metallic=0.28, roughness=0.50, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png"',
+    "red_mid": 'color=(0.80, 0.80, 0.80), metallic=0.28, roughness=0.50, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png"',
+    "red_dark": 'color=(0.40, 0.06, 0.04), metallic=0.34, roughness=0.54',
     "frame": 'color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48',
     "black": 'color=(0.022, 0.022, 0.025), metallic=0.10, roughness=0.80',
     "steel": 'color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35',
