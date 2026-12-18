@@ -5760,6 +5760,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Pads now read as full-height wedge shells; latch stays exposed at 17°. Not 1:1.
 
+## Round 479 — red base darkened another ~6% (v0.493)
+
+- Material pass: `red_wear.py` base red (0.50,0.15,0.100)→(0.47,0.14,0.095); wear maps
+  regenerated. Matte ORM and wear counts unchanged. No geometry/new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`96d2334e…6dea7180`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Red paint is deeper and closer to the reference's dark brick under the same lighting. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
