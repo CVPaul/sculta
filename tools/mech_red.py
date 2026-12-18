@@ -1425,6 +1425,9 @@ def build():
             tilt = 10.0 if name.startswith(("pad_top_", "pad_face_trim_top_")) else 15.0
             parts[i] += f"\n  | rot(0, {v(tilt * side)}, 0)"
             parts[i] += f"\n  | move({v(1.03 * side)}, 0, {v(3.55)})"
+            parts[i] += f"\n  | move(0, 0, {v(-3.55)})"
+            parts[i] += "\n  | scale(1, 1, 0.88)"
+            parts[i] += f"\n  | move(0, 0, {v(3.55)})"
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
         if name.startswith("collar_"):

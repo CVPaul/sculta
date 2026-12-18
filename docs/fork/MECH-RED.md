@@ -5495,6 +5495,18 @@ unchanged.
 - Head now reads smaller/taller under the shoulder mass, closer to the reference's head/shoulder
   ratio; neck still seats cleanly. Not 1:1.
 
+## Round 454 — shoulder pad group compressed 12% in Z (v0.468)
+
+- Proportion pass: after tilt, each `pad_*` part gets a Z-scale 0.88 about z=3.55 (same
+  shoulder axis), shortening the tall silo-like pads while width, tilt and vents stay. No new
+  parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`0563516f…bb5c7bc`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Pads now sit lower/shorter over the shoulder, exposing more inner mechanics and reading less
+  like vertical silos. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
