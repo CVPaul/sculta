@@ -937,6 +937,7 @@ def build():
         add(bevel_box("bicep_inner_bar_a_" + tag, (0.014, 0.02, 0.12), (1.05 * side, -0.305, 3.06), 0.003, "steel"))
         add(bevel_box("bicep_inner_bar_b_" + tag, (0.014, 0.02, 0.12), (1.15 * side, -0.305, 3.06), 0.003, "steel"))
         add(sphere("elbow_ball_" + tag, 0.22, (1.08 * side, 0, 2.78), "frame"))
+        add(torus("elbow_ball_ring_" + tag, 0.222, 0.012, (1.08 * side, 0, 2.78), "steel", axis="x", segs=32, rings=12))
         add(bevel_box("upper_arm_cuff_lower_" + tag, (0.28, 0.34, 0.06), (1.10 * side, 0.0, 2.86), 0.02, "red_dark"))
         add(torus("upper_mid_ring_" + tag, 0.285, 0.025, (1.10 * side, -0.02, 3.24), "red_dark", axis="z", segs=32, rings=14))
         add(torus("upper_top_ring_" + tag, 0.19, 0.03, (1.03 * side, 0.0, 3.46), "red_dark", axis="z", segs=32, rings=14))
@@ -1513,7 +1514,7 @@ def rig(part_names, pose_test=False):
         upper = [n for n in upper if not (n.startswith("pad_") or n.startswith("shoulder_")
                                          or n.startswith("socket_") or n.startswith("pauldron_"))]
         fore = [
-            f"elbow_ball_{tag}", f"elbow_guard_{tag}", f"elbow_guard_bolt_a_{tag}", f"elbow_guard_bolt_b_{tag}",
+            f"elbow_ball_{tag}", f"elbow_ball_ring_{tag}", f"elbow_guard_{tag}", f"elbow_guard_bolt_a_{tag}", f"elbow_guard_bolt_b_{tag}",
             f"elbow_inner_bolt_{tag}", f"forearm_plate_{tag}", f"forearm_seam_{tag}",
             f"forearm_seam_bolt_a_{tag}", f"forearm_seam_bolt_b_{tag}",
             f"elbow_vent_backing_{tag}", f"elbow_vent_bar_{tag}",

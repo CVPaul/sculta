@@ -767,6 +767,7 @@
       ],
       "carries": [
         "elbow_ball_r",
+        "elbow_ball_ring_r",
         "elbow_guard_r",
         "elbow_guard_bolt_a_r",
         "elbow_guard_bolt_b_r",
@@ -1164,6 +1165,7 @@
       ],
       "carries": [
         "elbow_ball_l",
+        "elbow_ball_ring_l",
         "elbow_guard_l",
         "elbow_guard_bolt_a_l",
         "elbow_guard_bolt_b_l",
