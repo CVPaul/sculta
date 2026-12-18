@@ -3890,6 +3890,18 @@ unchanged.
 - The visor now reads as two eyes; the helmet is still more angular than the reference's dome.
   Not 1:1.
 
+## Round 309 — cheek/temple slots removed (v0.323)
+
+- Head cleanup: removed eight small side details — two cheek-vent backings, two cheek-vent
+  bars, two temple-slot backings, two temple-slot bars — plus their head-carries entries. The
+  enlarged helmet sides are cleaner, keeping the ear rings, cheek plates and hoses.
+- Model is now **1278 parts**; rig **14 joints, 1277 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`c7f8d977…3684e8f2`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1306 parts** (1277 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The head sides are less busy; the front face is still more mechanical than the reference.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
