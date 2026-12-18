@@ -5572,6 +5572,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Shoulder slope is stronger again while keeping the shorter pad height. Not 1:1.
 
+## Round 461 — chest section narrowed 3% (v0.475)
+
+- Proportion pass: chest-section X scale 1.00→0.97; shoulder pads, head and limbs unchanged
+  so the pads read a little more dominant. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`c20ab9df…7edbbd5`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Chest broadness is closer to the reference ratio while collar/ports stay seated. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

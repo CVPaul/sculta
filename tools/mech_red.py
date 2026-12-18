@@ -654,7 +654,7 @@ def build():
         add(torus("exhaust_vent_ring_" + tag, 0.085, 0.008, (0.27 * side, 0.72, 3.645), "steel", axis="z", segs=24, rings=10))
 
     for i in range(chest_start, len(parts)):
-        parts[i] += "\n  | scale(1.00, 1, 1)"
+        parts[i] += "\n  | scale(0.97, 1, 1)"
 
     # ---------------------------------------------------------------- neck / head
     head_start = len(parts)
