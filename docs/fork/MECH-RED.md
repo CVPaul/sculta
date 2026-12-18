@@ -5698,6 +5698,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Body mass reads closer to the reference's wide chassis; gaps remain clean. Not 1:1.
 
+## Round 473 — head raised 4 cm to expose the neck (v0.487)
+
+- Shape pass: non-neck head translation z 0.02→0.06, raising the helmet 4 cm and revealing
+  more of the black neck bellows; head XY scale 1.35, −8° pitch, y −0.06 unchanged. No new
+  parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`6905e2c0…d0dcbe56`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Helmet now sits higher; neck reads as a distinct joint like the reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
