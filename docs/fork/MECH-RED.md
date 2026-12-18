@@ -4868,6 +4868,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Thighs are now fuller; hip skirts still clear the hands. Not 1:1.
 
+## Round 395 — feet widened to X 0.95 (v0.409)
+
+- Proportion pass: foot-part X scale 0.90→0.95 (`boot_`, `sole_`, `toe_`, `heel_`, `foot_`,
+  `instep_`), giving the boots more width under the restored thighs. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`8a39983a…3ab81ef2`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Boots are wider and read more planted; the ankle/boot transition still looks clean. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
