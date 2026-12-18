@@ -5592,6 +5592,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Chest-to-pad ratio is closer to the reference; ports/collar still align. Not 1:1.
 
+## Round 463 — rifle tilt reduced to 24° (v0.477)
+
+- Shape correction: gun-body Y rotation 38°→24°, letting the muzzle hang more vertically as
+  in the reference instead of stretching toward the hero's left edge. Arms/mount unchanged.
+  No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`48f2712d…28838d2`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Rifle now hangs more vertically across the left side; stock still meets the mount. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
