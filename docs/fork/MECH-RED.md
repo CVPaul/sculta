@@ -4382,6 +4382,18 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - More neck shows and the collar sits lower; the collar still overlaps the chest top. Not 1:1.
 
+## Round 352 — hip skirts splayed outward 6° (v0.366)
+
+- Reference feature: all `hip_skirt_*` parts rotated ±6° about each hip axis (x ±0.47,
+  current hip height), flaring the skirt bottoms outward while the top stays on the hip.
+  No new parts.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`88a4f580…2b08019a`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Hip skirts now flare like the reference; they clear the hands/gun. Pad/hip armor still
+  simpler than the concept. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
