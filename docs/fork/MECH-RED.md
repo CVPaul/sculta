@@ -2890,6 +2890,17 @@ unchanged.
 - The backpack top now has a rail, but the back silhouette remains simpler than the reference.
   Still a blockout, not 1:1.
 
+## Round 223 — backpack top rail caps (v0.238)
+
+- Added a steel end cap at each end of the backpack top rear rail. Static with the torso.
+- The model is now **1223 parts**; rig checks report **12 joints, 1222 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`4ba41dd5…7b6dd2e8`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1251 parts** (1222 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the caps.
+- The backpack rail now has finished ends, but the back silhouette remains simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
