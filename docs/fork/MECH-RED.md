@@ -3540,6 +3540,18 @@ unchanged.
 - The chest light placement is closer to the reference; the core itself is still larger and
   whiter than the reference. Not 1:1.
 
+## Round 280 — smaller, warmer chest core (v0.294)
+
+- Reference pass: shrank the core inner ring, glow disc and hot spot (ring 0.205→0.18,
+  glow 0.16→0.13, hot 0.075→0.055) so the core reads as a smaller orange emitter in its red
+  housing instead of the large white jet-engine disc. No new parts.
+- Model remains **1313 parts**; rig **14 joints, 1312 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`ab79aca6…a54e48a7`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1341 parts** (1312 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The core is smaller and warmer; the outer bezel is still larger than the reference's.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

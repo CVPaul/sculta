@@ -499,7 +499,7 @@ def build():
     add(cyl("core_bezel", 0.27, 0.14, (0, -0.60, 3.40), "y", "red_dark",
             cutouts=[(0.14, 0.12, 0.20, 0.0, 0.24, 0.0),
                      (0.14, 0.12, 0.20, 0.0, -0.24, 0.0)]))
-    add(torus("core_ring", 0.205, 0.032, (0, -0.68, 3.40), "frame", axis="y"))
+    add(torus("core_ring", 0.18, 0.028, (0, -0.68, 3.40), "frame", axis="y"))
     add(torus("core_outer_ring", 0.31, 0.025, (0, -0.635, 3.40), "red_dark", axis="y", segs=48, rings=16,
               cutouts=[(0.14, 0.10, 0.08, 0.0, 0.30, 0.0),
                        (0.14, 0.10, 0.08, 0.0, -0.30, 0.0)]))
@@ -507,8 +507,8 @@ def build():
     add(bevel_box("core_key_pin", (0.06, 0.03, 0.055), (0, -0.655, 3.625), 0.008, "steel"))
     add(bevel_box("core_key_backing_low", (0.12, 0.06, 0.085), (0, -0.55, 3.19), 0.01, "frame"))
     add(bevel_box("core_key_pin_low", (0.06, 0.03, 0.055), (0, -0.655, 3.175), 0.008, "steel"))
-    add(cyl("core_glow", 0.16, 0.045, (0, -0.675, 3.40), "y", "glow"))
-    add(cyl("core_hot", 0.075, 0.035, (0, -0.705, 3.40), "y", "glow_hot"))
+    add(cyl("core_glow", 0.13, 0.045, (0, -0.675, 3.40), "y", "glow"))
+    add(cyl("core_hot", 0.055, 0.035, (0, -0.705, 3.40), "y", "glow_hot"))
     for k in range(6):
         a = math.pi * 2.0 * k / 6.0 + math.pi / 6.0
         add(bolt(f"core_bolt_{k}", 0.235 * math.cos(a), -0.675, 3.40 + 0.235 * math.sin(a), r=0.018, h=0.018))
