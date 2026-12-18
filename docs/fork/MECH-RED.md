@@ -4741,6 +4741,17 @@ unchanged.
 - Pad tops are a little flatter; top vents sit cleanly. Still softer than the reference.
   Not 1:1.
 
+## Round 383 — pauldron shell squared further to power 3.4 (v0.397)
+
+- Shape pass: main `pauldron_*` exponent 3.0→3.4; cutouts, vents and 10° tilt unchanged. The
+  strict boolean check passes. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`284fc966…1cb37578`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Pads now read closer to flat armored slabs; still softer than the reference's angular shells.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
