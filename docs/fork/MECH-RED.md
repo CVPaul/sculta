@@ -2866,6 +2866,18 @@ unchanged.
 - The rear shoulder mounts now have fasteners, but the back silhouette is still simpler than
   the reference. Still a blockout, not 1:1.
 
+## Round 221 — rear shoulder mount bolt fix (v0.236)
+
+- Corrected the rear shoulder mount bolt added in Round 220: it overlapped the existing
+  `back_shoulder_bolt` at the same location. Moved it to the upper mount position (z 3.61 m)
+  and added a lower bolt at z 3.49 m, so the mount now has center, upper and lower bolts.
+- The model is now **1218 parts**; rig checks report **12 joints, 1217 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`adfebed1…50015b41`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1246 parts** (1217 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The rear shoulder mount is now properly populated; the back silhouette remains simpler than
+  the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

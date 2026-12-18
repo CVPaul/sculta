@@ -569,7 +569,8 @@ def build():
             (0.10 * side, 0.50, 2.70), (0.30 * side, 0.42, 2.65), (0.48 * side, 0.28, 2.42),
         ], 0.017, "steel"))
         add(bevel_box("back_shoulder_mount_" + tag, (0.12, 0.10, 0.16), (0.70 * side, 0.50, 3.55), 0.02, "frame"))
-        add(bolt("back_shoulder_mount_bolt_" + tag, 0.70 * side, 0.56, 3.55, r=0.014, h=0.014))
+        add(bolt("back_shoulder_mount_bolt_" + tag, 0.70 * side, 0.56, 3.61, r=0.014, h=0.014))
+        add(bolt("back_shoulder_mount_bolt_low_" + tag, 0.70 * side, 0.56, 3.49, r=0.014, h=0.014))
         add(tube("back_shoulder_hose_" + tag, [
             (0.45 * side, 0.60, 3.48), (0.55 * side, 0.56, 3.55), (0.68 * side, 0.52, 3.55),
         ], 0.018, "steel"))
