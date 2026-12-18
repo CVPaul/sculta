@@ -4998,6 +4998,18 @@ unchanged.
 - Larger chipped areas now show on chest/shoulders/thighs, closer to the reference's worn
   paint; not overdone. Not 1:1.
 
+## Round 407 — chest section X scale widened to 0.96 (v0.421)
+
+- Proportion pass: the chest-section X scale (from `chest_start`, covering chest/backpack
+  geometry) went 0.92→0.96, restoring about 4.3% torso width that had been hidden by the early
+  8% squeeze; pad scale stayed 0.92. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`4f953267…0ccc2eea`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Chest reads broader and closer to the reference mass; plates, collar and arm gaps are clean.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
