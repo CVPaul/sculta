@@ -4126,6 +4126,21 @@ unchanged.
   and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The shins are cleaner; they still lack the reference's layered calf armor. Not 1:1.
 
+## Round 330 — shins lengthened 8% (v0.344)
+
+- Proportion pass: scaled `shin_*`, `calf_*`, `knee_*` parts 1.08× in Z about the ankle
+  (z 0.32 m), shifting thighs, pelvis, torso, arms and head up by `SHIN_EXT` = 0.0824 m.
+  Feet, ankles and ground stayed fixed. Rebuilt the knee/hip/arm/head rig pivots and
+  `leg_ankle_rise` defaults; the solved root drop is now −0.0486 m. Cameras were reframed for
+  the taller silhouette (`mechR-cam`, `mechR-pose-cam` target z 2.38, `mechR-desert-cam`
+  target z 2.48).
+- Model remains **1194 parts**; rig **14 joints, 1193 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`0b27a02d…c72b829`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1222 parts** (1193 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Legs are now longer relative to the torso; the silhouette is closer to the reference's
+  standing proportions, though the armor still reads simple. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
