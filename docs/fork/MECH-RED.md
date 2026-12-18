@@ -4593,6 +4593,17 @@ unchanged.
 - Hips flare slightly more and still clear the hands; shoulders stay at the known-clean 9°.
   Not 1:1.
 
+## Round 370 — hip roll widened to ±9° (v0.384)
+
+- Pose pass: left/right `hip_roll` channels widened from ±6° to ±9°, giving the reference's
+  wider, more angular leg stance. Nothing else in the pose or geometry changed. No new parts.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`a48515d9…a7465860`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Legs open wider from the hip and the feet still read as planted; the foot roll is still not
+  solved perfectly for the wider stance. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

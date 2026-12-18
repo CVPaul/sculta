@@ -1507,8 +1507,8 @@ STRIDE_ROOT_Z = -STRIDE_RISE
 POSE_CHANNELS = [
     ("pelvis", STRIDE_ROOT_Z),
     ("head", 8.0),
-    ("hip_roll_r", -6.0),
-    ("hip_roll_l", 6.0),
+    ("hip_roll_r", -9.0),
+    ("hip_roll_l", 9.0),
     ("upper_arm_r", -14.0),
     ("forearm_r", -6.0),
     ("upper_arm_l", -12.0),
