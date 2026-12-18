@@ -4156,6 +4156,18 @@ unchanged.
 - The legs now read longer and more athletic; joint armor still lacks the reference's layered
   detail. Not 1:1.
 
+## Round 332 — lower arms lengthened another 4% (v0.346)
+
+- Proportion pass: scaled the elbow/forearm/wrist/hand/finger/thumb/knuckle/grip/trigger/gun
+  group 1.04× in Z about the raised elbow z (2.90 + `SHIN_EXT` + `THIGH_EXT`). Builds on the
+  existing 1.08 arm stretch; upper arms and shoulder pivots unchanged. No new parts.
+- Model remains **1194 parts**; rig **14 joints, 1193 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`0cd291d7…6baccfc6`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1222 parts** (1193 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Hands now hang lower; the gun muzzle still clears the ground. Arm armor still reads simpler
+  than the reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

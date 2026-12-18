@@ -1395,6 +1395,13 @@ def build():
             parts[i] += f"\n  | move(0, 0, {v(SHIN_KNEE_Z)})"
         elif not name.startswith(thigh_shift_stay):
             parts[i] += f"\n  | move(0, 0, {v(THIGH_EXT)})"
+    arm_elbow_z = 2.90 + SHIN_EXT + THIGH_EXT
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
+        if name.startswith(arm_stretch):
+            parts[i] += f"\n  | move(0, 0, {v(-arm_elbow_z)})"
+            parts[i] += "\n  | scale(1, 1, 1.04)"
+            parts[i] += f"\n  | move(0, 0, {v(arm_elbow_z)})"
     return "\n\n".join(parts) + "\n"
 
 
