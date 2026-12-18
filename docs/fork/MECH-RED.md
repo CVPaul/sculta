@@ -3000,6 +3000,17 @@ unchanged.
 - The hip skirt cap now has a central fastener, but it is mostly hidden by the arms in the hero
   view. Still a blockout, not 1:1.
 
+## Round 233 — upper collar seam bolts (v0.248)
+
+- Added a small steel bolt at the top of each collar seam, pairing with the existing lower bolt.
+  Static with the torso.
+- The model is now **1255 parts**; rig checks report **12 joints, 1254 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`87484851…d679cea5`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1283 parts** (1254 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The collar seams now have upper and lower fasteners, but they are partly hidden by the head
+  and chest in the hero view. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
