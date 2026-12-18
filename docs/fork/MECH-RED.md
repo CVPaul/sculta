@@ -3481,6 +3481,17 @@ unchanged.
 - The upper arm is slimmer; arms still read as blocky versus the reference's layered gauntlet
   structure. Not 1:1.
 
+## Round 275 — rounder knee guard edges (v0.289)
+
+- Shape pass: increased the knee guard bevel from 0.05 to 0.085 m so its edges read rounder
+  and closer to the reference's rounded knee shell. No new parts.
+- Model remains **1311 parts**; rig **12 joints, 1310 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`e936123d…0da09ef9`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1339 parts** (1310 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The knee edges are rounder; the shape is still a simple shield rather than the reference's
+  sculpted knee assembly. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
