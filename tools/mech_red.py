@@ -704,13 +704,13 @@ def build():
     for side, tag in ((1, "r"), (-1, "l")):
         add(plate_xz("jaw_" + tag, mirrored(jaw_pts, side), 0.08, (0.17 * side, -0.27, 4.00), "red_dark", 0.02))
         add(bevel_box("face_bar_" + tag, (0.045, 0.07, 0.16), (0.155 * side, -0.285, 4.12), 0.02, "red"))
-        add(bolt("face_bolt_" + tag, 0.155 * side, -0.33, 4.16, r=0.015, h=0.02))
+
         add(bevel_box("face_vent_" + tag, (0.035, 0.02, 0.06), (0.14 * side, -0.30, 4.04), 0.008, "black"))
         add(bevel_box("cheek_" + tag, (0.075, 0.16, 0.18), (0.20 * side, -0.12, 4.02), 0.03, "red"))
         add(bevel_box("cheek_armor_" + tag, (0.08, 0.10, 0.20), (0.20 * side, -0.26, 4.06), 0.025, "red",
                       cutouts=[(0.035, 0.16, 0.06, 0.0, 0.0, 0.02)]))
-        add(bolt("cheek_armor_bolt_a_" + tag, 0.20 * side, -0.315, 3.99, r=0.010, h=0.010))
-        add(bolt("cheek_armor_bolt_b_" + tag, 0.20 * side, -0.315, 4.15, r=0.010, h=0.010))
+
+
         add(bevel_box("cheek_vent_backing_" + tag, (0.04, 0.03, 0.08), (0.20 * side, -0.215, 4.08), 0.006, "frame"))
         add(bevel_box("cheek_vent_bar_" + tag, (0.02, 0.02, 0.04), (0.20 * side, -0.325, 4.08), 0.004, "steel"))
         add(bevel_box("eye_socket_" + tag, (0.13, 0.04, 0.075), (0.082 * side, -0.282, 4.09), 0.012, "black", rot=(0, -22 * side, 0)))
@@ -722,7 +722,7 @@ def build():
         add(torus("ear_ring_" + tag, 0.070, 0.012, (0.292 * side, 0.02, 4.06), "red_dark", axis="x", segs=32, rings=14))
         add(bevel_box("head_fin_" + tag, (0.035, 0.16, 0.14), (0.185 * side, 0.10, 4.30), 0.02, "red_dark", rot=(-20, 0, 0)))
         add(bevel_box("brow_wing_" + tag, (0.16, 0.10, 0.055), (0.10 * side, -0.265, 4.17), 0.02, "red", rot=(0, -10 * side, 0)))
-        add(bolt("brow_wing_bolt_" + tag, 0.10 * side, -0.325, 4.17, r=0.012, h=0.012))
+
         add(bevel_box("temple_" + tag, (0.06, 0.24, 0.16), (0.235 * side, 0.0, 4.14), 0.025, "red",
                       cutouts=[(0.10, 0.12, 0.035, 0.0, -0.04, -0.02)]))
         add(bevel_box("temple_upper_" + tag, (0.04, 0.14, 0.08), (0.23 * side, 0.02, 4.25), 0.015, "red_dark"))
@@ -733,7 +733,7 @@ def build():
             (0.24 * side, -0.08, 4.02), (0.21 * side, -0.18, 4.00), (0.18 * side, -0.26, 3.99),
         ], 0.012, "steel"))
         add(bevel_box("ear_bracket_" + tag, (0.05, 0.12, 0.12), (0.235 * side, 0.07, 4.03), 0.015, "red_dark"))
-        add(cyl("ear_bracket_bolt_" + tag, 0.015, 0.02, (0.268 * side, 0.07, 4.03), "x", "steel", segs=12))
+
     add(bevel_box("nose_ridge", (0.075, 0.16, 0.16), (0, -0.245, 4.18), 0.025, "red"))
     add(bevel_box("forehead", (0.10, 0.16, 0.20), (0, -0.255, 4.20), 0.03, "red"))
 
@@ -1477,20 +1477,18 @@ def rig(part_names, pose_test=False):
         "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "eye_bridge", "eye_bridge_rim_top", "eye_bridge_rim_bottom", "ear_r",
         "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
         "nose_ridge", "forehead", "mouth_vent", "mouth_slat_1", "mouth_slat_2",
-        "mouth_slat_3", "crest_base", "brow_wing_r", "brow_wing_l", "brow_wing_bolt_r", "brow_wing_bolt_l",
+        "mouth_slat_3", "crest_base", "brow_wing_r", "brow_wing_l",
         "temple_r", "temple_l", "temple_upper_r", "temple_upper_l", "temple_slot_backing_r", "temple_slot_backing_l",
         "temple_slot_bar_r", "temple_slot_bar_l",
-        "jaw_r", "jaw_l", "face_bolt_r", "face_bolt_l", "face_vent_r", "face_vent_l",
+        "jaw_r", "jaw_l", "face_vent_r", "face_vent_l",
         "chin_vent", "chin_slat_a", "chin_slat_b", "ear_ring_r", "ear_ring_l",
         "face_bar_r", "face_bar_l", "head_fin_r", "head_fin_l",
-        "visor_hood", "cheek_armor_r", "cheek_armor_l", "cheek_armor_bolt_a_r", "cheek_armor_bolt_b_r",
-        "cheek_armor_bolt_a_l", "cheek_armor_bolt_b_l", "cheek_vent_backing_r", "cheek_vent_backing_l",
+        "visor_hood", "cheek_armor_r", "cheek_armor_l", "cheek_vent_backing_r", "cheek_vent_backing_l",
         "cheek_vent_bar_r", "cheek_vent_bar_l", "eye_rim_top_r", "eye_rim_top_l",
         "eye_rim_bottom_r", "eye_rim_bottom_l",
         "mouth_frame_top", "mouth_frame_bottom", "mouth_frame_side_r", "mouth_frame_side_l",
         "ear_hose_r", "ear_hose_l", "neck_gasket", "neck_bellows_a", "neck_bellows_b",
         "crest_ridge", "ear_bracket_r", "ear_bracket_l",
-        "ear_bracket_bolt_r", "ear_bracket_bolt_l",
         "head_rear_plate", "head_rear_backing", "head_rear_bar",
         "head_rear_bolt_a", "head_rear_bolt_b",
         "head_rear_hose_l", "head_rear_hose_r", "head_rear_clamp_l", "head_rear_clamp_r",

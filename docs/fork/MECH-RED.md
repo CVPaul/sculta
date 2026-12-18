@@ -3750,6 +3750,17 @@ unchanged.
   and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The thigh tops now read as segmented armor; the leg shells are still smooth. Not 1:1.
 
+## Round 297 — face bolts removed (v0.311)
+
+- Head cleanup: removed ten exposed face bolts — two face bolts, four cheek-armor bolts, two
+  brow-wing bolts and two ear-bracket bolts — and their head-carries entries. The enlarged
+  head now reads closer to a smooth painted helmet instead of a studded mechanical face.
+- Model is now **1299 parts**; rig **14 joints, 1298 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`6963e24c…df2e1bef`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1327 parts** (1298 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The face is cleaner; the helmet is still blockier than the reference's smooth dome. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
