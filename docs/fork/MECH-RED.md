@@ -3822,6 +3822,17 @@ unchanged.
 - The face is closer to a smooth helmet; the lower jaw/cheek structure is still busier than the
   reference. Not 1:1.
 
+## Round 303 — mouth slats removed (v0.317)
+
+- Head cleanup: removed the three horizontal `mouth_slat_*` bars and their head-carries
+  entries, leaving the black `mouth_vent` recess and its frame. The lower face now reads as
+  a single dark mouth opening, closer to the reference's clean faceplate.
+- Model is now **1294 parts**; rig **14 joints, 1293 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`a975ff33…5a7e7952`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1322 parts** (1293 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The lower face is cleaner; the jaw frame is still busier than the reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

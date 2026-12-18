@@ -748,8 +748,7 @@ def build():
     add(bevel_box("mouth_frame_bottom", (0.24, 0.04, 0.025), (0, -0.312, 3.975), 0.008, "red_dark"))
     for side, tag in ((1, "r"), (-1, "l")):
         add(bevel_box("mouth_frame_side_" + tag, (0.025, 0.04, 0.06), (0.125 * side, -0.312, 4.00), 0.008, "red_dark"))
-    for k, xo in enumerate((-0.06, 0.0, 0.06), start=1):
-        add(bevel_box(f"mouth_slat_{k}", (0.035, 0.02, 0.018), (xo, -0.322, 4.00), 0.005, "steel"))
+
     add(bevel_box("crest_base", (0.15, 0.30, 0.10), (0, 0.0, 4.31), 0.03, "red_dark"))
     for i in range(head_start, len(parts)):
         name = parts[i].split("=", 1)[0].strip()
@@ -1486,8 +1485,8 @@ def rig(part_names, pose_test=False):
     joint("head", [0, 0, 1], [0, 0, 3.90 - HEAD_DROP + LEG_LIFT + SHIN_LIFT - TORSO_DROP], [-40, 40], [
         "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "eye_bridge", "eye_bridge_rim_top", "eye_bridge_rim_bottom", "ear_r",
         "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
-        "nose_ridge", "forehead", "mouth_vent", "mouth_slat_1", "mouth_slat_2",
-        "mouth_slat_3", "crest_base",
+        "nose_ridge", "forehead", "mouth_vent",
+        "crest_base",
         "temple_r", "temple_l", "temple_upper_r", "temple_upper_l", "temple_slot_backing_r", "temple_slot_backing_l",
         "temple_slot_bar_r", "temple_slot_bar_l",
         "jaw_r", "jaw_l", "face_vent_r", "face_vent_l",
