@@ -316,7 +316,7 @@ def build():
         add(cyl("hip_roll_" + tag, 0.02, 0.02, (0.47 * side, 0, 2.20), "y", "frame", segs=12))
         add(torus("hip_ball_ring_" + tag, 0.242, 0.012, (0.47 * side, 0, 2.20), "steel", axis="x", segs=32, rings=12))
         add(cyl("hip_axle_" + tag, 0.16, 0.22, (0.47 * side, 0, 2.20), "x", "frame"))
-        add(bevel_box("hip_skirt_" + tag, (0.20, 0.36, 0.42), (0.66 * side, 0, 2.20), 0.05, "red",
+        add(bevel_box("hip_skirt_" + tag, (0.20, 0.36, 0.42), (0.66 * side, 0, 2.20), 0.04, "red",
                       cutouts=[(0.06, 0.26, 0.16, 0.0, -0.16, 0.0),
                                (0.08, 0.20, 0.16, 0.0, 0.08, 0.0),
                                (0.16, 0.08, 0.16, 0.05, 0.0, -0.03)]))
@@ -438,7 +438,7 @@ def build():
     ]
 
     for side, tag in ((1, "r"), (-1, "l")):
-        add(plate_xz("pec_" + tag, mirrored(pec_pts, side), 0.14, (0.40 * side, -0.50, 3.40), "red", 0.04,
+        add(plate_xz("pec_" + tag, mirrored(pec_pts, side), 0.14, (0.40 * side, -0.50, 3.40), "red", 0.03,
                       cutouts=[(0.12, 0.09, 0.22, 0.12 * side, -0.06, 0.0)]))
         add(bevel_box("pec_seam_" + tag, (0.50, 0.02, 0.014), (0.40 * side, -0.582, 3.35), 0.004, "frame", rot=(0, -8 * side, 0)))
         add(bevel_box("pec_lower_trim_" + tag, (0.40, 0.03, 0.04), (0.40 * side, -0.565, 3.12), 0.008, "red_dark", rot=(0, -8 * side, 0)))

@@ -4687,6 +4687,17 @@ unchanged.
 - Shoulder pads are a little more slab-like while their vents still sit in the cutouts; still
   rounder than the reference. Not 1:1.
 
+## Round 378 — hip-skirt and chest-plate bevels sharpened (v0.392)
+
+- Shape pass: hip-skirt main box bevel 0.05→0.04 and chest pec plate bevel 0.04→0.03; outlines,
+  thicknesses, positions and cutouts unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`254f7e3e…23b6e201`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Hip armor and chest plates read crisper; the overall forms are still simpler than the
+  reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
