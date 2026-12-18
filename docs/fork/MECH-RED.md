@@ -3201,6 +3201,18 @@ unchanged.
 - Round 250 milestone: 1,294 parts. The ankle hinges now have bearing rings, but the model is
   still a blockout relative to the reference. Still not 1:1.
 
+## Round 251 — wrist hinge rings (v0.266)
+
+- Added a steel ring around the outer and inner wrist hinge faces, matching the knee and ankle
+  treatment. All four are in the forearm carries. A carry registration edit initially missed;
+  fixed and re-ran the checks.
+- The model is now **1298 parts**; rig checks report **12 joints, 1297 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`dc8936f1…1a7fe01e`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1326 parts** (1297 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The wrist hinges now have bearing rings, but the arm and overall silhouette remain simpler
+  than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
