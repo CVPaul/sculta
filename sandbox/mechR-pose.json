@@ -443,6 +443,8 @@
         "pad_upper_vent_backing_r",
         "pad_upper_vent_bar_b_l",
         "pad_upper_vent_bar_b_r",
+        "pad_upper_vent_bar_c_l",
+        "pad_upper_vent_bar_c_r",
         "pad_upper_vent_bar_l",
         "pad_upper_vent_bar_r",
         "pad_vent_l",

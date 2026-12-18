@@ -786,9 +786,10 @@ def build():
         add(cyl("pad_outer_lower_bolt_a_" + tag, 0.014, 0.02, (1.445 * side, -0.10, 3.30), "x", "steel", segs=12))
         add(cyl("pad_outer_lower_bolt_b_" + tag, 0.014, 0.02, (1.445 * side, 0.10, 3.30), "x", "steel", segs=12))
         add(bevel_box("pad_cut_backing_" + tag, (0.13, 0.06, 0.68), (1.395 * side, -0.21, 3.47), 0.01, "frame"))
-        add(bevel_box("pad_upper_vent_backing_" + tag, (0.16, 0.06, 0.14), (1.41 * side, -0.21, 3.90), 0.01, "frame"))
-        add(bevel_box("pad_upper_vent_bar_" + tag, (0.12, 0.018, 0.018), (1.41 * side, -0.30, 3.92), 0.004, "steel"))
-        add(bevel_box("pad_upper_vent_bar_b_" + tag, (0.12, 0.018, 0.018), (1.41 * side, -0.30, 3.86), 0.004, "steel"))
+        add(bevel_box("pad_upper_vent_backing_" + tag, (0.20, 0.06, 0.18), (1.41 * side, -0.21, 3.90), 0.01, "frame"))
+        add(bevel_box("pad_upper_vent_bar_" + tag, (0.16, 0.018, 0.018), (1.41 * side, -0.30, 3.94), 0.004, "steel"))
+        add(bevel_box("pad_upper_vent_bar_b_" + tag, (0.16, 0.018, 0.018), (1.41 * side, -0.30, 3.90), 0.004, "steel"))
+        add(bevel_box("pad_upper_vent_bar_c_" + tag, (0.16, 0.018, 0.018), (1.41 * side, -0.30, 3.86), 0.004, "steel"))
         add(bevel_box("pad_back_vent_backing_" + tag, (0.13, 0.06, 0.17), (1.39 * side, 0.33, 3.53), 0.01, "frame"))
         add(bevel_box("pad_back_vent_bar_a_" + tag, (0.11, 0.02, 0.02), (1.39 * side, 0.42, 3.50), 0.004, "steel"))
         add(bevel_box("pad_back_vent_bar_b_" + tag, (0.11, 0.02, 0.02), (1.39 * side, 0.42, 3.60), 0.004, "steel"))
@@ -1478,7 +1479,7 @@ def rig(part_names, pose_test=False):
         upper = [
             f"shoulder_ball_{tag}", f"shoulder_ball_ring_{tag}", f"shoulder_axle_{tag}", f"socket_{tag}",
             f"pauldron_{tag}", f"pad_rim_{tag}", f"pad_plate_{tag}", f"pad_top_{tag}",
-            f"pad_cut_backing_{tag}", f"pad_upper_vent_backing_{tag}", f"pad_upper_vent_bar_{tag}", f"pad_upper_vent_bar_b_{tag}",
+            f"pad_cut_backing_{tag}", f"pad_upper_vent_backing_{tag}", f"pad_upper_vent_bar_{tag}", f"pad_upper_vent_bar_b_{tag}", f"pad_upper_vent_bar_c_{tag}",
             f"pad_rim_bolt_a_{tag}", f"pad_rim_bolt_b_{tag}", f"pad_rim_bolt_c_{tag}",
             f"pad_face_vent_backing_{tag}", f"pad_face_vent_bar_a_{tag}", f"pad_face_vent_bar_b_{tag}",
             f"pad_face_vent_tall_backing_{tag}", f"pad_face_vent_diag_{tag}",

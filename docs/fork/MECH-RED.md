@@ -4016,6 +4016,17 @@ unchanged.
 - The forehead is now a smooth dome with just a brow; the face is simpler but still not a true
   V slit. Not 1:1.
 
+## Round 320 — larger shoulder-top vents with three slats (v0.334)
+
+- Reference feature: enlarged the shoulder-top vent backing from 16×14 cm to 20×18 cm, widened
+  the steel bars to 16 cm, and added a third slat per side. The vent now reads as a real grille.
+- Model is now **1226 parts**; rig **14 joints, 1225 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`ac02466e…08a1cad9`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1254 parts** (1225 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The shoulder vents are more prominent; the pad shells still read boxier than the reference.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
