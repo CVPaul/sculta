@@ -5325,6 +5325,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Rifle is now slightly more diagonal and fully in frame in both studio and hero views. Not 1:1.
 
+## Round 438 — helmet loft power softened to 3.3 (v0.452)
+
+- Shape pass: the head shell loft power 4.0→3.3, rounding the dome while scale, pitch, head
+  position and all face hardware stay unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`244e9413…16f6b9`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Helmet dome is now visibly more rounded like the reference; brow/eyes still sit cleanly.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
