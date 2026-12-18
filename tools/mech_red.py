@@ -819,10 +819,7 @@ def build():
         add(bevel_box("pad_bay_inner_wall_backing_" + tag, (0.03, 0.14, 0.22), (1.335 * side, -0.28, 3.52), 0.006, "frame"))
         add(bevel_box("pad_bay_inner_wall_bar_a_" + tag, (0.012, 0.10, 0.02), (1.38 * side, -0.28, 3.60), 0.004, "steel"))
         add(bevel_box("pad_bay_inner_wall_bar_b_" + tag, (0.012, 0.10, 0.02), (1.38 * side, -0.28, 3.44), 0.004, "steel"))
-        add(cyl("pad_face_bolt_tl_" + tag, 0.012, 0.012, (1.06 * side, -0.48, 3.885), "y", "steel", segs=12))
-        add(cyl("pad_face_bolt_tr_" + tag, 0.012, 0.012, (1.26 * side, -0.48, 3.885), "y", "steel", segs=12))
-        add(cyl("pad_face_bolt_bl_" + tag, 0.012, 0.012, (1.06 * side, -0.48, 3.585), "y", "steel", segs=12))
-        add(cyl("pad_face_bolt_br_" + tag, 0.012, 0.012, (1.26 * side, -0.48, 3.585), "y", "steel", segs=12))
+
         add(bevel_box("pad_bay_trim_left_" + tag, (0.022, 0.06, 0.28), (1.334 * side, -0.43, 3.58), 0.006, "red_dark"))
         add(bevel_box("pad_bay_trim_right_" + tag, (0.022, 0.06, 0.30), (1.446 * side, -0.43, 3.65), 0.006, "red_dark"))
         add(bevel_box("pad_top_vent_backing_" + tag, (0.18, 0.05, 0.06), (1.16 * side, -0.34, 3.84), 0.01, "frame"))
@@ -1529,7 +1526,6 @@ def rig(part_names, pose_test=False):
             f"pad_bay_hose_c_{tag}", f"pad_bay_piston_{tag}",
             f"pad_bay_lower_bar_{tag}", f"pad_bay_inner_floor_{tag}", f"pad_bay_inner_wall_{tag}",
             f"pad_bay_inner_wall_backing_{tag}", f"pad_bay_inner_wall_bar_a_{tag}", f"pad_bay_inner_wall_bar_b_{tag}",
-            f"pad_face_bolt_tl_{tag}", f"pad_face_bolt_tr_{tag}", f"pad_face_bolt_bl_{tag}", f"pad_face_bolt_br_{tag}",
             f"pad_bay_trim_top_{tag}", f"pad_bay_trim_bottom_{tag}",
             f"pad_bay_trim_left_{tag}", f"pad_bay_trim_right_{tag}",
             f"pad_top_vent_backing_{tag}", f"pad_top_slat_a_{tag}", f"pad_top_slat_b_{tag}",

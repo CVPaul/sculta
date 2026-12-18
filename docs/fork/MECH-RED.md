@@ -4291,6 +4291,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Shoulder shells are a little slimmer/flatter; still rounder than the reference. Not 1:1.
 
+## Round 344 — shoulder face bolts removed (v0.358)
+
+- Shoulder cleanup: removed the four face-corner bolts per side (`pad_face_bolt_tl/tr/bl/br`,
+  eight total) and their pad carries entries. The rim bolts, vents and bay trims remain.
+- Model is now **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`aa8fb360…2b07c0d6`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1196 parts** (1167 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The pad faces are less studded; their outline is unchanged. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
