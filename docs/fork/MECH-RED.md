@@ -5770,6 +5770,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Red paint is deeper and closer to the reference's dark brick under the same lighting. Not 1:1.
 
+## Round 480 — wear maps denser again (v0.494)
+
+- Material pass: clusters 22→24, scattered 220→240, scuffs 65→75, scratches 220→250, specks
+  480→520; wear maps regenerated. Base colour and ORM logic unchanged. No geometry/new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`988b4178…f70fd6ab`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Wear density is closer to the reference's heavily used finish. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
