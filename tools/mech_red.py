@@ -1435,6 +1435,7 @@ def build():
         name = element.split("=", 1)[0].strip()
         if name.startswith("collar_"):
             parts[i] += f"\n  | move(0, 0, {v(-0.03)})"
+            parts[i] += "\n  | scale(0.92, 1, 1)"
     hip_pivot_z = 2.20 + LEG_LIFT + SHIN_LIFT + SHIN_EXT + THIGH_EXT
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
