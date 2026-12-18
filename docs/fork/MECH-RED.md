@@ -4933,6 +4933,16 @@ unchanged.
 - Helmet shell is now strongly faceted; still more rounded than the reference's crisp
   hard-surface helmet. Not 1:1.
 
+## Round 401 — thigh and shin lofts squared further (v0.415)
+
+- Shape pass: thigh loft 4.6→4.8 and shin 4.4→4.6; leg plates, knees and ankles unchanged. No
+  new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`13e324b0…a9c24f83`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Legs are harder/more faceted; armor still fits. Still rounder than the reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
