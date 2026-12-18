@@ -1426,7 +1426,7 @@ def build():
             parts[i] += f"\n  | rot(0, {v(tilt * side)}, 0)"
             parts[i] += f"\n  | move({v(1.03 * side)}, 0, {v(3.55)})"
             parts[i] += f"\n  | move(0, 0, {v(-3.55)})"
-            parts[i] += "\n  | scale(1, 1, 0.94)"
+            parts[i] += "\n  | scale(1, 1, 1.00)"
             parts[i] += f"\n  | move(0, 0, {v(3.55)})"
             parts[i] += f"\n  | move({v(-1.03 * side)}, 0, 0)"
             parts[i] += "\n  | scale(1.00, 1, 1)"
