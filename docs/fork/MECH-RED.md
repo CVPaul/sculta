@@ -5909,6 +5909,16 @@ unchanged.
 - Background now has blue breaks and brighter warm clouds like the reference; model counts and
   geometry untouched. Not 1:1.
 
+## Round 494 — lower chest/ab transition plates brightened to red (v0.508)
+
+- Material pass: `chest_low` and `ab_transition` `red_dark`→`red`, letting the red lower-chest
+  V read like the reference instead of blending into black; shapes/sizes unchanged. No new
+  parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`0c78ca2e…39d2222`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
+- Lower-chest V is more visible while black rib mechanics stay exposed. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

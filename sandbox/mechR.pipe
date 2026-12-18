@@ -1303,7 +1303,8 @@ abdomen = loft([
 
 ab_transition = extrude2d([(-0.1800,-0.0600), (0.1800,-0.0600), (0.2200,0.0400), (0.1000,0.1000), (-0.1000,0.1000), (-0.2200,0.0400)], -0.0500, 0.0500)
   | bevel(all, 0.0250, 2)
-  | mat("ab_transition", color=(0.40, 0.06, 0.04), metallic=0.34, roughness=0.54)
+  | unwrap(tile=0.704)
+  | mat("ab_transition", color=(1.0, 1.0, 1.0), metallic=0.28, roughness=0.50, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png")
   | rot(90, 0, 0)
   | move(0.0000, -0.5000, 3.0300)
   | move(0, 0, 0.1200)
@@ -1913,7 +1914,8 @@ chest = loft([
 
 chest_low = extrude2d([(-0.3000,-0.1000), (0.3000,-0.1000), (0.4000,0.1000), (-0.4000,0.1000)], -0.0700, 0.0700)
   | bevel(all, 0.0400, 2)
-  | mat("chest_low", color=(0.40, 0.06, 0.04), metallic=0.34, roughness=0.54)
+  | unwrap(tile=1.28)
+  | mat("chest_low", color=(1.0, 1.0, 1.0), metallic=0.28, roughness=0.50, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png")
   | rot(90, 0, 0)
   | move(0.0000, -0.4600, 3.0700)
   | scale(0.97, 1, 1)
