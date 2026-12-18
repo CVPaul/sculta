@@ -1,4 +1,4 @@
-﻿"""Emit sandbox/mechR.pipe: red heavy-assault mecha, first blockout.
+"""Emit sandbox/mechR.pipe: red heavy-assault mecha, first blockout.
 
 This is a new model, separate from tools/mech.py. It targets the silhouette of the
 red desert mecha reference: narrow waist, wide chest, oversized curved pauldrons,
@@ -14,7 +14,7 @@ import re
 OUT_PIPE = "sandbox/mechR.pipe"
 OUT_RIG = "sandbox/mechR.json"
 OUT_POSE = "sandbox/mechR-pose.json"
-HEAD_DROP = 0.12
+HEAD_DROP = 0.07
 LEG_LIFT = 0.12
 SHIN_LIFT = 0.06
 TORSO_DROP = 0.06

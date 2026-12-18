@@ -3637,6 +3637,18 @@ unchanged.
 - Head-to-shoulder ratio is now much closer to the reference; the higher scale starts to make
   the neck read heavy, so further head growth may need a matching collar redesign. Not 1:1.
 
+## Round 288 — raise the enlarged head 5 cm (v0.302)
+
+- Proportion pass: with the head now 1.25×, the collar was hiding the enlarged jaw. Raised
+  the head/neck group by 5 cm (`HEAD_DROP` 0.12 → 0.07), so more of the jaw and neck ring
+  shows above the collar. No new parts.
+- Model remains **1313 parts**; rig **14 joints, 1312 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`4ba41e69…c71a77b9`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1341 parts** (1312 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The larger head now sits higher and reads more prominently; the neck is still too thick
+  compared with the reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
