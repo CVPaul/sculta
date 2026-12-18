@@ -3982,6 +3982,18 @@ unchanged.
 - The stance now reads taller and more upright; the flat-footed stride is less dynamic than a
   deep lunge but closer to the reference's standing pose. Not 1:1.
 
+## Round 317 — head slightly taller than wide (v0.331)
+
+- Proportion pass: kept the head's X/Y scale at 1.35 but raised its Z scale to 1.45 about
+  z 4.15 m, making the helmet taller/more oval like the reference. Neck parts are still excluded
+  from the head scale. No new parts.
+- Model remains **1232 parts**; rig **14 joints, 1231 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`3b29b864…47450c05`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1260 parts** (1231 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The head is taller and more helmet-like; the lower jaw still looks busier than the reference.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
