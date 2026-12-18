@@ -3021,6 +3021,16 @@ unchanged.
 - The collar sides now have fasteners, but they are partly hidden by the head and pauldrons in
   the hero view. Still a blockout, not 1:1.
 
+## Round 235 — collar front trim bolts (v0.250)
+
+- Added two small steel bolts on the collar front trim bar at x ±0.10 m. Static with the torso.
+- The model is now **1259 parts**; rig checks report **12 joints, 1258 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`442107da…57a9db55`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1287 parts** (1258 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The collar front trim now has fasteners, but they are partly hidden by the head and chest in
+  the hero view. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
