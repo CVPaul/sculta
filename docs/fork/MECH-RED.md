@@ -3936,6 +3936,17 @@ unchanged.
   and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The chest is less busy; the torso still lacks the reference's sculpted surface. Not 1:1.
 
+## Round 313 — squarer shoulder shells (v0.327)
+
+- Shape pass: raised both shoulder-cap superellipse exponents from 2.9 to 3.4, flattening the
+  dome toward the reference's slab-like pauldrons. No new parts.
+- Model remains **1252 parts**; rig **14 joints, 1251 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`56a1397d…ea925539`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1280 parts** (1251 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The shoulders are flatter and more angular; the overall chest/abdomen still lacks the
+  reference's sculpted forms. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
