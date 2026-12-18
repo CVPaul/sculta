@@ -3407,6 +3407,17 @@ unchanged.
 - This is a material-appearance improvement, not shape work. The model is still a blockout and
   not 1:1.
 
+## Round 269 — squarer shoulder caps (v0.283)
+
+- Shape pass: raised the pauldron superellipse exponents (top 2.4 → 2.9, outer shell 2.6 →
+  2.9), making the shoulder caps flatter and more slab-like. No new parts.
+- Model remains **1307 parts**; rig **12 joints, 1306 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`b9414675…0607d9a1`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1335 parts** (1306 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The shoulders now read more angular, closer to the reference's shoulder shells, but the
+  chest/backpack depth and overall finish still differ. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
