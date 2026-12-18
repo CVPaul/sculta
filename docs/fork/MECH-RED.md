@@ -3914,6 +3914,17 @@ unchanged.
 - The shoulder tops are cleaner; the pads are still much blockier than the reference's
   angular shells. Not 1:1.
 
+## Round 311 — head side fins removed (v0.325)
+
+- Head cleanup: removed the paired `head_fin` and `temple_upper` plates plus their
+  head-carries entries, softening the helmet silhouette toward the reference's round shell.
+- Model is now **1262 parts**; rig **14 joints, 1261 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`2c7fb89e…763ab8df`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1290 parts** (1261 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The helmet sides are rounder; the front face is still more mechanical than the reference.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

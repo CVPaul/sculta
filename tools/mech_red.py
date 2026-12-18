@@ -717,12 +717,12 @@ def build():
         add(cyl("ear_" + tag, 0.085, 0.075, (0.245 * side, 0.02, 4.06), "x", "frame"))
         add(cyl("ear_cap_" + tag, 0.05, 0.02, (0.288 * side, 0.02, 4.06), "x", "steel"))
         add(torus("ear_ring_" + tag, 0.070, 0.012, (0.292 * side, 0.02, 4.06), "red_dark", axis="x", segs=32, rings=14))
-        add(bevel_box("head_fin_" + tag, (0.035, 0.16, 0.14), (0.185 * side, 0.10, 4.30), 0.02, "red_dark", rot=(-20, 0, 0)))
+
 
 
         add(bevel_box("temple_" + tag, (0.06, 0.24, 0.16), (0.235 * side, 0.0, 4.14), 0.025, "red",
                       cutouts=[(0.10, 0.12, 0.035, 0.0, -0.04, -0.02)]))
-        add(bevel_box("temple_upper_" + tag, (0.04, 0.14, 0.08), (0.23 * side, 0.02, 4.25), 0.015, "red_dark"))
+
 
 
         add(tube("ear_hose_" + tag, [
@@ -1475,10 +1475,10 @@ def rig(part_names, pose_test=False):
         "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
         "nose_ridge", "forehead", "mouth_vent",
         "crest_base",
-        "temple_r", "temple_l", "temple_upper_r", "temple_upper_l",
+        "temple_r", "temple_l",
         "jaw_r", "jaw_l", "face_vent_r", "face_vent_l",
         "chin_vent", "chin_slat_a", "chin_slat_b", "ear_ring_r", "ear_ring_l",
-        "face_bar_r", "face_bar_l", "head_fin_r", "head_fin_l",
+        "face_bar_r", "face_bar_l",
         "visor_hood", "cheek_armor_r", "cheek_armor_l",
         "eye_rim_top_r", "eye_rim_top_l",
         "eye_rim_bottom_r", "eye_rim_bottom_l",
