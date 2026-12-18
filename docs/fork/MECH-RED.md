@@ -5957,6 +5957,15 @@ unchanged.
   exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
 - Kneecaps read larger against the thigh/shin; guards still seat on the joint. Not 1:1.
 
+## Round 499 — four-view turnaround sheet (v0.513)
+
+- Verification: added `tools/make_mech_turnaround.py`, which composes current front/pose,
+  gun-side, back and hero renders into `sandbox/mechR-turnaround.png`. Side and back were
+  re-rendered against the latest knee/head/collar/chest changes. No model geometry change.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**; `desert.pipe` **1198**.
+  The sheet shows no new holes or broken joints; current back view uses the back-lit setup.
+- Evidence artifact for the ongoing 1:1 pass; not a completion claim.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
