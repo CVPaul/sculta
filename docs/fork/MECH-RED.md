@@ -3224,6 +3224,17 @@ unchanged.
 - The elbow balls now have rings, but the arm and overall silhouette remain simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 253 — shoulder ball rings (v0.268)
+
+- Added a steel ring around the equator of each shoulder ball joint. Both are in the shoulder
+  carries. The generator initially failed on a mis-indented line; fixed and re-ran the checks.
+- The model is now **1302 parts**; rig checks report **12 joints, 1301 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`b0501098…9b1fc4a3`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1330 parts** (1301 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The shoulder balls now have rings, but they are partly hidden under the pauldrons and the
+  overall silhouette remains simpler than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

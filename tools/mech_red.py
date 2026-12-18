@@ -746,6 +746,7 @@ def build():
     # ---------------------------------------------------------------- arms
     for side, tag in ((1, "r"), (-1, "l")):
         add(sphere("shoulder_ball_" + tag, 0.26, (1.03 * side, 0, 3.52), "frame"))
+        add(torus("shoulder_ball_ring_" + tag, 0.262, 0.014, (1.03 * side, 0, 3.52), "steel", axis="x", segs=32, rings=12))
         add(cyl("shoulder_axle_" + tag, 0.18, 0.34, (0.98 * side, 0, 3.52), "x", "frame"))
         add(torus("shoulder_socket_ring_" + tag, 0.22, 0.03, (0.98 * side, 0, 3.52), "red_dark", axis="x", segs=40, rings=16))
         add(torus("shoulder_socket_bearing_" + tag, 0.17, 0.015, (0.99 * side, 0, 3.52), "steel", axis="x", segs=40, rings=16))
@@ -1472,7 +1473,7 @@ def rig(part_names, pose_test=False):
 
     for tag, side in (("r", 1), ("l", -1)):
         upper = [
-            f"shoulder_ball_{tag}", f"shoulder_axle_{tag}", f"socket_{tag}",
+            f"shoulder_ball_{tag}", f"shoulder_ball_ring_{tag}", f"shoulder_axle_{tag}", f"socket_{tag}",
             f"pauldron_{tag}", f"pad_rim_{tag}", f"pad_plate_{tag}", f"pad_top_{tag}",
             f"pad_cut_backing_{tag}", f"pad_upper_vent_backing_{tag}", f"pad_upper_vent_bar_{tag}",
             f"pad_rim_bolt_a_{tag}", f"pad_rim_bolt_b_{tag}", f"pad_rim_bolt_c_{tag}",
