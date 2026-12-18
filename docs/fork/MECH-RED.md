@@ -5010,6 +5010,17 @@ unchanged.
 - Chest reads broader and closer to the reference mass; plates, collar and arm gaps are clean.
   Not 1:1.
 
+## Round 408 — shoulder pad X scale widened to 0.96 (v0.422)
+
+- Proportion pass: `pad_*` X scale 0.92→0.96 (about 4.3% wider), matching the newly widened
+  chest section; pads still tilt 10° and all vents/trim unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`c00f9836…bef888ff5`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Shoulder silhouette is broader and closer to the reference's mass; head/upper-arm gaps stay
+  clean. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
