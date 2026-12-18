@@ -496,13 +496,13 @@ def build():
                                  (-0.05, 0.12), (-0.10, 0.02)], 0.08, (0, -0.59, 3.71),
                  "red_dark", 0.025))
     add(bolt("sternum_bolt", 0, -0.635, 3.73, r=0.018, h=0.018))
-    add(cyl("core_bezel", 0.27, 0.14, (0, -0.60, 3.40), "y", "red_dark",
-            cutouts=[(0.14, 0.12, 0.20, 0.0, 0.24, 0.0),
-                     (0.14, 0.12, 0.20, 0.0, -0.24, 0.0)]))
+    add(cyl("core_bezel", 0.23, 0.14, (0, -0.60, 3.40), "y", "red_dark",
+            cutouts=[(0.14, 0.12, 0.20, 0.0, 0.21, 0.0),
+                     (0.14, 0.12, 0.20, 0.0, -0.21, 0.0)]))
     add(torus("core_ring", 0.18, 0.028, (0, -0.68, 3.40), "frame", axis="y"))
-    add(torus("core_outer_ring", 0.31, 0.025, (0, -0.635, 3.40), "red_dark", axis="y", segs=48, rings=16,
-              cutouts=[(0.14, 0.10, 0.08, 0.0, 0.30, 0.0),
-                       (0.14, 0.10, 0.08, 0.0, -0.30, 0.0)]))
+    add(torus("core_outer_ring", 0.265, 0.025, (0, -0.635, 3.40), "red_dark", axis="y", segs=48, rings=16,
+              cutouts=[(0.14, 0.10, 0.08, 0.0, 0.26, 0.0),
+                       (0.14, 0.10, 0.08, 0.0, -0.26, 0.0)]))
     add(bevel_box("core_key_backing", (0.12, 0.06, 0.085), (0, -0.55, 3.61), 0.01, "frame"))
     add(bevel_box("core_key_pin", (0.06, 0.03, 0.055), (0, -0.655, 3.625), 0.008, "steel"))
     add(bevel_box("core_key_backing_low", (0.12, 0.06, 0.085), (0, -0.55, 3.19), 0.01, "frame"))
@@ -511,15 +511,15 @@ def build():
     add(cyl("core_hot", 0.055, 0.035, (0, -0.705, 3.40), "y", "glow_hot"))
     for k in range(6):
         a = math.pi * 2.0 * k / 6.0 + math.pi / 6.0
-        add(bolt(f"core_bolt_{k}", 0.235 * math.cos(a), -0.675, 3.40 + 0.235 * math.sin(a), r=0.018, h=0.018))
+        add(bolt(f"core_bolt_{k}", 0.20 * math.cos(a), -0.675, 3.40 + 0.20 * math.sin(a), r=0.018, h=0.018))
     for k in range(8):
         a = math.pi * 2.0 * k / 8.0
-        add(bolt(f"core_outer_bolt_{k}", 0.31 * math.cos(a), -0.665, 3.40 + 0.31 * math.sin(a), r=0.016, h=0.016))
+        add(bolt(f"core_outer_bolt_{k}", 0.265 * math.cos(a), -0.665, 3.40 + 0.265 * math.sin(a), r=0.016, h=0.016))
 
-    add(bevel_box("core_bracket_r", (0.07, 0.06, 0.22), (0.29, -0.655, 3.40), 0.02, "red_dark"))
-    add(bevel_box("core_bracket_l", (0.07, 0.06, 0.22), (-0.29, -0.655, 3.40), 0.02, "red_dark"))
-    add(bolt("core_bracket_bolt_r", 0.29, -0.69, 3.40, r=0.018, h=0.018))
-    add(bolt("core_bracket_bolt_l", -0.29, -0.69, 3.40, r=0.018, h=0.018))
+    add(bevel_box("core_bracket_r", (0.07, 0.06, 0.22), (0.25, -0.655, 3.40), 0.02, "red_dark"))
+    add(bevel_box("core_bracket_l", (0.07, 0.06, 0.22), (-0.25, -0.655, 3.40), 0.02, "red_dark"))
+    add(bolt("core_bracket_bolt_r", 0.25, -0.69, 3.40, r=0.018, h=0.018))
+    add(bolt("core_bracket_bolt_l", -0.25, -0.69, 3.40, r=0.018, h=0.018))
     add(cyl("collar_ring", 0.29, 0.12, (0, -0.02, 3.84), "z", "frame"))
     add(bevel_box("collar_front", (0.58, 0.22, 0.12), (0, -0.29, 3.82), 0.04, "red"))
     add(bevel_box("collar_rear_plate", (0.46, 0.10, 0.10), (0, 0.20, 3.82), 0.02, "red_dark"))

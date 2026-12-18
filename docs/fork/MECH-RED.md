@@ -3587,6 +3587,18 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The whole hand now has consistent thickness; finger articulation is still static. Not 1:1.
 
+## Round 284 — smaller outer core bezel (v0.298)
+
+- Reference pass: shrank the core bezel, outer ring, bolt circles and side brackets (bezel
+  0.27→0.23, outer ring 0.31→0.265, bolts 0.235/0.31→0.20/0.265, brackets 0.29→0.25 m) so the
+  whole core assembly is closer to the reference's proportions. No new parts.
+- Model remains **1313 parts**; rig **14 joints, 1312 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`04fa914c…2822c287`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1341 parts** (1312 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The core assembly is smaller and more proportional; the chest still lacks the reference's
+  angular pectoral armor. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
