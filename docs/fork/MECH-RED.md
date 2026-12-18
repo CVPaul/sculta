@@ -3246,6 +3246,17 @@ unchanged.
 - The hip balls now have rings, but they are mostly hidden by the hip skirts in the hero view.
   Still a blockout, not 1:1.
 
+## Round 255 — side-view audit (v0.270)
+
+- Rendered a side 3/4 view (`sandbox/mechR-side.png`, local) with the studio lighting to check
+  depth, floating parts and silhouette. No detached or floating parts were found; the gun,
+  hand, hip skirts, backpack and feet read as attached. The audit did confirm the main
+  remaining gaps are sculptural rather than broken geometry: the torso/backpack depth is
+  boxy, the head is small and simple in profile, the hip skirts read as flat plates, and the
+  hands are still blockout hands.
+- No geometry changes this round. Model is still **1304 parts**; rig **12 joints, 1303 driven**.
+  `desert.pipe` remains **1332 parts** (1303 mech + 29 env).
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
