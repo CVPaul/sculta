@@ -4082,6 +4082,17 @@ unchanged.
   and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The thigh plates are cleaner; they still lack the reference's sculpted armor layering. Not 1:1.
 
+## Round 326 — head shifted 4 cm forward (v0.340)
+
+- Pose/shape pass: moved the non-neck head parts 4 cm forward (−Y) after the 1.42/1.52 scaling,
+  leaving the neck, head pivot, chest and collar untouched. The helmet now leans slightly ahead
+  of the torso as in the reference.
+- Model remains **1202 parts**; rig **14 joints, 1201 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`04dda585…1516af25`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1230 parts** (1201 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The head is more forward-leaning; neck/collar still covers the join. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
