@@ -1351,7 +1351,7 @@ def build():
         if name.startswith("thigh_") or name.startswith("hip_skirt_"):
             side = -1 if name.endswith("_l") else 1
             parts[i] += f"\n  | move({v(-0.54 * side)}, 0, 0)"
-            parts[i] += "\n  | scale(0.98, 0.98, 1)"
+            parts[i] += "\n  | scale(1.00, 1.00, 1)"
             parts[i] += f"\n  | move({v(0.54 * side)}, 0, 0)"
     foot_narrow = ("boot_", "sole_", "toe_", "heel_", "foot_", "instep_")
     for i, element in enumerate(parts):
