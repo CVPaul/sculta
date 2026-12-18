@@ -5387,6 +5387,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Pec shell is rounder still; core and collar still down cleanly. Not 1:1.
 
+## Round 444 — shoulder main/top shells softened to power 3.2 (v0.458)
+
+- Shape pass: pauldron main and top shell powers 3.6→3.2; outer shell stays 3.5, vents, trim,
+  latch, tilt and scale unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`a157bf28…1aa99fa`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Pads are rounder and read more like curved shells; vents/trim still seat cleanly. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
