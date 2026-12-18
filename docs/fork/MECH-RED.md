@@ -3469,6 +3469,18 @@ unchanged.
 - The hip skirts now sit outside the thigh and have an angled lower edge, closer to the
   reference; the arms still cover them in the default hero pose. Not 1:1.
 
+## Round 274 — slimmer upper arms (v0.288)
+
+- Shape pass: pulled the upper arm outer plate group in by 2 cm (plate 0.16→0.14 wide and
+  x 1.30→1.29; outer plate/backing/bar/bolts inward 0.02), so the upper arm is slightly
+  slimmer than the forearm. No new parts.
+- Model remains **1311 parts**; rig **12 joints, 1310 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`a7d8398a…6484b8cf`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1339 parts** (1310 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The upper arm is slimmer; arms still read as blocky versus the reference's layered gauntlet
+  structure. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

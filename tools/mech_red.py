@@ -912,13 +912,13 @@ def build():
             (3.28, 0.24, 0.26, 0.00),
             (3.42, 0.17, 0.19, 0.00),
         ], (1.08 * side, 0, 0), "frame", power=3.0, n=18, segs=48, smooth=40))
-        add(bevel_box("upper_plate_" + tag, (0.16, 0.32, 0.44), (1.30 * side, -0.02, 3.07), 0.05, "red"))
-        add(bevel_box("upper_outer_plate_" + tag, (0.04, 0.28, 0.36), (1.40 * side, -0.02, 3.07), 0.015, "red_dark",
+        add(bevel_box("upper_plate_" + tag, (0.14, 0.32, 0.44), (1.29 * side, -0.02, 3.07), 0.05, "red"))
+        add(bevel_box("upper_outer_plate_" + tag, (0.04, 0.28, 0.36), (1.38 * side, -0.02, 3.07), 0.015, "red_dark",
                       cutouts=[(0.12, 0.10, 0.14, 0.0, 0.0, 0.0)]))
-        add(bevel_box("upper_outer_backing_" + tag, (0.03, 0.12, 0.16), (1.37 * side, -0.02, 3.07), 0.006, "frame"))
-        add(bevel_box("upper_outer_bar_" + tag, (0.015, 0.08, 0.02), (1.43 * side, -0.02, 3.07), 0.004, "steel"))
-        add(cyl("upper_outer_bolt_a_" + tag, 0.016, 0.02, (1.43 * side, -0.10, 3.18), "x", "steel", segs=12))
-        add(cyl("upper_outer_bolt_b_" + tag, 0.016, 0.02, (1.43 * side, 0.10, 3.18), "x", "steel", segs=12))
+        add(bevel_box("upper_outer_backing_" + tag, (0.03, 0.12, 0.16), (1.35 * side, -0.02, 3.07), 0.006, "frame"))
+        add(bevel_box("upper_outer_bar_" + tag, (0.015, 0.08, 0.02), (1.41 * side, -0.02, 3.07), 0.004, "steel"))
+        add(cyl("upper_outer_bolt_a_" + tag, 0.016, 0.02, (1.41 * side, -0.10, 3.18), "x", "steel", segs=12))
+        add(cyl("upper_outer_bolt_b_" + tag, 0.016, 0.02, (1.41 * side, 0.10, 3.18), "x", "steel", segs=12))
         add(bevel_box("upper_rear_plate_" + tag, (0.26, 0.08, 0.30), (1.10 * side, 0.28, 3.08), 0.03, "red_dark",
                       cutouts=[(0.10, 0.16, 0.06, 0.0, 0.0, 0.0)]))
         add(bevel_box("upper_rear_backing_" + tag, (0.12, 0.04, 0.08), (1.10 * side, 0.23, 3.08), 0.008, "frame"))
