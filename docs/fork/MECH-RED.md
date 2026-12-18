@@ -2901,6 +2901,17 @@ unchanged.
 - The backpack rail now has finished ends, but the back silhouette remains simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 224 — backpack top rail brackets (v0.239)
+
+- Added two frame brackets under the backpack top rear rail at x ±0.18 m, tying the rail into
+  the backpack top. Static with the torso.
+- The model is now **1225 parts**; rig checks report **12 joints, 1224 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`3048656c…c6fb9ee6`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1253 parts** (1224 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The rail now has supports, but the back silhouette remains simpler than the reference. Still
+  a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
