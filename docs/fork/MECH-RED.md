@@ -4247,6 +4247,18 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Outer shoulder faces are slightly flatter; still rounder than the reference pads. Not 1:1.
 
+## Round 340 — ankle guard bolts removed (v0.354)
+
+- Tried outer shoulder power 3.6 first; strict eval again rejected it with a boolean
+  approximation error, so outer stays at 3.5. Fallback cleanup: removed the four ankle-guard
+  bolts (two `ankle_guard_bolt` per side) and their ankle carries entries; guard plate, window
+  bar and trim remain.
+- Model is now **1176 parts**; rig **14 joints, 1175 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`97da8571…1ba1e5e1`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1204 parts** (1175 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Ankles are cleaner; the foot/ankle silhouette still reads simple. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

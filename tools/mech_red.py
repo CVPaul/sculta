@@ -1254,8 +1254,7 @@ def build():
         add(torus("boot_gasket_" + tag, 0.17, 0.025, (0.54 * side, 0.0, 0.38), "frame", axis="z", segs=32, rings=14))
         add(bevel_box("ankle_guard_" + tag, (0.28, 0.22, 0.18), (0.54 * side, -0.10, 0.26), 0.04, "red",
                       cutouts=[(0.10, 0.20, 0.06, 0.0, 0.0, 0.0)]))
-        add(bolt("ankle_guard_bolt_a_" + tag, 0.54 * side - 0.09, -0.225, 0.26, r=0.013, h=0.013))
-        add(bolt("ankle_guard_bolt_b_" + tag, 0.54 * side + 0.09, -0.225, 0.26, r=0.013, h=0.013))
+
         add(bevel_box("ankle_window_bar_" + tag, (0.08, 0.02, 0.012), (0.54 * side, -0.22, 0.26), 0.004, "steel"))
         add(bevel_box("ankle_guard_trim_" + tag, (0.30, 0.04, 0.025), (0.54 * side, -0.10, 0.36), 0.006, "red_dark"))
         add(cyl("ankle_hinge_out_" + tag, 0.10, 0.05, (0.74 * side, 0.0, 0.32), "x", "frame", segs=20))
@@ -1641,7 +1640,7 @@ def rig(part_names, pose_test=False):
             f"knee_cuff_lower_{tag}", f"knee_lower_bolt_a_{tag}", f"knee_lower_bolt_b_{tag}",
         ]
         ankle = [
-            f"ankle_guard_{tag}", f"ankle_guard_bolt_a_{tag}", f"ankle_guard_bolt_b_{tag}", f"ankle_window_bar_{tag}", f"ankle_guard_trim_{tag}", f"boot_gasket_{tag}",
+            f"ankle_guard_{tag}", f"ankle_window_bar_{tag}", f"ankle_guard_trim_{tag}", f"boot_gasket_{tag}",
             f"ankle_hinge_out_{tag}", f"ankle_hinge_in_{tag}", f"ankle_hinge_bolt_{tag}",
             f"ankle_hinge_bolt_in_{tag}", f"ankle_hinge_ring_out_{tag}", f"ankle_hinge_ring_in_{tag}",
             f"sole_{tag}", f"foot_{tag}", f"toe_{tag}",
