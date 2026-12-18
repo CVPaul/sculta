@@ -4418,6 +4418,17 @@ unchanged.
 - The gun arm now has a visible forward elbow bend, closer to the reference hold; the gun
   itself still hangs near vertical. No visible clipping with the leg. Not 1:1.
 
+## Round 355 — free arm opened another 4° (v0.369)
+
+- Pose pass: free-arm shoulder angle `upper_arm_r` −10°→−14° (still about Y); the hand now
+  hangs clearly outside the hip/thigh silhouette. No other channel or part changed.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`88a4f580…2b08019a`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Free hand is more readable against the leg, closer to the reference open-hand stance; still
+  not a bent-forward elbow. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
