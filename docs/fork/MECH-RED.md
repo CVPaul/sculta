@@ -3098,6 +3098,17 @@ unchanged.
   was checked.
 - The pod hoses now have clamps, but they are small in the hero view. Still a blockout, not 1:1.
 
+## Round 242 — backpack lens ring (v0.257)
+
+- Added a steel retaining ring around the backpack top sensor lens. Static with the torso.
+- The model is now **1272 parts**; rig checks report **12 joints, 1271 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`8d7c36a7…4544474c`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1300 parts** (1271 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  was checked.
+- The sensor lens now has a retaining ring, but the back silhouette remains simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

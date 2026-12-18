@@ -606,6 +606,7 @@ def build():
     add(bolt("backpack_top_rear_rail_bolt_a", -0.24, 0.695, 3.78, r=0.012, h=0.012))
     add(bolt("backpack_top_rear_rail_bolt_b", 0.24, 0.695, 3.78, r=0.012, h=0.012))
     add(cyl("backpack_top_pod_lens", 0.03, 0.03, (0, 0.71, 3.72), "y", "steel", segs=20))
+    add(torus("backpack_top_pod_lens_ring", 0.034, 0.007, (0, 0.72, 3.72), "steel", axis="y", segs=24, rings=10))
     add(tube("backpack_top_pod_hose_r", [
         (0.09, 0.60, 3.72), (0.13, 0.61, 3.73), (0.17, 0.60, 3.72),
     ], 0.012, "steel"))
