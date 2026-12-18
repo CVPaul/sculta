@@ -3442,6 +3442,20 @@ unchanged.
 - The chest now has more forward mass; it still lacks the reference's sculpted chest armor.
   Not 1:1.
 
+## Round 272 — bigger visible shoulder vents (v0.286)
+
+- Reference-feature pass: enlarged the upper outer shoulder vent backing (0.10×0.06×0.10 →
+  0.16×0.06×0.14) and added a second steel slat, making the black grille read on the top-front
+  shoulder face. An earlier attempt at the inner top vent was hidden from the hero angle and
+  was reverted.
+- Model is now **1309 parts**; rig checks report **12 joints, 1308 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`6cd8e32f…f036b88b`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1337 parts** (1308 mech + 29 env);
+  the 1024 hero and local comparison were rebuilt; eval and render exit 0. Front, back and
+  side views were checked.
+- The shoulder vents are now a more visible reference feature, but the overall model is still
+  a blockout. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
