@@ -1408,7 +1408,7 @@ def build():
         name = element.split("=", 1)[0].strip()
         if name in ("thumb_tip_r", "thumb_tip_armor_r"):
             parts[i] += f"\n  | move(0, {v(0.22)}, {v(-1.6815)})"
-            parts[i] += "\n  | rot(-10.0, 0, 0)"
+            parts[i] += "\n  | rot(-16.0, 0, 0)"
             parts[i] += f"\n  | move(0, {v(-0.22)}, {v(1.6815)})"
     arm_elbow_z = 2.90 + SHIN_EXT + THIGH_EXT
     for i, element in enumerate(parts):

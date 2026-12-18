@@ -6001,6 +6001,15 @@ unchanged.
   exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
 - Thumb reads heavier and matches the claw; palm/wrist unchanged. Not 1:1.
 
+## Round 504 — thumb tip curls 6° further (v0.518)
+
+- Detail pass: right thumb tip post-rotation −10°→−16° (total tip bend about 31° with the
+  built-in −15°); thumb base/pad/position unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`cdf8f407…92852c4`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
+- Thumb hooks inward more like the reference claw; still clears palm/index. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
