@@ -2735,6 +2735,17 @@ unchanged.
 - The barrel shroud now has grille detail, but it is partly hidden in the hero view. Still a
   blockout, not 1:1.
 
+## Round 209 — gun rail teeth (v0.224)
+
+- Added four steel teeth on top of the gun top rail to break it into rail segments. All are in
+  `GUN_PARTS` and move with the gun hand.
+- The model is now **1182 parts**; rig checks report **12 joints, 1181 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`ac66bde3…8c7ee85b`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1210 parts** (1181 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The rail now has teeth, but the gun and overall model remain simpler than the reference. Still
+  a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
