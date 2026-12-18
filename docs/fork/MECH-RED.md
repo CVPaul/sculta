@@ -4534,6 +4534,18 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The open hand reads slightly more organic; it is still a loose open hand, not a grasp. Not 1:1.
 
+## Round 365 — head crest ridge raised above the dome (v0.379)
+
+- Shape pass: `crest_ridge` enlarged from (0.04,0.26,0.04) to (0.04,0.28,0.06) and raised
+  z 4.41→4.42 so it clears the 1.52-scaled head dome instead of being buried in it. Other head
+  parts unchanged. No new parts.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`dd64ade9…4b290eda`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- A low central ridge now shows on the helmet; the reference's ridge is subtler and cleaner.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
