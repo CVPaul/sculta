@@ -4604,6 +4604,18 @@ unchanged.
 - Legs open wider from the hip and the feet still read as planted; the foot roll is still not
   solved perfectly for the wider stance. Not 1:1.
 
+## Round 371 — right knee bent deeper (v0.385)
+
+- Pose pass: `STRIDE_R_THIGH` −4°→−8°; the existing matching solver recomputed the right shin
+  as 22.89° so the ankle rise and root height stay the same. Left leg and other channels
+  unchanged. No new parts.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`a48515d9…a7465860`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The right knee now bends more like the reference crouch while the foot still meets the
+  ground; stance still reads slightly stiff. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
