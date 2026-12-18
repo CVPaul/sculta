@@ -3031,6 +3031,19 @@ unchanged.
 - The collar front trim now has fasteners, but they are partly hidden by the head and chest in
   the hero view. Still a blockout, not 1:1.
 
+## Round 236 — backpack stack bolts (v0.251)
+
+- Added a steel bolt on the rear lower side of each backpack top sensor stack. Static with the
+  torso. The generator initially failed on a mis-indented line after the insert; fixed and
+  re-ran all checks.
+- The model is now **1261 parts**; rig checks report **12 joints, 1260 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`0afd95f7…ea58dac6`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1289 parts** (1260 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  was checked.
+- The top stacks now have fasteners, but they are small in the hero view. Still a blockout, not
+  1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
