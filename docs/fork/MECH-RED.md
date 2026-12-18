@@ -4546,6 +4546,17 @@ unchanged.
 - A low central ridge now shows on the helmet; the reference's ridge is subtler and cleaner.
   Not 1:1.
 
+## Round 366 — right thumb tip bent 10° (v0.380)
+
+- Detail pass: the right open-hand `thumb_tip_r` / `thumb_tip_armor_r` were rotated −10° about
+  X around the thumb's second joint (y −0.22, z 1.6815 at the build stage); thumb root and glove
+  unchanged. No new parts.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`70ea13b6…d4e16fca`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The thumb tip angles toward the palm slightly; hand still reads as an open loose hand. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
