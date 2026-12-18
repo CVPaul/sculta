@@ -5635,6 +5635,16 @@ unchanged.
 - Pad slope is closer to the reference wedge; the inner latch is at its readable limit. Fingers
   remain as in Round 465. Not 1:1.
 
+## Round 467 — shoulder pad group narrowed 3% in X (v0.481)
+
+- Proportion pass: each `pad_*` group scaled X 0.97 about x=±1.03 after the Z compression/tilt;
+  height, tilt and vents unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`4e9ef704…03fc3335`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Shoulder mass eases in with the narrower chest; arm gaps remain clean. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
