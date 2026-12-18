@@ -5168,6 +5168,17 @@ unchanged.
 - Pad slope is now clearly closer to the reference's wedge shoulders; 13° is a practical
   limit before the latch dominates. Not 1:1.
 
+## Round 423 — free shoulder opened to −16° (v0.437)
+
+- Pose pass: `upper_arm_r` −14°→−16° (Y axis), moving the whole free arm 2° further outward;
+  free elbow stays −18° and the gun arm is untouched. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`a40673a5…69163a66`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Free arm hangs wider and still clears the thigh; silhouette is closer to the reference's
+  open stance. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
