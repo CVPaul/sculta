@@ -4486,6 +4486,18 @@ unchanged.
 - The rifle reads diagonally now; the grip/mount junction is still a simple black bracket.
   Not 1:1.
 
+## Round 361 — shoulder vents reoriented as vertical slots (v0.375)
+
+- Reference feature: shoulder front and outer vent bars were changed from horizontal slats
+  to three vertical bars each, with both openings raised to 0.14 height and the front backing
+  enlarged. Bar count is unchanged. No new parts.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`d5f24d35…0ee72add`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Vents now read as vertical slots, closer to the reference; they are still small relative to
+  the pad shells. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
