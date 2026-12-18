@@ -5740,6 +5740,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Helmet is now taller/narrower, matching the reference's head silhouette better. Not 1:1.
 
+## Round 477 — shoulder pad height eased back to 0.94 Z (v0.491)
+
+- Shape pass: pad group Z compression 0.88→0.94 about z=3.55 (about 7% taller after
+  compression); tilt, width and vents unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`ebe6f51f…41d6bee6`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Pads regain mass; the top latch is still exposed at 17°. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
