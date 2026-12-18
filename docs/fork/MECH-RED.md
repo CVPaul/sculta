@@ -3725,6 +3725,19 @@ unchanged.
   and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The forehead is cleaner; the helmet is still more mechanical than the reference. Not 1:1.
 
+## Round 295 — shins slimmed 2 cm (v0.309)
+
+- Shape pass: returned the shin loft radii to their pre-thickening values (half-widths
+  0.23/0.26/0.30/0.34/0.33/0.29 → 0.21/0.24/0.28/0.32/0.31/0.27 m), while leaving the
+  heavier thighs in place. The thicker shins read oversize now that the head is larger and
+  the chest narrower. No new parts.
+- Model remains **1305 parts**; rig **14 joints, 1304 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`3af8c155…7317984e`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1333 parts** (1304 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Shin/thigh proportion is closer to the reference; legs still read as smooth barrels rather
+  than layered armor. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
