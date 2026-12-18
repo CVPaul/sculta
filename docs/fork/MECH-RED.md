@@ -6038,6 +6038,15 @@ unchanged.
   Hero script eval/render exit 0; 2048×2048 output confirmed.
 - No geometry change; high-resolution proof for the final image.
 
+## Round 508 — helmet crest ridge enlarged (v0.522)
+
+- Detail pass: `crest_ridge` (0.04,0.28,0.06)→(0.05,0.32,0.10); centre z unchanged, base
+  crest unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`845f6d45…cda79d9da`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts**; 2K hero re-rendered (exit 0).
+- Top fin reads taller/longer; helmet still seats in collar. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
