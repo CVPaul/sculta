@@ -4370,6 +4370,18 @@ unchanged.
 - The head sits a touch higher and the collar no longer swallows the chin; the neck remains
   mostly hidden. Not 1:1.
 
+## Round 351 — collar lowered 3 cm; ankle-rise offset fixed (v0.365)
+
+- Shape/correctness pass: all `collar_*` parts moved down 3 cm, exposing more neck above the
+  chest; head and chest untouched. Also fixed a duplicated `THIGH_EXT` in the `leg_ankle_rise`
+  hip default (one extra term), which had been over-estimating the ankle rise slightly.
+  Solved root drop is now −0.0478 m and right shin 20.39°.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`c2214da4…b11a7e41`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- More neck shows and the collar sits lower; the collar still overlaps the chest top. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

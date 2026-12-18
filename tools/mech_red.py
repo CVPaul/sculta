@@ -1398,10 +1398,14 @@ def build():
             parts[i] += f"\n  | move({v(-1.03 * side)}, 0, {v(-3.55)})"
             parts[i] += f"\n  | rot(0, {v(9.0 * side)}, 0)"
             parts[i] += f"\n  | move({v(1.03 * side)}, 0, {v(3.55)})"
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
+        if name.startswith("collar_"):
+            parts[i] += f"\n  | move(0, 0, {v(-0.03)})"
     return "\n\n".join(parts) + "\n"
 
 
-def leg_ankle_rise(thigh_deg, shin_deg, hip_z=2.20 + LEG_LIFT + SHIN_LIFT + SHIN_EXT + THIGH_EXT + THIGH_EXT,
+def leg_ankle_rise(thigh_deg, shin_deg, hip_z=2.20 + LEG_LIFT + SHIN_LIFT + SHIN_EXT + THIGH_EXT,
                    knee_z=SHIN_KNEE_Z, ankle_z=0.32):
     """How far the ankle rises when thigh and shin turn about X.
 
