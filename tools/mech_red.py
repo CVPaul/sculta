@@ -1024,6 +1024,8 @@ def build():
     add(bevel_box("gun_top_rail", (0.09, 0.12, 0.66), (gx, gy + 0.02, 1.52), 0.02, "steel"))
     for k, zz in enumerate((1.30, 1.42, 1.54, 1.66), start=1):
         add(bevel_box(f"gun_rail_tooth_{chr(96 + k)}", (0.06, 0.02, 0.04), (gx, gy + 0.095, zz), 0.004, "steel"))
+    add(bevel_box("gun_rear_sight", (0.05, 0.03, 0.06), (gx, gy + 0.10, 1.72), 0.005, "frame"))
+    add(bevel_box("gun_front_sight", (0.035, 0.03, 0.04), (gx, gy + 0.10, 1.28), 0.005, "steel"))
     add(bevel_box("gun_red_shroud", (0.22, 0.16, 0.50), (gx, gy - 0.17, 1.52), 0.035, "red_dark",
                   cutouts=[(0.12, 0.20, 0.025, 0.0, 0.0, 0.08),
                            (0.12, 0.20, 0.025, 0.0, 0.0, 0.0),
@@ -1335,7 +1337,7 @@ POSE_CHANNELS = [
 ]
 
 GUN_PARTS = [
-    "gun_receiver", "gun_stock", "gun_top_rail", "gun_rail_tooth_a", "gun_rail_tooth_b", "gun_rail_tooth_c", "gun_rail_tooth_d", "gun_red_shroud", "gun_red_side",
+    "gun_receiver", "gun_stock", "gun_top_rail", "gun_rail_tooth_a", "gun_rail_tooth_b", "gun_rail_tooth_c", "gun_rail_tooth_d", "gun_rear_sight", "gun_front_sight", "gun_red_shroud", "gun_red_side",
     "gun_side_inset", "gun_side_rib", "gun_barrel_shroud", "gun_shroud_vent_backing", "gun_shroud_vent_bar_a", "gun_shroud_vent_bar_b", "gun_shroud_vent_bar_c", "gun_barrel", "gun_muzzle",
     "gun_band_a", "gun_band_b", "gun_barrel_ring_c", "gun_barrel_ring_d", "gun_muzzle_ring",
     "gun_mag", "gun_mag_rib_a", "gun_mag_rib_b", "gun_mag_rib_c",

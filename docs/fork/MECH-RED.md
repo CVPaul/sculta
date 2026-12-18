@@ -2746,6 +2746,17 @@ unchanged.
 - The rail now has teeth, but the gun and overall model remain simpler than the reference. Still
   a blockout, not 1:1.
 
+## Round 210 — gun iron sights (v0.225)
+
+- Added a rear sight and a front sight on the gun top rail as backup to the optical scope. Both
+  are in `GUN_PARTS` and move with the gun hand.
+- The model is now **1184 parts**; rig checks report **12 joints, 1183 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`a6c58c82…f48242c9`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1212 parts** (1183 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The gun now has backup iron sights, but they are largely hidden in the hero view. Still a
+  blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
