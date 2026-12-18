@@ -5529,6 +5529,17 @@ unchanged.
 - Central light/ring reads smaller against the pec plates, closer to the reference's core
   proportion; brackets still frame it. Not 1:1.
 
+## Round 457 — helmet narrowed further in XY (v0.471)
+
+- Proportion pass: head scale (1.35,1.35,1.46)→(1.18,1.18,1.46), narrowing XY by about 13%
+  while keeping height; head position, −8° pitch and face hardware unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`fe0d0b00…1899a769a`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Head is now smaller/taller relative to the shoulder mass, closer to the reference's head
+  ratio; neck/collar still seat cleanly. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
