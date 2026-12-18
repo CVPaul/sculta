@@ -688,8 +688,7 @@ def build():
     add(bolt("chin_bolt_a", -0.08, -0.285, 3.94, r=0.012, h=0.012))
     add(bolt("chin_bolt_b", 0.08, -0.285, 3.94, r=0.012, h=0.012))
     add(bevel_box("chin_vent", (0.12, 0.03, 0.04), (0, -0.285, 3.915), 0.008, "black"))
-    add(bevel_box("chin_slat_a", (0.07, 0.015, 0.012), (0, -0.305, 3.925), 0.004, "steel"))
-    add(bevel_box("chin_slat_b", (0.07, 0.015, 0.012), (0, -0.305, 3.905), 0.004, "steel"))
+
     jaw_pts = [(-0.035, -0.075), (0.045, -0.055), (0.065, 0.055), (0.005, 0.075), (-0.055, 0.02)]
     for side, tag in ((1, "r"), (-1, "l")):
         add(plate_xz("jaw_" + tag, mirrored(jaw_pts, side), 0.08, (0.17 * side, -0.27, 4.00), "red_dark", 0.02))
@@ -731,10 +730,7 @@ def build():
 
 
     add(bevel_box("mouth_vent", (0.22, 0.06, 0.045), (0, -0.286, 4.00), 0.012, "black"))
-    add(bevel_box("mouth_frame_top", (0.26, 0.04, 0.025), (0, -0.312, 4.025), 0.008, "red_dark"))
-    add(bevel_box("mouth_frame_bottom", (0.24, 0.04, 0.025), (0, -0.312, 3.975), 0.008, "red_dark"))
-    for side, tag in ((1, "r"), (-1, "l")):
-        add(bevel_box("mouth_frame_side_" + tag, (0.025, 0.04, 0.06), (0.125 * side, -0.312, 4.00), 0.008, "red_dark"))
+
 
     add(bevel_box("crest_base", (0.15, 0.30, 0.10), (0, 0.0, 4.31), 0.03, "red_dark"))
     for i in range(head_start, len(parts)):
@@ -1468,10 +1464,10 @@ def rig(part_names, pose_test=False):
         "crest_base",
         "temple_r", "temple_l",
         "jaw_r", "jaw_l", "face_vent_r", "face_vent_l",
-        "chin_vent", "chin_slat_a", "chin_slat_b", "ear_ring_r", "ear_ring_l",
+        "chin_vent", "ear_ring_r", "ear_ring_l",
         "face_bar_r", "face_bar_l",
         "visor_hood", "cheek_armor_r", "cheek_armor_l",
-        "mouth_frame_top", "mouth_frame_bottom", "mouth_frame_side_r", "mouth_frame_side_l",
+
         "ear_hose_r", "ear_hose_l", "neck_gasket", "neck_bellows_a", "neck_bellows_b",
         "crest_ridge", "ear_bracket_r", "ear_bracket_l",
         "head_rear_plate", "head_rear_backing", "head_rear_bar",

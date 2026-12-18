@@ -3994,6 +3994,17 @@ unchanged.
 - The head is taller and more helmet-like; the lower jaw still looks busier than the reference.
   Not 1:1.
 
+## Round 318 — mouth frame and chin slats removed (v0.332)
+
+- Head cleanup: removed the mouth frame (top, bottom, both sides) and two chin slats, plus their
+  head-carries entries. The lower face now is a black mouth vent and chin vent without a
+  protruding red frame.
+- Model is now **1226 parts**; rig **14 joints, 1225 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`1f2193f3…8990d7c5`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1254 parts** (1225 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The lower face is simpler; it now reads as a dark vent rather than a detailed grille. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
