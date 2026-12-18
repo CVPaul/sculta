@@ -6047,6 +6047,15 @@ unchanged.
   exit 0. `desert.pipe` remains **1198 parts**; 2K hero re-rendered (exit 0).
 - Top fin reads taller/longer; helmet still seats in collar. Not 1:1.
 
+## Round 509 — final-window turnaround refresh (v0.523)
+
+- Re-rendered gun-side/back and rebuilt the four-view sheet with the larger crest and 2K
+  hero; no geometry change.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**; `desert.pipe` **1198**.
+  Turnaround hash 27ac4227…43bdc4f7. All recent strict eval and renders remained green.
+- Known 1:1 gaps unchanged (hand/palm, face sculpt, pad wedge, panel density, pelvis/abdomen,
+  procedural environment). Goal remains active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
