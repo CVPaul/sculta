@@ -4836,6 +4836,17 @@ unchanged.
 - Lower torso tapers toward the waist a little more; the chest plates still sit cleanly.
   Not 1:1.
 
+## Round 392 — lower chest narrowed further (v0.406)
+
+- Shape pass: chest profile z 3.14 width 0.69→0.66 and z 3.34 0.82→0.80, strengthening the
+  V-taper again; plates and side vents still sit on the shell. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`77c6be6c…e3dd86e3`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Waist-to-chest taper is more pronounced; further narrowing would risk pinching the chest.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
