@@ -3810,6 +3810,18 @@ unchanged.
 - The head/chest ratio is closer; the helmet still has a boxier face than the reference. Not
   1:1.
 
+## Round 302 — slimmer helmet brow (v0.316)
+
+- Shape pass: reduced the helmet brow from 0.37×0.16×0.10 m to 0.37×0.14×0.075 m and raised it
+  slightly (z 4.23→4.235), so the brow reads as a thin ridge over the visor instead of a thick
+  bar. No new parts.
+- Model remains **1297 parts**; rig **14 joints, 1296 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`4747a28a…95e5d8fb`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1325 parts** (1296 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The face is closer to a smooth helmet; the lower jaw/cheek structure is still busier than the
+  reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
