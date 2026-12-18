@@ -2800,6 +2800,17 @@ unchanged.
 - The waist side plates now have fasteners, but they are mostly hidden by the arms in the hero
   view. Still a blockout, not 1:1.
 
+## Round 215 — side chest-to-waist hoses (v0.230)
+
+- Added a steel hose per side running from the lower chest side toward the top of the waist side
+  plate, with a black clamp at the bend. Static with the torso.
+- The model is now **1204 parts**; rig checks report **12 joints, 1203 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`31358ad5…d8e88bf0`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1232 parts** (1203 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The side torso now has a hose connection, but it is partly hidden by the arms in the hero
+  view. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
