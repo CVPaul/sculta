@@ -5919,6 +5919,15 @@ unchanged.
   exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
 - Lower-chest V is more visible while black rib mechanics stay exposed. Not 1:1.
 
+## Round 495 — hero camera widened to FOV 42° (v0.509)
+
+- Camera pass: `sandbox/mechR-desert-cam.json` fov 39°→42°, reducing the figure by about 8%
+  in frame to match the reference's more open sky/dune composition. Model and lights
+  unchanged.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**; `desert.pipe` **1198**.
+  Hero script eval/render exit 0; muzzle and feet remain inside the frame.
+- Composition reads less cramped, closer to the reference's figure-to-environment ratio. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
