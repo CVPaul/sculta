@@ -6056,6 +6056,16 @@ unchanged.
 - Known 1:1 gaps unchanged (hand/palm, face sculpt, pad wedge, panel density, pelvis/abdomen,
   procedural environment). Goal remains active.
 
+## Round 510 — consolidated view-render script (v0.524)
+
+- Tooling: added `tools/render_mech_views.sh`, which renders rest, pose/front, gun side,
+  back (back-side lamps) and the 2K hero in one pass. Same cameras/lights as the validated
+  probes; no geometry change.
+- A full run exits 0 for rest/pose/side/back/eval/render/hero; fresh preview equals rigged
+  rest (`845f6d45…cda79d9da`), pose `0e7673b5…2f5144d98`; turnaround rebuilt.
+- Model **1170 parts**; rig **16 joints, 1169 driven**; `desert.pipe` **1198**. Goal active;
+  known gaps unchanged.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
