@@ -3155,6 +3155,17 @@ unchanged.
 - The top main hoses now have clamps, but they are small in the hero view. Still a blockout, not
   1:1.
 
+## Round 247 — backpack hose clamp bolts (v0.262)
+
+- Added a small steel bolt on each backpack top main hose clamp. Static with the torso.
+- The model is now **1284 parts**; rig checks report **12 joints, 1283 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`e4aadc57…213529fd`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1312 parts** (1283 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  was checked.
+- The hose clamps now have fasteners, but they are small in the hero view. Still a blockout,
+  not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
