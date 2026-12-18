@@ -444,8 +444,8 @@ def build():
         add(bevel_box("pec_hatch_bar_" + tag, (0.11, 0.02, 0.018), (0.52 * side, -0.575, 3.34), 0.004, "steel"))
         add(bolt("pec_lower_a_" + tag, 0.66 * side, -0.578, 3.18))
         add(bolt("pec_lower_b_" + tag, 0.24 * side, -0.578, 3.16))
-        add(bevel_box("pec_vent_frame_" + tag, (0.32, 0.06, 0.09), (0.45 * side, -0.60, 3.55), 0.018, "frame", rot=(0, -16 * side, 0)))
-        add(bevel_box("pec_vent_" + tag, (0.25, 0.035, 0.05), (0.45 * side, -0.635, 3.55), 0.012, "glow", rot=(0, -16 * side, 0)))
+        add(bevel_box("pec_vent_frame_" + tag, (0.32, 0.06, 0.09), (0.45 * side, -0.60, 3.55), 0.018, "frame", rot=(0, -24 * side, 0)))
+        add(bevel_box("pec_vent_" + tag, (0.25, 0.035, 0.05), (0.45 * side, -0.635, 3.55), 0.012, "glow", rot=(0, -24 * side, 0)))
         add(cyl("pec_port_frame_" + tag, 0.085, 0.06, (0.63 * side, -0.56, 3.62), "y", "frame"))
         add(cyl("pec_port_ring_" + tag, 0.055, 0.02, (0.63 * side, -0.595, 3.62), "y", "steel"))
         add(bevel_box("chest_side_" + tag, (0.12, 0.10, 0.34), (0.80 * side, -0.36, 3.36), 0.025, "frame",

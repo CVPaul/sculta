@@ -3599,6 +3599,19 @@ unchanged.
 - The core assembly is smaller and more proportional; the chest still lacks the reference's
   angular pectoral armor. Not 1:1.
 
+## Round 285 — steeper chest light angle (v0.299)
+
+- Reference pass: tilted both chest glow slits from −16° to −24°, so they slope down toward
+  the core like the reference. Tried adding two large raised pectoral slabs first (30×24 cm
+  then 26×18 cm) but both read as flat tiles and were reverted; model is back to **1313
+  parts**, rig **14 joints, 1312 driven parts**.
+- A fresh unrigged preview matches the rigged rest render (`74105824…383a334a`); strict eval,
+  rest and stride renders exit 0. `desert.pipe` remains **1341 parts** (1312 mech + 29 env);
+  the 1024 hero and local comparison were rebuilt; eval and render exit 0. Front and side
+  views were checked.
+- The chest lights now angle like the reference; the angular pectoral armor is still missing.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
