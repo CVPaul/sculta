@@ -743,7 +743,7 @@ def build():
             parts[i] += f"\n  | move(0, 0, {v(-4.15)})"
             parts[i] += "\n  | scale(1.35, 1.35, 1.46)"
             parts[i] += f"\n  | move(0, 0, {v(4.15)})"
-            parts[i] += "\n  | move(0, -0.06, 0.06)"
+            parts[i] += "\n  | move(0, -0.06, 0.09)"
             parts[i] += "\n  | move(0, 0, -4.0)"
             parts[i] += "\n  | rot(-8.0, 0, 0)"
             parts[i] += "\n  | move(0, 0, 4.0)"
