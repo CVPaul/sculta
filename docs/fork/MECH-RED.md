@@ -3292,6 +3292,16 @@ unchanged.
 - This is only a small silhouette step toward the reference's broad, flat pauldrons. The torso
   and head still need shape work; not 1:1.
 
+## Round 259 — wider upper head (v0.273)
+
+- Shape pass: widened the upper head loft (z 4.27 m half-width 0.21 → 0.23, top 0.11 → 0.13)
+  so the helmet reads broader, closer to the reference's fuller head. No new parts.
+- Model remains **1307 parts**; rig **12 joints, 1306 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`38b6091a…8a5df69f`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1335 parts** (1306 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. A head crop and the side view were checked.
+- The head is slightly fuller but still much simpler than the reference; not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
