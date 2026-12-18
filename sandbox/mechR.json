@@ -890,6 +890,7 @@
       ],
       "carries": [
         "hip_ball_r",
+        "hip_ball_ring_r",
         "hip_axle_r",
         "hip_skirt_r",
         "hip_skirt_trim_r",
@@ -1325,6 +1326,7 @@
       ],
       "carries": [
         "hip_ball_l",
+        "hip_ball_ring_l",
         "hip_axle_l",
         "hip_skirt_l",
         "hip_skirt_trim_l",

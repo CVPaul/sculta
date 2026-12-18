@@ -308,6 +308,7 @@ def build():
 
     for side, tag in ((1, "r"), (-1, "l")):
         add(sphere("hip_ball_" + tag, 0.24, (0.47 * side, 0, 2.20), "frame"))
+        add(torus("hip_ball_ring_" + tag, 0.242, 0.012, (0.47 * side, 0, 2.20), "steel", axis="x", segs=32, rings=12))
         add(cyl("hip_axle_" + tag, 0.16, 0.22, (0.47 * side, 0, 2.20), "x", "frame"))
         add(bevel_box("hip_skirt_" + tag, (0.20, 0.36, 0.42), (0.66 * side, 0, 2.20), 0.05, "red",
                       cutouts=[(0.06, 0.26, 0.16, 0.0, -0.16, 0.0),
@@ -1564,7 +1565,7 @@ def rig(part_names, pose_test=False):
               parent=f"upper_arm_{tag}")
 
         thigh = [
-            f"hip_ball_{tag}", f"hip_axle_{tag}", f"hip_skirt_{tag}",
+            f"hip_ball_{tag}", f"hip_ball_ring_{tag}", f"hip_axle_{tag}", f"hip_skirt_{tag}",
             f"hip_skirt_trim_{tag}", f"hip_skirt_cap_{tag}", f"hip_skirt_cap_bolt_{tag}", f"hip_skirt_cap_bar_a_{tag}", f"hip_skirt_cap_bar_b_{tag}",
             f"hip_skirt_backing_{tag}", f"hip_skirt_bar_{tag}",
             f"hip_skirt_plate_{tag}", f"hip_skirt_bolt_a_{tag}", f"hip_skirt_bolt_b_{tag}", f"hip_skirt_seam_{tag}", f"hip_skirt_seam_bolt_a_{tag}", f"hip_skirt_seam_bolt_b_{tag}",

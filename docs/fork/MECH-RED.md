@@ -3235,6 +3235,17 @@ unchanged.
 - The shoulder balls now have rings, but they are partly hidden under the pauldrons and the
   overall silhouette remains simpler than the reference. Still a blockout, not 1:1.
 
+## Round 254 — hip ball rings (v0.269)
+
+- Added a steel ring around the equator of each hip ball joint. Both are in the thigh carries.
+  The generator initially failed on a mis-indented line; fixed and re-ran the checks.
+- The model is now **1304 parts**; rig checks report **12 joints, 1303 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`0089afa7…a5bc700a`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1332 parts** (1303 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The hip balls now have rings, but they are mostly hidden by the hip skirts in the hero view.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
