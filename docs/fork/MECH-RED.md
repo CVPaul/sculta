@@ -4280,6 +4280,17 @@ unchanged.
 - Eyes and chest slits are deeper orange and less yellow-white; still not the reference's exact
   glow. Not 1:1.
 
+## Round 343 — shoulder cap bulges reduced (v0.357)
+
+- Shape pass: reduced the cap bulges — shoulder top `h_bump` 0.09→0.06, `b_bump` 0.10→0.08;
+  outer shell `h_bump` 0.04→0.03, `b_bump` 0.08→0.07. Powers stay 3.8 / 3.5. This lowers the
+  dome without raising the boolean-risk exponent. No new parts.
+- Model remains **1176 parts**; rig **14 joints, 1175 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`ce1cc442…087f3b8d`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1204 parts** (1175 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Shoulder shells are a little slimmer/flatter; still rounder than the reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
