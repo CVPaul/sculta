@@ -3044,6 +3044,17 @@ unchanged.
 - The top stacks now have fasteners, but they are small in the hero view. Still a blockout, not
   1:1.
 
+## Round 237 — codpiece lower bolts (v0.252)
+
+- Added a steel bolt on the lower half of each codpiece side plate, below the existing upper
+  bolts. Static with the torso.
+- The model is now **1263 parts**; rig checks report **12 joints, 1262 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`c36a8570…2481edd5`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1291 parts** (1262 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- Both halves of the codpiece side plates now have fasteners, but the pelvis region remains
+  simpler than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
