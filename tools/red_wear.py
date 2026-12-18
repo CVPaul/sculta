@@ -50,7 +50,7 @@ def main():
     # ---- paint chips: clustered scuffs plus scattered spots --------------------
     chips = tile_mask()
     dc = ImageDraw.Draw(chips)
-    clusters = [(RNG.uniform(0, W), RNG.uniform(0, W), RNG.integers(6, 18)) for _ in range(16)]
+    clusters = [(RNG.uniform(0, W), RNG.uniform(0, W), RNG.integers(5, 14)) for _ in range(12)]
 
     def chip(x, y, rx, ry):
         def one(d, cx, cy):
@@ -64,10 +64,10 @@ def main():
             cy = (gy + RNG.normal(0, 0.055 * W)) % W
             rx = RNG.uniform(1.2, 6.5)
             chip(cx, cy, rx, rx * RNG.uniform(0.25, 0.9))
-    for _ in range(180):
+    for _ in range(130):
         rx = RNG.uniform(0.8, 3.8)
         chip(RNG.uniform(0, W), RNG.uniform(0, W), rx, rx * RNG.uniform(0.3, 1.0))
-    for _ in range(50):
+    for _ in range(35):
         x, y = RNG.uniform(0, W), RNG.uniform(0, W)
         angle = RNG.uniform(0, math.pi)
         length = RNG.uniform(5, 18)
@@ -83,7 +83,7 @@ def main():
     # ---- scratches and gouges ---------------------------------------------------
     scratches = tile_mask()
     ds = ImageDraw.Draw(scratches)
-    for i in range(190):
+    for i in range(150):
         x, y = RNG.uniform(0, W), RNG.uniform(0, W)
         angle = RNG.uniform(0, np.pi)
         length = RNG.uniform(10, 150) * (0.35 if i < 60 else 1.0)
@@ -99,7 +99,7 @@ def main():
 
     specks = tile_mask()
     dp = ImageDraw.Draw(specks)
-    for _ in range(520):
+    for _ in range(360):
         x, y = RNG.uniform(0, W), RNG.uniform(0, W)
         r = RNG.uniform(0.4, 1.6)
 
@@ -119,7 +119,7 @@ def main():
     fine = noise(1.7)
     grain = noise(0.75)
 
-    base_red = np.array([0.60, 0.155, 0.105])
+    base_red = np.array([0.64, 0.165, 0.105])
     bright = 1.0 + 0.095 * large + 0.045 * mid + 0.018 * fine + 0.012 * grain
     colour = np.clip(base_red[None, None, :] * bright[..., None], 0.0, 1.0)
 

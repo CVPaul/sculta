@@ -3393,6 +3393,20 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Hands are now larger, but the fingers still read blocky; not 1:1.
 
+## Round 268 — cleaner, brighter red paint (v0.282)
+
+- Surface pass: raised the base red slightly (0.60/0.155/0.105 → 0.64/0.165/0.105) and reduced
+  paint-chip / scratch / speck density by roughly 30% (clusters 16→12, scattered chips 180→130,
+  scuffs 50→35, scratches 190→150, specks 520→360). The red now reads closer to the reference's
+  brighter, cleaner paint while keeping scuffs and wear.
+- Regenerated `sandbox/red_wear.png` and `sandbox/red_wear_orm.png`; generator re-ran with the
+  new maps. Geometry and part counts are unchanged: **1307 parts**, rig **12 joints / 1306
+  driven parts**. A fresh unrigged preview matches the rigged rest render (`bedb1953…16ccb4`);
+  strict eval, rest and stride renders exit 0. `desert.pipe` remains **1335 parts** (1306 mech
+  + 29 env); the 1024 hero and local comparison were rebuilt; eval and render exit 0.
+- This is a material-appearance improvement, not shape work. The model is still a blockout and
+  not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
