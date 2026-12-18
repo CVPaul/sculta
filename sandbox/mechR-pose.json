@@ -423,6 +423,8 @@
         "pad_slat_a_r",
         "pad_slat_b_l",
         "pad_slat_b_r",
+        "pad_slat_c_l",
+        "pad_slat_c_r",
         "pad_top_l",
         "pad_top_r",
         "pad_top_slat_a_l",

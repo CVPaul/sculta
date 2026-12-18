@@ -874,9 +874,10 @@ def build():
         add(bevel_box("pad_outer_slat_b_" + tag, (0.012, 0.18, 0.02), (1.512 * side, 0.0, 3.72), 0.004, "steel"))
         add(bevel_box("pad_outer_slat_c_" + tag, (0.012, 0.18, 0.02), (1.512 * side, 0.0, 3.68), 0.004, "steel"))
         add(bevel_box("pad_frame_" + tag, (0.27, 0.05, 0.13), (1.30 * side, -0.43, 3.68), 0.02, "red_dark"))
-        add(bevel_box("pad_vent_" + tag, (0.20, 0.04, 0.085), (1.30 * side, -0.455, 3.68), 0.012, "frame"))
+        add(bevel_box("pad_vent_" + tag, (0.20, 0.04, 0.10), (1.30 * side, -0.455, 3.68), 0.012, "frame"))
         add(bevel_box("pad_slat_a_" + tag, (0.15, 0.015, 0.012), (1.30 * side, -0.48, 3.70), 0.004, "steel"))
         add(bevel_box("pad_slat_b_" + tag, (0.15, 0.015, 0.012), (1.30 * side, -0.48, 3.66), 0.004, "steel"))
+        add(bevel_box("pad_slat_c_" + tag, (0.15, 0.015, 0.012), (1.30 * side, -0.48, 3.68), 0.004, "steel"))
         add(bevel_box("shoulder_guard_" + tag, (0.34, 0.14, 0.26), (1.12 * side, -0.25, 3.34), 0.05, "frame",
                       cutouts=[(0.14, 0.20, 0.17, 0.14 * side, 0.0, 0.05)]))
         add(bevel_box("pad_lower_backing_" + tag, (0.10, 0.06, 0.14), (1.27 * side, -0.21, 3.39), 0.01, "frame"))
@@ -1531,7 +1532,7 @@ def rig(part_names, pose_test=False):
             f"pad_bay_trim_left_{tag}", f"pad_bay_trim_right_{tag}",
             f"pad_top_vent_backing_{tag}", f"pad_top_slat_a_{tag}", f"pad_top_slat_b_{tag}",
             f"pad_lip_{tag}", f"pad_lip_slot_{tag}", f"pad_frame_{tag}",
-            f"pad_vent_{tag}", f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"shoulder_guard_{tag}",
+            f"pad_vent_{tag}", f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"pad_slat_c_{tag}", f"shoulder_guard_{tag}",
             f"shoulder_guard_trim_{tag}", f"shoulder_piston_{tag}", f"shoulder_hose_{tag}",
             f"pad_outer_vent_{tag}", f"pad_outer_slat_a_{tag}", f"pad_outer_slat_b_{tag}", f"pad_outer_slat_c_{tag}",
             f"upper_plate_{tag}", f"upper_outer_plate_{tag}", f"upper_outer_backing_{tag}",

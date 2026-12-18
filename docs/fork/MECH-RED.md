@@ -4312,6 +4312,17 @@ unchanged.
   and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Outer shoulder vents are more visible; pad silhouette still differs from the reference. Not 1:1.
 
+## Round 346 — shoulder front vents now three slats (v0.360)
+
+- Reference feature: `pad_vent` height 0.085→0.10 and a third slat `pad_slat_c` added at
+  z 3.68 (per side, two new parts), matching the three-slot front pad vent.
+- Model is now **1172 parts**; rig **14 joints, 1171 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`96a7a84e…4b583424`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1200 parts** (1171 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Front shoulder vents now mirror the three-slot outer vents; pad shells remain rounder than
+  the reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
