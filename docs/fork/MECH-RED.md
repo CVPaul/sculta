@@ -5676,6 +5676,16 @@ unchanged.
 - Lower legs are slimmer under the knee, closer to the reference's tapered shin; guards remain
   seated. Not 1:1.
 
+## Round 471 — foot group narrowed 4% in X (v0.485)
+
+- Proportion pass: foot/sole/toe/heel/instep group scaled X 0.96 about x=±0.54; ankle
+  hardware unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`91819b69…d30af00c2`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Feet sit a little slimmer under the ankles; sole/tread stay grounded. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

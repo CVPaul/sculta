@@ -1362,7 +1362,7 @@ def build():
         if name.startswith(foot_narrow):
             side = -1 if name.endswith("_l") else 1
             parts[i] += f"\n  | move({v(-0.54 * side)}, 0, 0)"
-            parts[i] += "\n  | scale(1.00, 1, 1)"
+            parts[i] += "\n  | scale(0.96, 1, 1)"
             parts[i] += f"\n  | move({v(0.54 * side)}, 0, 0)"
     shin_shift_stay = (
         "shin_", "calf_", "knee_", "ankle_", "boot_", "sole_", "foot_",
