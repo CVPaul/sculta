@@ -1053,8 +1053,8 @@
     {
       "name": "forearm_l",
       "axis": [
-        0,
         1,
+        0,
         0
       ],
       "pivot": [
