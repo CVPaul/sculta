@@ -1517,7 +1517,7 @@ POSE_CHANNELS = [
     ("upper_arm_r", -16.0),
     ("forearm_r", -18.0),
     ("upper_arm_l", -16.0),
-    ("forearm_l", -20.0),
+    ("forearm_l", -24.0),
     ("thigh_l", STRIDE_L_THIGH),
     ("shin_l", STRIDE_L_SHIN),
     ("ankle_l", STRIDE_L_ANKLE),
