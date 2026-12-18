@@ -4474,6 +4474,18 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Leg plates read crisper; their shapes are still simpler than the reference. Not 1:1.
 
+## Round 360 — rifle tilted outward 12° about the forearm mount (v0.374)
+
+- Shape/pose pass: all `gun_*` parts except the `gun_forearm_mount_*` pieces were rotated
+  12° about Y around the current forearm-mount point (local x −1.20, z 1.927). The rifle now
+  angles down and outward like the reference; the mount, hand and forearm are unchanged.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`588c4694…8b70fc3b`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The rifle reads diagonally now; the grip/mount junction is still a simple black bracket.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
