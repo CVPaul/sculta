@@ -1286,7 +1286,7 @@ def build():
         add(cyl("ankle_hinge_bolt_in_" + tag, 0.025, 0.05, (0.29 * side, 0.0, 0.32), "x", "steel", segs=14))
         add(torus("ankle_hinge_ring_out_" + tag, 0.070, 0.011, (0.762 * side, 0.0, 0.32), "steel", axis="x", segs=24, rings=10))
         add(torus("ankle_hinge_ring_in_" + tag, 0.070, 0.011, (0.305 * side, 0.0, 0.32), "steel", axis="x", segs=24, rings=10))
-        foot_rot = (0, 0, 8.0 * side)
+        foot_rot = (0, 0, 12.0 * side)
         add(bevel_box("sole_" + tag, (0.44, 0.82, 0.12), (0.55 * side, -0.14, 0.06), 0.03, "black", rot=foot_rot))
         add(bevel_box("foot_" + tag, (0.42, 0.60, 0.22), (0.55 * side, -0.10, 0.20), 0.08, "red", rot=foot_rot,
                       cutouts=[(0.25, 0.18, 0.05, 0.11 * side, -0.08, 0.03)]))

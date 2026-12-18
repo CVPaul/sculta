@@ -3503,6 +3503,17 @@ unchanged.
 - The head now sits lower relative to the shoulders; it is still a simpler helmet than the
   reference. Not 1:1.
 
+## Round 277 — more toe-out feet (v0.291)
+
+- Shape pass: increased the foot toe-out from 8° to 12° per side (`foot_rot`), making the
+  planted feet read wider and more stable in the reference stance. No new parts.
+- Model remains **1311 parts**; rig **12 joints, 1310 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`5d32f287…9d36284a`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1339 parts** (1310 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The feet now angle outward like the reference; the stance is still narrow because the rig has
+  no hip abduction. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
