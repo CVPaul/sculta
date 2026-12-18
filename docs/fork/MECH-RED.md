@@ -5302,6 +5302,18 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Open fingers are now more clearly splayed like the reference hand; joints stay joined. Not 1:1.
 
+## Round 436 — finger curl deepened; studio views widened to FOV 40 (v0.450)
+
+- Detail pass: right open-hand fingers curl 1° more per segment (lower `-(4+j)`, tip
+  `-(7+j)`), keeping the 1.15 Y spread. Studio cameras `sandbox/mechR-cam.json` and
+  `sandbox/mechR-pose-cam.json` went FOV 35°→40° so the 36° rifle muzzle is no longer cropped
+  in rest/pose previews. Hero camera unchanged.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`c725b084…435b1ce`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Fingers now curve slightly more; studio framing shows the complete rifle. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

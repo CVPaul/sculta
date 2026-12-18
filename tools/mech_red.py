@@ -1398,11 +1398,11 @@ def build():
             yj = (-0.15, -0.07, 0.01, 0.09)[int(m.group(1)) - 1]
             j = int(m.group(1))
             parts[i] += f"\n  | move(0, {v(-yj)}, {v(-1.6293)})"
-            parts[i] += f"\n  | rot({v(-(3.0 + j))}, 0, 0)"
+            parts[i] += f"\n  | rot({v(-(4.0 + j))}, 0, 0)"
             parts[i] += f"\n  | move(0, {v(yj)}, {v(1.6293)})"
             if name.startswith("finger_tip_"):
                 parts[i] += f"\n  | move(0, {v(0.0122 - yj)}, {v(-1.4894)})"
-                parts[i] += f"\n  | rot({v(-(6.0 + j))}, 0, 0)"
+                parts[i] += f"\n  | rot({v(-(7.0 + j))}, 0, 0)"
                 parts[i] += f"\n  | move(0, {v(yj - 0.0122)}, {v(1.4894)})"
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
