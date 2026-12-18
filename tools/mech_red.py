@@ -748,6 +748,9 @@ def build():
         add(bevel_box(f"mouth_slat_{k}", (0.035, 0.02, 0.018), (xo, -0.322, 4.00), 0.005, "steel"))
     add(bevel_box("crest_base", (0.15, 0.30, 0.10), (0, 0.0, 4.31), 0.03, "red_dark"))
     for i in range(head_start, len(parts)):
+        parts[i] += f"\n  | move(0, 0, {v(-4.15)})"
+        parts[i] += "\n  | scale(1.15, 1.15, 1.15)"
+        parts[i] += f"\n  | move(0, 0, {v(4.15)})"
         parts[i] += f"\n  | move(0, 0, {v(-HEAD_DROP)})"
 
     # ---------------------------------------------------------------- arms

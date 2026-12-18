@@ -3612,6 +3612,19 @@ unchanged.
 - The chest lights now angle like the reference; the angular pectoral armor is still missing.
   Not 1:1.
 
+## Round 286 — head group scaled up 15% (v0.300)
+
+- Proportion pass: the reference's head is much larger relative to its shoulders and chest.
+  Applied a Sculta `scale(1.15, 1.15, 1.15)` to the whole head/neck group about z 4.15 m
+  before the existing head drop, so skull, visor, ears, jaw and neck all grow together.
+- Model remains **1313 parts**; rig **14 joints, 1312 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`36d996d0…4b8f49da`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1341 parts** (1312 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked; the
+  enlarged neck still seats in the collar.
+- Head-to-shoulder ratio is closer to the reference; head detail is still a simpler helmet,
+  and the shoulder/chest mass remains larger than the reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
