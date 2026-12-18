@@ -3701,6 +3701,19 @@ unchanged.
 - The visor reads as a V; the helmet still has more mechanical clutter than the reference's
   smooth dome. Not 1:1.
 
+## Round 293 — warmer orange glow (v0.307)
+
+- Material pass: shifted the shared `glow` material toward orange (color 0.95/0.26/0.04,
+  emissive 1.0/0.26/0.05) and reduced emission strength from 4.5 to 3.4, so eyes, chest slits,
+  core rim and gun scope read orange like the reference instead of pale yellow-white. The
+  `glow_hot` core center stays white. No geometry changes.
+- Model remains **1313 parts**; rig **14 joints, 1312 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`a028414f…b50612c8`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1341 parts** (1312 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0.
+- Emitters are more orange and less blown out; surface sculpt and head cleanliness still lag.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
