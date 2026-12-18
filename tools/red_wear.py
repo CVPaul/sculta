@@ -144,14 +144,14 @@ def main():
     colour = np.clip(colour, 0.0, 1.0)
 
     # ---- ORM: roughness in G, metallic in B -------------------------------------
-    roughness = 0.49 + 0.05 * large + 0.03 * mid + 0.02 * fine
+    roughness = 0.56 + 0.05 * large + 0.03 * mid + 0.02 * fine
     roughness += 0.18 * grime + 0.05 * speck
     roughness = roughness * (1.0 - chip_alpha) + 0.32 * chip_alpha
     roughness = roughness * (1.0 - scratch_alpha) + 0.32 * scratch_alpha
     roughness += 0.05 * chip_edge
     roughness = np.clip(roughness, 0.20, 0.90)
 
-    metallic = 0.20 + 0.035 * large + 0.025 * mid - 0.08 * grime
+    metallic = 0.16 + 0.035 * large + 0.025 * mid - 0.08 * grime
     metallic = metallic * (1.0 - chip_alpha) + 0.74 * chip_alpha
     metallic = metallic * (1.0 - scratch_alpha) + 0.58 * scratch_alpha
     metallic = np.clip(metallic, 0.0, 0.92)

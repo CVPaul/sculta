@@ -5417,6 +5417,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Foot/toe edges are rounder; sole still sits on the ground and treads remain. Not 1:1.
 
+## Round 447 — red paint ORM made more matte (v0.461)
+
+- Material pass: the paint roughness/metallic scalars are driven by `red_wear_orm.png`; ORM
+  base roughness went 0.49→0.56 and base metallic 0.20→0.16, with the scalar values restored
+  to 0.50/0.28. Both wear PNGs were regenerated. No geometry/new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`c121c764…2dc07082`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Red paint reads more like aged matte lacquer; chips still pick up metal specular. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
