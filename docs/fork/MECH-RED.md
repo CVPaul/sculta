@@ -5229,6 +5229,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Rifle sits at a clear diagonal across the left side; stock still meets the mount. Not 1:1.
 
+## Round 429 — free arm brought in, elbow bent more (v0.443)
+
+- Pose pass: `upper_arm_r` −16°→−14° (closer to the body) and `forearm_r` −18°→−22°
+  (more forward); the hand stays forward without touching the thigh. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`e9322c66…e02e9b5b`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Free arm sits closer like the reference while the open hand angles forward. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
