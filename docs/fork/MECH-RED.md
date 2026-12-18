@@ -4814,6 +4814,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Legs read more faceted while armor plates still fit; still softer than the reference. Not 1:1.
 
+## Round 390 — chest loft squared to power 5.4 (v0.404)
+
+- Shape pass: main chest loft exponent 5.0→5.4, flattening the torso further; pectoral
+  plates, core and collar unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`676e2b5b…53d212c3`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Torso is flatter/more armored; chest plates still sit cleanly. Still no reference V-taper.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
