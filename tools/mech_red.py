@@ -1508,8 +1508,8 @@ STRIDE_ROOT_Z = -STRIDE_RISE
 POSE_CHANNELS = [
     ("pelvis", STRIDE_ROOT_Z),
     ("head", 8.0),
-    ("hip_roll_r", -9.0),
-    ("hip_roll_l", 9.0),
+    ("hip_roll_r", -10.0),
+    ("hip_roll_l", 10.0),
     ("upper_arm_r", -14.0),
     ("forearm_r", -6.0),
     ("upper_arm_l", -12.0),
@@ -1517,11 +1517,11 @@ POSE_CHANNELS = [
     ("thigh_l", STRIDE_L_THIGH),
     ("shin_l", STRIDE_L_SHIN),
     ("ankle_l", STRIDE_L_ANKLE),
-    ("foot_roll_l", -9.0),
+    ("foot_roll_l", -10.0),
     ("thigh_r", STRIDE_R_THIGH),
     ("shin_r", STRIDE_R_SHIN),
     ("ankle_r", STRIDE_R_ANKLE),
-    ("foot_roll_r", 9.0),
+    ("foot_roll_r", 10.0),
 ]
 
 GUN_PARTS = [

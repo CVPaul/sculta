@@ -4720,6 +4720,16 @@ unchanged.
 - Helmet is now more angular; face plates still sit cleanly. Still rounder than the reference.
   Not 1:1.
 
+## Round 381 — hip roll widened to ±10° (v0.395)
+
+- Pose pass: `hip_roll_l/r` ±9°→±10° with `foot_roll_l/r` compensation moved ±9°→±10°,
+  keeping the wider stance and flat soles. No geometry changes. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`a9711e06…1db286e7`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Legs open one degree wider with level feet; still not the reference's full V pose. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
