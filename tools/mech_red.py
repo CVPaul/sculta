@@ -869,9 +869,10 @@ def build():
                       cutouts=[(0.10, 0.16, 0.06, 0.0, 0.0, 0.0)]))
         add(bevel_box("shoulder_armpit_backing_" + tag, (0.10, 0.04, 0.08), (0.82 * side, -0.23, 3.22), 0.008, "frame"))
         add(bevel_box("shoulder_armpit_bar_" + tag, (0.08, 0.02, 0.02), (0.82 * side, -0.335, 3.22), 0.004, "steel"))
-        add(bevel_box("pad_outer_vent_" + tag, (0.03, 0.24, 0.10), (1.49 * side, 0.0, 3.72), 0.008, "frame"))
-        add(bevel_box("pad_outer_slat_a_" + tag, (0.012, 0.16, 0.02), (1.512 * side, 0.0, 3.745), 0.004, "steel"))
-        add(bevel_box("pad_outer_slat_b_" + tag, (0.012, 0.16, 0.02), (1.512 * side, 0.0, 3.695), 0.004, "steel"))
+        add(bevel_box("pad_outer_vent_" + tag, (0.03, 0.24, 0.14), (1.49 * side, 0.0, 3.72), 0.008, "frame"))
+        add(bevel_box("pad_outer_slat_a_" + tag, (0.012, 0.18, 0.02), (1.512 * side, 0.0, 3.76), 0.004, "steel"))
+        add(bevel_box("pad_outer_slat_b_" + tag, (0.012, 0.18, 0.02), (1.512 * side, 0.0, 3.72), 0.004, "steel"))
+        add(bevel_box("pad_outer_slat_c_" + tag, (0.012, 0.18, 0.02), (1.512 * side, 0.0, 3.68), 0.004, "steel"))
         add(bevel_box("pad_frame_" + tag, (0.27, 0.05, 0.13), (1.30 * side, -0.43, 3.68), 0.02, "red_dark"))
         add(bevel_box("pad_vent_" + tag, (0.20, 0.04, 0.085), (1.30 * side, -0.455, 3.68), 0.012, "frame"))
         add(bevel_box("pad_slat_a_" + tag, (0.15, 0.015, 0.012), (1.30 * side, -0.48, 3.70), 0.004, "steel"))
@@ -1532,7 +1533,7 @@ def rig(part_names, pose_test=False):
             f"pad_lip_{tag}", f"pad_lip_slot_{tag}", f"pad_frame_{tag}",
             f"pad_vent_{tag}", f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"shoulder_guard_{tag}",
             f"shoulder_guard_trim_{tag}", f"shoulder_piston_{tag}", f"shoulder_hose_{tag}",
-            f"pad_outer_vent_{tag}", f"pad_outer_slat_a_{tag}", f"pad_outer_slat_b_{tag}",
+            f"pad_outer_vent_{tag}", f"pad_outer_slat_a_{tag}", f"pad_outer_slat_b_{tag}", f"pad_outer_slat_c_{tag}",
             f"upper_plate_{tag}", f"upper_outer_plate_{tag}", f"upper_outer_backing_{tag}",
             f"upper_outer_bar_{tag}", f"upper_outer_bolt_a_{tag}", f"upper_outer_bolt_b_{tag}",
             f"upper_rear_plate_{tag}", f"upper_rear_backing_{tag}", f"upper_rear_bar_{tag}",
