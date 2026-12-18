@@ -3844,6 +3844,17 @@ unchanged.
 - The core housing is less studded; the chest still has much more small detail than the
   reference. Not 1:1.
 
+## Round 305 — left arm posed outward (v0.319)
+
+- Pose pass: set `upper_arm_l` from −2° to −8° (first tried +8°, which pulled the left arm
+  inward; the rig sign is opposite). Both arms now sit slightly away from the torso, closer to
+  the reference stance, and the open hand and gun hang clear of the thighs. Only pose changed.
+- Model remains **1286 parts**; rig **14 joints, 1285 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`f52e0be2…2398d511`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1314 parts** (1285 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The stance is more open; arms still hang straight and lack a bent-elbow action pose. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
