@@ -1016,7 +1016,7 @@ def build():
         add(cyl("wrist_hinge_bolt_in_" + tag, 0.022, 0.05, (1.10 * side - 0.19 * side, wrist_y, 1.92), "x", "steel", segs=14))
         add(torus("wrist_hinge_ring_out_" + tag, 0.050, 0.009, (1.10 * side + 0.182 * side, wrist_y, 1.92), "steel", axis="x", segs=24, rings=10))
         add(torus("wrist_hinge_ring_in_" + tag, 0.050, 0.009, (1.10 * side - 0.182 * side, wrist_y, 1.92), "steel", axis="x", segs=24, rings=10))
-        hand_size = (0.30, 0.34, 0.26) if side == 1 else (0.23, 0.28, 0.22)
+        hand_size = (0.33, 0.36, 0.28) if side == 1 else (0.25, 0.30, 0.24)
         add(bevel_box("hand_" + tag, hand_size, (1.10 * side, hand_y, 1.80), 0.04, "frame"))
         if side == 1:
             for j, yo in enumerate((-0.12, -0.04, 0.04, 0.12), start=1):
@@ -1036,7 +1036,7 @@ def build():
             add(cyl("thumb_joint_" + tag, 0.03, 0.06, (1.02 * side, -0.22, 1.655), "x", "steel", segs=14))
             add(bevel_box("thumb_tip_" + tag, (0.075, 0.065, 0.10), (1.02 * side, -0.225, 1.59), 0.018, "frame", rot=(-15, 0, 0)))
             add(bevel_box("thumb_tip_armor_" + tag, (0.055, 0.02, 0.07), (1.02 * side, -0.265, 1.59), 0.008, "red_dark", rot=(-15, 0, 0)))
-            add(bevel_box("hand_plate_" + tag, (0.05, 0.22, 0.18), (1.27 * side, -0.03, 1.80), 0.02, "red",
+            add(bevel_box("hand_plate_" + tag, (0.06, 0.26, 0.22), (1.27 * side, -0.03, 1.80), 0.02, "red",
                           cutouts=[(0.12, 0.08, 0.10, 0.0, 0.0, 0.0)]))
             add(bevel_box("hand_vent_backing_" + tag, (0.03, 0.10, 0.12), (1.24 * side, -0.03, 1.80), 0.006, "frame"))
             add(bevel_box("hand_vent_bar_" + tag, (0.02, 0.07, 0.02), (1.30 * side, -0.03, 1.80), 0.004, "steel"))

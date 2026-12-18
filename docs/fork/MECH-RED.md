@@ -3383,6 +3383,16 @@ unchanged.
 - Knees are now more prominent; they still read as flat plates rather than the reference's
   sculpted knee shells. Not 1:1.
 
+## Round 267 — larger hands (v0.281)
+
+- Shape pass: enlarged both hand blocks by about 2 cm and the hand back plate (0.05×0.22×0.18
+  → 0.06×0.26×0.22), making the hands read heavier like the reference. No new parts.
+- Model remains **1307 parts**; rig **12 joints, 1306 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`efa47807…ac2e3e82`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1335 parts** (1306 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Hands are now larger, but the fingers still read blocky; not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
