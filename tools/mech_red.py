@@ -741,7 +741,7 @@ def build():
         name = parts[i].split("=", 1)[0].strip()
         if not name.startswith("neck"):
             parts[i] += f"\n  | move(0, 0, {v(-4.15)})"
-            parts[i] += "\n  | scale(1.50, 1.50, 1.44)"
+            parts[i] += "\n  | scale(1.53, 1.53, 1.42)"
             parts[i] += f"\n  | move(0, 0, {v(4.15)})"
             parts[i] += "\n  | move(0, -0.04, 0.02)"
         parts[i] += f"\n  | move(0, 0, {v(-HEAD_DROP)})"
@@ -1419,7 +1419,8 @@ def build():
         if name.startswith("pad_"):
             side = -1 if "_l" in name else 1
             parts[i] += f"\n  | move({v(-1.03 * side)}, 0, {v(-3.55)})"
-            parts[i] += f"\n  | rot(0, {v(10.0 * side)}, 0)"
+            tilt = 10.0
+            parts[i] += f"\n  | rot(0, {v(tilt * side)}, 0)"
             parts[i] += f"\n  | move({v(1.03 * side)}, 0, {v(3.55)})"
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()

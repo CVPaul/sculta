@@ -5053,6 +5053,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Helmet is closer to the reference's squat dome; pads stay at the known-clean 10°. Not 1:1.
 
+## Round 412 — pad 11° with 10° top caps still fails; head widened (v0.426)
+
+- Test/pass: tried 11° pads while holding `pad_top_*` caps at 10°; the inner top flap remained,
+  so all pads returned to 10° (the `tilt` variable now resolves to 10.0 everywhere). Head scale
+  then went (1.50,1.50,1.44) → (1.53,1.53,1.42), about 2% wider and 1.4% shorter. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`ebf23cd3…2355a237`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Helmet is again a little wider/lower; pads stay clean at 10°. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
