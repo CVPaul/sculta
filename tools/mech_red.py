@@ -739,6 +739,9 @@ def build():
                                   (0.14, 0.28, 0.13, 0.16, -0.32, 0.355),
                                   (0.18, 0.28, 0.13, -0.30, -0.32, 0.355),
                                   (0.12, 0.28, 0.13, -0.10, -0.32, 0.235)]))
+        add(bevel_box("pad_outer_lower_trim_" + tag, (0.04, 0.28, 0.05), (1.42 * side, 0.0, 3.30), 0.01, "red_dark"))
+        add(cyl("pad_outer_lower_bolt_a_" + tag, 0.014, 0.02, (1.445 * side, -0.10, 3.30), "x", "steel", segs=12))
+        add(cyl("pad_outer_lower_bolt_b_" + tag, 0.014, 0.02, (1.445 * side, 0.10, 3.30), "x", "steel", segs=12))
         add(bevel_box("pad_cut_backing_" + tag, (0.13, 0.06, 0.68), (1.395 * side, -0.21, 3.47), 0.01, "frame"))
         add(bevel_box("pad_upper_vent_backing_" + tag, (0.10, 0.06, 0.10), (1.41 * side, -0.21, 3.90), 0.01, "frame"))
         add(bevel_box("pad_upper_vent_bar_" + tag, (0.07, 0.018, 0.014), (1.41 * side, -0.30, 3.90), 0.004, "steel"))

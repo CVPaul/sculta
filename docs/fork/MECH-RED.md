@@ -2713,6 +2713,17 @@ unchanged.
 - The crest now has fasteners, though they sit on top and are mostly hidden from the hero angle.
   Still a blockout, not 1:1.
 
+## Round 207 — shoulder outer lower trim (v0.222)
+
+- Added a red_dark trim along the lower outer edge of each shoulder shell (0.04 × 0.28 ×
+  0.05 m at x 1.42·side, z 3.30 m) with two steel bolts. Static with the torso.
+- The model is now **1174 parts**; rig checks report **12 joints, 1173 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`9f928a82…03a71f4b`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1202 parts** (1173 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The outer shoulder now has a lower trim, but the overall silhouette remains simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
