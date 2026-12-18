@@ -3689,6 +3689,18 @@ unchanged.
 - Shoulder/head/chest balance is closer to the reference; the torso still lacks the
   reference's sculpted surface. Not 1:1.
 
+## Round 292 — steeper V visor (v0.306)
+
+- Reference pass: with the enlarged head, the flat eye angle became more obvious. Increased
+  both eye glow and eye socket rotation from ±14° to ±22°, giving a steeper V shape like the
+  reference. No new parts.
+- Model remains **1313 parts**; rig **14 joints, 1312 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`dfa970fd…1565f1de`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1341 parts** (1312 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The visor reads as a V; the helmet still has more mechanical clutter than the reference's
+  smooth dome. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
