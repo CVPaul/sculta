@@ -5540,6 +5540,17 @@ unchanged.
 - Head is now smaller/taller relative to the shoulder mass, closer to the reference's head
   ratio; neck/collar still seat cleanly. Not 1:1.
 
+## Round 458 — free hand scale eased back to 1.05 (v0.472)
+
+- Proportion correction: the free-hand post-scale went 1.10→1.05 about the wrist, trimming
+  ~5% after the head/shoulder proportions changed; fingers/curl/spread and wrist unchanged.
+  No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`61b1006d…745d2846`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Open hand is now closer to head/forearm scale while still clearly splayed. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

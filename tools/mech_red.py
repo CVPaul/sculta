@@ -1471,7 +1471,7 @@ def build():
         name = element.split("=", 1)[0].strip()
         if name.startswith(("hand_", "finger_", "thumb_")) and re.search(r"_r[1-4]?$", name):
             parts[i] += "\n  | move(1.10, 0, -1.927)"
-            parts[i] += "\n  | scale(1.10, 1.10, 1.10)"
+            parts[i] += "\n  | scale(1.05, 1.05, 1.05)"
             parts[i] += "\n  | move(-1.10, 0, 1.927)"
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
