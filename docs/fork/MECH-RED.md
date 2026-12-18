@@ -5881,6 +5881,16 @@ unchanged.
   for a fair read. Eval/renders exit 0.
 - Backpack reads as red structure rather than a black cavity under back lighting. Not 1:1.
 
+## Round 491 — chest section narrowed 3% again (v0.505)
+
+- Proportion pass: chest X scale 1.00→0.97 with bulk/limbs/head/pads unchanged; shoulder mass
+  reads slightly more dominant. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`34dfada5…47b19d49d`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Chest/shoulder ratio is closer to the reference; collar/ports still seat. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
