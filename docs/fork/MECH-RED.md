@@ -4964,6 +4964,18 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Arms are now hard slab sections; still a touch rounder than the reference. Not 1:1.
 
+## Round 404 — head widened and shortened (v0.418)
+
+- Proportion pass: head scale changed from (1.42, 1.42, 1.52) to (1.47, 1.47, 1.47), making
+  the helmet about 3.5% wider and 3.3% shorter in Z; position, forward shift and all head parts
+  otherwise unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`f3755676…224bb483`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Helmet is now broader/shorter like the reference dome; ears still clear the shoulder pads.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
