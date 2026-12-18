@@ -3418,6 +3418,17 @@ unchanged.
 - The shoulders now read more angular, closer to the reference's shoulder shells, but the
   chest/backpack depth and overall finish still differ. Not 1:1.
 
+## Round 270 — shorter toes (v0.284)
+
+- Shape pass: shortened the toe box (depth 0.40 → 0.34, width 0.44 → 0.42), moved its ridge and
+  bolts back, and pulled the front lip from y −0.64 to −0.58 m, making the feet more compact.
+  No new parts.
+- Model remains **1307 parts**; rig **12 joints, 1306 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`21bbffa8…5e67e00f`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1335 parts** (1306 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The feet are shorter and less boot-like; they still are simple blocks. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
