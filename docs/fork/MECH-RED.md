@@ -3314,6 +3314,18 @@ unchanged.
 - The torso now has a clearer V, but it still lacks the reference's sculpted chest armor and
   narrower waist; not 1:1.
 
+## Round 261 — broader, flatter outer pauldrons (v0.275)
+
+- Shape pass: widened and lowered the outer pauldron shell (h_base 0.36 → 0.32, h_bump 0.06
+  → 0.04, b_base 0.39 → 0.43, b_bump 0.06 → 0.08), continuing the wide/flat shoulder read.
+  No new parts.
+- Model remains **1307 parts**; rig **12 joints, 1306 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`0ab07acd…c3fc1a29`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1335 parts** (1306 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front, back and side views were checked.
+- The pauldron is now a broader slab, closer to the reference's flat shoulder shells, but the
+  chest/backpack depth and head still need work; not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

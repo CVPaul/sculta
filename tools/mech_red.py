@@ -785,8 +785,8 @@ def build():
         add(bolt("pad_top_crest_bolt_b_" + tag, 1.14 * side, 0.0, 4.045, r=0.012, h=0.012))
         add(bolt("pad_top_crest_bolt_c_" + tag, 1.14 * side, 0.12, 4.02, r=0.012, h=0.012))
         add(pauldron_cap("pad_outer_shell_" + tag, side, 1.04, 3.56, x0=0.18, x1=0.44,
-                         steps=10, n=24, h_base=0.36, h_bump=0.06,
-                         b_base=0.39, b_bump=0.06, key="red_mid", power=2.6,
+                         steps=10, n=24, h_base=0.32, h_bump=0.04,
+                         b_base=0.43, b_bump=0.08, key="red_mid", power=2.6,
                          cutouts=[(0.38, 0.28, 0.13, -0.06, -0.32, 0.355),
                                   (0.09, 0.28, 0.05, -0.205, -0.32, 0.315),
                                   (0.07, 0.28, 0.05, 0.095, -0.32, 0.395),
