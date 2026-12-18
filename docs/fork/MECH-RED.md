@@ -3337,6 +3337,18 @@ unchanged.
 - The head is now wider and taller, but its structure is still much simpler than the
   reference. Not 1:1.
 
+## Round 263 — narrower waist (v0.277)
+
+- Shape pass: moved the waist side plate assembly inward by 3.5 cm per side (plate, backing,
+  bar and four bolts) and re-routed the side waist hose/clamp to meet the new plate. No new
+  parts.
+- Model remains **1307 parts**; rig **12 joints, 1306 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`fad60aca…ea231c85`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1335 parts** (1306 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The waist is slightly narrower and the chest/waist/hourglass reads better, but the pelvis
+  and legs still need more shaping; not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

@@ -457,18 +457,18 @@ def build():
         add(bevel_box("chest_side_upper_trim_" + tag, (0.14, 0.05, 0.03), (0.80 * side, -0.40, 3.54), 0.008, "red_dark"))
         add(bolt("chest_side_upper_bolt_a_" + tag, 0.80 * side - 0.05, -0.435, 3.54, r=0.012, h=0.012))
         add(bolt("chest_side_upper_bolt_b_" + tag, 0.80 * side + 0.05, -0.435, 3.54, r=0.012, h=0.012))
-        add(bevel_box("waist_side_plate_" + tag, (0.12, 0.26, 0.30), (0.60 * side, -0.04, 2.96), 0.03, "red_dark",
+        add(bevel_box("waist_side_plate_" + tag, (0.12, 0.26, 0.30), (0.565 * side, -0.04, 2.96), 0.03, "red_dark",
                       cutouts=[(0.10, 0.12, 0.10, 0.0, 0.0, 0.0)]))
-        add(cyl("waist_side_bolt_a_" + tag, 0.013, 0.02, (0.675 * side, -0.12, 3.06), "x", "steel", segs=12))
-        add(cyl("waist_side_bolt_b_" + tag, 0.013, 0.02, (0.675 * side, 0.04, 3.06), "x", "steel", segs=12))
-        add(cyl("waist_side_bolt_c_" + tag, 0.013, 0.02, (0.675 * side, -0.12, 2.86), "x", "steel", segs=12))
-        add(cyl("waist_side_bolt_d_" + tag, 0.013, 0.02, (0.675 * side, 0.04, 2.86), "x", "steel", segs=12))
-        add(bevel_box("waist_side_backing_" + tag, (0.04, 0.14, 0.12), (0.57 * side, -0.04, 2.96), 0.008, "frame"))
-        add(bevel_box("waist_side_bar_" + tag, (0.015, 0.10, 0.02), (0.665 * side, -0.04, 2.96), 0.004, "steel"))
+        add(cyl("waist_side_bolt_a_" + tag, 0.013, 0.02, (0.635 * side, -0.12, 3.06), "x", "steel", segs=12))
+        add(cyl("waist_side_bolt_b_" + tag, 0.013, 0.02, (0.635 * side, 0.04, 3.06), "x", "steel", segs=12))
+        add(cyl("waist_side_bolt_c_" + tag, 0.013, 0.02, (0.635 * side, -0.12, 2.86), "x", "steel", segs=12))
+        add(cyl("waist_side_bolt_d_" + tag, 0.013, 0.02, (0.635 * side, 0.04, 2.86), "x", "steel", segs=12))
+        add(bevel_box("waist_side_backing_" + tag, (0.04, 0.14, 0.12), (0.535 * side, -0.04, 2.96), 0.008, "frame"))
+        add(bevel_box("waist_side_bar_" + tag, (0.015, 0.10, 0.02), (0.625 * side, -0.04, 2.96), 0.004, "steel"))
         add(tube("side_waist_hose_" + tag, [
-            (0.72 * side, -0.36, 3.20), (0.68 * side, -0.28, 3.08), (0.64 * side, -0.18, 2.98),
+            (0.70 * side, -0.36, 3.20), (0.645 * side, -0.28, 3.08), (0.60 * side, -0.18, 2.98),
         ], 0.016, "steel"))
-        add(bevel_box("side_waist_clamp_" + tag, (0.05, 0.05, 0.05), (0.68 * side, -0.28, 3.08), 0.01, "frame"))
+        add(bevel_box("side_waist_clamp_" + tag, (0.05, 0.05, 0.05), (0.645 * side, -0.28, 3.08), 0.01, "frame"))
         for j, z in enumerate((3.44, 3.34, 3.24), start=1):
             add(bevel_box(f"chest_side_slat_{tag}{j}", (0.12, 0.03, 0.025), (0.80 * side, -0.42, z), 0.006, "steel"))
         add(bolt("bolt_pec_a_" + tag, 0.62 * side, -0.578, 3.60))
