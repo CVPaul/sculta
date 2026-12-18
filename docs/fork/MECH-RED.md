@@ -4071,6 +4071,17 @@ unchanged.
   and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The forearms are cleaner; the arm shells still lack the reference's layered armor. Not 1:1.
 
+## Round 325 — thigh plate bolts removed (v0.339)
+
+- Leg cleanup: removed the eight front thigh plate bolts (two `thigh_layer_bolt`, two
+  `thigh_seam_bolt` per side) and their thigh carries entries. The layer, seams and top bolt
+  remain.
+- Model is now **1202 parts**; rig **14 joints, 1201 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`97e122d5…20d76b5a`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1230 parts** (1201 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The thigh plates are cleaner; they still lack the reference's sculpted armor layering. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
