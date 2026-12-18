@@ -5199,6 +5199,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Gun arm folds further forward; muzzle clears ground and thigh. Not 1:1.
 
+## Round 426 — rifle tilted to 20° (v0.440)
+
+- Shape pass: gun-body Y rotation about the forearm-mount pivot 16°→20°, increasing the
+  outward/diagonal slope; the mount, hand and forearm are unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`078e21a6…1269b872f`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Rifle reads more diagonal across the left side; stock still meets the mount. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
