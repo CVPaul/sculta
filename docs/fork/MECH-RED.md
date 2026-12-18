@@ -3349,6 +3349,17 @@ unchanged.
 - The waist is slightly narrower and the chest/waist/hourglass reads better, but the pelvis
   and legs still need more shaping; not 1:1.
 
+## Round 264 — thicker thighs (v0.278)
+
+- Shape pass: thickened the thigh loft by about 2 cm (half-widths 0.24/0.29/0.32/0.33/0.28 →
+  0.26/0.31/0.34/0.35/0.30, front-back similarly), giving the legs closer to the reference's
+  heavy thigh mass. No new parts.
+- Model remains **1307 parts**; rig **12 joints, 1306 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`8ba2f100…3853d9a8`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1335 parts** (1306 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Thighs are bulkier; shins, knees and feet still need stronger sculpting. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
