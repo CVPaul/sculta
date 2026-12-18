@@ -5551,6 +5551,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Open hand is now closer to head/forearm scale while still clearly splayed. Not 1:1.
 
+## Round 459 — free shoulder brought in to −12° (v0.473)
+
+- Pose pass: `upper_arm_r` −14°→−12°, bringing the free hand slightly closer to the body;
+  elbow stays −30°, hand scale 1.05 and all fingers unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`61b1006d…745d2846`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Free arm sits closer like the reference while the open hand still clears the thigh. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
