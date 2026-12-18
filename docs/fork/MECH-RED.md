@@ -5891,6 +5891,14 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Chest/shoulder ratio is closer to the reference; collar/ports still seat. Not 1:1.
 
+## Round 492 — hero light adjusted; reproducible hero script added (v0.506)
+
+- Lighting pass: hero key 2.15→2.35, exposure −0.80→−0.72, white balance 5100→5300; sky and
+  model unchanged. Added `tools/render_mech_hero.sh` with the exact eval/render command.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**; `desert.pipe` **1198**.
+  The new script runs eval_exit=0 and render_exit=0; the brighter key restores paint/chip
+  detail under the overcast sky. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
