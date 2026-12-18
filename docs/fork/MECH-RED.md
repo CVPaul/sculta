@@ -2811,6 +2811,18 @@ unchanged.
 - The side torso now has a hose connection, but it is partly hidden by the arms in the hero
   view. Still a blockout, not 1:1.
 
+## Round 216 — rear collar plate (v0.231)
+
+- Added a red_dark plate behind the neck at the rear of the collar (0.46 × 0.10 × 0.10 m at
+  y 0.20, z 3.82 m) with two steel bolts. Static with the torso.
+- The model is now **1207 parts**; rig checks report **12 joints, 1206 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`329d200d…87c67205`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1235 parts** (1206 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  was checked.
+- The collar now closes at the back, but the plate is mostly hidden by the head and backpack.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
