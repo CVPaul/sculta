@@ -4093,6 +4093,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The head is more forward-leaning; neck/collar still covers the join. Not 1:1.
 
+## Round 327 — hip skirts narrowed 5% with thighs (v0.341)
+
+- Proportion pass: applied the same 0.95 X/Y thigh scaling to `hip_skirt_*` parts about each
+  leg centre, so the hip armor no longer out-bulks the slimmed thigh. Length, pivots and all
+  other leg parts unchanged. No new parts.
+- Model remains **1202 parts**; rig **14 joints, 1201 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`abbb366f…ab83c0fc`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1230 parts** (1201 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Hip/tigh transition is more continuous; the skirts still read as flat plates. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

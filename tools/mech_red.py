@@ -1355,7 +1355,7 @@ def build():
             parts[i] += "\n  | move(0, 0, 2.90)"
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
-        if name.startswith("thigh_"):
+        if name.startswith("thigh_") or name.startswith("hip_skirt_"):
             side = -1 if name.endswith("_l") else 1
             parts[i] += f"\n  | move({v(-0.54 * side)}, 0, 0)"
             parts[i] += "\n  | scale(0.95, 0.95, 1)"
