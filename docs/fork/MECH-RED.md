@@ -3649,6 +3649,20 @@ unchanged.
 - The larger head now sits higher and reads more prominently; the neck is still too thick
   compared with the reference. Not 1:1.
 
+## Round 289 — neck excluded from head scale (v0.303)
+
+- Proportion pass: the 1.25× head group was also thickening the neck. Now every head part
+  except the `neck*` parts is scaled; the neck column, ring, gasket and bellows stay at their
+  original size (and still get the 5 cm head raise), so the enlarged head sits on a slimmer
+  mechanical neck. No new parts.
+- Model remains **1313 parts**; rig **14 joints, 1312 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`c9a83a82…3cc3b74f`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1341 parts** (1312 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked; the
+  head still seats on the neck without a visible gap.
+- The neck is slimmer under the larger head; collar and head shape are still simpler than the
+  reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
