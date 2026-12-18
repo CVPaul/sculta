@@ -3257,6 +3257,15 @@ unchanged.
 - No geometry changes this round. Model is still **1304 parts**; rig **12 joints, 1303 driven**.
   `desert.pipe` remains **1332 parts** (1303 mech + 29 env).
 
+## Round 256 — final state review
+
+- Added `docs/fork/MECH-RED-REVIEW.md` with the state after 256 rounds: model remains a
+  blockout relative to the reference, not 1:1. It records current assets, part counts,
+  validation, ranked gaps and the recommended next phase (shape/proportion rebuild before
+  more micro detail).
+- No geometry changes. Model remains **1304 parts**; rig **12 joints, 1303 driven**;
+  `desert.pipe` **1332 parts**.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
