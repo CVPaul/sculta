@@ -782,15 +782,7 @@ def build():
         add(pauldron_cap("pad_top_" + tag, side, 1.04, 3.56, x0=0.0, x1=0.28,
                          steps=10, n=24, h_base=0.36, h_bump=0.09,
                          b_base=0.40, b_bump=0.10, key="red_dark", power=2.9))
-        add(tube("pad_top_crest_" + tag, [
-            (1.14 * side, -0.20, 3.92), (1.14 * side, -0.10, 3.99), (1.14 * side, 0.0, 4.01),
-            (1.14 * side, 0.10, 3.99), (1.14 * side, 0.20, 3.92),
-        ], 0.03, "red_dark"))
-        add(cyl("pad_top_crest_cap_a_" + tag, 0.032, 0.05, (1.14 * side, -0.22, 3.92), "y", "steel", segs=16))
-        add(cyl("pad_top_crest_cap_b_" + tag, 0.032, 0.05, (1.14 * side, 0.22, 3.92), "y", "steel", segs=16))
-        add(bolt("pad_top_crest_bolt_a_" + tag, 1.14 * side, -0.12, 4.02, r=0.012, h=0.012))
-        add(bolt("pad_top_crest_bolt_b_" + tag, 1.14 * side, 0.0, 4.045, r=0.012, h=0.012))
-        add(bolt("pad_top_crest_bolt_c_" + tag, 1.14 * side, 0.12, 4.02, r=0.012, h=0.012))
+
         add(pauldron_cap("pad_outer_shell_" + tag, side, 1.04, 3.56, x0=0.18, x1=0.44,
                          steps=10, n=24, h_base=0.32, h_bump=0.04,
                          b_base=0.43, b_bump=0.08, key="red_mid", power=2.9,

@@ -3902,6 +3902,18 @@ unchanged.
 - The head sides are less busy; the front face is still more mechanical than the reference.
   Not 1:1.
 
+## Round 310 — shoulder-top crest tubes removed (v0.324)
+
+- Shoulder cleanup: removed the paired `pad_top_crest` tubes, their end caps and three bolts
+  per side (12 parts total). The shoulder top now reads as a clean armor shell instead of a
+  handled pipe.
+- Model is now **1266 parts**; rig **14 joints, 1265 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`176068c7…8867b12f`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1294 parts** (1265 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The shoulder tops are cleaner; the pads are still much blockier than the reference's
+  angular shells. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
