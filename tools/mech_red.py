@@ -1158,7 +1158,7 @@ def build():
             (-0.18, -0.18), (0.18, -0.18), (0.23, 0.00), (0.12, 0.23),
             (0.00, 0.30), (-0.12, 0.23), (-0.23, 0.00),
         ]
-        add(plate_xz("knee_guard_" + tag, knee_pts, 0.20, (x, -0.24, 1.30), "red", 0.085,
+        add(plate_xz("knee_guard_" + tag, knee_pts, 0.20, (x, -0.24, 1.30), "red", 0.05,
                       cutouts=[(0.10, 0.12, 0.30, 0.0, 0.03, 0.0)]))
         add(bolt("knee_guard_bolt_a_" + tag, x - 0.13, -0.36, 1.30, r=0.014, h=0.014))
         add(bolt("knee_guard_bolt_b_" + tag, x + 0.13, -0.36, 1.30, r=0.014, h=0.014))

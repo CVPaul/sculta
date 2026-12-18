@@ -4443,6 +4443,16 @@ unchanged.
   visible clipping. The gun still hangs steeply down rather than diagonally across the chest.
   Not 1:1.
 
+## Round 357 — knee guards sharpened (v0.371)
+
+- Shape pass: knee-guard bevel reduced 0.085→0.05; the outline points, thickness and position
+  are unchanged. The knee plates now read with crisper edges like the reference. No new parts.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`1ad57945…dd80745e`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Knees are less pill-like; the guard silhouette is still simpler than the reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
