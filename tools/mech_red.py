@@ -1267,7 +1267,7 @@ def build():
         add(torus("ankle_hinge_ring_in_" + tag, 0.070, 0.011, (0.305 * side, 0.0, 0.32), "steel", axis="x", segs=24, rings=10))
         foot_rot = (0, 0, 12.0 * side)
         add(bevel_box("sole_" + tag, (0.44, 0.82, 0.12), (0.55 * side, -0.14, 0.06), 0.03, "black", rot=foot_rot))
-        add(bevel_box("foot_" + tag, (0.42, 0.60, 0.22), (0.55 * side, -0.10, 0.20), 0.08, "red", rot=foot_rot,
+        add(bevel_box("foot_" + tag, (0.42, 0.60, 0.22), (0.55 * side, -0.10, 0.20), 0.10, "red", rot=foot_rot,
                       cutouts=[(0.25, 0.18, 0.05, 0.11 * side, -0.08, 0.03)]))
         add(bevel_box("foot_vent_backing_" + tag, (0.04, 0.20, 0.08), (0.60 * side, -0.18, 0.23), 0.01, "frame", rot=foot_rot))
         add(bevel_box("foot_vent_bar_" + tag, (0.015, 0.16, 0.02), (0.78 * side, -0.18, 0.23), 0.004, "steel", rot=foot_rot))
@@ -1282,10 +1282,10 @@ def build():
         ], 0.018, "steel"))
         for k, y in enumerate((-0.50, -0.14, 0.20), start=1):
             add(bevel_box(f"sole_cleat_{tag}{k}", (0.03, 0.10, 0.06), (0.81 * side, y, 0.06), 0.008, "frame", rot=foot_rot))
-        add(bevel_box("toe_" + tag, (0.42, 0.34, 0.17), (0.55 * side, -0.40, 0.14), 0.06, "red", rot=foot_rot))
-        add(bevel_box("toe_ridge_" + tag, (0.30, 0.13, 0.05), (0.55 * side, -0.47, 0.24), 0.03, "red_dark", rot=foot_rot))
+        add(bevel_box("toe_" + tag, (0.42, 0.34, 0.17), (0.55 * side, -0.40, 0.14), 0.08, "red", rot=foot_rot))
+        add(bevel_box("toe_ridge_" + tag, (0.30, 0.13, 0.05), (0.55 * side, -0.47, 0.24), 0.04, "red_dark", rot=foot_rot))
 
-        add(bevel_box("heel_cap_" + tag, (0.26, 0.10, 0.14), (0.55 * side, 0.34, 0.16), 0.03, "red_dark", rot=foot_rot))
+        add(bevel_box("heel_cap_" + tag, (0.26, 0.10, 0.14), (0.55 * side, 0.34, 0.16), 0.04, "red_dark", rot=foot_rot))
         add(bevel_box("heel_" + tag, (0.34, 0.26, 0.20), (0.55 * side, 0.24, 0.14), 0.04, "frame", rot=foot_rot))
         add(bevel_box("instep_" + tag, (0.30, 0.26, 0.12), (0.55 * side, -0.02, 0.34), 0.04, "red_dark", rot=foot_rot))
         add(bolt("shin_bolt_a_" + tag, 0.54 * side, -0.46, 1.02))

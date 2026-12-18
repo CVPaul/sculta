@@ -5407,6 +5407,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Outer pad caps now curve with the main shells; vents/cutouts stay seated. Not 1:1.
 
+## Round 446 — foot/toe bevels increased (v0.460)
+
+- Shape pass: `foot_*` bevel 0.08→0.10, `toe_*` 0.06→0.08, toe ridge and heel cap
+  0.03→0.04; position, size, sole, cleats and tread unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`4fdd7906…43702887`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Foot/toe edges are rounder; sole still sits on the ground and treads remain. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
