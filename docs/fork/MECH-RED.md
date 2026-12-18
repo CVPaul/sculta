@@ -6019,6 +6019,17 @@ unchanged.
   exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
 - Eye slits read wider/brighter in front; brow and mouth still clear. Not 1:1.
 
+## Round 506 — end-of-window audit (v0.520)
+
+- Re-rendered current gun-side and back, rebuilt the four-view turnaround with the latest
+  hands/eyes/codpiece; sheet and front pose hash checked. No geometry change.
+- Current invariants: model **1170 parts**; rig **16 joints / 1169 driven**; `desert.pipe`
+  **1198 parts** (1169 mech + 29 env). Front/pose, strict eval and tracked hero script were
+  last verified at Round 505.
+- Known gaps to 1:1: hand/palm simplification, face/helmet sculpt, shoulder-pad wedge shape,
+  panel-line density, simplified pelvis/abdomen, procedural clouds/ground rather than concept
+  painting. The model remains a blockout; goal stays active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
