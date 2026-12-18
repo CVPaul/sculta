@@ -1,4 +1,4 @@
-"""Emit sandbox/mechR.pipe: red heavy-assault mecha, first blockout.
+﻿"""Emit sandbox/mechR.pipe: red heavy-assault mecha, first blockout.
 
 This is a new model, separate from tools/mech.py. It targets the silhouette of the
 red desert mecha reference: narrow waist, wide chest, oversized curved pauldrons,
@@ -749,7 +749,7 @@ def build():
     add(bevel_box("crest_base", (0.15, 0.30, 0.10), (0, 0.0, 4.31), 0.03, "red_dark"))
     for i in range(head_start, len(parts)):
         parts[i] += f"\n  | move(0, 0, {v(-4.15)})"
-        parts[i] += "\n  | scale(1.15, 1.15, 1.15)"
+        parts[i] += "\n  | scale(1.25, 1.25, 1.25)"
         parts[i] += f"\n  | move(0, 0, {v(4.15)})"
         parts[i] += f"\n  | move(0, 0, {v(-HEAD_DROP)})"
 

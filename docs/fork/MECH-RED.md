@@ -3625,6 +3625,18 @@ unchanged.
 - Head-to-shoulder ratio is closer to the reference; head detail is still a simpler helmet,
   and the shoulder/chest mass remains larger than the reference. Not 1:1.
 
+## Round 287 — head group scaled to 1.25 (v0.301)
+
+- Proportion pass: raised the head/neck group scale from 1.15 to 1.25 (about 9% larger than
+  round 286) about z 4.15 m, to close the remaining head-to-shoulder gap. No new parts.
+- Model remains **1313 parts**; rig **14 joints, 1312 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`c0efe719…83eda6e8`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1341 parts** (1312 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked; the
+  thick neck still seats in the collar.
+- Head-to-shoulder ratio is now much closer to the reference; the higher scale starts to make
+  the neck read heavy, so further head growth may need a matching collar redesign. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
