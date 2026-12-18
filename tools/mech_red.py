@@ -721,7 +721,7 @@ def build():
         add(cyl("ear_cap_" + tag, 0.05, 0.02, (0.288 * side, 0.02, 4.06), "x", "steel"))
         add(torus("ear_ring_" + tag, 0.070, 0.012, (0.292 * side, 0.02, 4.06), "red_dark", axis="x", segs=32, rings=14))
         add(bevel_box("head_fin_" + tag, (0.035, 0.16, 0.14), (0.185 * side, 0.10, 4.30), 0.02, "red_dark", rot=(-20, 0, 0)))
-        add(bevel_box("brow_wing_" + tag, (0.16, 0.10, 0.055), (0.10 * side, -0.265, 4.17), 0.02, "red", rot=(0, -10 * side, 0)))
+
 
         add(bevel_box("temple_" + tag, (0.06, 0.24, 0.16), (0.235 * side, 0.0, 4.14), 0.025, "red",
                       cutouts=[(0.10, 0.12, 0.035, 0.0, -0.04, -0.02)]))
@@ -1487,7 +1487,7 @@ def rig(part_names, pose_test=False):
         "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "eye_bridge", "eye_bridge_rim_top", "eye_bridge_rim_bottom", "ear_r",
         "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
         "nose_ridge", "forehead", "mouth_vent", "mouth_slat_1", "mouth_slat_2",
-        "mouth_slat_3", "crest_base", "brow_wing_r", "brow_wing_l",
+        "mouth_slat_3", "crest_base",
         "temple_r", "temple_l", "temple_upper_r", "temple_upper_l", "temple_slot_backing_r", "temple_slot_backing_l",
         "temple_slot_bar_r", "temple_slot_bar_l",
         "jaw_r", "jaw_l", "face_vent_r", "face_vent_l",

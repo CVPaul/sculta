@@ -3786,6 +3786,17 @@ unchanged.
 - The torso is narrower and more reference-like; it still lacks the reference's sculpted
   chest/abdomen. Not 1:1.
 
+## Round 300 — brow wings removed (v0.314)
+
+- Head cleanup: removed the left/right `brow_wing` plates and their head-carries entries. The
+  forehead is now more integrated with the visor hood, less like a separate brow bar.
+- Model is now **1297 parts**; rig **14 joints, 1296 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`57066b25…eea22ea7`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1325 parts** (1296 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The face is smoother and less busy; the helmet silhouette still differs from the reference.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
