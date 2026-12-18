@@ -1281,8 +1281,7 @@ def build():
         add(bevel_box("sole_side_plate_" + tag, (0.03, 0.72, 0.08), (0.79 * side, -0.14, 0.06), 0.008, "red_dark", rot=foot_rot))
         add(bevel_box("toe_lip_" + tag, (0.34, 0.02, 0.04), (0.55 * side, -0.58, 0.08), 0.006, "steel", rot=foot_rot))
         add(bevel_box("heel_plate_" + tag, (0.22, 0.04, 0.14), (0.55 * side, 0.42, 0.12), 0.012, "red_dark", rot=foot_rot))
-        add(bolt("heel_plate_bolt_a_" + tag, 0.55 * side - 0.06, 0.45, 0.15, r=0.012, h=0.012))
-        add(bolt("heel_plate_bolt_b_" + tag, 0.55 * side + 0.06, 0.45, 0.15, r=0.012, h=0.012))
+
         add(tube("heel_brace_" + tag, [
             (0.70 * side, 0.38, 0.14), (0.68 * side, 0.28, 0.26), (0.60 * side, 0.10, 0.34),
         ], 0.018, "steel"))
@@ -1290,8 +1289,7 @@ def build():
             add(bevel_box(f"sole_cleat_{tag}{k}", (0.03, 0.10, 0.06), (0.81 * side, y, 0.06), 0.008, "frame", rot=foot_rot))
         add(bevel_box("toe_" + tag, (0.42, 0.34, 0.17), (0.55 * side, -0.40, 0.14), 0.06, "red", rot=foot_rot))
         add(bevel_box("toe_ridge_" + tag, (0.30, 0.13, 0.05), (0.55 * side, -0.47, 0.24), 0.03, "red_dark", rot=foot_rot))
-        add(bolt("toe_ridge_bolt_a_" + tag, 0.55 * side - 0.08, -0.47, 0.275, r=0.012, h=0.012))
-        add(bolt("toe_ridge_bolt_b_" + tag, 0.55 * side + 0.08, -0.47, 0.275, r=0.012, h=0.012))
+
         add(bevel_box("heel_cap_" + tag, (0.26, 0.10, 0.14), (0.55 * side, 0.34, 0.16), 0.03, "red_dark", rot=foot_rot))
         add(bevel_box("heel_" + tag, (0.34, 0.26, 0.20), (0.55 * side, 0.24, 0.14), 0.04, "frame", rot=foot_rot))
         add(bevel_box("instep_" + tag, (0.30, 0.26, 0.12), (0.55 * side, -0.02, 0.34), 0.04, "red_dark", rot=foot_rot))
@@ -1653,10 +1651,10 @@ def rig(part_names, pose_test=False):
             f"ankle_hinge_out_{tag}", f"ankle_hinge_in_{tag}", f"ankle_hinge_bolt_{tag}",
             f"ankle_hinge_bolt_in_{tag}", f"ankle_hinge_ring_out_{tag}", f"ankle_hinge_ring_in_{tag}",
             f"sole_{tag}", f"foot_{tag}", f"toe_{tag}",
-            f"toe_ridge_{tag}", f"toe_ridge_bolt_a_{tag}", f"toe_ridge_bolt_b_{tag}", f"heel_{tag}", f"heel_cap_{tag}", f"instep_{tag}",
+            f"toe_ridge_{tag}", f"heel_{tag}", f"heel_cap_{tag}", f"instep_{tag}",
             f"foot_vent_backing_{tag}", f"foot_vent_bar_{tag}", f"toe_side_{tag}",
             f"toe_foot_seam_{tag}", f"sole_side_plate_{tag}", f"toe_lip_{tag}",
-            f"heel_plate_{tag}", f"heel_plate_bolt_a_{tag}", f"heel_plate_bolt_b_{tag}", f"heel_brace_{tag}", f"sole_cleat_{tag}1", f"sole_cleat_{tag}2",
+            f"heel_plate_{tag}", f"heel_brace_{tag}", f"sole_cleat_{tag}1", f"sole_cleat_{tag}2",
             f"sole_cleat_{tag}3",
         ]
         joint(f"hip_roll_{tag}", [0, 1, 0], [0.47 * side, 0, 2.20 + LEG_LIFT + SHIN_LIFT + SHIN_EXT + THIGH_EXT], [-20, 20], [])

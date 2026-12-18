@@ -4168,6 +4168,17 @@ unchanged.
 - Hands now hang lower; the gun muzzle still clears the ground. Arm armor still reads simpler
   than the reference. Not 1:1.
 
+## Round 333 — toe and heel bolts removed (v0.347)
+
+- Foot cleanup: removed the eight toe/heel bolt parts (two `toe_ridge_bolt`, two
+  `heel_plate_bolt` per side) and their foot carries entries. Toe plate, heel plate, cap,
+  brace, cleats and ankle guard remain.
+- Model is now **1186 parts**; rig **14 joints, 1185 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`c88839f1…53e520c7`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1214 parts** (1185 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The feet are cleaner; their silhouette is still blocky. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
