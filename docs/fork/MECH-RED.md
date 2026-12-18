@@ -4557,6 +4557,18 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The thumb tip angles toward the palm slightly; hand still reads as an open loose hand. Not 1:1.
 
+## Round 367 — arm lofts squared to power 4.0 (v0.381)
+
+- Shape pass: upper-arm and forearm loft exponents raised 3.0→4.0, matching the torso/leg
+  sections and making the arm cross-sections more slab-like. Plates and joints unchanged. No
+  new parts.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`108d4f7a…c250264a`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Arm sections now look chunkier/faceted; armor plates still sit cleanly. Arms are still
+  simpler than the reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
