@@ -5397,6 +5397,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Pads are rounder and read more like curved shells; vents/trim still seat cleanly. Not 1:1.
 
+## Round 445 — shoulder outer shell softened to power 3.2 (v0.459)
+
+- Shape pass: `pad_outer_shell_*` power 3.5→3.2 to match the main/top shells; cuts, vents,
+  trim and tilt unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`7dade1e6…5992f85b`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Outer pad caps now curve with the main shells; vents/cutouts stay seated. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
