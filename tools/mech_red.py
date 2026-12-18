@@ -1193,6 +1193,8 @@ def build():
         add(bevel_box("calf_" + tag, (0.30, 0.14, 0.38), (0.54 * side, 0.32, 0.82), 0.04, "frame"))
         add(bevel_box("calf_rear_plate_" + tag, (0.30, 0.06, 0.30), (0.54 * side, 0.43, 0.84), 0.02, "red_dark",
                       cutouts=[(0.10, 0.20, 0.12, 0.0, 0.0, 0.0)]))
+        add(bolt("calf_rear_bolt_a_" + tag, 0.54 * side - 0.10, 0.47, 0.90, r=0.013, h=0.013))
+        add(bolt("calf_rear_bolt_b_" + tag, 0.54 * side + 0.10, 0.47, 0.90, r=0.013, h=0.013))
         add(bevel_box("calf_rear_bar_" + tag, (0.07, 0.015, 0.015), (0.54 * side, 0.405, 0.84), 0.004, "steel"))
         add(sphere("ankle_" + tag, 0.17, (0.54 * side, 0, 0.32), "frame"))
         add(torus("boot_gasket_" + tag, 0.17, 0.025, (0.54 * side, 0.0, 0.38), "frame", axis="z", segs=32, rings=14))
@@ -1516,7 +1518,7 @@ def rig(part_names, pose_test=False):
             f"shin_plate_{tag}", f"shin_layer_{tag}", f"shin_seam_{tag}", f"shin_seam_bolt_a_{tag}",
             f"shin_seam_bolt_b_{tag}", f"shin_side_seam_{tag}", f"shin_side_seam_bolt_{tag}", f"shin_venting_backing_{tag}",
             f"shin_inner_bar_{tag}1", f"shin_inner_bar_{tag}2", f"calf_{tag}", f"shin_bolt_a_{tag}",
-            f"calf_rear_plate_{tag}", f"calf_rear_bar_{tag}",
+            f"calf_rear_plate_{tag}", f"calf_rear_bolt_a_{tag}", f"calf_rear_bolt_b_{tag}", f"calf_rear_bar_{tag}",
             f"shin_side_base_{tag}", f"shin_side_plate_{tag}", f"shin_side_bolt_a_{tag}", f"shin_side_bolt_b_{tag}",
             f"shin_side_vent_backing_{tag}", f"shin_side_vent_bar_{tag}",
             f"shin_side_inner_base_{tag}", f"shin_side_inner_plate_{tag}",

@@ -2757,6 +2757,17 @@ unchanged.
 - The gun now has backup iron sights, but they are largely hidden in the hero view. Still a
   blockout, not 1:1.
 
+## Round 211 — calf rear bolts (v0.226)
+
+- Added two steel bolts on each rear calf plate. All are in the shin carries.
+- The model is now **1188 parts**; rig checks report **12 joints, 1187 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`a8b35494…ea2d8baf`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1216 parts** (1187 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  confirmed the bolts.
+- The calf rear plate now has fasteners, but the leg silhouette is still simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
