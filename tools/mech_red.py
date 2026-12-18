@@ -744,6 +744,9 @@ def build():
             parts[i] += "\n  | scale(1.53, 1.53, 1.42)"
             parts[i] += f"\n  | move(0, 0, {v(4.15)})"
             parts[i] += "\n  | move(0, -0.04, 0.02)"
+            parts[i] += "\n  | move(0, 0, -4.0)"
+            parts[i] += "\n  | rot(-4.0, 0, 0)"
+            parts[i] += "\n  | move(0, 0, 4.0)"
         parts[i] += f"\n  | move(0, 0, {v(-HEAD_DROP)})"
 
     # ---------------------------------------------------------------- arms

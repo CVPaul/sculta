@@ -5104,6 +5104,18 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Open hand reaches further forward without touching the thigh. Not 1:1.
 
+## Round 417 — head pitched down 4° (v0.431)
+
+- Pose/shape pass: non-neck head parts now receive a −4° X rotation about the neck pivot
+  (z 4.0) after the head scale/move, so the helmet/eyes angle slightly downward; neck and body
+  untouched. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`71e6df28…1e5abfeb`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Helmet now has a slight forward/down pitch, closer to the reference's intent gaze; the neck
+  seam still reads clean. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
