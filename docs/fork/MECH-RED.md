@@ -4653,6 +4653,18 @@ unchanged.
 - Feet now sit level under the wider stance; the foot-roll correction is a fixed pose offset
   rather than solved from the hip roll. Not 1:1.
 
+## Round 375 — red paint base darkened 8% (v0.389)
+
+- Material pass: wear-texture base red changed from (0.64, 0.165, 0.105) to (0.59, 0.15, 0.095)
+  and `red_wear.png` / `red_wear_orm.png` regenerated, bringing the overall red closer to the
+  reference's deeper, more muted paint. Wear, scuffs and scratches are unchanged.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`edb884af…2ebf5fad`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Paint reads slightly deeper without going muddy; gloss/roughness unchanged. The reference
+  still has more localized dirt and edge wear. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
