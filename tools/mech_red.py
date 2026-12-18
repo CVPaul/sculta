@@ -450,6 +450,8 @@ def build():
                       cutouts=[(0.10, 0.12, 0.10, 0.0, 0.0, 0.0)]))
         add(cyl("waist_side_bolt_a_" + tag, 0.013, 0.02, (0.675 * side, -0.12, 3.06), "x", "steel", segs=12))
         add(cyl("waist_side_bolt_b_" + tag, 0.013, 0.02, (0.675 * side, 0.04, 3.06), "x", "steel", segs=12))
+        add(cyl("waist_side_bolt_c_" + tag, 0.013, 0.02, (0.675 * side, -0.12, 2.86), "x", "steel", segs=12))
+        add(cyl("waist_side_bolt_d_" + tag, 0.013, 0.02, (0.675 * side, 0.04, 2.86), "x", "steel", segs=12))
         add(bevel_box("waist_side_backing_" + tag, (0.04, 0.14, 0.12), (0.57 * side, -0.04, 2.96), 0.008, "frame"))
         add(bevel_box("waist_side_bar_" + tag, (0.015, 0.10, 0.02), (0.665 * side, -0.04, 2.96), 0.004, "steel"))
         add(tube("side_waist_hose_" + tag, [
