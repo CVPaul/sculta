@@ -4104,6 +4104,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Hip/tigh transition is more continuous; the skirts still read as flat plates. Not 1:1.
 
+## Round 328 — feet narrowed 10% in X (v0.342)
+
+- Proportion pass: scaled foot parts (`boot_*`, `sole_*`, `toe_*`, `heel_*`, `foot_*`,
+  `instep_*`) 0.90× in X about each foot centre (±0.54 m). Foot length, height, ankle position
+  and ground contact unchanged. No new parts.
+- Model remains **1202 parts**; rig **14 joints, 1201 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`c9a2af8c…c83931ad`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1230 parts** (1201 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Feet are less slab-like; they still read as simple blocks. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

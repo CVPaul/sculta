@@ -1360,6 +1360,14 @@ def build():
             parts[i] += f"\n  | move({v(-0.54 * side)}, 0, 0)"
             parts[i] += "\n  | scale(0.95, 0.95, 1)"
             parts[i] += f"\n  | move({v(0.54 * side)}, 0, 0)"
+    foot_narrow = ("boot_", "sole_", "toe_", "heel_", "foot_", "instep_")
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
+        if name.startswith(foot_narrow):
+            side = -1 if name.endswith("_l") else 1
+            parts[i] += f"\n  | move({v(-0.54 * side)}, 0, 0)"
+            parts[i] += "\n  | scale(0.90, 1, 1)"
+            parts[i] += f"\n  | move({v(0.54 * side)}, 0, 0)"
     return "\n\n".join(parts) + "\n"
 
 
