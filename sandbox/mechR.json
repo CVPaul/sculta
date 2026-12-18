@@ -878,6 +878,25 @@
       "parent": "upper_arm_r"
     },
     {
+      "name": "hip_roll_r",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "pivot": [
+        0.47,
+        0,
+        2.3800000000000003
+      ],
+      "limits": [
+        -20,
+        20
+      ],
+      "carries": [],
+      "parent": "pelvis"
+    },
+    {
       "name": "thigh_r",
       "axis": [
         1,
@@ -958,7 +977,7 @@
         "thigh_rear_clamp_r1",
         "thigh_rear_clamp_r2"
       ],
-      "parent": "pelvis"
+      "parent": "hip_roll_r"
     },
     {
       "name": "shin_r",
@@ -1315,6 +1334,25 @@
       "parent": "upper_arm_l"
     },
     {
+      "name": "hip_roll_l",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "pivot": [
+        -0.47,
+        0,
+        2.3800000000000003
+      ],
+      "limits": [
+        -20,
+        20
+      ],
+      "carries": [],
+      "parent": "pelvis"
+    },
+    {
       "name": "thigh_l",
       "axis": [
         1,
@@ -1395,7 +1433,7 @@
         "thigh_rear_clamp_l1",
         "thigh_rear_clamp_l2"
       ],
-      "parent": "pelvis"
+      "parent": "hip_roll_l"
     },
     {
       "name": "shin_l",

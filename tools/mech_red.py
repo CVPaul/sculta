@@ -308,6 +308,7 @@ def build():
 
     for side, tag in ((1, "r"), (-1, "l")):
         add(sphere("hip_ball_" + tag, 0.24, (0.47 * side, 0, 2.20), "frame"))
+        add(cyl("hip_roll_" + tag, 0.02, 0.02, (0.47 * side, 0, 2.20), "y", "frame", segs=12))
         add(torus("hip_ball_ring_" + tag, 0.242, 0.012, (0.47 * side, 0, 2.20), "steel", axis="x", segs=32, rings=12))
         add(cyl("hip_axle_" + tag, 0.16, 0.22, (0.47 * side, 0, 2.20), "x", "frame"))
         add(bevel_box("hip_skirt_" + tag, (0.20, 0.36, 0.42), (0.66 * side, 0, 2.20), 0.05, "red",
@@ -1406,6 +1407,8 @@ STRIDE_ROOT_Z = -STRIDE_RISE
 POSE_CHANNELS = [
     ("pelvis", STRIDE_ROOT_Z),
     ("head", 8.0),
+    ("hip_roll_r", -6.0),
+    ("hip_roll_l", 6.0),
     ("upper_arm_r", -10.0),
     ("forearm_r", 14.0),
     ("upper_arm_l", -2.0),
@@ -1621,7 +1624,9 @@ def rig(part_names, pose_test=False):
             f"heel_plate_{tag}", f"heel_plate_bolt_a_{tag}", f"heel_plate_bolt_b_{tag}", f"heel_brace_{tag}", f"sole_cleat_{tag}1", f"sole_cleat_{tag}2",
             f"sole_cleat_{tag}3",
         ]
-        joint(f"thigh_{tag}", [1, 0, 0], [0.47 * side, 0, 2.20 + LEG_LIFT + SHIN_LIFT], [-45, 75], thigh)
+        joint(f"hip_roll_{tag}", [0, 1, 0], [0.47 * side, 0, 2.20 + LEG_LIFT + SHIN_LIFT], [-20, 20], [])
+        joint(f"thigh_{tag}", [1, 0, 0], [0.47 * side, 0, 2.20 + LEG_LIFT + SHIN_LIFT], [-45, 75], thigh,
+              parent=f"hip_roll_{tag}")
         joint(f"shin_{tag}", [1, 0, 0], [0.52 * side, 0, 1.29 + SHIN_LIFT], [0, 115], shin,
               parent=f"thigh_{tag}")
         joint(f"ankle_{tag}", [1, 0, 0], [0.54 * side, 0, 0.32], [-45, 45], ankle,

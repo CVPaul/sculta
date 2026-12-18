@@ -3514,6 +3514,20 @@ unchanged.
 - The feet now angle outward like the reference; the stance is still narrow because the rig has
   no hip abduction. Not 1:1.
 
+## Round 278 — hip abduction joints and wider stance (v0.292)
+
+- Rig/pose pass: added a `hip_roll` joint per side between pelvis and thigh (axis Y, limits
+  ±20°), with a tiny hidden namesake part so the rig owns it. Hero pose now sets hip roll
+  −6°/+6°, spreading the legs into a wider stance closer to the reference. Thigh/shin/ankle
+  children follow the new joints.
+- Model is now **1313 parts**; rig checks report **14 joints, 1312 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`b2678dc5…7888ee4d`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1341 parts** (1312 mech + 29 env);
+  the 1024 hero and local comparison were rebuilt; eval and render exit 0. The hero pose shows
+  both feet still planted.
+- The stance is wider and more reference-like; this is a rig/pose step, not an armor-sculpt
+  step. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
