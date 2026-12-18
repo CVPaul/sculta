@@ -1122,6 +1122,7 @@ def build():
         add(plate_xz("thigh_layer_" + tag, thigh_layer_pts, 0.10, (x, -0.345, 1.80), "red_dark", 0.035))
         add(bolt("thigh_layer_bolt_a_" + tag, x - 0.08, -0.405, 1.80, r=0.014, h=0.014))
         add(bolt("thigh_layer_bolt_b_" + tag, x + 0.08, -0.405, 1.80, r=0.014, h=0.014))
+        add(bevel_box("thigh_layer_seam_" + tag, (0.012, 0.02, 0.18), (x, -0.405, 1.80), 0.004, "frame"))
         add(bevel_box("thigh_seam_" + tag, (0.34, 0.02, 0.012), (x, -0.39, 1.52), 0.004, "frame"))
         add(bevel_box("thigh_side_seam_" + tag, (0.012, 0.02, 0.28), (x + 0.16 * side, -0.39, 1.64), 0.004, "frame"))
         add(bolt("thigh_side_seam_bolt_" + tag, x + 0.16 * side, -0.40, 1.52, r=0.012, h=0.012))
@@ -1529,7 +1530,7 @@ def rig(part_names, pose_test=False):
             f"hip_skirt_plate_{tag}", f"hip_skirt_bolt_a_{tag}", f"hip_skirt_bolt_b_{tag}", f"hip_skirt_seam_{tag}", f"hip_skirt_seam_bolt_a_{tag}", f"hip_skirt_seam_bolt_b_{tag}",
             f"hip_skirt_rear_plate_{tag}", f"hip_skirt_rear_bolt_a_{tag}", f"hip_skirt_rear_bolt_b_{tag}", f"hip_skirt_rear_backing_{tag}", f"hip_skirt_rear_bar_{tag}",
             f"hip_skirt_side_backing_{tag}", f"hip_skirt_side_bar_{tag}",
-            f"thigh_plate_{tag}", f"thigh_layer_{tag}", f"thigh_layer_bolt_a_{tag}", f"thigh_layer_bolt_b_{tag}", f"thigh_seam_{tag}", f"thigh_seam_bolt_a_{tag}",
+            f"thigh_plate_{tag}", f"thigh_layer_{tag}", f"thigh_layer_bolt_a_{tag}", f"thigh_layer_bolt_b_{tag}", f"thigh_layer_seam_{tag}", f"thigh_seam_{tag}", f"thigh_seam_bolt_a_{tag}",
             f"thigh_seam_bolt_b_{tag}", f"thigh_side_seam_{tag}", f"thigh_side_seam_bolt_{tag}",
             f"thigh_venting_backing_{tag}", f"thigh_inner_bar_{tag}1", f"thigh_inner_bar_{tag}2",
             f"thigh_side_{tag}", f"thigh_side_plate_{tag}", f"thigh_side_bolt_a_{tag}",

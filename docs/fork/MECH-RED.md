@@ -2934,6 +2934,17 @@ unchanged.
 - The hip skirts now have seams and bolts, but they are mostly hidden by the arms in the hero
   view. Still a blockout, not 1:1.
 
+## Round 227 — thigh layer seams (v0.242)
+
+- Added a vertical frame seam down the center of each upper thigh layer plate (0.012 × 0.02 ×
+  0.18 m at z 1.80 m), between the two bolts. Both are in the thigh carries.
+- The model is now **1237 parts**; rig checks report **12 joints, 1236 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`14f9f156…5c4128ce`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1265 parts** (1236 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The thigh layer now has a center seam, but the overall leg silhouette is still simpler than
+  the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
