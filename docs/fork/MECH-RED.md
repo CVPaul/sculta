@@ -4038,6 +4038,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The thighs are slightly slimmer; the leg shells still read as simple barrels. Not 1:1.
 
+## Round 322 — head enlarged another 5% (v0.336)
+
+- Proportion pass: raised the head shell/features scale from (1.35,1.35,1.45) to
+  (1.42,1.42,1.52) about z 4.15 m, neck still excluded. The head now reads closer to the
+  reference's large helmet. No new parts.
+- Model remains **1226 parts**; rig **14 joints, 1225 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`c0c0b804…01ef97fa`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1254 parts** (1225 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Head/chest ratio is closer; further growth risks a bobblehead look. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
