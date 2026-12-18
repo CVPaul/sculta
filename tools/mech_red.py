@@ -292,6 +292,8 @@ def build():
     add(bevel_box("codpiece_side_r", (0.08, 0.06, 0.18), (0.14, -0.45, 2.20), 0.015, "red_dark"))
     add(bevel_box("codpiece_side_l", (0.08, 0.06, 0.18), (-0.14, -0.45, 2.20), 0.015, "red_dark"))
     add(bevel_box("codpiece_lower_cap", (0.12, 0.03, 0.05), (0, -0.48, 2.08), 0.008, "steel"))
+    add(bolt("codpiece_lower_cap_bolt_a", -0.04, -0.50, 2.08, r=0.010, h=0.010))
+    add(bolt("codpiece_lower_cap_bolt_b", 0.04, -0.50, 2.08, r=0.010, h=0.010))
     add(bolt("codpiece_bolt_r", 0.14, -0.50, 2.30, r=0.014, h=0.014))
     add(bolt("codpiece_bolt_l", -0.14, -0.50, 2.30, r=0.014, h=0.014))
     add(bolt("codpiece_lower_bolt_r", 0.14, -0.50, 2.15, r=0.014, h=0.014))
