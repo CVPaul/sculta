@@ -745,7 +745,7 @@ def build():
             parts[i] += f"\n  | move(0, 0, {v(4.15)})"
             parts[i] += "\n  | move(0, -0.06, 0.02)"
             parts[i] += "\n  | move(0, 0, -4.0)"
-            parts[i] += "\n  | rot(-4.0, 0, 0)"
+            parts[i] += "\n  | rot(-6.0, 0, 0)"
             parts[i] += "\n  | move(0, 0, 4.0)"
         parts[i] += f"\n  | move(0, 0, {v(-HEAD_DROP)})"
 
