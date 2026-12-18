@@ -1492,6 +1492,13 @@ def build():
             parts[i] += f"\n  | move({v(-0.54 * side)}, 0, 0)"
             parts[i] += "\n  | scale(0.96, 1, 1)"
             parts[i] += f"\n  | move({v(0.54 * side)}, 0, 0)"
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
+        if name.startswith(("shin_", "calf_")) and name.endswith(("_l", "_r")):
+            side = -1 if name.endswith("_l") else 1
+            parts[i] += f"\n  | move({v(-0.54 * side)}, 0, 0)"
+            parts[i] += "\n  | scale(0.96, 1, 1)"
+            parts[i] += f"\n  | move({v(0.54 * side)}, 0, 0)"
     return "\n\n".join(parts) + "\n"
 
 
