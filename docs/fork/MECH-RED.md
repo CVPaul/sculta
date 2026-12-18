@@ -5863,6 +5863,15 @@ unchanged.
   Sky generation exit 0; hero eval/render exit 0. Cloud/overcast mood is closer to the
   reference while the red paint stays readable. Not 1:1.
 
+## Round 489 — back-view verification (v0.503)
+
+- Verification: added `sandbox/mechR-back-cam.json` and rendered the back profile locally.
+  The dark area between the shoulder blades is the `backpack` (0.82×0.28×0.60) rendered in
+  `red_dark`, with vent backing/bars, not a hole; both fuel cylinders, back shoulder mounts,
+  low-back plate, hip skirts and rear legs are connected. No geometry change.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**; `desert.pipe` **1198**.
+  Back render exit 0; prior strict eval/renders unchanged. Evidence artifact only.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
