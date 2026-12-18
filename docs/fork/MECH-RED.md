@@ -5983,6 +5983,15 @@ unchanged.
   exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
 - Center groin plate is less dominant; leg root still covered. Not 1:1.
 
+## Round 502 — finger cross-sections thickened ~12% (v0.516)
+
+- Detail pass: finger lower/tip boxes and their armors/pads widened in X/Y at creation (e.g.
+  0.078/0.055→0.088/0.062), keeping centres and joints unchanged; both hands. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`96463a10…f2ed872`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts**; hero re-rendered via tracked script (exit 0).
+- Fingers are chunkier and still read as jointed segments; palm/thumb unchanged. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
