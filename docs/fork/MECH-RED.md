@@ -4269,6 +4269,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The brow is less of a bright plank; the face still has more parts than the reference. Not 1:1.
 
+## Round 342 — orange glow deepened (v0.356)
+
+- Material pass: `glow` colour (0.95,0.26,0.04) → (1.0,0.20,0.03), emissive (1.0,0.26,0.05)
+  → (1.0,0.20,0.04), strength 3.4 → 3.0. `glow_hot` remains unchanged for the core centre.
+- Model remains **1176 parts**; rig **14 joints, 1175 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`e96f374c…3b0007c3`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1204 parts** (1175 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Eyes and chest slits are deeper orange and less yellow-white; still not the reference's exact
+  glow. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

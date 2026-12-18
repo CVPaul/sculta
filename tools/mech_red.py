@@ -31,7 +31,7 @@ MATERIALS = {
     "frame": 'color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48',
     "black": 'color=(0.022, 0.022, 0.025), metallic=0.10, roughness=0.80',
     "steel": 'color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35',
-    "glow": 'color=(0.95, 0.26, 0.04), metallic=0.0, roughness=0.35, emissive=(1.0, 0.26, 0.05), emissive_strength=3.4',
+    "glow": 'color=(1.0, 0.20, 0.03), metallic=0.0, roughness=0.35, emissive=(1.0, 0.20, 0.04), emissive_strength=3.0',
     "glow_hot": 'color=(1.0, 0.80, 0.50), metallic=0.0, roughness=0.30, emissive=(1.0, 0.75, 0.40), emissive_strength=6.5',
     "ground": 'color=(0.055, 0.058, 0.065), metallic=0.0, roughness=0.92',
 }
