@@ -1175,6 +1175,8 @@ def build():
         add(bevel_box("shin_cuff_lower_" + tag, (0.30, 0.08, 0.08), (0.54 * side, -0.42, 0.46), 0.02, "red_dark"))
         add(bevel_box("shin_lower_plate_" + tag, (0.26, 0.10, 0.16), (0.54 * side, -0.36, 0.60), 0.02, "red_dark",
                       cutouts=[(0.10, 0.16, 0.05, 0.0, 0.0, 0.0)]))
+        add(bolt("shin_lower_bolt_a_" + tag, 0.54 * side - 0.08, -0.42, 0.62, r=0.013, h=0.013))
+        add(bolt("shin_lower_bolt_b_" + tag, 0.54 * side + 0.08, -0.42, 0.62, r=0.013, h=0.013))
         add(bevel_box("shin_lower_backing_" + tag, (0.12, 0.04, 0.09), (0.54 * side, -0.30, 0.60), 0.008, "frame"))
         add(bevel_box("shin_lower_bar_" + tag, (0.08, 0.02, 0.02), (0.54 * side, -0.415, 0.60), 0.004, "steel"))
         add(bevel_box("shin_lower_side_" + tag, (0.06, 0.22, 0.22), (0.54 * side + 0.29 * side, 0.0, 0.60), 0.015, "red_dark",
@@ -1522,7 +1524,7 @@ def rig(part_names, pose_test=False):
             f"shin_side_base_{tag}", f"shin_side_plate_{tag}", f"shin_side_bolt_a_{tag}", f"shin_side_bolt_b_{tag}",
             f"shin_side_vent_backing_{tag}", f"shin_side_vent_bar_{tag}",
             f"shin_side_inner_base_{tag}", f"shin_side_inner_plate_{tag}",
-            f"shin_cuff_lower_{tag}", f"shin_lower_plate_{tag}", f"shin_lower_backing_{tag}",
+            f"shin_cuff_lower_{tag}", f"shin_lower_plate_{tag}", f"shin_lower_bolt_a_{tag}", f"shin_lower_bolt_b_{tag}", f"shin_lower_backing_{tag}",
             f"shin_lower_bar_{tag}", f"shin_lower_side_{tag}", f"shin_lower_side_backing_{tag}",
             f"shin_lower_side_bar_{tag}", f"shin_rear_hose_{tag}1", f"shin_rear_hose_{tag}2",
             f"shin_rear_clamp_{tag}1", f"shin_rear_clamp_{tag}2", f"boot_cuff_{tag}", f"shin_cuff_bolt_a_{tag}", f"shin_cuff_bolt_b_{tag}",

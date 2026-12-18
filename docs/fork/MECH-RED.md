@@ -2768,6 +2768,17 @@ unchanged.
 - The calf rear plate now has fasteners, but the leg silhouette is still simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 212 — lower shin bolts (v0.227)
+
+- Added two steel bolts on each lower shin front plate, above the ankle. All are in the shin
+  carries.
+- The model is now **1192 parts**; rig checks report **12 joints, 1191 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`41f00cc6…ce7553f4`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1220 parts** (1191 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The lower shin now has fasteners, but the leg silhouette is still simpler than the reference.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
