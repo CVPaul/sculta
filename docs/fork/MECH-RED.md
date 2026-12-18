@@ -4060,6 +4060,17 @@ unchanged.
   and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The upper arms are cleaner; they still lack the reference's sculpted plate transitions. Not 1:1.
 
+## Round 324 — forearm bolts removed (v0.338)
+
+- Arm cleanup: removed the eight forearm bolt parts (two `forearm_seam_bolt`, two
+  `forearm_lower_bolt` per side) and their forearm carries entries. Seams, venting, side plates,
+  hoses and cuffs remain.
+- Model is now **1210 parts**; rig **14 joints, 1209 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`9415c60d…2ccb6b96`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1238 parts** (1209 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The forearms are cleaner; the arm shells still lack the reference's layered armor. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

@@ -958,8 +958,7 @@ def build():
                                (0.035, 0.20, 0.30, 0.0, 0.0, 0.0),
                                (0.035, 0.20, 0.30, 0.12, 0.0, 0.0)]))
         add(bevel_box("forearm_seam_" + tag, (0.36, 0.02, 0.012), (1.10 * side, -0.46, 2.50), 0.004, "frame"))
-        add(bolt("forearm_seam_bolt_a_" + tag, 1.10 * side - 0.14, -0.47, 2.50, r=0.012, h=0.012))
-        add(bolt("forearm_seam_bolt_b_" + tag, 1.10 * side + 0.14, -0.47, 2.50, r=0.012, h=0.012))
+
         add(bevel_box("forearm_venting_backing_" + tag, (0.33, 0.05, 0.32), (1.10 * side, -0.34, 2.30), 0.008, "frame"))
         add(bevel_box("forearm_inner_bar_a_" + tag, (0.022, 0.02, 0.24), (1.10 * side - 0.12, -0.46, 2.30), 0.004, "steel"))
         add(bevel_box("forearm_inner_bar_b_" + tag, (0.022, 0.02, 0.24), (1.10 * side, -0.46, 2.30), 0.004, "steel"))
@@ -986,8 +985,7 @@ def build():
                       cutouts=[(0.12, 0.10, 0.12, 0.0, 0.0, 0.0)]))
         add(bevel_box("forearm_inner_backing_" + tag, (0.03, 0.12, 0.14), (0.77 * side, -0.02, 2.30), 0.006, "frame"))
         add(bevel_box("forearm_inner_bar_" + tag, (0.015, 0.08, 0.02), (0.70 * side, -0.02, 2.30), 0.004, "steel"))
-        add(bolt("forearm_lower_bolt_a_" + tag, 1.10 * side - 0.10, -0.21, 2.04, r=0.014, h=0.014))
-        add(bolt("forearm_lower_bolt_b_" + tag, 1.10 * side + 0.10, -0.21, 2.04, r=0.014, h=0.014))
+
         hand_y = -0.18 if side == -1 else -0.03
         wrist_y = -0.05 if side == -1 else -0.03
         add(cyl("wrist_" + tag, 0.14, 0.08, (1.10 * side, wrist_y, 1.92), "z", "frame"))
@@ -1525,7 +1523,6 @@ def rig(part_names, pose_test=False):
         fore = [
             f"elbow_ball_{tag}", f"elbow_ball_ring_{tag}", f"elbow_guard_{tag}", f"elbow_guard_bolt_a_{tag}", f"elbow_guard_bolt_b_{tag}",
             f"elbow_inner_bolt_{tag}", f"forearm_plate_{tag}", f"forearm_seam_{tag}",
-            f"forearm_seam_bolt_a_{tag}", f"forearm_seam_bolt_b_{tag}",
             f"elbow_vent_backing_{tag}", f"elbow_vent_bar_{tag}",
             f"forearm_venting_backing_{tag}", f"forearm_inner_bar_a_{tag}", f"forearm_inner_bar_b_{tag}",
             f"forearm_inner_bar_c_{tag}", f"forearm_rear_plate_{tag}", f"forearm_rear_backing_{tag}",
@@ -1533,8 +1530,7 @@ def rig(part_names, pose_test=False):
             f"forearm_side_plate_{tag}", f"forearm_side_backing_{tag}", f"forearm_side_bar_a_{tag}",
             f"forearm_side_bar_b_{tag}",
             f"forearm_cuff_{tag}", f"forearm_rear_hose_{tag}1", f"forearm_rear_hose_{tag}2",
-            f"forearm_rear_clamp_{tag}1", f"forearm_rear_clamp_{tag}2", f"forearm_lower_cuff_{tag}", f"forearm_lower_bolt_a_{tag}",
-            f"forearm_lower_bolt_b_{tag}", f"forearm_inner_plate_{tag}", f"forearm_inner_backing_{tag}",
+            f"forearm_rear_clamp_{tag}1", f"forearm_rear_clamp_{tag}2", f"forearm_lower_cuff_{tag}",
             f"forearm_inner_bar_{tag}", f"wrist_{tag}", f"wrist_guard_{tag}", f"wrist_ring_{tag}",
             f"wrist_hinge_out_{tag}", f"wrist_hinge_in_{tag}", f"wrist_hinge_bolt_{tag}",
             f"wrist_hinge_bolt_in_{tag}", f"wrist_hinge_ring_out_{tag}", f"wrist_hinge_ring_in_{tag}",
