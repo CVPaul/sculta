@@ -802,21 +802,15 @@ def build():
         add(tube("pad_bay_hose_a_" + tag, [
             (1.35 * side, -0.39, 3.79), (1.365 * side, -0.42, 3.62), (1.35 * side, -0.39, 3.45),
         ], 0.016, "steel"))
-        add(tube("pad_bay_hose_b_" + tag, [
-            (1.425 * side, -0.39, 3.79), (1.43 * side, -0.42, 3.62), (1.425 * side, -0.39, 3.45),
-        ], 0.016, "steel"))
+
         add(cyl("pad_bay_piston_" + tag, 0.022, 0.30, (1.39 * side, -0.30, 3.63), "z", "steel", segs=16))
         add(bevel_box("pad_bay_trim_top_" + tag, (0.07, 0.06, 0.022), (1.415 * side, -0.43, 3.80), 0.006, "red_dark"))
         add(bevel_box("pad_bay_trim_bottom_" + tag, (0.08, 0.06, 0.022), (1.37 * side, -0.43, 3.44), 0.006, "red_dark"))
         add(tube("pad_bay_hose_c_" + tag, [
             (1.39 * side, -0.42, 3.79), (1.41 * side, -0.44, 3.62), (1.39 * side, -0.42, 3.45),
         ], 0.013, "steel"))
-        add(tube("pad_bay_brace_" + tag, [
-            (1.345 * side, -0.405, 3.47), (1.39 * side, -0.43, 3.62), (1.435 * side, -0.405, 3.77),
-        ], 0.014, "steel"))
-        add(tube("pad_bay_hose_d_" + tag, [
-            (1.36 * side, -0.40, 3.19), (1.375 * side, -0.43, 3.31), (1.36 * side, -0.40, 3.44),
-        ], 0.015, "steel"))
+
+
         add(bevel_box("pad_bay_lower_bar_" + tag, (0.10, 0.02, 0.02), (1.39 * side, -0.42, 3.28), 0.004, "steel"))
         add(bevel_box("pad_bay_inner_floor_" + tag, (0.14, 0.26, 0.06), (1.395 * side, -0.30, 3.31), 0.02, "red_dark"))
         add(bevel_box("pad_bay_inner_wall_" + tag, (0.05, 0.20, 0.40), (1.35 * side, -0.28, 3.52), 0.015, "red_dark",
@@ -1533,11 +1527,11 @@ def rig(part_names, pose_test=False):
             f"pad_back_vent_backing_{tag}", f"pad_back_vent_bar_a_{tag}", f"pad_back_vent_bar_b_{tag}",
             f"pad_inner_backing_{tag}", f"pad_inner_hose_{tag}", f"pad_lower_backing_{tag}",
             f"pad_lower_hose_{tag}", f"pad_outer_shell_{tag}", f"pad_bay_hose_a_{tag}",
-            f"pad_bay_hose_b_{tag}", f"pad_bay_hose_c_{tag}", f"pad_bay_hose_d_{tag}", f"pad_bay_piston_{tag}",
+            f"pad_bay_hose_c_{tag}", f"pad_bay_piston_{tag}",
             f"pad_bay_lower_bar_{tag}", f"pad_bay_inner_floor_{tag}", f"pad_bay_inner_wall_{tag}",
             f"pad_bay_inner_wall_backing_{tag}", f"pad_bay_inner_wall_bar_a_{tag}", f"pad_bay_inner_wall_bar_b_{tag}",
             f"pad_face_bolt_tl_{tag}", f"pad_face_bolt_tr_{tag}", f"pad_face_bolt_bl_{tag}", f"pad_face_bolt_br_{tag}",
-            f"pad_bay_brace_{tag}", f"pad_bay_trim_top_{tag}", f"pad_bay_trim_bottom_{tag}",
+            f"pad_bay_trim_top_{tag}", f"pad_bay_trim_bottom_{tag}",
             f"pad_bay_trim_left_{tag}", f"pad_bay_trim_right_{tag}",
             f"pad_top_vent_backing_{tag}", f"pad_top_slat_a_{tag}", f"pad_top_slat_b_{tag}",
             f"pad_lip_{tag}", f"pad_lip_slot_{tag}", f"pad_frame_{tag}",

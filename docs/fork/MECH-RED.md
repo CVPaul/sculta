@@ -4214,6 +4214,17 @@ unchanged.
 - The eyes read as longer V-like slits; the surrounding brow/jaw remains more mechanical than
   the reference. Not 1:1.
 
+## Round 337 — shoulder bay interior simplified (v0.351)
+
+- Shoulder cleanup: removed the paired `pad_bay_hose_b`, `pad_bay_hose_d` and `pad_bay_brace`
+  parts (three per side, six total) plus their pad carries entries. Hoses a/c, piston, inner
+  wall, lower bar and trims remain.
+- Model is now **1180 parts**; rig **14 joints, 1179 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`42a7be9d…ce0d5ea7`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1208 parts** (1179 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The shoulder bays are less busy; the pad silhouette is unchanged. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
