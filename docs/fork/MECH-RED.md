@@ -3266,6 +3266,19 @@ unchanged.
 - No geometry changes. Model remains **1304 parts**; rig **12 joints, 1303 driven**;
   `desert.pipe` **1332 parts**.
 
+## Round 257 — continuous head visor (v0.271)
+
+- Resumed after the user reset the goal (max rounds raised to 512). Replaced the read of two
+  separate eyes with a continuous visor: added a central glow bridge between the eyes plus
+  upper and lower dark bridge rims. All are in the head carries.
+- The model is now **1307 parts**; rig checks report **12 joints, 1306 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`51655249…d7f543d5`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1335 parts** (1306 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A head crop was
+  checked to confirm the visor reads as one bar.
+- This is closer to the reference's single glowing visor than two independent eyes. Still far
+  from 1:1, and the head silhouette remains simpler than the reference. Not complete.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

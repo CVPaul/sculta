@@ -684,6 +684,9 @@ def build():
         add(bevel_box(f"head_rear_clamp_{'l' if k < 0 else 'r'}", (0.035, 0.05, 0.04), (k * xo * 0.95, 0.20, 4.06), 0.008, "frame"))
     add(bevel_box("brow", (0.37, 0.16, 0.10), (0, -0.21, 4.23), 0.045, "red"))
     add(bevel_box("visor_hood", (0.34, 0.10, 0.05), (0, -0.305, 4.18), 0.02, "red_dark"))
+    add(bevel_box("eye_bridge", (0.075, 0.028, 0.026), (0, -0.303, 4.09), 0.008, "glow"))
+    add(bevel_box("eye_bridge_rim_top", (0.07, 0.03, 0.022), (0, -0.318, 4.125), 0.006, "red_dark"))
+    add(bevel_box("eye_bridge_rim_bottom", (0.07, 0.03, 0.018), (0, -0.318, 4.058), 0.005, "red_dark"))
     add(bevel_box("chin", (0.25, 0.12, 0.08), (0, -0.22, 3.94), 0.03, "red_dark"))
     add(bolt("chin_bolt_a", -0.08, -0.285, 3.94, r=0.012, h=0.012))
     add(bolt("chin_bolt_b", 0.08, -0.285, 3.94, r=0.012, h=0.012))
@@ -1450,7 +1453,7 @@ def rig(part_names, pose_test=False):
         joints.append(item)
 
     joint("head", [0, 0, 1], [0, 0, 3.90 - HEAD_DROP + LEG_LIFT + SHIN_LIFT - TORSO_DROP], [-40, 40], [
-        "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "ear_r",
+        "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "eye_bridge", "eye_bridge_rim_top", "eye_bridge_rim_bottom", "ear_r",
         "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
         "nose_ridge", "forehead", "mouth_vent", "mouth_slat_1", "mouth_slat_2",
         "mouth_slat_3", "crest_base", "brow_wing_r", "brow_wing_l", "brow_wing_bolt_r", "brow_wing_bolt_l",
