@@ -3302,6 +3302,18 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. A head crop and the side view were checked.
 - The head is slightly fuller but still much simpler than the reference; not 1:1.
 
+## Round 260 — chest V taper (v0.274)
+
+- Shape pass: narrowed the lower chest loft (z 3.14 half-width 0.76 → 0.72, z 3.34 0.86 →
+  0.84) and broadened the upper chest (z 3.72 0.80 → 0.84, z 3.84 0.64 → 0.70), so the torso
+  tapers from waist toward shoulders. No new parts.
+- Model remains **1307 parts**; rig **12 joints, 1306 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`c722954c…ace62854`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1335 parts** (1306 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The torso now has a clearer V, but it still lacks the reference's sculpted chest armor and
+  narrower waist; not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
