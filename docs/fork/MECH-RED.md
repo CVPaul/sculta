@@ -4179,6 +4179,18 @@ unchanged.
   and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The feet are cleaner; their silhouette is still blocky. Not 1:1.
 
+## Round 334 — paint wear increased about 20% (v0.348)
+
+- Surface pass: regenerated the worn-paint maps with clusters 12→14, scattered chips
+  130→155, scuffs 35→42, scratches 150→180 and specks 360→430. Base red colour, brightness
+  and material definitions are unchanged, so exposure stays as tuned.
+- Model remains **1186 parts**; rig **14 joints, 1185 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`640dc2ec…2ab8743d`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1214 parts** (1185 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Scratches and chipped paint are more visible, closer to the reference's used finish; the
+  overall read is still cleaner/brighter than the concept art. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
