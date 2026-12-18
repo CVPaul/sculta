@@ -5042,6 +5042,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Torso now has the intended full width; collar/plates still sit cleanly. Not 1:1.
 
+## Round 411 — head widened/shorter again; pad 11° rejected (v0.425)
+
+- Shape pass: retried shoulder-pad tilt at 11° on the widened pads; the inner top flap still
+  emerged, so pads returned to 10°. Head scale then went (1.47,1.47,1.47) → (1.50,1.50,1.44),
+  about 2% wider and 2% shorter. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`a9b00b4e…9883dc8b3`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Helmet is closer to the reference's squat dome; pads stay at the known-clean 10°. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
