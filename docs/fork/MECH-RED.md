@@ -3797,6 +3797,19 @@ unchanged.
 - The face is smoother and less busy; the helmet silhouette still differs from the reference.
   Not 1:1.
 
+## Round 301 — head scaled to 1.35 (v0.315)
+
+- Proportion pass: raised the head shell/features scale from 1.25 to 1.35 about z 4.15 m
+  while still excluding the neck parts, to bring the head-to-chest ratio closer to the
+  reference. No new parts.
+- Model remains **1297 parts**; rig **14 joints, 1296 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`e0bb542c…e9feaae5`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1325 parts** (1296 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked; the
+  neck remains slim under the bigger head.
+- The head/chest ratio is closer; the helmet still has a boxier face than the reference. Not
+  1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
