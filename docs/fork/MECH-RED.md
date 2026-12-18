@@ -4027,6 +4027,17 @@ unchanged.
 - The shoulder vents are more prominent; the pad shells still read boxier than the reference.
   Not 1:1.
 
+## Round 321 — thighs narrowed 5% in X/Y (v0.335)
+
+- Proportion pass: scaled every `thigh_*` part 0.95× in X/Y about its own leg centre (±0.54 m
+  X), leaving the thighs' length, hip/knee pivots, shins and feet unchanged. The legs read
+  slightly less heavy under the larger head and narrower chest. No new parts.
+- Model remains **1226 parts**; rig **14 joints, 1225 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`fb8040fe…e66a9892`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1254 parts** (1225 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The thighs are slightly slimmer; the leg shells still read as simple barrels. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
