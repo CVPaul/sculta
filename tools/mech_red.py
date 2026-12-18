@@ -631,6 +631,7 @@ def build():
         add(tube("backpack_top_hose_" + tag, [
             (0.20 * side, 0.60, 3.78), (0.22 * side, 0.50, 3.85), (0.20 * side, 0.42, 3.88),
         ], 0.016, "steel"))
+        add(bevel_box("backpack_top_hose_clamp_" + tag, (0.04, 0.04, 0.04), (0.21 * side, 0.55, 3.82), 0.008, "frame"))
     for side, tag in ((1, "r"), (-1, "l")):
         add(bevel_box("backpack_side_" + tag, (0.04, 0.22, 0.30), (0.44 * side, 0.57, 3.34), 0.01, "frame",
                       cutouts=[(0.10, 0.18, 0.03, 0.0, 0.0, 0.08),
