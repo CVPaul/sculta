@@ -615,6 +615,8 @@ def build():
     ], 0.012, "steel"))
     add(bevel_box("backpack_top_pod_hose_clamp_r", (0.03, 0.03, 0.03), (0.13, 0.61, 3.73), 0.006, "frame"))
     add(bevel_box("backpack_top_pod_hose_clamp_l", (0.03, 0.03, 0.03), (-0.13, 0.61, 3.73), 0.006, "frame"))
+    add(bolt("backpack_top_pod_hose_clamp_bolt_r", 0.13, 0.63, 3.73, r=0.010, h=0.010))
+    add(bolt("backpack_top_pod_hose_clamp_bolt_l", -0.13, 0.63, 3.73, r=0.010, h=0.010))
     for side, tag in ((1, "r"), (-1, "l")):
         add(bevel_box("backpack_rear_brace_" + tag, (0.05, 0.04, 0.40), (0.36 * side, 0.72, 3.34), 0.01, "red_dark"))
         add(bolt("backpack_rear_brace_bolt_" + tag, 0.36 * side, 0.75, 3.50, r=0.014, h=0.014))

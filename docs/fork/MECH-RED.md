@@ -3166,6 +3166,17 @@ unchanged.
 - The hose clamps now have fasteners, but they are small in the hero view. Still a blockout,
   not 1:1.
 
+## Round 248 — pod hose clamp bolts (v0.263)
+
+- Added a small steel bolt on each backpack top sensor pod hose clamp. Static with the torso.
+- The model is now **1286 parts**; rig checks report **12 joints, 1285 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`91c298bb…b40c90e7`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1314 parts** (1285 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  was checked.
+- The pod hose clamps now have fasteners, but they are small in the hero view. Still a
+  blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
