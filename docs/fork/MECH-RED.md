@@ -4616,6 +4616,18 @@ unchanged.
 - The right knee now bends more like the reference crouch while the foot still meets the
   ground; stance still reads slightly stiff. Not 1:1.
 
+## Round 372 — rifle tilted to 16° (shoulder 11° rejected) (v0.386)
+
+- Shape pass: tried shoulder pads at 11°; a torn top edge on the far shoulder still appeared,
+  so shoulder tilt returned to 9°. The rifle was instead tilted from 12° to 16° about its
+  forearm-mount pivot. No new parts.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`0af65ffc…0e80f3e1`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The rifle is more diagonal and closer to the reference carry; shoulder shells stay clean at
+  9°. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
