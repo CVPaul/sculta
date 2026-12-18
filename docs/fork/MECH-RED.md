@@ -4005,6 +4005,17 @@ unchanged.
   and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The lower face is simpler; it now reads as a dark vent rather than a detailed grille. Not 1:1.
 
+## Round 319 — central forehead and nose plates removed (v0.333)
+
+- Head cleanup: removed the large vertical `forehead` plate and `nose_ridge` plate with their
+  head-carries entries, leaving the smooth dome, brow, red eye dividers and mouth vent.
+- Model is now **1224 parts**; rig **14 joints, 1223 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`fc0522fc…0b052d17`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1252 parts** (1223 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The forehead is now a smooth dome with just a brow; the face is simpler but still not a true
+  V slit. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

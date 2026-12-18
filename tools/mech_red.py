@@ -720,8 +720,7 @@ def build():
         ], 0.012, "steel"))
         add(bevel_box("ear_bracket_" + tag, (0.05, 0.12, 0.12), (0.235 * side, 0.07, 4.03), 0.015, "red_dark"))
 
-    add(bevel_box("nose_ridge", (0.075, 0.16, 0.16), (0, -0.245, 4.18), 0.025, "red"))
-    add(bevel_box("forehead", (0.10, 0.16, 0.20), (0, -0.255, 4.20), 0.03, "red"))
+
 
 
 
@@ -1460,7 +1459,7 @@ def rig(part_names, pose_test=False):
     joint("head", [0, 0, 1], [0, 0, 3.90 - HEAD_DROP + LEG_LIFT + SHIN_LIFT - TORSO_DROP], [-40, 40], [
         "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "eye_bridge", "ear_r",
         "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
-        "nose_ridge", "forehead", "mouth_vent",
+        "mouth_vent",
         "crest_base",
         "temple_r", "temple_l",
         "jaw_r", "jaw_l", "face_vent_r", "face_vent_l",
