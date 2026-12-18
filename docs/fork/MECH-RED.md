@@ -5872,6 +5872,15 @@ unchanged.
 - Model remains **1170 parts**; rig **16 joints, 1169 driven parts**; `desert.pipe` **1198**.
   Back render exit 0; prior strict eval/renders unchanged. Evidence artifact only.
 
+## Round 490 — backpack shell changed to red_mid (v0.504)
+
+- Material pass: `backpack` main shell `red_dark`→`red_mid`; the back-lit render confirms
+  the dark center is its large vent backing/bars, not a hole. No geometry change.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**; `desert.pipe` **1198**.
+  Rest/pose/front hashes unchanged (`d647d7b1…`, `75f56172…`); back view uses mirrored lamps
+  for a fair read. Eval/renders exit 0.
+- Backpack reads as red structure rather than a black cavity under back lighting. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
