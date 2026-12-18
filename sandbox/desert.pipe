@@ -8864,6 +8864,16 @@ ankle_hinge_bolt_in_r = cylinder(0.0250, 0.0500, segs=14)
   | rot(0, 90, 0)
   | move(0.2900, 0.0000, 0.3200)
 
+ankle_hinge_ring_out_r = torus(0.0700, 0.0110, segs=24, rings=10)
+  | mat("ankle_hinge_ring_out_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(0, 90, 0)
+  | move(0.7620, 0.0000, 0.3200)
+
+ankle_hinge_ring_in_r = torus(0.0700, 0.0110, segs=24, rings=10)
+  | mat("ankle_hinge_ring_in_r", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(0, 90, 0)
+  | move(0.3050, 0.0000, 0.3200)
+
 sole_r = box(0.4400, 0.8200, 0.1200)
   | bevel(all, 0.0300, 2)
   | mat("sole_r", color=(0.022, 0.022, 0.025), metallic=0.10, roughness=0.80)
@@ -9770,6 +9780,16 @@ ankle_hinge_bolt_in_l = cylinder(0.0250, 0.0500, segs=14)
   | mat("ankle_hinge_bolt_in_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
   | rot(0, 90, 0)
   | move(-0.2900, 0.0000, 0.3200)
+
+ankle_hinge_ring_out_l = torus(0.0700, 0.0110, segs=24, rings=10)
+  | mat("ankle_hinge_ring_out_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(0, 90, 0)
+  | move(-0.7620, 0.0000, 0.3200)
+
+ankle_hinge_ring_in_l = torus(0.0700, 0.0110, segs=24, rings=10)
+  | mat("ankle_hinge_ring_in_l", color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35)
+  | rot(0, 90, 0)
+  | move(-0.3050, 0.0000, 0.3200)
 
 sole_l = box(0.4400, 0.8200, 0.1200)
   | bevel(all, 0.0300, 2)

@@ -3189,6 +3189,18 @@ unchanged.
 - The knee hinges now have bearing rings, but the leg silhouette remains simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 250 — ankle hinge rings (v0.265)
+
+- Added a steel ring around the outer and inner ankle hinge faces, matching the knee treatment.
+  All four are in the ankle carries. A carry registration edit initially missed; fixed and
+  re-ran the checks.
+- The model is now **1294 parts**; rig checks report **12 joints, 1293 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`6a30e8bf…5d8febb4`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1322 parts** (1293 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- Round 250 milestone: 1,294 parts. The ankle hinges now have bearing rings, but the model is
+  still a blockout relative to the reference. Still not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
