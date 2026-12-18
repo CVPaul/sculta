@@ -5438,6 +5438,17 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Red paint now sits closer to the reference's muted brick red; metal chips still read. Not 1:1.
 
+## Round 449 — shoulder shells tilted to 14° (v0.463)
+
+- Shape pass: pad shell tilt 13°→14° while top caps and top trim stay 10°; the inner latch
+  grows slightly and still reads as hardware. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`3a5ba6b0…78d3ca76a`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Pad slope is closer to the reference wedge shoulder; 14° remains just short of the latch
+  dominating. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
