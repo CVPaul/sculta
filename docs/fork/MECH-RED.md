@@ -6030,6 +6030,14 @@ unchanged.
   panel-line density, simplified pelvis/abdomen, procedural clouds/ground rather than concept
   painting. The model remains a blockout; goal stays active.
 
+## Round 507 — hero output raised to 2048 (v0.521)
+
+- Presentation pass: `mechR-desert-cam.json` output 1024²→2048² (FOV/eye/target unchanged).
+  `tools/render_mech_hero.sh` now writes a 2048² hero; comparison still resizes for layout.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**; `desert.pipe` **1198**.
+  Hero script eval/render exit 0; 2048×2048 output confirmed.
+- No geometry change; high-resolution proof for the final image.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
