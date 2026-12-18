@@ -2823,6 +2823,17 @@ unchanged.
 - The collar now closes at the back, but the plate is mostly hidden by the head and backpack.
   Still a blockout, not 1:1.
 
+## Round 217 — upper temple plates (v0.232)
+
+- Added a red_dark side plate above each temple (0.04 × 0.14 × 0.08 m at x 0.23·side, z 4.25 m),
+  adding angularity to the head silhouette. Both are in the head carries.
+- The model is now **1209 parts**; rig checks report **12 joints, 1208 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`ce108e2d…1fad5cce`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1237 parts** (1208 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The head now has upper side armor, but its overall shape is still simpler than the reference.
+  Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
