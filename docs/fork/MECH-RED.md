@@ -2990,6 +2990,16 @@ unchanged.
 - The lower shin sides now have fasteners, but the leg silhouette remains simpler than the
   reference. Still a blockout, not 1:1.
 
+## Round 232 — hip skirt cap bolts (v0.247)
+
+- Added a steel bolt at the center of each hip skirt top cap. Both are in the thigh carries.
+- The model is now **1253 parts**; rig checks report **12 joints, 1252 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`e7a20e66…81582fff`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1281 parts** (1252 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The hip skirt cap now has a central fastener, but it is mostly hidden by the arms in the hero
+  view. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
