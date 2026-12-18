@@ -5686,6 +5686,18 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Feet sit a little slimmer under the ankles; sole/tread stay grounded. Not 1:1.
 
+## Round 472 — restore bulk: undo recent width reductions (v0.486)
+
+- Proportion correction after side-by-side review: the reference is stocky and the recent
+  narrow passes had made the model lanky. Restored head XY 1.18→1.35, chest X 0.94→1.00,
+  pad X 0.97→1.00, hip skirt X 0.96→1.00, thigh X 0.96→1.00, shin/calf X 0.96→1.00 and foot
+  X 0.96→1.00. Lighting, paint, tilts, Z compressions and poses unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`a02f8e0f…e4a5e432`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Body mass reads closer to the reference's wide chassis; gaps remain clean. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

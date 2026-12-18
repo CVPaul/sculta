@@ -654,7 +654,7 @@ def build():
         add(torus("exhaust_vent_ring_" + tag, 0.085, 0.008, (0.27 * side, 0.72, 3.645), "steel", axis="z", segs=24, rings=10))
 
     for i in range(chest_start, len(parts)):
-        parts[i] += "\n  | scale(0.94, 1, 1)"
+        parts[i] += "\n  | scale(1.00, 1, 1)"
 
     # ---------------------------------------------------------------- neck / head
     head_start = len(parts)
@@ -741,7 +741,7 @@ def build():
         name = parts[i].split("=", 1)[0].strip()
         if not name.startswith("neck"):
             parts[i] += f"\n  | move(0, 0, {v(-4.15)})"
-            parts[i] += "\n  | scale(1.18, 1.18, 1.46)"
+            parts[i] += "\n  | scale(1.35, 1.35, 1.46)"
             parts[i] += f"\n  | move(0, 0, {v(4.15)})"
             parts[i] += "\n  | move(0, -0.06, 0.02)"
             parts[i] += "\n  | move(0, 0, -4.0)"
@@ -1362,7 +1362,7 @@ def build():
         if name.startswith(foot_narrow):
             side = -1 if name.endswith("_l") else 1
             parts[i] += f"\n  | move({v(-0.54 * side)}, 0, 0)"
-            parts[i] += "\n  | scale(0.96, 1, 1)"
+            parts[i] += "\n  | scale(1.00, 1, 1)"
             parts[i] += f"\n  | move({v(0.54 * side)}, 0, 0)"
     shin_shift_stay = (
         "shin_", "calf_", "knee_", "ankle_", "boot_", "sole_", "foot_",
@@ -1429,7 +1429,7 @@ def build():
             parts[i] += "\n  | scale(1, 1, 0.88)"
             parts[i] += f"\n  | move(0, 0, {v(3.55)})"
             parts[i] += f"\n  | move({v(-1.03 * side)}, 0, 0)"
-            parts[i] += "\n  | scale(0.97, 1, 1)"
+            parts[i] += "\n  | scale(1.00, 1, 1)"
             parts[i] += f"\n  | move({v(1.03 * side)}, 0, 0)"
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
@@ -1444,7 +1444,7 @@ def build():
             parts[i] += f"\n  | rot(0, {v(-8.0 * side)}, 0)"
             parts[i] += f"\n  | move({v(0.47 * side)}, 0, {v(hip_pivot_z)})"
             parts[i] += f"\n  | move({v(-0.47 * side)}, 0, 0)"
-            parts[i] += "\n  | scale(0.96, 1, 1)"
+            parts[i] += "\n  | scale(1.00, 1, 1)"
             parts[i] += f"\n  | move({v(0.47 * side)}, 0, 0)"
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
@@ -1490,14 +1490,14 @@ def build():
         if name.startswith("thigh_") and name.endswith(("_l", "_r")):
             side = -1 if name.endswith("_l") else 1
             parts[i] += f"\n  | move({v(-0.54 * side)}, 0, 0)"
-            parts[i] += "\n  | scale(0.96, 1, 1)"
+            parts[i] += "\n  | scale(1.00, 1, 1)"
             parts[i] += f"\n  | move({v(0.54 * side)}, 0, 0)"
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
         if name.startswith(("shin_", "calf_")) and name.endswith(("_l", "_r")):
             side = -1 if name.endswith("_l") else 1
             parts[i] += f"\n  | move({v(-0.54 * side)}, 0, 0)"
-            parts[i] += "\n  | scale(0.96, 1, 1)"
+            parts[i] += "\n  | scale(1.00, 1, 1)"
             parts[i] += f"\n  | move({v(0.54 * side)}, 0, 0)"
     return "\n\n".join(parts) + "\n"
 
