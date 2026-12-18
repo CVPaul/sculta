@@ -1447,7 +1447,7 @@ def build():
         name = element.split("=", 1)[0].strip()
         if name.startswith("gun_") and not name.startswith("gun_forearm_mount"):
             parts[i] += "\n  | move(1.20, 0, -1.927)"
-            parts[i] += "\n  | rot(0, 24.0, 0)"
+            parts[i] += "\n  | rot(0, 28.0, 0)"
             parts[i] += "\n  | move(-1.20, 0, 1.927)"
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
