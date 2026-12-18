@@ -4976,6 +4976,17 @@ unchanged.
 - Helmet is now broader/shorter like the reference dome; ears still clear the shoulder pads.
   Not 1:1.
 
+## Round 405 — shoulder vertical vents enlarged (v0.419)
+
+- Detail pass: front and outer shoulder vent openings raised from 0.14 to 0.18 height; their
+  three vertical bar slats lengthened 0.10→0.13 and the front frame backing 0.16→0.20. No new
+  parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`124e3738…912c7d8d`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Vertical shoulder slots are now much more legible, closer to the reference pad vents. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
