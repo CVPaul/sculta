@@ -4358,6 +4358,18 @@ unchanged.
 - The shoulder line slopes down and out more strongly, closer to the reference; the inner
   bay is cleaner. Pads still overlap the upper arms. Not 1:1.
 
+## Round 350 — head raised 2 cm to show neck (v0.364)
+
+- Pose/shape pass: non-neck head parts now get `move(0,-0.04,0.02)` instead of
+  `move(0,-0.04,0)`; the head pivot, neck and collar are untouched, exposing a little more of
+  the neck above the collar. No new parts.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`20199323…51a7e657`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The head sits a touch higher and the collar no longer swallows the chin; the neck remains
+  mostly hidden. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
