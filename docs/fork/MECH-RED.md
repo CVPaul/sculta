@@ -4782,6 +4782,16 @@ unchanged.
   comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - Shoulder shells now have hard slab faces; still slightly rounder than the concept. Not 1:1.
 
+## Round 387 — pauldron shell squared to power 4.2 (v0.401)
+
+- Shape pass: main `pauldron_*` exponent 4.0→4.2; strict boolean still passes. Cutouts, vents
+  and 10° tilt unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`ade7aba0…0474c348`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Shoulder shells are nearly slab armor now; still softer than the concept. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
