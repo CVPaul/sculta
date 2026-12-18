@@ -2834,6 +2834,17 @@ unchanged.
 - The head now has upper side armor, but its overall shape is still simpler than the reference.
   Still a blockout, not 1:1.
 
+## Round 218 — temple upper bolts (v0.233)
+
+- Added a small steel bolt on the outer face of each upper temple plate. Both are in the head
+  carries.
+- The model is now **1211 parts**; rig checks report **12 joints, 1210 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`1acdc21a…50038731`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1239 parts** (1210 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0.
+- The upper temples now have fasteners, but the head silhouette is still simpler than the
+  reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
