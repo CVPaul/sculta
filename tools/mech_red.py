@@ -1396,9 +1396,9 @@ def solve_matching_shin(thigh_deg, target_rise):
 # Asymmetric reference-like stride: the screen-left (gun-side) leg is forward
 # and bent more; the screen-right leg sits back. Solve the right shin so both
 # ankles rise by the same amount and can share one root drop.
-STRIDE_L_THIGH, STRIDE_L_SHIN = -18.0, 34.0
+STRIDE_L_THIGH, STRIDE_L_SHIN = -12.0, 24.0
 STRIDE_L_ANKLE = -(STRIDE_L_THIGH + STRIDE_L_SHIN)
-STRIDE_R_THIGH = -6.0
+STRIDE_R_THIGH = -4.0
 STRIDE_RISE = leg_ankle_rise(STRIDE_L_THIGH, STRIDE_L_SHIN)
 STRIDE_R_SHIN = solve_matching_shin(STRIDE_R_THIGH, STRIDE_RISE)
 STRIDE_R_ANKLE = -(STRIDE_R_THIGH + STRIDE_R_SHIN)

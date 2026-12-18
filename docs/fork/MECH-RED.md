@@ -3970,6 +3970,18 @@ unchanged.
   and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
 - The chest is cleaner; it still lacks the reference's sculpted muscle plates. Not 1:1.
 
+## Round 316 — straighter, taller stride (v0.330)
+
+- Pose pass: reduced the left stride from thigh −18°/shin 34° to −12°/24°, and the right thigh
+  from −6° to −4°, so the legs are less crouched and the body stands taller; the matching right
+  shin is solved to 20.52°, with the root drop recomputed to −0.0450 m. Pose only.
+- Model remains **1232 parts**; rig **14 joints, 1231 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`0fc9131c…8b6a0336`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1260 parts** (1231 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The stance now reads taller and more upright; the flat-footed stride is less dynamic than a
+  deep lunge but closer to the reference's standing pose. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
