@@ -1384,6 +1384,21 @@ def build():
             parts[i] += f"\n  | move(0, 0, {v(SHIN_KNEE_Z)})"
         elif not name.startswith(thigh_shift_stay):
             parts[i] += f"\n  | move(0, 0, {v(THIGH_EXT)})"
+    finger_lower_prefixes = (
+        "finger_lower_", "finger_tip_", "finger_joint2_", "finger_joint_sleeve_b_",
+    )
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
+        m = re.search(r"_r([1-4])$", name)
+        if m and name.startswith(finger_lower_prefixes) and not name.startswith(("finger_grip_", "finger_trigger_")):
+            yj = (-0.15, -0.07, 0.01, 0.09)[int(m.group(1)) - 1]
+            parts[i] += f"\n  | move(0, {v(-yj)}, {v(-1.6293)})"
+            parts[i] += "\n  | rot(-5.0, 0, 0)"
+            parts[i] += f"\n  | move(0, {v(yj)}, {v(1.6293)})"
+            if name.startswith("finger_tip_"):
+                parts[i] += f"\n  | move(0, {v(0.0122 - yj)}, {v(-1.4894)})"
+                parts[i] += "\n  | rot(-8.0, 0, 0)"
+                parts[i] += f"\n  | move(0, {v(yj - 0.0122)}, {v(1.4894)})"
     arm_elbow_z = 2.90 + SHIN_EXT + THIGH_EXT
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
