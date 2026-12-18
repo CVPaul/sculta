@@ -3774,6 +3774,18 @@ unchanged.
 - The hands now reach lower on the thighs and the gun is longer; the arms still lack the
   reference's articulated wrist/finger pose. Not 1:1.
 
+## Round 299 — chest narrowed to 0.92 (v0.313)
+
+- Proportion pass: increased the chest-group X squeeze from 0.95 to 0.92 (8% narrower than
+  the original), retaining the same chest/placement markers. No new parts.
+- Model remains **1299 parts**; rig **14 joints, 1298 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`bcd9eafc…e2de9304`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1327 parts** (1298 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked; shoulder
+  balls still overlap the narrower chest.
+- The torso is narrower and more reference-like; it still lacks the reference's sculpted
+  chest/abdomen. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
