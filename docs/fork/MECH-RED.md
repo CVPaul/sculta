@@ -3492,6 +3492,17 @@ unchanged.
 - The knee edges are rounder; the shape is still a simple shield rather than the reference's
   sculpted knee assembly. Not 1:1.
 
+## Round 276 — lower head and neck (v0.290)
+
+- Shape pass: increased `HEAD_DROP` from 0.08 to 0.12, lowering the whole head/neck group by
+  another 4 cm so the head sits closer to the shoulder line, as in the reference. No new parts.
+- Model remains **1311 parts**; rig **12 joints, 1310 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`956c0600…6457c30b`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1339 parts** (1310 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The head now sits lower relative to the shoulders; it is still a simpler helmet than the
+  reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

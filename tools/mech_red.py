@@ -14,7 +14,7 @@ import re
 OUT_PIPE = "sandbox/mechR.pipe"
 OUT_RIG = "sandbox/mechR.json"
 OUT_POSE = "sandbox/mechR-pose.json"
-HEAD_DROP = 0.08
+HEAD_DROP = 0.12
 LEG_LIFT = 0.12
 SHIN_LIFT = 0.06
 TORSO_DROP = 0.06
