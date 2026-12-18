@@ -3947,6 +3947,18 @@ unchanged.
 - The shoulders are flatter and more angular; the overall chest/abdomen still lacks the
   reference's sculpted forms. Not 1:1.
 
+## Round 314 — eye rim strips removed (v0.328)
+
+- Head cleanup: removed the six thin red rim strips around the eyes — `eye_bridge_rim_top/
+  bottom` and both sides' `eye_rim_top/bottom` — and the matching head-carries entries. The
+  visor now reads as eyes in sockets under the brow rather than a layered goggle frame.
+- Model is now **1246 parts**; rig **14 joints, 1245 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`ba6e576a…9fbc6a25`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is regenerated at **1274 parts** (1245 mech + 29 env); the 1024 hero
+  and local comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The eye area is simpler; the overall face still has more bars than the reference's clean
+  visor slit. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

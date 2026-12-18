@@ -687,8 +687,7 @@ def build():
     add(bevel_box("brow", (0.37, 0.14, 0.075), (0, -0.21, 4.235), 0.035, "red"))
     add(bevel_box("visor_hood", (0.34, 0.10, 0.05), (0, -0.305, 4.18), 0.02, "red_dark"))
     add(bevel_box("eye_bridge", (0.075, 0.028, 0.026), (0, -0.303, 4.09), 0.008, "red_dark"))
-    add(bevel_box("eye_bridge_rim_top", (0.07, 0.03, 0.022), (0, -0.318, 4.125), 0.006, "red_dark"))
-    add(bevel_box("eye_bridge_rim_bottom", (0.07, 0.03, 0.018), (0, -0.318, 4.058), 0.005, "red_dark"))
+
     add(bevel_box("chin", (0.25, 0.12, 0.08), (0, -0.22, 3.94), 0.03, "red_dark"))
     add(bolt("chin_bolt_a", -0.08, -0.285, 3.94, r=0.012, h=0.012))
     add(bolt("chin_bolt_b", 0.08, -0.285, 3.94, r=0.012, h=0.012))
@@ -709,8 +708,7 @@ def build():
 
         add(bevel_box("eye_socket_" + tag, (0.13, 0.04, 0.075), (0.082 * side, -0.282, 4.09), 0.012, "black", rot=(0, -22 * side, 0)))
         add(bevel_box("eye_" + tag, (0.09, 0.028, 0.032), (0.082 * side, -0.303, 4.09), 0.008, "glow", rot=(0, -22 * side, 0)))
-        add(bevel_box("eye_rim_top_" + tag, (0.12, 0.035, 0.022), (0.082 * side, -0.318, 4.125), 0.006, "red_dark", rot=(0, -14 * side, 0)))
-        add(bevel_box("eye_rim_bottom_" + tag, (0.11, 0.03, 0.018), (0.082 * side, -0.318, 4.058), 0.005, "red_dark", rot=(0, -14 * side, 0)))
+
         add(cyl("ear_" + tag, 0.085, 0.075, (0.245 * side, 0.02, 4.06), "x", "frame"))
         add(cyl("ear_cap_" + tag, 0.05, 0.02, (0.288 * side, 0.02, 4.06), "x", "steel"))
         add(torus("ear_ring_" + tag, 0.070, 0.012, (0.292 * side, 0.02, 4.06), "red_dark", axis="x", segs=32, rings=14))
@@ -1468,7 +1466,7 @@ def rig(part_names, pose_test=False):
         joints.append(item)
 
     joint("head", [0, 0, 1], [0, 0, 3.90 - HEAD_DROP + LEG_LIFT + SHIN_LIFT - TORSO_DROP], [-40, 40], [
-        "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "eye_bridge", "eye_bridge_rim_top", "eye_bridge_rim_bottom", "ear_r",
+        "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "eye_bridge", "ear_r",
         "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
         "nose_ridge", "forehead", "mouth_vent",
         "crest_base",
@@ -1477,8 +1475,6 @@ def rig(part_names, pose_test=False):
         "chin_vent", "chin_slat_a", "chin_slat_b", "ear_ring_r", "ear_ring_l",
         "face_bar_r", "face_bar_l",
         "visor_hood", "cheek_armor_r", "cheek_armor_l",
-        "eye_rim_top_r", "eye_rim_top_l",
-        "eye_rim_bottom_r", "eye_rim_bottom_l",
         "mouth_frame_top", "mouth_frame_bottom", "mouth_frame_side_r", "mouth_frame_side_l",
         "ear_hose_r", "ear_hose_l", "neck_gasket", "neck_bellows_a", "neck_bellows_b",
         "crest_ridge", "ear_bracket_r", "ear_bracket_l",
