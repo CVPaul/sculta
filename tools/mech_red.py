@@ -413,6 +413,7 @@ def build():
         ], 0.018, "steel"))
         add(bevel_box("core_pipe_clamp_" + tag, (0.04, 0.05, 0.05), (0.16 * side, -0.57, 3.58), 0.01, "frame"))
 
+    chest_start = len(parts)
     # ---------------------------------------------------------------- chest
     add(loft_round("chest", [
         (3.00, 0.64, 0.46, 0.00),
@@ -655,6 +656,9 @@ def build():
         add(bolt("exhaust_cap_bolt_b_" + tag, 0.33 * side, 0.72, 3.64, r=0.012, h=0.012))
         add(cyl("exhaust_vent_core_" + tag, 0.070, 0.02, (0.27 * side, 0.72, 3.635), "z", "frame", segs=20))
         add(torus("exhaust_vent_ring_" + tag, 0.085, 0.008, (0.27 * side, 0.72, 3.645), "steel", axis="z", segs=24, rings=10))
+
+    for i in range(chest_start, len(parts)):
+        parts[i] += "\n  | scale(0.95, 1, 1)"
 
     # ---------------------------------------------------------------- neck / head
     head_start = len(parts)

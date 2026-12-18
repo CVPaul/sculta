@@ -3663,6 +3663,19 @@ unchanged.
 - The neck is slimmer under the larger head; collar and head shape are still simpler than the
   reference. Not 1:1.
 
+## Round 290 — narrower chest group (v0.304)
+
+- Proportion pass: added a chest-section marker and applied `scale(0.95, 1, 1)` to the
+  chest/collar/backpack group, narrowing the torso 5% in X while leaving the shoulder
+  pads/arms in place. No new parts.
+- Model remains **1313 parts**; rig **14 joints, 1312 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`5441665f…147446b0`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1341 parts** (1312 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked; the
+  shoulder balls still overlap the narrower chest.
+- The chest/shoulder width balance is closer to the reference; the torso is still blockier
+  than the reference's sculpted chest and abdomen. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
