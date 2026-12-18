@@ -4581,6 +4581,18 @@ unchanged.
 - The fingers are more separated, closer to the open hand in the reference; still no true
   grasp. Not 1:1.
 
+## Round 369 — hip skirts splayed to 8° (shoulder 12° rejected) (v0.383)
+
+- Shape pass: tried shoulder pads at 12° plus hip skirts at 8°; at 12° a small inner pad flap
+  re-emerged above the shoulder shell, so shoulder tilt was returned to 9°. The hip-skirt
+  splay was kept at 8° (from 6°), widening the skirt flare a little further. No new parts.
+- Model remains **1168 parts**; rig **14 joints, 1167 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`a48515d9…a7465860`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1196 parts** (1167 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Hips flare slightly more and still clear the hands; shoulders stay at the known-clean 9°.
+  Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

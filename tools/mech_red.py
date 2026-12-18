@@ -1430,7 +1430,7 @@ def build():
         if name.startswith("hip_skirt_"):
             side = -1 if "_l" in name else 1
             parts[i] += f"\n  | move({v(-0.47 * side)}, 0, {v(-hip_pivot_z)})"
-            parts[i] += f"\n  | rot(0, {v(-6.0 * side)}, 0)"
+            parts[i] += f"\n  | rot(0, {v(-8.0 * side)}, 0)"
             parts[i] += f"\n  | move({v(0.47 * side)}, 0, {v(hip_pivot_z)})"
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
