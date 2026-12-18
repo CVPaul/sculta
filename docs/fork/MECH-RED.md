@@ -3528,6 +3528,18 @@ unchanged.
 - The stance is wider and more reference-like; this is a rig/pose step, not an armor-sculpt
   step. Not 1:1.
 
+## Round 279 — chest lights lowered to flank the core (v0.293)
+
+- Reference pass: moved the two chest glow slits from the upper chest (z 3.70 m, y
+  −0.55/−0.585 m) down to z 3.55 m and forward to y −0.60/−0.635 m, so they flank the core
+  like the reference instead of sitting near the collarbones. No new parts.
+- Model remains **1313 parts**; rig **14 joints, 1312 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`36c06b96…04684e54`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` remains **1341 parts** (1312 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- The chest light placement is closer to the reference; the core itself is still larger and
+  whiter than the reference. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
