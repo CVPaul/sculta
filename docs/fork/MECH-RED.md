@@ -2956,6 +2956,18 @@ unchanged.
 - The lower shin now has a center seam, but the overall leg silhouette is still simpler than
   the reference. Still a blockout, not 1:1.
 
+## Round 229 — thigh rear lower bolts (v0.244)
+
+- Added two steel bolts on the lower half of each rear thigh plate, below the two upper bolts.
+  All are in the thigh carries.
+- The model is now **1243 parts**; rig checks report **12 joints, 1242 driven parts**. A fresh
+  unrigged preview matches the rigged rest render (`8250a9ea…1f9d5f07`); strict eval, rest and
+  stride renders exit 0. `desert.pipe` is regenerated at **1271 parts** (1242 mech + 29 env)
+  and the 1024 hero plus local comparison were rebuilt; eval and render exit 0. A rear render
+  was checked.
+- Both halves of the rear thigh plate now have fasteners, but the leg silhouette remains
+  simpler than the reference. Still a blockout, not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

@@ -1281,6 +1281,8 @@ def build():
         add(bevel_box("thigh_rear_bar_" + tag, (0.10, 0.02, 0.02), (x, 0.375, 1.80), 0.004, "steel"))
         add(bolt("thigh_rear_bolt_a_" + tag, x - 0.10, 0.38, 1.88, r=0.014, h=0.014))
         add(bolt("thigh_rear_bolt_b_" + tag, x + 0.10, 0.38, 1.88, r=0.014, h=0.014))
+        add(bolt("thigh_rear_bolt_c_" + tag, x - 0.10, 0.38, 1.72, r=0.014, h=0.014))
+        add(bolt("thigh_rear_bolt_d_" + tag, x + 0.10, 0.38, 1.72, r=0.014, h=0.014))
         add(bevel_box("thigh_inner_plate_" + tag, (0.06, 0.20, 0.26), (x - 0.29 * side, 0.0, 1.70), 0.015, "red_dark",
                       cutouts=[(0.12, 0.10, 0.12, 0.0, 0.0, 0.0)]))
         add(bevel_box("thigh_inner_backing_" + tag, (0.04, 0.12, 0.14), (x - 0.26 * side, 0.0, 1.70), 0.008, "frame"))
@@ -1539,7 +1541,7 @@ def rig(part_names, pose_test=False):
             f"thigh_bolt_a_{tag}", f"thigh_bolt_b_{tag}", f"thigh_lower_plate_{tag}",
             f"thigh_lower_backing_{tag}", f"thigh_lower_bar_{tag}",
             f"thigh_rear_plate_{tag}", f"thigh_rear_backing_{tag}", f"thigh_rear_bar_{tag}",
-            f"thigh_rear_bolt_a_{tag}", f"thigh_rear_bolt_b_{tag}",
+            f"thigh_rear_bolt_a_{tag}", f"thigh_rear_bolt_b_{tag}", f"thigh_rear_bolt_c_{tag}", f"thigh_rear_bolt_d_{tag}",
             f"thigh_inner_plate_{tag}", f"thigh_inner_backing_{tag}", f"thigh_inner_bar_{tag}",
             f"thigh_rear_hose_{tag}1", f"thigh_rear_hose_{tag}2", f"thigh_rear_clamp_{tag}1",
             f"thigh_rear_clamp_{tag}2",
