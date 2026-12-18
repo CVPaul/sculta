@@ -1249,6 +1249,7 @@ def build():
         add(bolt("calf_rear_bolt_d_" + tag, 0.54 * side + 0.10, 0.47, 0.77, r=0.013, h=0.013))
         add(bevel_box("calf_rear_bar_" + tag, (0.07, 0.015, 0.015), (0.54 * side, 0.405, 0.84), 0.004, "steel"))
         add(sphere("ankle_" + tag, 0.17, (0.54 * side, 0, 0.32), "frame"))
+        add(sphere("foot_roll_" + tag, 0.10, (0.54 * side, 0, 0.32), "frame"))
         add(torus("boot_gasket_" + tag, 0.17, 0.025, (0.54 * side, 0.0, 0.38), "frame", axis="z", segs=32, rings=14))
         add(bevel_box("ankle_guard_" + tag, (0.28, 0.22, 0.18), (0.54 * side, -0.10, 0.26), 0.04, "red",
                       cutouts=[(0.10, 0.20, 0.06, 0.0, 0.0, 0.0)]))
@@ -1516,9 +1517,11 @@ POSE_CHANNELS = [
     ("thigh_l", STRIDE_L_THIGH),
     ("shin_l", STRIDE_L_SHIN),
     ("ankle_l", STRIDE_L_ANKLE),
+    ("foot_roll_l", -9.0),
     ("thigh_r", STRIDE_R_THIGH),
     ("shin_r", STRIDE_R_SHIN),
     ("ankle_r", STRIDE_R_ANKLE),
+    ("foot_roll_r", 9.0),
 ]
 
 GUN_PARTS = [
@@ -1704,10 +1707,12 @@ def rig(part_names, pose_test=False):
             f"knee_cuff_lower_{tag}", f"knee_lower_bolt_a_{tag}", f"knee_lower_bolt_b_{tag}",
         ]
         ankle = [
-            f"ankle_guard_{tag}", f"ankle_window_bar_{tag}", f"ankle_guard_trim_{tag}", f"boot_gasket_{tag}",
+            f"ankle_guard_{tag}", f"ankle_window_bar_{tag}", f"ankle_guard_trim_{tag}",
             f"ankle_hinge_out_{tag}", f"ankle_hinge_in_{tag}", f"ankle_hinge_bolt_{tag}",
             f"ankle_hinge_bolt_in_{tag}", f"ankle_hinge_ring_out_{tag}", f"ankle_hinge_ring_in_{tag}",
-            f"sole_{tag}", f"foot_{tag}", f"toe_{tag}",
+        ]
+        foot = [
+            f"boot_gasket_{tag}", f"sole_{tag}", f"foot_{tag}", f"toe_{tag}",
             f"toe_ridge_{tag}", f"heel_{tag}", f"heel_cap_{tag}", f"instep_{tag}",
             f"foot_vent_backing_{tag}", f"foot_vent_bar_{tag}", f"toe_side_{tag}",
             f"toe_foot_seam_{tag}", f"sole_side_plate_{tag}", f"toe_lip_{tag}",
@@ -1721,6 +1726,8 @@ def rig(part_names, pose_test=False):
               parent=f"thigh_{tag}")
         joint(f"ankle_{tag}", [1, 0, 0], [0.54 * side, 0, 0.32], [-45, 45], ankle,
               parent=f"shin_{tag}")
+        joint(f"foot_roll_{tag}", [0, 1, 0], [0.54 * side, 0, 0.32], [-30, 30], foot,
+              parent=f"ankle_{tag}")
 
     child_owned = set()
     for item in joints:

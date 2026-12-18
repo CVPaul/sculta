@@ -4639,6 +4639,20 @@ unchanged.
 - Torso now reads a little more faceted; the front plates still sit on the shell. Chest still
   lacks the reference's V-taper. Not 1:1.
 
+## Round 374 — foot roll joints added (v0.388)
+
+- Rig pass: added `foot_roll_l/r` joints (Y axis at the ankle, range ±30°) parented under each
+  ankle, with a small hidden pivot sphere as each namesake part. The foot/sole/boot parts were
+  moved from the ankle carries list to the new foot-roll carries list; ankle guards and hinges
+  stay on the ankle. Pose channels `foot_roll_l/r` are set to opposite ±9° to cancel the hip
+  roll so the soles sit flat. No visible new geometry.
+- Model is now **1170 parts**; rig **16 joints, 1169 driven parts**. A fresh unrigged preview
+  matches the rigged rest render (`766d7653…35049900`); strict eval, rest and stride renders
+  exit 0. `desert.pipe` is now **1198 parts** (1169 mech + 29 env); the 1024 hero and local
+  comparison were rebuilt; eval and render exit 0. Front and side views were checked.
+- Feet now sit level under the wider stance; the foot-roll correction is a fixed pose offset
+  rather than solved from the hip roll. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

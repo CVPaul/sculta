@@ -972,13 +972,33 @@
         "ankle_guard_r",
         "ankle_window_bar_r",
         "ankle_guard_trim_r",
-        "boot_gasket_r",
         "ankle_hinge_out_r",
         "ankle_hinge_in_r",
         "ankle_hinge_bolt_r",
         "ankle_hinge_bolt_in_r",
         "ankle_hinge_ring_out_r",
-        "ankle_hinge_ring_in_r",
+        "ankle_hinge_ring_in_r"
+      ],
+      "parent": "shin_r"
+    },
+    {
+      "name": "foot_roll_r",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "pivot": [
+        0.54,
+        0,
+        0.32
+      ],
+      "limits": [
+        -30,
+        30
+      ],
+      "carries": [
+        "boot_gasket_r",
         "sole_r",
         "foot_r",
         "toe_r",
@@ -998,7 +1018,7 @@
         "sole_cleat_r2",
         "sole_cleat_r3"
       ],
-      "parent": "shin_r"
+      "parent": "ankle_r"
     },
     {
       "name": "upper_arm_l",
@@ -1404,13 +1424,33 @@
         "ankle_guard_l",
         "ankle_window_bar_l",
         "ankle_guard_trim_l",
-        "boot_gasket_l",
         "ankle_hinge_out_l",
         "ankle_hinge_in_l",
         "ankle_hinge_bolt_l",
         "ankle_hinge_bolt_in_l",
         "ankle_hinge_ring_out_l",
-        "ankle_hinge_ring_in_l",
+        "ankle_hinge_ring_in_l"
+      ],
+      "parent": "shin_l"
+    },
+    {
+      "name": "foot_roll_l",
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "pivot": [
+        -0.54,
+        0,
+        0.32
+      ],
+      "limits": [
+        -30,
+        30
+      ],
+      "carries": [
+        "boot_gasket_l",
         "sole_l",
         "foot_l",
         "toe_l",
@@ -1430,7 +1470,7 @@
         "sole_cleat_l2",
         "sole_cleat_l3"
       ],
-      "parent": "shin_l"
+      "parent": "ankle_l"
     }
   ],
   "channels": []
