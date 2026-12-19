@@ -6066,6 +6066,17 @@ unchanged.
 - Model **1170 parts**; rig **16 joints, 1169 driven**; `desert.pipe` **1198**. Goal active;
   known gaps unchanged.
 
+## Round 512 — upper-chest circular ports enlarged (v0.525)
+
+- Detail pass: `pec_port_frame` radius 0.085→0.100 and `pec_port_ring` 0.055→0.065 at the
+  existing upper-chest positions; materials and centres unchanged. No new parts.
+- Model remains **1170 parts**; rig **16 joints, 1169 driven parts**; `desert.pipe` **1198**.
+  The consolidated view script exits 0 for rest/pose/side/back/eval/render/hero; preview and
+  rest match (`e0fad82e…cc70fe0`). 2K hero and turnaround refreshed.
+- Window 512 ends here with the objective still **active**: this remains a blockout, far from
+  1:1. Known gaps: hand/palm, face/helmet sculpt, shoulder-pad wedge, panel-line density,
+  pelvis/abdomen simplification, procedural sky/ground. Do not mark complete.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

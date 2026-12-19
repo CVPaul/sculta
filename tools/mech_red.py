@@ -448,8 +448,8 @@ def build():
 
         add(bevel_box("pec_vent_frame_" + tag, (0.32, 0.06, 0.09), (0.45 * side, -0.60, 3.55), 0.018, "frame", rot=(0, -24 * side, 0)))
         add(bevel_box("pec_vent_" + tag, (0.25, 0.035, 0.05), (0.45 * side, -0.635, 3.55), 0.012, "glow", rot=(0, -24 * side, 0)))
-        add(cyl("pec_port_frame_" + tag, 0.085, 0.06, (0.63 * side, -0.56, 3.62), "y", "frame"))
-        add(cyl("pec_port_ring_" + tag, 0.055, 0.02, (0.63 * side, -0.595, 3.62), "y", "steel"))
+        add(cyl("pec_port_frame_" + tag, 0.100, 0.06, (0.63 * side, -0.56, 3.62), "y", "frame"))
+        add(cyl("pec_port_ring_" + tag, 0.065, 0.02, (0.63 * side, -0.595, 3.62), "y", "steel"))
         add(bevel_box("chest_side_" + tag, (0.12, 0.10, 0.34), (0.80 * side, -0.36, 3.36), 0.025, "frame",
                       cutouts=[(0.10, 0.20, 0.025, 0.0, 0.0, 0.08),
                                (0.10, 0.20, 0.025, 0.0, 0.0, -0.02),
