@@ -444,6 +444,8 @@
         "pec_line_r",
         "pec_lower_trim_l",
         "pec_lower_trim_r",
+        "pec_port_core_l",
+        "pec_port_core_r",
         "pec_port_frame_l",
         "pec_port_frame_r",
         "pec_port_ring_l",

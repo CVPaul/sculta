@@ -6260,6 +6260,16 @@ unchanged.
   29 env). Preview equals rigged rest (`2e917d66…f77ee5c56`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 533 — real ring ports with dark cores (v0.546)
+
+- Detail pass: each chest intake's solid steel `pec_port_ring` cylinder is now a torus
+  (major 0.065, tube 0.012, 40×16) with a black `pec_port_core` disc behind it. The ports
+  read as deep dark intakes with a metal rim instead of flat grey buttons. Adds two
+  small parts; both inherit the pec forward move and root rig carry.
+- Model **1176 parts**; rig **16 joints, 1175 driven**; `desert.pipe` **1204** (1175 mech +
+  29 env). Preview equals rigged rest (`ba24a107…e87706e5`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
