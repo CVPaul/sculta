@@ -6600,6 +6600,20 @@ unchanged.
   29 env). Preview equals rigged rest (`91aaed2b…72925882`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 567 — enlarge the knee guards (v0.580)
+
+- Proportion pass: the knee-guard heptagon grows 8% about its centre — top point
+  0.324→0.350, half-width 0.248→0.268, bottom −0.194→−0.210 — keeping the plate
+  thickness, cutout and bolts. The knee armor reads more substantial between thigh and
+  shin. One outline per side changed; no new parts.
+- Failed experiment noted: extending `unwrap()` to `frame`/`steel` and adding a metal
+  albedo/normal map did render, but made a single 900×1100 view take ~80 s (vs seconds)
+  for a very small visual gain; all of that was reverted, so `mat()` still unwraps only
+  red/red_mid.
+- Model **1213 parts**; rig **16 joints, 1212 driven**; `desert.pipe` **1241** (1212 mech +
+  29 env). Preview equals rigged rest (`4f82a8f1…6203facb`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
