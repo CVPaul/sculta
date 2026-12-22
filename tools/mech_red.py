@@ -685,8 +685,8 @@ def build():
             (k * xo, 0.22, 4.10), (k * xo * 0.9, 0.17, 4.03), (k * xo * 0.8, 0.12, 3.97),
         ], 0.012, "steel"))
         add(bevel_box(f"head_rear_clamp_{'l' if k < 0 else 'r'}", (0.035, 0.05, 0.04), (k * xo * 0.95, 0.20, 4.06), 0.008, "frame"))
-    add(bevel_box("brow", (0.37, 0.14, 0.075), (0, -0.21, 4.235), 0.035, "red_dark"))
-    add(bevel_box("visor_hood", (0.34, 0.10, 0.05), (0, -0.305, 4.18), 0.02, "red_dark"))
+    add(bevel_box("brow", (0.34, 0.11, 0.055), (0, -0.19, 4.225), 0.03, "red_dark"))
+    add(bevel_box("visor_hood", (0.32, 0.07, 0.035), (0, -0.285, 4.175), 0.017, "red_dark"))
     add(bevel_box("eye_bridge", (0.075, 0.028, 0.026), (0, -0.303, 4.09), 0.008, "red_dark"))
 
     add(bevel_box("chin", (0.25, 0.12, 0.08), (0, -0.22, 3.94), 0.03, "red_dark"))

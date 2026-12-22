@@ -6153,6 +6153,15 @@ unchanged.
   29 env). Preview equals rigged rest (`f4123d3d…d3786125`); strict eval, full views and 2K
   hero exit 0. Helmet top reads rounder. Not 1:1; goal active.
 
+## Round 522 — slim the helmet brow ledge (v0.535)
+
+- Detail pass: `brow` 0.37×0.14×0.075 → 0.34×0.11×0.055 at y=-0.19, z=4.225; `visor_hood`
+  0.34×0.10×0.05 → 0.32×0.07×0.035 at y=-0.285, z=4.175. The overhanging cap above the eyes is
+  thinner, so the dome and faceplate read more continuously. No new parts.
+- Model **1168 parts**; rig **16 joints, 1167 driven**; `desert.pipe` **1196** (1167 mech +
+  29 env). Preview equals rigged rest (`dea5ff2b…618f7e06`); strict eval, full views and 2K
+  hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
