@@ -525,6 +525,8 @@ def build():
     add(bevel_box("chest_vent_backing", (0.22, 0.02, 0.09), (0, -0.655, 3.76), 0.006, "black"))
     for k, vz in enumerate((3.73, 3.76, 3.79), start=1):
         add(bevel_box(f"chest_vent_slat_{k}", (0.20, 0.02, 0.014), (0, -0.670, vz), 0.004, "steel"))
+    add(bolt("chest_vent_bolt_a", -0.115, -0.660, 3.80, r=0.008, h=0.012))
+    add(bolt("chest_vent_bolt_b", 0.115, -0.660, 3.80, r=0.008, h=0.012))
     add(cyl("core_bezel", 0.23, 0.14, (0, -0.60, 3.40), "y", "red_dark",
             cutouts=[(0.14, 0.12, 0.20, 0.0, 0.21, 0.0),
                      (0.14, 0.12, 0.20, 0.0, -0.21, 0.0)]))

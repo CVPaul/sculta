@@ -6697,6 +6697,15 @@ unchanged.
   29 env). Preview equals rigged rest (`71fc3531…a32c81ae`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 577 — chest intake bolts (v0.590)
+
+- Detail pass: two small steel bolts at the upper corners of the chest intake frame,
+  x=±0.115, y=-0.660, z=3.80. The wide upper grille now has visible fasteners. Two new
+  parts, root-carried.
+- Model **1242 parts**; rig **16 joints, 1241 driven**; `desert.pipe` **1270** (1241 mech +
+  29 env). Preview equals rigged rest (`d266bddc…07bf5cd`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
