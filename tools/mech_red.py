@@ -1633,6 +1633,14 @@ def build():
             parts[i] += f"\n  | move({v(0.27 * side)}, 0, 0)"
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
+        if name.startswith(("forearm_plate_", "forearm_plate_bolt_", "forearm_seam_",
+                            "forearm_venting_backing_", "forearm_inner_bar_")):
+            side = -1 if name.endswith("_l") else 1
+            parts[i] += f"\n  | move({v(-0.89 * side)}, 0, 0)"
+            parts[i] += f"\n  | rot(0, 0, {v(3.0 * side)})"
+            parts[i] += f"\n  | move({v(0.89 * side)}, 0, 0)"
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
         if name.startswith(("shin_", "calf_")) and name.endswith(("_l", "_r")):
             side = -1 if name.endswith("_l") else 1
             parts[i] += f"\n  | move({v(-0.54 * side)}, 0, 0)"

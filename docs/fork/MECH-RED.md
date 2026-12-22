@@ -6907,6 +6907,16 @@ unchanged.
   29 env). Preview equals rigged rest (`21dbcfea…6f1f980b`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 600 — angle the forearm front plates (v0.613)
+
+- Shape pass: the forearm front plate, seam, bolts, vent backing and the three inner
+  bars get a 3° yaw about a vertical axis at the inner edge (x=±0.89), outer edge swept
+  back. The forearm armor now wraps the arm; the slot hardware stays aligned. No count
+  change.
+- Model **1291 parts**; rig **16 joints, 1290 driven**; `desert.pipe` **1319** (1290 mech +
+  29 env). Preview equals rigged rest (`d2c84e8d…26fe6786`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
