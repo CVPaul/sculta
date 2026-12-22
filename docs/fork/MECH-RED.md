@@ -6422,6 +6422,15 @@ unchanged.
   29 env). Preview equals rigged rest (`2c12a912…375d86e1`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 549 — narrower white eye slits (v0.562)
+
+- Detail pass: `eye_*` bars 0.12×0.028×0.034 → 0.115×0.026×0.028, bevel 0.008→0.007,
+  keeping the 26° cant and the white-hot `glow_hot` material. The eye slits read sharper
+  and leave more black socket around them. No new parts.
+- Model **1188 parts**; rig **16 joints, 1187 driven**; `desert.pipe` **1216** (1187 mech +
+  29 env). Preview equals rigged rest (`42d144ba…78fef85c`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
