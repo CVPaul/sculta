@@ -6201,6 +6201,16 @@ unchanged.
   29 env). Preview equals rigged rest (`b17a2d5a…0fccce8`); strict eval, full views and 2K
   hero exit 0. Not 1:1; goal active.
 
+## Round 527 — round the shoulder shell sections (v0.540)
+
+- Shape pass: cross-section exponent of the three shoulder shells lowered — main
+  `pauldron` 4.0→3.2, `pad_top` 3.6→3.2, `pad_outer_shell` 3.6→3.2. The superellipse
+  corners soften while the width/depth extents and the 20° roll stay put. Pad vents,
+  trims and guards still seat. No new parts.
+- Model **1168 parts**; rig **16 joints, 1167 driven**; `desert.pipe` **1196** (1167 mech +
+  29 env). Preview equals rigged rest (`a4be66fe…2c65c9af`); strict eval, full views and
+  2K hero exit 0. Shoulder caps read less slab-like. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
