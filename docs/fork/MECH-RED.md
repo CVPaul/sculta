@@ -6125,6 +6125,14 @@ unchanged.
   + 29 env). Preview equals rigged rest (`8ee97dd8…93266718`); strict eval and full views exit
   0. Shoulder tops read cleaner; no C-ring. Not 1:1; goal active.
 
+## Round 518 — remove raised pad lip hardware (v0.531)
+
+- Detail pass: removed `pad_lip_*` (2 parts, the C/latch ring at the inner pad top); kept the
+  `pad_top` cap and its vents after confirming they float without it. No new parts.
+- Model **1168 parts**; rig **16 joints, 1167 driven parts**; `desert.pipe` **1196** (1167 mech
+  + 29 env). Preview equals rigged rest (`8ee97dd8…93266718`); strict eval and full views exit
+  0. Shoulder tops read cleaner; no C-ring. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
