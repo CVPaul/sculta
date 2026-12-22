@@ -1064,7 +1064,7 @@ def build():
         add(torus("wrist_hinge_ring_out_" + tag, 0.050, 0.009, (1.10 * side + 0.182 * side, wrist_y, 1.92), "steel", axis="x", segs=24, rings=10))
         add(torus("wrist_hinge_ring_in_" + tag, 0.050, 0.009, (1.10 * side - 0.182 * side, wrist_y, 1.92), "steel", axis="x", segs=24, rings=10))
         hand_size = (0.33, 0.36, 0.28) if side == 1 else (0.25, 0.30, 0.24)
-        add(bevel_box("hand_" + tag, hand_size, (1.10 * side, hand_y, 1.80), 0.04, "frame"))
+        add(bevel_box("hand_" + tag, hand_size, (1.10 * side, hand_y, 1.80), 0.04, "steel"))
         if side == 1:
             for j, yo in enumerate((-0.12, -0.04, 0.04, 0.12), start=1):
                 add(bevel_box(f"finger_upper_{tag}{j}", (0.085, 0.06, 0.15), (1.10 * side, -0.03 + yo, 1.68), 0.02, "steel"))
