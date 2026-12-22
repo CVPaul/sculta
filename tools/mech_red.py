@@ -768,6 +768,8 @@ def build():
 
 
     add(bevel_box("mouth_vent", (0.15, 0.05, 0.030), (0, -0.286, 4.00), 0.010, "black"))
+    for k, bx in enumerate((-0.045, 0.0, 0.045), start=1):
+        add(bevel_box(f"mouth_vent_bar_{k}", (0.008, 0.03, 0.026), (bx, -0.303, 4.00), 0.002, "steel"))
 
 
     add(tube("head_seam_front", [
@@ -1689,7 +1691,7 @@ def rig(part_names, pose_test=False):
     joint("head", [0, 0, 1], [0, 0, 3.90 - HEAD_DROP + LEG_LIFT + SHIN_LIFT - TORSO_DROP + SHIN_EXT + THIGH_EXT], [-40, 40], [
         "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "eye_bridge", "face_ridge", "ear_r",
         "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
-        "mouth_vent",
+        "mouth_vent", "mouth_vent_bar_1", "mouth_vent_bar_2", "mouth_vent_bar_3",
         "crest_base", "head_seam_front",
         "temple_r", "temple_l",
         "jaw_r", "jaw_l", "face_vent_r", "face_vent_l",

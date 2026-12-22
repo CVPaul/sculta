@@ -6623,6 +6623,15 @@ unchanged.
   29 env). Preview equals rigged rest (`52310699…08ee8342`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 569 — vertical mouth grille (v0.582)
+
+- Detail pass: three steel bars (`mouth_vent_bar_1..3`, 0.008×0.03×0.026) inside the
+  black mouth vent. They are in the face-narrow group and the head joint's carries, so
+  they scale and pose with the face. Three new parts.
+- Model **1216 parts**; rig **16 joints, 1215 driven**; `desert.pipe` **1244** (1215 mech +
+  29 env). Preview equals rigged rest (`6459f4ec…17be5b18a`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
