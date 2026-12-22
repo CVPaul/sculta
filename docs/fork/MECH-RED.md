@@ -6460,6 +6460,16 @@ unchanged.
   29 env). Preview equals rigged rest (`1f257fbb…f59d7138`); strict eval, full views and 2K
   hero exit 0. Not 1:1; goal active.
 
+## Round 553 — slope the shoulder yokes into a V collar (v0.566)
+
+- Shape pass: the `shoulder_yoke_*` bridge and its red cap get a ±8° roll (inner end
+  higher, outer end lower). The two bars now rise toward the head as a V-shaped collar
+  around the lowered head; the yoke hose and the new shoulder stays keep their positions.
+  No new parts.
+- Model **1195 parts**; rig **16 joints, 1194 driven**; `desert.pipe` **1223** (1194 mech +
+  29 env). Preview equals rigged rest (`1bea5337…0ed76e7aae`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
