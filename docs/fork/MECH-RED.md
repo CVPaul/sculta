@@ -6724,6 +6724,15 @@ unchanged.
   29 env). Preview equals rigged rest (`3031cbd6…d5fc3771`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 580 — shoulder rim bolts (v0.593)
+
+- Detail pass: two more steel bolts per pad on the outer rim at y=±0.12, z=3.68, x=1.49
+  (x-axis cylinders), flanking the existing vertical row. They are in the pad carries
+  and follow the roll/lift. Four new parts.
+- Model **1252 parts**; rig **16 joints, 1251 driven**; `desert.pipe` **1280** (1251 mech +
+  29 env). Preview equals rigged rest (`d6f68cfa…975a0ead6`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

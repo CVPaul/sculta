@@ -922,6 +922,8 @@ def build():
         add(cyl("pad_rim_bolt_a_" + tag, 0.02, 0.02, (1.49 * side, 0.0, 3.60), "x", "steel", segs=14))
         add(cyl("pad_rim_bolt_b_" + tag, 0.02, 0.02, (1.49 * side, 0.0, 3.68), "x", "steel", segs=14))
         add(cyl("pad_rim_bolt_c_" + tag, 0.02, 0.02, (1.49 * side, 0.0, 3.76), "x", "steel", segs=14))
+        add(cyl("pad_rim_bolt_d_" + tag, 0.02, 0.02, (1.49 * side, -0.12, 3.68), "x", "steel", segs=14))
+        add(cyl("pad_rim_bolt_e_" + tag, 0.02, 0.02, (1.49 * side, 0.12, 3.68), "x", "steel", segs=14))
         add(bevel_box("shoulder_armpit_guard_" + tag, (0.16, 0.20, 0.18), (0.82 * side, -0.28, 3.22), 0.03, "red_dark",
                       cutouts=[(0.10, 0.16, 0.06, 0.0, 0.0, 0.0)]))
         add(bevel_box("shoulder_armpit_backing_" + tag, (0.10, 0.04, 0.08), (0.82 * side, -0.23, 3.22), 0.008, "frame"))
@@ -1734,6 +1736,7 @@ def rig(part_names, pose_test=False):
             f"pauldron_{tag}", f"pad_rim_{tag}", f"pad_plate_{tag}", f"pad_top_{tag}",
             f"pad_cut_backing_{tag}", f"pad_upper_vent_backing_{tag}", f"pad_upper_vent_bar_{tag}", f"pad_upper_vent_bar_b_{tag}", f"pad_upper_vent_bar_c_{tag}",
             f"pad_rim_bolt_a_{tag}", f"pad_rim_bolt_b_{tag}", f"pad_rim_bolt_c_{tag}",
+            f"pad_rim_bolt_d_{tag}", f"pad_rim_bolt_e_{tag}",
             f"pad_face_vent_backing_{tag}", f"pad_face_vent_bar_a_{tag}", f"pad_face_vent_bar_b_{tag}",
             f"pad_face_vent_tall_backing_{tag}", f"pad_face_vent_diag_{tag}",
             f"pad_face_trim_top_{tag}", f"pad_face_trim_bottom_{tag}", f"pad_face_trim_in_{tag}",
