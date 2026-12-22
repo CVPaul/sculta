@@ -6109,6 +6109,14 @@ unchanged.
   rigged rest (`0e64bc25…d0660b1dd0`); strict eval, full views and 2K hero exit 0. Lower torso
   tapers more into the waist; pec plates still seat. Not 1:1; goal active.
 
+## Round 517 — helmet raised to 1.36/1.58 (v0.530)
+
+- Proportion pass: head scale 1.30/1.30/1.52→1.36/1.36/1.58, a small +4.6% width / +3.9%
+  height correction under the larger pads; height offset/pitch/neck unchanged. No new parts.
+- Model **1170 parts**; rig **16 joints, 1169 driven**; `desert.pipe` **1198**. Preview equals
+  rigged rest (`21126551…9637ccc1`); strict eval, full views and 2K hero exit 0. Head reads
+  less dwarfed by the 20° pads. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
