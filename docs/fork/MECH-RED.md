@@ -6529,6 +6529,16 @@ unchanged.
   29 env). Preview equals rigged rest (`5298add4…7704e5f0`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 560 — taper the shin plate hems (v0.573)
+
+- Shape pass: `shin_pts` bottom edge narrowed from ±0.16 to ±0.12 and the lower mids from
+  ±0.21 to ±0.19, keeping the pointed top (0, 0.30) and 0.14 thickness. The big shin
+  plates now narrow toward the boot tops, giving the lower legs a stronger taper. One
+  outline per side changed, no part count change.
+- Model **1201 parts**; rig **16 joints, 1200 driven**; `desert.pipe` **1229** (1200 mech +
+  29 env). Preview equals rigged rest (`d3cd42ce…002bc103`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
