@@ -7118,6 +7118,14 @@ unchanged.
   29 env). Preview equals rigged rest (`47c126ad…17d61779`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 623 — face the head straight (v0.636)
+
+- Pose pass: `head` yaw 8° → 0°. The visor now faces the camera squarely like the
+  concept; rest geometry is unchanged, only `mechR-pose.json`. No count change.
+- Model **1303 parts**; rig **16 joints, 1302 driven**; `desert.pipe` **1331** (1302 mech +
+  29 env). Rest/preview still `47c126ad…17d61779`; hero pose changed. Strict eval and full
+  views exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
