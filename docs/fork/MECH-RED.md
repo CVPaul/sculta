@@ -6982,6 +6982,15 @@ unchanged.
   29 env). Preview equals rigged rest (`348b9648…0dc30bc7`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 608 — red-paint finger armor (v0.621)
+
+- Material pass: free-hand finger upper/lower/tip armor and the thumb armor switch from
+  red_dark to the primary red paint, matching the red hand guard; steel joints and black
+  pads remain. No count change.
+- Model **1295 parts**; rig **16 joints, 1294 driven**; `desert.pipe` **1323** (1294 mech +
+  29 env). Preview equals rigged rest (`755296ee…f07b27db3`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
