@@ -675,6 +675,10 @@ def build():
 
     for i in range(chest_start, len(parts)):
         parts[i] += "\n  | scale(0.97, 1, 1)"
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
+        if name.startswith("pec_"):
+            parts[i] += "\n  | move(0, -0.055, 0)"
 
     # ---------------------------------------------------------------- neck / head
     head_start = len(parts)

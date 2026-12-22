@@ -6211,6 +6211,16 @@ unchanged.
   29 env). Preview equals rigged rest (`a4be66fe…2c65c9af`); strict eval, full views and
   2K hero exit 0. Shoulder caps read less slab-like. Not 1:1; goal active.
 
+## Round 528 — float the pec armor plates forward (v0.541)
+
+- Layering pass: every `pec_*` part translates 0.055 forward in -Y after the chest X
+  scale. The pec plates (and their vents, ports, seams, glow strips and bolts) now sit
+  proud of the chest loft instead of being buried just inside it, giving the chest a
+  second armor layer with a readable shadow edge. No new parts; no changes elsewhere.
+- Model **1168 parts**; rig **16 joints, 1167 driven**; `desert.pipe` **1196** (1167 mech +
+  29 env). Preview equals rigged rest (`db771b10…3e1377`); strict eval, full views and 2K
+  hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
