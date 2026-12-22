@@ -6834,6 +6834,15 @@ unchanged.
   29 env). Preview equals rigged rest (`bee7b92b…5335b29`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 592 — muzzle brake ports (v0.605)
+
+- Gun pass: three black port blocks on the muzzle — two on the front face at
+  x=±0.022, y=-0.072, z=0.37 and one on the outer side at x=-0.072, y=-0.01, z=0.37,
+  all 0.07 tall. They join GUN_PARTS and the gun group transform. Three new parts.
+- Model **1285 parts**; rig **16 joints, 1284 driven**; `desert.pipe` **1313** (1284 mech +
+  29 env). Preview equals rigged rest (`d28a1558…6408fc24`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
