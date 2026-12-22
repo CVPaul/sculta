@@ -6668,6 +6668,16 @@ unchanged.
   29 env). Preview equals rigged rest (`351b157c…9991b568`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 574 — hex-frame corner bolts (v0.587)
+
+- Detail pass: six small steel bolts (`core_bolt_hex_0..5`, r=0.010, h=0.014) on the
+  corners of the hexagonal core frame at radius 0.27, matching the six edge bolts already
+  on the inner ring. They join the `core_bolt_` transform and get the core scale. Six new
+  parts.
+- Model **1236 parts**; rig **16 joints, 1235 driven**; `desert.pipe` **1264** (1235 mech +
+  29 env). Preview equals rigged rest (`82a239b4…34f1416`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

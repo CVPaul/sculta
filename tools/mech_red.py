@@ -539,6 +539,9 @@ def build():
     for k in range(6):
         a = math.pi * 2.0 * k / 6.0 + math.pi / 6.0
         add(bolt(f"core_bolt_{k}", 0.20 * math.cos(a), -0.675, 3.40 + 0.20 * math.sin(a), r=0.018, h=0.018))
+    for k in range(6):
+        a = math.pi * 2.0 * k / 6.0
+        add(bolt(f"core_bolt_hex_{k}", 0.27 * math.cos(a), -0.70, 3.40 + 0.27 * math.sin(a), r=0.010, h=0.014))
 
 
     add(bevel_box("core_bracket_r", (0.07, 0.06, 0.22), (0.25, -0.655, 3.40), 0.02, "red_dark"))
