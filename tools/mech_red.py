@@ -343,7 +343,7 @@ def build():
                       cutouts=[(0.06, 0.26, 0.16, 0.0, -0.16, 0.0),
                                (0.08, 0.20, 0.16, 0.0, 0.08, 0.0),
                                (0.16, 0.08, 0.16, 0.05, 0.0, -0.03)]))
-        add(bevel_box("hip_skirt_trim_" + tag, (0.22, 0.06, 0.30), (0.66 * side, -0.20, 2.20), 0.02, "red_dark",
+        add(bevel_box("hip_skirt_trim_" + tag, (0.22, 0.06, 0.30), (0.66 * side, -0.20, 2.20), 0.02, "red_mid",
                       cutouts=[(0.06, 0.20, 0.16, 0.0, 0.0, 0.0)]))
         add(bevel_box("hip_skirt_cap_" + tag, (0.16, 0.30, 0.04), (0.66 * side, 0.0, 2.415), 0.012, "red_dark"))
         add(cyl("hip_skirt_cap_bolt_" + tag, 0.014, 0.02, (0.745 * side, 0.0, 2.415), "x", "steel", segs=12))

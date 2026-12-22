@@ -7239,6 +7239,15 @@ unchanged.
   29 env). Geometry unchanged; preview equals rigged rest (`20b7a5f1…0185c0b5`); strict
   eval and full views exit 0. Not 1:1; goal active.
 
+## Round 636 — redder hip-skirt trims (v0.649)
+
+- Material pass: `hip_skirt_trim_*` switches red_dark → red_mid; the upper front hip
+  trim now joins the red skirt, while the outer plate, cap and lower flap keep their
+  darker values. No count change.
+- Model **1306 parts**; rig **16 joints, 1305 driven**; `desert.pipe` **1334** (1305 mech +
+  29 env). Preview equals rigged rest (`41869012…033f7531`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
