@@ -718,6 +718,7 @@ def build():
     add(bevel_box("brow", (0.34, 0.11, 0.055), (0, -0.19, 4.225), 0.03, "red_dark"))
     add(bevel_box("visor_hood", (0.32, 0.07, 0.035), (0, -0.285, 4.175), 0.017, "red_dark"))
     add(bevel_box("eye_bridge", (0.075, 0.028, 0.026), (0, -0.303, 4.09), 0.008, "red_dark"))
+    add(bevel_box("face_ridge", (0.016, 0.025, 0.20), (0, -0.305, 4.14), 0.005, "red"))
 
     add(bevel_box("chin", (0.25, 0.12, 0.08), (0, -0.22, 3.94), 0.03, "red_dark"))
     add(bolt("chin_bolt_a", -0.08, -0.285, 3.94, r=0.012, h=0.012))
@@ -776,7 +777,7 @@ def build():
     add(bevel_box("crest_base", (0.15, 0.30, 0.08), (0, 0.0, 4.29), 0.03, "red_dark"))
     face_narrow = (
         "faceplate", "brow", "chin", "jaw_", "face_bar_", "face_vent_",
-        "cheek_", "eye_", "mouth_vent", "visor_hood",
+        "face_ridge", "cheek_", "eye_", "mouth_vent", "visor_hood",
     )
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
@@ -1665,7 +1666,7 @@ def rig(part_names, pose_test=False):
         joints.append(item)
 
     joint("head", [0, 0, 1], [0, 0, 3.90 - HEAD_DROP + LEG_LIFT + SHIN_LIFT - TORSO_DROP + SHIN_EXT + THIGH_EXT], [-40, 40], [
-        "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "eye_bridge", "ear_r",
+        "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "eye_bridge", "face_ridge", "ear_r",
         "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
         "mouth_vent",
         "crest_base", "head_seam_front",

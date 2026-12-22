@@ -6440,6 +6440,16 @@ unchanged.
   29 env). Preview equals rigged rest (`ec408625…622f7113`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 551 — add the face centre ridge (v0.564)
+
+- Detail pass: new `face_ridge` bevel box (0.016×0.025×0.20, red) runs down the centre of
+  the mask from the brow to above the mouth, covering the old dark eye bridge and joining
+  the forehead seam. It is in the face-narrow group, the head transform and the head
+  joint's carries. One new part.
+- Model **1189 parts**; rig **16 joints, 1188 driven**; `desert.pipe` **1217** (1188 mech +
+  29 env). Preview equals rigged rest (`c9e09433…50c8ad`); strict eval, full views and 2K
+  hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
