@@ -6349,6 +6349,16 @@ unchanged.
   29 env). Preview equals rigged rest (`a46f8186…f1566bc9`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 542 — lift the dark frame material (v0.555)
+
+- Material pass: `frame` base colour 0.07/0.075/0.085 → 0.10/0.105/0.12, roughness
+  0.48→0.50, metallic unchanged. The abdomen, joints, gun body, hoses and inner mechanics
+  read as dark gray metal instead of a black void while staying darker than steel. No
+  geometry change, no new parts.
+- Model **1176 parts**; rig **16 joints, 1175 driven**; `desert.pipe` **1204** (1175 mech +
+  29 env). Preview equals rigged rest (`6e76c916…3c33d8d2`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

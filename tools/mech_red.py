@@ -28,7 +28,7 @@ MATERIALS = {
     "red": 'color=(1.0, 1.0, 1.0), metallic=0.28, roughness=0.50, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png"',
     "red_mid": 'color=(0.80, 0.80, 0.80), metallic=0.28, roughness=0.50, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png"',
     "red_dark": 'color=(0.40, 0.06, 0.04), metallic=0.34, roughness=0.54',
-    "frame": 'color=(0.07, 0.075, 0.085), metallic=0.65, roughness=0.48',
+    "frame": 'color=(0.10, 0.105, 0.12), metallic=0.65, roughness=0.50',
     "black": 'color=(0.022, 0.022, 0.025), metallic=0.10, roughness=0.80',
     "steel": 'color=(0.40, 0.42, 0.45), metallic=0.88, roughness=0.35',
     "glow": 'color=(1.0, 0.20, 0.03), metallic=0.0, roughness=0.35, emissive=(1.0, 0.20, 0.04), emissive_strength=3.0',
