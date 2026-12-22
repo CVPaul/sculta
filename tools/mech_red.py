@@ -1212,6 +1212,8 @@ def build():
                       cutouts=[(0.026, 0.16, 0.20, -0.055, -0.10, 0.0),
                                (0.026, 0.16, 0.20, 0.055, -0.10, 0.0)]))
         add(plate_xz("thigh_layer_" + tag, thigh_layer_pts, 0.10, (x, -0.345, 1.80), "red_dark", 0.035))
+        add(bolt("thigh_plate_bolt_a_" + tag, x - 0.15, -0.405, 1.86, r=0.014, h=0.018))
+        add(bolt("thigh_plate_bolt_b_" + tag, x + 0.15, -0.405, 1.86, r=0.014, h=0.018))
 
         add(bevel_box("thigh_layer_seam_" + tag, (0.012, 0.02, 0.18), (x, -0.405, 1.80), 0.004, "frame"))
         add(bevel_box("thigh_seam_" + tag, (0.34, 0.02, 0.012), (x, -0.39, 1.52), 0.004, "frame"))
@@ -1812,6 +1814,7 @@ def rig(part_names, pose_test=False):
             f"hip_skirt_side_backing_{tag}", f"hip_skirt_side_bar_{tag}",
             f"thigh_top_cuff_{tag}", f"thigh_top_ring_{tag}",
             f"thigh_plate_{tag}", f"thigh_layer_{tag}", f"thigh_layer_seam_{tag}", f"thigh_seam_{tag}",
+            f"thigh_plate_bolt_a_{tag}", f"thigh_plate_bolt_b_{tag}",
             f"thigh_venting_backing_{tag}", f"thigh_inner_bar_{tag}1", f"thigh_inner_bar_{tag}2",
             f"thigh_side_{tag}", f"thigh_side_plate_{tag}", f"thigh_side_bolt_a_{tag}",
             f"thigh_side_bolt_b_{tag}", f"thigh_side_vent_backing_{tag}", f"thigh_side_vent_bar_{tag}",

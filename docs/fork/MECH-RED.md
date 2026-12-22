@@ -6659,6 +6659,15 @@ unchanged.
   29 env). Preview equals rigged rest (`ee5691f2…27af8546`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 573 — thigh plate bolts (v0.586)
+
+- Detail pass: two steel bolts per side on the upper corners of the thigh plates at
+  x=±0.15, z=1.86, y=-0.405. They are in the thigh joint carries and pick up the thigh X
+  widening. Four new parts.
+- Model **1230 parts**; rig **16 joints, 1229 driven**; `desert.pipe` **1258** (1229 mech +
+  29 env). Preview equals rigged rest (`351b157c…9991b568`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
