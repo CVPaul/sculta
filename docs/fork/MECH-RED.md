@@ -6299,6 +6299,17 @@ unchanged.
   29 env). Preview equals rigged rest (`85dd3b8d…81ce76e3`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 537 — steel finger and thumb segments (v0.550)
+
+- Material pass: the free and gripping hand's `finger_upper/lower/tip`, `thumb`, `thumb_tip`,
+  `finger_grip`, `thumb_grip`, `finger_grip_wrap` and `finger_trigger` segments change from
+  dark `frame` to bright `steel`. The palm stays dark and the red armor plates stay red, so
+  the fingers now read as separate metal digits like the concept instead of a dark mass.
+  No geometry change.
+- Model **1176 parts**; rig **16 joints, 1175 driven**; `desert.pipe` **1204** (1175 mech +
+  29 env). Preview equals rigged rest (`6bcda2f8…ee269eb1`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
