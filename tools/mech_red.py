@@ -860,8 +860,6 @@ def build():
         ], 0.014, "steel"))
         lip_pts = [(-0.17, -0.075), (0.13, -0.085), (0.19, 0.015), (0.12, 0.080),
                    (-0.14, 0.075), (-0.20, 0.015)]
-        add(plate_xz("pad_lip_" + tag, mirrored(lip_pts, side), 0.10, (1.16 * side, -0.31, 3.53), "red_dark", 0.03,
-                      cutouts=[(0.14, 0.16, 0.20, 0.115 * side, -0.01, 0.0)]))
         add(bevel_box("pad_lip_slot_" + tag, (0.18, 0.03, 0.035), (1.16 * side, -0.375, 3.52), 0.008, "frame"))
         add(bevel_box("pad_rim_" + tag, (0.07, 0.40, 0.30), (1.45 * side, 0.0, 3.68), 0.03, "red_dark"))
         add(cyl("pad_rim_bolt_a_" + tag, 0.02, 0.02, (1.49 * side, 0.0, 3.60), "x", "steel", segs=14))

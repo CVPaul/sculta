@@ -363,8 +363,6 @@
         "pad_inner_backing_r",
         "pad_inner_hose_l",
         "pad_inner_hose_r",
-        "pad_lip_l",
-        "pad_lip_r",
         "pad_lip_slot_l",
         "pad_lip_slot_r",
         "pad_lower_backing_l",
