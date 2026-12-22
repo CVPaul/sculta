@@ -464,6 +464,8 @@
         "pad_top_slat_a_r",
         "pad_top_slat_b_l",
         "pad_top_slat_b_r",
+        "pad_top_slat_c_l",
+        "pad_top_slat_c_r",
         "pad_top_vent_backing_l",
         "pad_top_vent_backing_r",
         "pad_upper_vent_backing_l",

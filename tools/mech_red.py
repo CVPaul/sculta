@@ -895,13 +895,14 @@ def build():
         add(bevel_box("pad_bay_inner_wall_bar_b_" + tag, (0.012, 0.10, 0.02), (1.38 * side, -0.28, 3.44), 0.004, "steel"))
 
 
-        add(bevel_box("pad_top_vent_backing_" + tag, (0.18, 0.05, 0.06), (1.16 * side, -0.34, 3.84), 0.01, "frame"))
+        add(bevel_box("pad_top_vent_backing_" + tag, (0.22, 0.05, 0.09), (1.16 * side, -0.34, 3.84), 0.01, "frame"))
         add(bevel_box("pad_inner_backing_" + tag, (0.10, 0.06, 0.11), (1.27 * side, -0.30, 3.54), 0.01, "frame"))
         add(tube("pad_inner_hose_" + tag, [
             (1.24 * side, -0.36, 3.55), (1.29 * side, -0.37, 3.54), (1.34 * side, -0.37, 3.53),
         ], 0.014, "steel"))
-        add(bevel_box("pad_top_slat_a_" + tag, (0.14, 0.015, 0.012), (1.16 * side, -0.46, 3.855), 0.004, "steel"))
-        add(bevel_box("pad_top_slat_b_" + tag, (0.14, 0.015, 0.012), (1.16 * side, -0.46, 3.825), 0.004, "steel"))
+        add(bevel_box("pad_top_slat_a_" + tag, (0.18, 0.015, 0.012), (1.16 * side, -0.46, 3.855), 0.004, "steel"))
+        add(bevel_box("pad_top_slat_b_" + tag, (0.18, 0.015, 0.012), (1.16 * side, -0.46, 3.820), 0.004, "steel"))
+        add(bevel_box("pad_top_slat_c_" + tag, (0.18, 0.015, 0.012), (1.16 * side, -0.46, 3.890), 0.004, "steel"))
         pad_plate_pts = [
             (-0.16, -0.13), (0.14, -0.15), (0.19, -0.02), (0.14, 0.14),
             (-0.10, 0.15), (-0.18, 0.05),
@@ -1775,7 +1776,7 @@ def rig(part_names, pose_test=False):
             f"pad_bay_lower_bar_{tag}", f"pad_bay_inner_floor_{tag}", f"pad_bay_inner_wall_{tag}",
             f"pad_bay_inner_wall_backing_{tag}", f"pad_bay_inner_wall_bar_a_{tag}", f"pad_bay_inner_wall_bar_b_{tag}",
             f"pad_bay_trim_top_{tag}", f"pad_bay_trim_bottom_{tag}",
-            f"pad_top_vent_backing_{tag}", f"pad_top_slat_a_{tag}", f"pad_top_slat_b_{tag}",
+            f"pad_top_vent_backing_{tag}", f"pad_top_slat_a_{tag}", f"pad_top_slat_b_{tag}", f"pad_top_slat_c_{tag}",
             f"pad_lip_{tag}", f"pad_lip_slot_{tag}", f"pad_frame_{tag}",
             f"pad_vent_{tag}", f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"pad_slat_c_{tag}",
             f"pad_vent_bolt_a_{tag}", f"pad_vent_bolt_b_{tag}", f"pad_vent_bolt_c_{tag}",

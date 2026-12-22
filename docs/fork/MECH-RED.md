@@ -6880,6 +6880,15 @@ unchanged.
   29 env). Rest/preview still `08b60ed8…f926424c`; hero pose changed. Strict eval and
   full views exit 0. Not 1:1; goal active.
 
+## Round 597 — larger pad-top vent (v0.610)
+
+- Detail pass: `pad_top_vent_backing_*` 0.18×0.05×0.06 → 0.22×0.05×0.09; slats lengthened
+  0.14→0.18 and a third slat added at z=3.890, with the two existing at 3.855/3.820. The
+  pad-top opening now reads bigger like the concept's deep shoulder vents. Two new parts.
+- Model **1291 parts**; rig **16 joints, 1290 driven**; `desert.pipe` **1319** (1290 mech +
+  29 env). Preview equals rigged rest (`2c5a83f6…40dbe5`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
