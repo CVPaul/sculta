@@ -6898,6 +6898,15 @@ unchanged.
   29 env). Preview equals rigged rest (`71a490fd…c93fe6c`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 599 — angle the thigh front plates (v0.612)
+
+- Shape pass: the thigh front plate, hex layer, seams and their bolts get a 3° yaw about
+  a vertical axis at the inner thigh edge (x=±0.27), outer edge swept back. The thigh
+  armor wraps the leg more like the concept's rounded shells. No count change.
+- Model **1291 parts**; rig **16 joints, 1290 driven**; `desert.pipe` **1319** (1290 mech +
+  29 env). Preview equals rigged rest (`21dbcfea…6f1f980b`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
