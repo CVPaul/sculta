@@ -6733,6 +6733,15 @@ unchanged.
   29 env). Preview equals rigged rest (`d6f68cfa…975a0ead6`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 581 — abdomen side bolts (v0.594)
+
+- Detail pass: two steel bolts per side on the outer face of the abdominal side plates
+  at x=±0.57, y=-0.08/0.04, z=2.76 (x-axis cylinders). They are in the chest scale group
+  and root-carried. Four new parts.
+- Model **1256 parts**; rig **16 joints, 1255 driven**; `desert.pipe` **1284** (1255 mech +
+  29 env). Preview equals rigged rest (`8d9b62d4…7d5102a6`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

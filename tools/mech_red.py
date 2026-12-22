@@ -409,6 +409,8 @@ def build():
     add(bevel_box("ab_spine", (0.08, 0.05, 0.34), (0, -0.385, 2.70), 0.015, "steel"))
     for side, tag in ((1, "r"), (-1, "l")):
         add(bevel_box("ab_side_" + tag, (0.10, 0.26, 0.32), (0.52 * side, -0.02, 2.76), 0.03, "red"))
+        add(cyl("ab_side_bolt_a_" + tag, 0.014, 0.016, (0.57 * side, -0.08, 2.76), "x", "steel", segs=14))
+        add(cyl("ab_side_bolt_b_" + tag, 0.014, 0.016, (0.57 * side, 0.04, 2.76), "x", "steel", segs=14))
         add(cyl("ab_piston_" + tag, 0.035, 0.40, (0.43 * side, -0.22, 2.60), "z", "steel", segs=16))
         add(cyl("ab_piston_collar_a_" + tag, 0.060, 0.07, (0.43 * side, -0.22, 2.43), "z", "frame", segs=20))
         add(cyl("ab_piston_collar_b_" + tag, 0.060, 0.07, (0.43 * side, -0.22, 2.77), "z", "frame", segs=20))
