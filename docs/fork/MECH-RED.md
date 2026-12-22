@@ -7202,6 +7202,15 @@ unchanged.
   29 env). Geometry unchanged; preview equals rigged rest (`e85a6282…2e036b5a`); strict
   eval and full views exit 0. Not 1:1; goal active.
 
+## Round 632 — deeper pec V (v0.645)
+
+- Shape pass: pectoral yaw 4° → 6° about the inner edge (x=±0.07). The outer edges
+  recede more, deepening the V-shaped chest front; the ports, glow strips and bolts
+  rotate with the plates. No count change.
+- Model **1305 parts**; rig **16 joints, 1304 driven**; `desert.pipe` **1333** (1304 mech +
+  29 env). Preview equals rigged rest (`f3b6b918…d520caa92`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
