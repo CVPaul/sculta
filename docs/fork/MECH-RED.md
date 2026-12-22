@@ -6687,6 +6687,16 @@ unchanged.
   29 env). Preview equals rigged rest (`bd54a260…a715d2d3`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 576 — taper the bicep front plates (v0.589)
+
+- Shape pass: the `upper_front_plate_*` box becomes a six-sided `plate_xz` — 0.26 wide
+  at the top, 0.28 at mid, 0.20 at the elbow end, 0.30 tall, 0.08 thick — with the same
+  0.03 bevel and front plane at y=-0.24. The black vent slots remain. One part replaced
+  per side; no count change.
+- Model **1240 parts**; rig **16 joints, 1239 driven**; `desert.pipe` **1268** (1239 mech +
+  29 env). Preview equals rigged rest (`71fc3531…a32c81ae`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

@@ -970,7 +970,9 @@ def build():
         add(bevel_box("upper_outer_plate_" + tag, (0.04, 0.28, 0.36), (1.38 * side, -0.02, 3.07), 0.015, "red_dark",
                       cutouts=[(0.12, 0.10, 0.14, 0.0, 0.0, 0.0)]))
         add(bevel_box("upper_outer_backing_" + tag, (0.03, 0.12, 0.16), (1.35 * side, -0.02, 3.07), 0.006, "frame"))
-        add(bevel_box("upper_front_plate_" + tag, (0.26, 0.08, 0.30), (1.10 * side, -0.24, 3.13), 0.03, "red"))
+        upper_front_plate_pts = [(-0.10, -0.15), (0.10, -0.15), (0.14, 0.02),
+                                 (0.13, 0.15), (-0.13, 0.15), (-0.14, 0.02)]
+        add(plate_xz("upper_front_plate_" + tag, upper_front_plate_pts, 0.08, (1.10 * side, -0.24, 3.13), "red", 0.03))
         add(bevel_box("upper_front_vent_a_" + tag, (0.035, 0.02, 0.14), (0.97 * side, -0.285, 3.14), 0.006, "black"))
         add(bevel_box("upper_front_vent_b_" + tag, (0.035, 0.02, 0.14), (1.23 * side, -0.285, 3.14), 0.006, "black"))
         add(bevel_box("upper_outer_bar_" + tag, (0.015, 0.08, 0.02), (1.41 * side, -0.02, 3.07), 0.004, "steel"))
