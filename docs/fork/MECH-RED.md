@@ -6289,6 +6289,16 @@ unchanged.
   29 env). Preview equals rigged rest (`3244fceb…38ecf790`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 536 — tilt the shoulder pads out to 26° (v0.549)
+
+- Proportion pass: shoulder pad roll 20°→26° about the shoulder pivot. The outer edge
+  drops and the inner edge lifts, giving the caps a more cape-like outward slope like the
+  concept. Pad hardware rolls with them; the 0.15 lift, 5% X narrowing and rounded
+  sections are unchanged. No new parts.
+- Model **1176 parts**; rig **16 joints, 1175 driven**; `desert.pipe` **1204** (1175 mech +
+  29 env). Preview equals rigged rest (`85dd3b8d…81ce76e3`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
