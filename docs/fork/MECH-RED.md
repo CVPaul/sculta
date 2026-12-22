@@ -6310,6 +6310,16 @@ unchanged.
   29 env). Preview equals rigged rest (`6bcda2f8…ee269eb1`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 538 — thicken the upper arms (v0.551)
+
+- Proportion pass: every `upper_*` and `bicep_*` part scales X/Y 1.08 about the upper-arm
+  axis (x=±1.08, side from the `_l/_r` suffix), after the existing arm stretch. The bicep
+  plates, cuffs, vents, hoses and bins all grow together; the elbow ball, forearm and pad
+  are untouched, so the arm reads thicker between shoulder and elbow. No new parts.
+- Model **1176 parts**; rig **16 joints, 1175 driven**; `desert.pipe` **1204** (1175 mech +
+  29 env). Preview equals rigged rest (`7ffe3051…a2937063`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
