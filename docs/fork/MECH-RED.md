@@ -6742,6 +6742,15 @@ unchanged.
   29 env). Preview equals rigged rest (`8d9b62d4…7d5102a6`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 582 — shoulder vent corner bolts (v0.595)
+
+- Detail pass: four steel bolts per pad at the corners of the front vent — x=1.22/1.38,
+  z=3.60/3.76, y=-0.485 (pre-pad-transform). They are in the pad carries and follow the
+  roll/lift. Eight new parts.
+- Model **1264 parts**; rig **16 joints, 1263 driven**; `desert.pipe` **1292** (1263 mech +
+  29 env). Preview equals rigged rest (`cafbc571…f4c4ae6`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
