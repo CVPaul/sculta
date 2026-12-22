@@ -6508,6 +6508,17 @@ unchanged.
   29 env). Preview equals rigged rest (`093dc459…9155a0c4`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 558 — taper the forearm plates (v0.571)
+
+- Shape pass: the big `forearm_plate_*` box becomes a six-sided `plate_xz` outline — 0.42
+  wide at the top, 0.28 at the bottom, 0.52 tall — keeping the three vertical through
+  slots (0.035×0.30) and the 0.045 bevel at the same y=-0.40 front plane. The forearms
+  now taper toward the wrist instead of ending in a square slab. One part replaced per side,
+  count unchanged.
+- Model **1201 parts**; rig **16 joints, 1200 driven**; `desert.pipe` **1229** (1200 mech +
+  29 env). Preview equals rigged rest (`1b9fbef2…91d37b8d`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
