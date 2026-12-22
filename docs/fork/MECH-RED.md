@@ -6320,6 +6320,16 @@ unchanged.
   29 env). Preview equals rigged rest (`7ffe3051…a2937063`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 539 — slim the rifle barrel and muzzle (v0.552)
+
+- Proportion pass: `gun_barrel_shroud` 0.085→0.075, `gun_barrel` 0.045→0.040,
+  `gun_muzzle` 0.075→0.062 (length 0.14→0.16), the four barrel bands 0.062→0.052 and the
+  muzzle ring 0.080→0.066. The front assembly is more like the concept's slender barrel
+  while the receiver, stock, magazine and red side plates stay. No new parts.
+- Model **1176 parts**; rig **16 joints, 1175 driven**; `desert.pipe` **1204** (1175 mech +
+  29 env). Preview equals rigged rest (`29f94422…8f231e`); strict eval, full views and 2K
+  hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
