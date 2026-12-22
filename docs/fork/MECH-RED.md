@@ -6172,6 +6172,15 @@ unchanged.
   `desert.pipe` **1196** (1167 mech + 29 env). Preview equals rigged rest
   (`ffe30b34…0eea9a42`); strict eval, full views and 2K hero exit 0. Not 1:1; goal active.
 
+## Round 524 — dark-red faceplate (v0.537)
+
+- Material pass: `faceplate` changed from `frame` to `red_dark`, so the face reads as a red
+  mask with black eye sockets, mouth vent and chin vent instead of one large dark block.
+  Geometry and all other head parts unchanged; no new parts.
+- Model **1168 parts**; rig **16 joints, 1167 driven**; `desert.pipe` **1196** (1167 mech +
+  29 env). Preview equals rigged rest (`b145b4d2…3a4722c1`); strict eval, full views and 2K
+  hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

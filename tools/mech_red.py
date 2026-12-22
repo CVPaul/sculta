@@ -693,7 +693,7 @@ def build():
         (4.33, 0.18, 0.20, 0.00),
         (4.39, 0.12, 0.14, 0.00),
     ], (0, -0.015, 0), "red", power=3.6, n=24, segs=64, smooth=42))
-    add(bevel_box("faceplate", (0.33, 0.14, 0.16), (0, -0.215, 4.13), 0.045, "frame"))
+    add(bevel_box("faceplate", (0.33, 0.14, 0.16), (0, -0.215, 4.13), 0.045, "red_dark"))
     add(bevel_box("head_rear_plate", (0.26, 0.06, 0.16), (0, 0.20, 4.14), 0.02, "red_dark",
                   cutouts=[(0.14, 0.10, 0.06, 0.0, 0.0, 0.0)]))
     add(bevel_box("head_rear_backing", (0.14, 0.04, 0.07), (0, 0.17, 4.14), 0.008, "frame"))
