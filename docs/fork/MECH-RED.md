@@ -6843,6 +6843,15 @@ unchanged.
   29 env). Preview equals rigged rest (`d28a1558…6408fc24`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 593 — knee-guard top bolts (v0.606)
+
+- Detail pass: one steel bolt per knee guard at the upper centre, x=shin axis, y=-0.36,
+  z=1.58. The knee guard now has its two side bolts plus a top fastener. Two new parts,
+  in the shin joint carries.
+- Model **1287 parts**; rig **16 joints, 1286 driven**; `desert.pipe` **1315** (1286 mech +
+  29 env). Preview equals rigged rest (`e1447c75…f43b3c78`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

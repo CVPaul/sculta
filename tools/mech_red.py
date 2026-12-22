@@ -1272,6 +1272,7 @@ def build():
                       cutouts=[(0.10, 0.12, 0.30, 0.0, 0.03, 0.0)]))
         add(bolt("knee_guard_bolt_a_" + tag, x - 0.13, -0.36, 1.30, r=0.014, h=0.014))
         add(bolt("knee_guard_bolt_b_" + tag, x + 0.13, -0.36, 1.30, r=0.014, h=0.014))
+        add(bolt("knee_guard_top_bolt_" + tag, x, -0.36, 1.58, r=0.014, h=0.014))
         add(bevel_box("knee_venting_backing_" + tag, (0.12, 0.06, 0.14), (x, -0.15, 1.33), 0.01, "frame"))
         add(bevel_box("knee_inner_bar_" + tag, (0.016, 0.02, 0.10), (x, -0.275, 1.33), 0.004, "steel"))
         add(bevel_box("knee_cuff_top_" + tag, (0.34, 0.08, 0.07), (x, -0.36, 1.56), 0.02, "red_dark"))
@@ -1868,6 +1869,7 @@ def rig(part_names, pose_test=False):
         ]
         shin = [
             f"knee_ball_{tag}", f"knee_guard_{tag}", f"knee_guard_bolt_a_{tag}", f"knee_guard_bolt_b_{tag}",
+            f"knee_guard_top_bolt_{tag}",
             f"knee_venting_backing_{tag}", f"knee_inner_bar_{tag}", f"knee_side_plate_{tag}", f"knee_trim_{tag}",
             f"knee_rear_plate_{tag}", f"knee_rear_bar_{tag}",
             f"knee_cuff_top_{tag}", f"knee_cuff_bolt_a_{tag}", f"knee_cuff_bolt_b_{tag}",
