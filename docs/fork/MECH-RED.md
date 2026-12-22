@@ -6077,6 +6077,14 @@ unchanged.
   1:1. Known gaps: hand/palm, face/helmet sculpt, shoulder-pad wedge, panel-line density,
   pelvis/abdomen simplification, procedural sky/ground. Do not mark complete.
 
+## Round 513 — thigh/shin shells widened 4% (v0.526)
+
+- New window (goal resumed after the 512-round limit). Proportion pass: thigh and shin shells
+  X scale 1.00→1.04 about each leg centre; no new parts.
+- Model **1170 parts**; rig **16 joints, 1169 driven**; `desert.pipe` **1198**. Preview equals
+  rigged rest (`644976a8…e613938`); strict eval, full view script and 2K hero exit 0. Legs read
+  stockier against the torso; knee/ankle joins still seat. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
