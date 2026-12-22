@@ -6085,6 +6085,14 @@ unchanged.
   rigged rest (`644976a8…e613938`); strict eval, full view script and 2K hero exit 0. Legs read
   stockier against the torso; knee/ankle joins still seat. Not 1:1; goal active.
 
+## Round 514 — main pauldron cap flattened/hardened (v0.527)
+
+- Shape pass: main `pauldron_*` cap `h_bump` 0.10→0.06 and power 3.6→4.0; top cap, outer shell,
+  vents and latch hardware unchanged. No new parts.
+- Model **1170 parts**; rig **16 joints, 1169 driven**; `desert.pipe` **1198**. Preview equals
+  rigged rest (`811f346d…e3650cb0a`); strict eval, full views and 2K hero exit 0. Pads read
+  flatter and more plate-like against the collar. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
