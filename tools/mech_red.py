@@ -1142,15 +1142,15 @@ def build():
         else:
             for j, yo in enumerate((-0.08, -0.02, 0.04, 0.10), start=1):
                 add(bevel_box(f"finger_grip_{tag}{j}", (0.08, 0.075, 0.08), (1.10 * side, -0.42 + yo, 1.77), 0.02, "steel"))
-                add(bevel_box(f"finger_grip_armor_{tag}{j}", (0.07, 0.02, 0.065), (1.10 * side, -0.468 + yo, 1.77), 0.008, "red_dark"))
+                add(bevel_box(f"finger_grip_armor_{tag}{j}", (0.07, 0.02, 0.065), (1.10 * side, -0.468 + yo, 1.77), 0.008, "red"))
             add(bevel_box("thumb_grip_" + tag, (0.08, 0.07, 0.14), (0.99 * side, -0.46, 1.77), 0.02, "steel"))
-            add(bevel_box("thumb_grip_armor_" + tag, (0.06, 0.02, 0.10), (0.99 * side, -0.505, 1.77), 0.01, "red_dark"))
+            add(bevel_box("thumb_grip_armor_" + tag, (0.06, 0.02, 0.10), (0.99 * side, -0.505, 1.77), 0.01, "red"))
             for j, yo in enumerate((-0.08, -0.02, 0.04, 0.10), start=1):
                 add(bevel_box(f"finger_grip_wrap_{tag}{j}", (0.08, 0.05, 0.04), (1.22 * side, -0.44 + yo, 1.71), 0.015, "steel"))
-                add(bevel_box(f"finger_grip_wrap_armor_{tag}{j}", (0.065, 0.02, 0.03), (1.22 * side, -0.475 + yo, 1.71), 0.008, "red_dark"))
+                add(bevel_box(f"finger_grip_wrap_armor_{tag}{j}", (0.065, 0.02, 0.03), (1.22 * side, -0.475 + yo, 1.71), 0.008, "red"))
                 add(cyl(f"grip_finger_joint_{tag}{j}", 0.022, 0.045, (1.17 * side, -0.41 + yo, 1.73), "x", "steel", segs=14))
             add(bevel_box("finger_trigger_" + tag, (0.08, 0.04, 0.04), (1.28 * side, -0.44, 1.68), 0.012, "steel"))
-            add(bevel_box("finger_trigger_armor_" + tag, (0.06, 0.018, 0.025), (1.28 * side, -0.465, 1.68), 0.006, "red_dark"))
+            add(bevel_box("finger_trigger_armor_" + tag, (0.06, 0.018, 0.025), (1.28 * side, -0.465, 1.68), 0.006, "red"))
             add(bevel_box("gun_forearm_mount_" + tag, (0.14, 0.18, 0.12), (1.20 * side, -0.18, 1.92), 0.02, "frame"))
             add(cyl("gun_forearm_mount_bolt_" + tag, 0.022, 0.05, (1.20 * side, -0.28, 1.92), "y", "steel", segs=14))
             add(cyl("trigger_finger_joint_" + tag, 0.022, 0.045, (1.22 * side, -0.44, 1.70), "x", "steel", segs=14))

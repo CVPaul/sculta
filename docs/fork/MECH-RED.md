@@ -7073,6 +7073,15 @@ unchanged.
   29 env). Preview equals rigged rest (`1d556275…f12fa97cd7`); strict eval and full views
   exit 0. Not 1:1; goal active.
 
+## Round 618 — red-paint gun-hand armor (v0.631)
+
+- Material pass: left/gun-hand grip armor, thumb guard, wrap armor and trigger guard
+  switch from red_dark to the primary red paint. Both hands now share the same red armor
+  treatment. No count change.
+- Model **1299 parts**; rig **16 joints, 1298 driven**; `desert.pipe` **1327** (1298 mech +
+  29 env). Preview equals rigged rest (`2b052f10…f99397b5`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
