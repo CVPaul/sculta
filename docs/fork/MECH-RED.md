@@ -6181,6 +6181,16 @@ unchanged.
   29 env). Preview equals rigged rest (`b145b4d2…3a4722c1`); strict eval, full views and 2K
   hero exit 0. Not 1:1; goal active.
 
+## Round 525 — clean up red paint wear density (v0.538)
+
+- Surface pass in `red_wear.py`: chip clusters 24→18, scattered chips 240→150, scuffs
+  75→60, scratches 250→180, specks 520→380. Chipped-metal base 0.45→0.36 grey, chip
+  roughness 0.32→0.40 and chip metallic 0.74→0.62, so bare-metal spots stop reading as
+  white dots under the key lights. No geometry change.
+- Model **1168 parts**; rig **16 joints, 1167 driven**; `desert.pipe` **1196** (1167 mech +
+  29 env). Preview equals rigged rest (`6f2c43c1…5bd624`); strict eval, full views and 2K
+  hero exit 0. Red panels read cleaner with wear still present. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

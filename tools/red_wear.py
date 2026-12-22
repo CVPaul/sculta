@@ -50,7 +50,7 @@ def main():
     # ---- paint chips: clustered scuffs plus scattered spots --------------------
     chips = tile_mask()
     dc = ImageDraw.Draw(chips)
-    clusters = [(RNG.uniform(0, W), RNG.uniform(0, W), RNG.integers(5, 14)) for _ in range(24)]
+    clusters = [(RNG.uniform(0, W), RNG.uniform(0, W), RNG.integers(5, 14)) for _ in range(18)]
 
     def chip(x, y, rx, ry):
         def one(d, cx, cy):
@@ -64,10 +64,10 @@ def main():
             cy = (gy + RNG.normal(0, 0.055 * W)) % W
             rx = RNG.uniform(1.2, 6.5)
             chip(cx, cy, rx, rx * RNG.uniform(0.25, 0.9))
-    for _ in range(240):
+    for _ in range(150):
         rx = RNG.uniform(0.8, 3.8)
         chip(RNG.uniform(0, W), RNG.uniform(0, W), rx, rx * RNG.uniform(0.3, 1.0))
-    for _ in range(75):
+    for _ in range(60):
         x, y = RNG.uniform(0, W), RNG.uniform(0, W)
         angle = RNG.uniform(0, math.pi)
         length = RNG.uniform(5, 18)
@@ -83,7 +83,7 @@ def main():
     # ---- scratches and gouges ---------------------------------------------------
     scratches = tile_mask()
     ds = ImageDraw.Draw(scratches)
-    for i in range(250):
+    for i in range(180):
         x, y = RNG.uniform(0, W), RNG.uniform(0, W)
         angle = RNG.uniform(0, np.pi)
         length = RNG.uniform(10, 150) * (0.35 if i < 60 else 1.0)
@@ -99,7 +99,7 @@ def main():
 
     specks = tile_mask()
     dp = ImageDraw.Draw(specks)
-    for _ in range(520):
+    for _ in range(380):
         x, y = RNG.uniform(0, W), RNG.uniform(0, W)
         r = RNG.uniform(0.4, 1.6)
 
@@ -129,7 +129,7 @@ def main():
     colour += np.array([0.030, 0.018, 0.009])[None, None, :] * grime[..., None]
     colour *= 1.0 - 0.35 * speck[..., None]
 
-    metal = np.array([0.45, 0.46, 0.48])[None, None, :] + 0.04 * fine[..., None]
+    metal = np.array([0.36, 0.37, 0.39])[None, None, :] + 0.04 * fine[..., None]
     chip_alpha = np.clip(chip * 1.25, 0.0, 1.0)
     colour = colour * (1.0 - chip_alpha[..., None]) + metal * chip_alpha[..., None]
     colour *= 1.0 - 0.26 * chip_edge[..., None]
@@ -146,13 +146,13 @@ def main():
     # ---- ORM: roughness in G, metallic in B -------------------------------------
     roughness = 0.56 + 0.05 * large + 0.03 * mid + 0.02 * fine
     roughness += 0.18 * grime + 0.05 * speck
-    roughness = roughness * (1.0 - chip_alpha) + 0.32 * chip_alpha
+    roughness = roughness * (1.0 - chip_alpha) + 0.40 * chip_alpha
     roughness = roughness * (1.0 - scratch_alpha) + 0.32 * scratch_alpha
     roughness += 0.05 * chip_edge
     roughness = np.clip(roughness, 0.20, 0.90)
 
     metallic = 0.16 + 0.035 * large + 0.025 * mid - 0.08 * grime
-    metallic = metallic * (1.0 - chip_alpha) + 0.74 * chip_alpha
+    metallic = metallic * (1.0 - chip_alpha) + 0.62 * chip_alpha
     metallic = metallic * (1.0 - scratch_alpha) + 0.58 * scratch_alpha
     metallic = np.clip(metallic, 0.0, 0.92)
 
