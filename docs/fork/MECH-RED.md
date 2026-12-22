@@ -6991,6 +6991,15 @@ unchanged.
   29 env). Preview equals rigged rest (`755296ee…f07b27db3`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 609 — red wrist guards (v0.622)
+
+- Material pass: `wrist_guard_*` switches from red_dark to the primary red paint, so the
+  forearm cuff joins the red hand guard and finger armor; the wrist ring stays dark for
+  contrast. No count change.
+- Model **1295 parts**; rig **16 joints, 1294 driven**; `desert.pipe` **1323** (1294 mech +
+  29 env). Preview equals rigged rest (`32d00ba3…421e061`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

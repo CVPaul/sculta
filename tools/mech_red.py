@@ -1097,7 +1097,7 @@ def build():
         hand_y = -0.18 if side == -1 else -0.03
         wrist_y = -0.05 if side == -1 else -0.03
         add(cyl("wrist_" + tag, 0.14, 0.08, (1.10 * side, wrist_y, 1.92), "z", "frame"))
-        add(bevel_box("wrist_guard_" + tag, (0.30, 0.30, 0.09), (1.10 * side, wrist_y, 1.94), 0.04, "red_dark"))
+        add(bevel_box("wrist_guard_" + tag, (0.30, 0.30, 0.09), (1.10 * side, wrist_y, 1.94), 0.04, "red"))
         add(torus("wrist_ring_" + tag, 0.145, 0.022, (1.10 * side, wrist_y, 1.96), "red_dark", axis="z", segs=32, rings=14))
         add(cyl("wrist_guard_bolt_" + tag, 0.020, 0.018, (1.10 * side, wrist_y - 0.16, 1.94), "y", "steel", segs=12))
         add(cyl("wrist_hinge_out_" + tag, 0.07, 0.04, (1.10 * side + 0.16 * side, wrist_y, 1.92), "x", "frame", segs=20))
