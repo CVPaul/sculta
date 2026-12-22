@@ -2136,7 +2136,8 @@ chest_low = extrude2d([(-0.3000,-0.1000), (0.3000,-0.1000), (0.4000,0.1000), (-0
 
 chest_v_plate = extrude2d([(0.0000,-0.2000), (0.1800,0.0600), (0.2200,0.1600), (-0.2200,0.1600), (-0.1800,0.0600)], -0.0300, 0.0300)
   | bevel(all, 0.0250, 2)
-  | mat("chest_v_plate", color=(0.43, 0.085, 0.06), metallic=0.36, roughness=0.52)
+  | unwrap(tile=0.704)
+  | mat("chest_v_plate", color=(0.80, 0.80, 0.80), metallic=0.28, roughness=0.50, texture="sandbox/red_wear.png", orm="sandbox/red_wear_orm.png", normal_map="sandbox/red_wear_normal.png", normal_scale=0.8)
   | rot(90, 0, 0)
   | move(0.0000, -0.5800, 3.1000)
   | scale(1.0, 1, 1)

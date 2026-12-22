@@ -7018,6 +7018,15 @@ unchanged.
   29 env). Preview equals rigged rest (`217de372…96db6c2`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 612 — redder lower-chest V (v0.625)
+
+- Material pass: `chest_v_plate` switches red_dark → red_mid, so the central V reads as
+  part of the red breastplate while its bevel and three bolts keep the shape. No count
+  change.
+- Model **1295 parts**; rig **16 joints, 1294 driven**; `desert.pipe` **1323** (1294 mech +
+  29 env). Preview equals rigged rest (`a5eeccec…c252ba8`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
