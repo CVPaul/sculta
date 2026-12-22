@@ -6678,6 +6678,15 @@ unchanged.
   29 env). Preview equals rigged rest (`82a239b4…34f1416`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 575 — toe ridge bolts (v0.588)
+
+- Detail pass: two small steel bolts per side on top of the toe ridge at x=±0.10 from the
+  foot centre, y=-0.47, z=0.27 (z-axis cylinders). They are in the foot joint carries and
+  get the foot width scaling. Four new parts.
+- Model **1240 parts**; rig **16 joints, 1239 driven**; `desert.pipe` **1268** (1239 mech +
+  29 env). Preview equals rigged rest (`bd54a260…a715d2d3`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
