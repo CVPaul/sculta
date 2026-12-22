@@ -6871,6 +6871,15 @@ unchanged.
   29 env). Preview equals rigged rest (`08b60ed8…f926424c`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 596 — free arm closer to the body (v0.609)
+
+- Pose pass: `upper_arm_r` -12° → -4°. The free arm now hangs under the shoulder
+  instead of out to the side, matching the concept's hand position near the hip. The rest
+  geometry is unchanged; only `mechR-pose.json` changes. No count change.
+- Model **1289 parts**; rig **16 joints, 1288 driven**; `desert.pipe` **1317** (1288 mech +
+  29 env). Rest/preview still `08b60ed8…f926424c`; hero pose changed. Strict eval and
+  full views exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

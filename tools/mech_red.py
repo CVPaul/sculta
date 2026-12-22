@@ -1682,7 +1682,7 @@ POSE_CHANNELS = [
     ("head", 8.0),
     ("hip_roll_r", -10.0),
     ("hip_roll_l", 10.0),
-    ("upper_arm_r", -12.0),
+    ("upper_arm_r", -4.0),
     ("forearm_r", -30.0),
     ("upper_arm_l", -16.0),
     ("forearm_l", -28.0),
