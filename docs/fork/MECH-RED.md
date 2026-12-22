@@ -6380,6 +6380,16 @@ unchanged.
   29 env). Preview equals rigged rest (`530b15c2…d5c806a1`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 545 — white-hot eyes (v0.558)
+
+- Material pass: the two `eye_*` bars switch from `glow` (orange, strength 3.0) to
+  `glow_hot` (yellow-white, strength 6.5) while the chest strips and gun lens keep
+  `glow`. The face now has the concept's hot white slits with a visible bloom halo. No
+  geometry change, no new parts.
+- Model **1187 parts**; rig **16 joints, 1186 driven**; `desert.pipe` **1215** (1186 mech +
+  29 env). Preview equals rigged rest (`9b4a22b6…fb4d5106`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
