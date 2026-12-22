@@ -6798,6 +6798,15 @@ unchanged.
   29 env). Preview equals rigged rest (`c0831f5a…f4a2236`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 588 — widen the shoulder pads (v0.601)
+
+- Proportion pass: the pad group X scale returns from 0.95 to 1.0, keeping the 26° roll,
+  0.15 lift and 2.8 cross-section power. The shoulders read broader and closer to the
+  concept's massive pauldrons; hardware moves with the group. No count change.
+- Model **1279 parts**; rig **16 joints, 1278 driven**; `desert.pipe` **1307** (1278 mech +
+  29 env). Preview equals rigged rest (`06c3659f…d5c45b`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
