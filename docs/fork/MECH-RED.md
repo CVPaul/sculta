@@ -6340,6 +6340,15 @@ unchanged.
   29 env). Preview equals rigged rest (`40546e18…b7523986`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 541 — shrink the mouth and chin vents (v0.554)
+
+- Detail pass: `mouth_vent` 0.22×0.06×0.045 → 0.15×0.05×0.030 (bevel 0.010), `chin_vent`
+  0.12×0.03×0.04 → 0.10×0.03×0.032 (bevel 0.007). The face keeps more red around the
+  mouth and the lower helmet reads as a red jaw instead of a black band. No new parts.
+- Model **1176 parts**; rig **16 joints, 1175 driven**; `desert.pipe` **1204** (1175 mech +
+  29 env). Preview equals rigged rest (`a46f8186…f1566bc9`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
