@@ -7257,6 +7257,16 @@ unchanged.
   29 env). Geometry unchanged; preview equals rigged rest (`41869012…033f7531`); strict
   eval and full views exit 0. Not 1:1; goal active.
 
+## Round 638 — V spine bolt and core test sweep (v0.651)
+
+- Detail pass: one small steel bolt at the centre of the V spine (0, -0.635, 3.12),
+  making a clean left/centre/right row with the two upper V bolts. One new part.
+- QA: `cargo test -p sculta-core --release` is green (11 tests, 0 failures) and the
+  active goal revision is 8/640.
+- Model **1307 parts**; rig **16 joints, 1306 driven**; `desert.pipe` **1335** (1306 mech +
+  29 env). Preview equals rigged rest (`836b3c31…a9669f97`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
