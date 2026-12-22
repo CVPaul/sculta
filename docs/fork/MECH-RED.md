@@ -7009,6 +7009,15 @@ unchanged.
   29 env). Preview equals rigged rest (`b5bce703…da8cd90c`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 611 — brighter pad top caps (v0.624)
+
+- Material pass: the `pad_top_*` overlay switches from red_dark to red_mid, bringing the
+  shoulder-pad crowns up to the concept's bright red while the outer shell and wheel
+  hardware keep their edges. No count change.
+- Model **1295 parts**; rig **16 joints, 1294 driven**; `desert.pipe` **1323** (1294 mech +
+  29 env). Preview equals rigged rest (`217de372…96db6c2`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
