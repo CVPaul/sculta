@@ -1317,6 +1317,10 @@ def build():
                       cutouts=[(0.10, 0.20, 0.06, 0.0, 0.0, 0.0)]))
 
         add(bevel_box("ankle_window_bar_" + tag, (0.08, 0.02, 0.012), (0.54 * side, -0.22, 0.26), 0.004, "steel"))
+        add(bevel_box("ankle_front_plate_" + tag, (0.30, 0.10, 0.20), (0.54 * side, -0.31, 0.45), 0.03, "red_dark"))
+        add(bevel_box("ankle_front_trim_" + tag, (0.26, 0.03, 0.03), (0.54 * side, -0.365, 0.50), 0.01, "red"))
+        add(bolt("ankle_front_bolt_a_" + tag, 0.54 * side - 0.10, -0.38, 0.42, r=0.012, h=0.014))
+        add(bolt("ankle_front_bolt_b_" + tag, 0.54 * side + 0.10, -0.38, 0.42, r=0.012, h=0.014))
         add(bevel_box("ankle_guard_trim_" + tag, (0.30, 0.04, 0.025), (0.54 * side, -0.10, 0.36), 0.006, "red_dark"))
         add(cyl("ankle_hinge_out_" + tag, 0.10, 0.05, (0.74 * side, 0.0, 0.32), "x", "frame", segs=20))
         add(cyl("ankle_hinge_in_" + tag, 0.10, 0.05, (0.34 * side, 0.0, 0.32), "x", "frame", segs=20))
@@ -1824,6 +1828,8 @@ def rig(part_names, pose_test=False):
         ]
         ankle = [
             f"ankle_guard_{tag}", f"ankle_window_bar_{tag}", f"ankle_guard_trim_{tag}",
+            f"ankle_front_plate_{tag}", f"ankle_front_trim_{tag}",
+            f"ankle_front_bolt_a_{tag}", f"ankle_front_bolt_b_{tag}",
             f"ankle_hinge_out_{tag}", f"ankle_hinge_in_{tag}", f"ankle_hinge_bolt_{tag}",
             f"ankle_hinge_bolt_in_{tag}", f"ankle_hinge_ring_out_{tag}", f"ankle_hinge_ring_in_{tag}",
         ]

@@ -6539,6 +6539,16 @@ unchanged.
   29 env). Preview equals rigged rest (`d3cd42ce…002bc103`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 561 — front ankle transition plates (v0.574)
+
+- Structure pass: new `ankle_front_plate_*` (0.30×0.10×0.20, red_dark) spans the front
+  between the shin plates and boot tops at z=0.35–0.55, with a `ankle_front_trim_*` red
+  strip and two steel bolts. The pieces join the ankle joint's carries so they follow
+  foot roll; eight new parts, no change to other leg armor.
+- Model **1209 parts**; rig **16 joints, 1208 driven**; `desert.pipe` **1237** (1208 mech +
+  29 env). Preview equals rigged rest (`4d5aaa70…4caad3eb`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
