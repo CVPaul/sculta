@@ -6144,6 +6144,15 @@ unchanged.
   29 env). Preview equals rigged rest (`fa37cf87…ec03e82e`); strict eval, full views and 2K
   hero exit 0. Right pad hardware sits flush again; no floating pieces. Not 1:1; goal active.
 
+## Round 521 — lower the helmet crest and roof block (v0.534)
+
+- Detail pass: `crest_ridge` 0.32×0.10 → 0.30×0.055, dropped to z=4.38; `crest_base` height
+  0.10 → 0.08, dropped to z=4.29. The top fin that made the head read as a horned cap is gone
+  and the helmet dome is the highest point. Head scale, tilt, face and all other parts unchanged.
+- Model **1168 parts**; rig **16 joints, 1167 driven**; `desert.pipe` **1196** (1167 mech +
+  29 env). Preview equals rigged rest (`f4123d3d…d3786125`); strict eval, full views and 2K
+  hero exit 0. Helmet top reads rounder. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

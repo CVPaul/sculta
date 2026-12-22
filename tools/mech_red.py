@@ -729,14 +729,14 @@ def build():
 
 
 
-    add(bevel_box("crest_ridge", (0.05, 0.32, 0.10), (0, -0.01, 4.42), 0.012, "red_dark"))
+    add(bevel_box("crest_ridge", (0.06, 0.30, 0.055), (0, -0.01, 4.38), 0.012, "red_dark"))
 
 
 
     add(bevel_box("mouth_vent", (0.22, 0.06, 0.045), (0, -0.286, 4.00), 0.012, "black"))
 
 
-    add(bevel_box("crest_base", (0.15, 0.30, 0.10), (0, 0.0, 4.31), 0.03, "red_dark"))
+    add(bevel_box("crest_base", (0.15, 0.30, 0.08), (0, 0.0, 4.29), 0.03, "red_dark"))
     for i in range(head_start, len(parts)):
         name = parts[i].split("=", 1)[0].strip()
         if not name.startswith("neck"):
