@@ -6450,6 +6450,16 @@ unchanged.
   29 env). Preview equals rigged rest (`c9e09433…50c8ad`); strict eval, full views and 2K
   hero exit 0. Not 1:1; goal active.
 
+## Round 552 — shoulder stay and hose transition (v0.565)
+
+- Structure pass: new `shoulder_stay_*` frame block (0.10×0.20×0.36) at x=±0.80, y=0.06,
+  z=3.96 with a red_dark trim and a steel hose running from the shoulder-ball level up to
+  the yoke. It bridges the lower gap between the chest, shoulder ball and the existing
+  upper yoke. Six new parts, root-carried; no change to the pad or arm sets.
+- Model **1195 parts**; rig **16 joints, 1194 driven**; `desert.pipe` **1223** (1194 mech +
+  29 env). Preview equals rigged rest (`1f257fbb…f59d7138`); strict eval, full views and 2K
+  hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

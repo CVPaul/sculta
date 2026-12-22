@@ -940,6 +940,11 @@ def build():
         add(tube("shoulder_yoke_hose_" + tag, [
             (0.42 * side, -0.05, 3.93), (0.62 * side, -0.08, 3.93), (0.82 * side, -0.04, 3.98),
         ], 0.018, "steel"))
+        add(bevel_box("shoulder_stay_" + tag, (0.10, 0.20, 0.36), (0.80 * side, 0.06, 3.96), 0.025, "frame"))
+        add(bevel_box("shoulder_stay_trim_" + tag, (0.11, 0.06, 0.30), (0.80 * side, -0.06, 3.96), 0.01, "red_dark"))
+        add(tube("shoulder_stay_hose_" + tag, [
+            (0.77 * side, -0.12, 3.80), (0.80 * side, -0.14, 4.00), (0.80 * side, -0.10, 4.18),
+        ], 0.018, "steel"))
         add(loft_round("upper_arm_" + tag, [
             (2.82, 0.18, 0.19, 0.00),
             (3.00, 0.24, 0.25, 0.00),
