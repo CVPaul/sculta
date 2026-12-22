@@ -6479,6 +6479,15 @@ unchanged.
   29 env). Preview equals rigged rest (`811ba43d…c305f3b7`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 555 — widen the upper chest grille (v0.568)
+
+- Detail pass: `chest_vent_frame` 0.22×0.12 → 0.28×0.13 at z=3.76, backing 0.17×0.08
+  → 0.22×0.09, and the three steel slats 0.16→0.20 wide. The slatted intake now spans
+  more of the sternum, like the concept's wide upper-chest vent. No new parts.
+- Model **1201 parts**; rig **16 joints, 1200 driven**; `desert.pipe` **1229** (1200 mech +
+  29 env). Preview equals rigged rest (`e46bf0f5…dfecd708b`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
