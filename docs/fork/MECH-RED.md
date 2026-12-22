@@ -6133,6 +6133,14 @@ unchanged.
   + 29 env). Preview equals rigged rest (`8ee97dd8…93266718`); strict eval and full views exit
   0. Shoulder tops read cleaner; no C-ring. Not 1:1; goal active.
 
+## Round 519 — shoulder pad group narrowed 5% in X (v0.532)
+
+- Proportion pass: all pad parts scale X 1.00→0.95 about the shoulder pivot (x=±1.03),
+  reducing total shoulder span while keeping the 20° roll and hardware; no new parts.
+- Model **1168 parts**; rig **16 joints, 1167 driven**; `desert.pipe` **1196** (1167 mech +
+  29 env). Preview equals rigged rest (`93b5f7d9…d4043ca5915`); strict eval, full views and
+  2K hero exit 0. Shoulder silhouette is less broad. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
