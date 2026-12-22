@@ -6251,6 +6251,15 @@ unchanged.
   29 env). Preview equals rigged rest (`2a84859e…d4e4297a`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 532 — thin the helmet top ridge (v0.545)
+
+- Detail pass: `crest_ridge` 0.06×0.30×0.055 → 0.035×0.30×0.030, bevel 0.012→0.010,
+  moved to z=4.385. The raised block on the crown becomes a narrow seam just above the
+  dome; the dome now reads smoother. No new parts.
+- Model **1174 parts**; rig **16 joints, 1173 driven**; `desert.pipe` **1202** (1173 mech +
+  29 env). Preview equals rigged rest (`2e917d66…f77ee5c56`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

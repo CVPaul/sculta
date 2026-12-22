@@ -756,7 +756,7 @@ def build():
 
 
 
-    add(bevel_box("crest_ridge", (0.06, 0.30, 0.055), (0, -0.01, 4.38), 0.012, "red_dark"))
+    add(bevel_box("crest_ridge", (0.035, 0.30, 0.030), (0, -0.01, 4.385), 0.010, "red_dark"))
 
 
 
