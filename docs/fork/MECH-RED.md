@@ -6569,6 +6569,15 @@ unchanged.
   29 env). Preview equals rigged rest (`3a273cab…9f423cd5`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 564 — warm-orange glow strips (v0.577)
+
+- Material pass: `glow` emissive strength 3.0→2.4 (colour/emissive unchanged). The chest
+  bars and core halo sit more orange instead of clipping toward yellow-white; the
+  `glow_hot` eyes still stay white-hot. No geometry change, no new parts.
+- Model **1209 parts**; rig **16 joints, 1208 driven**; `desert.pipe` **1237** (1208 mech +
+  29 env). Preview equals rigged rest (`a638a5da…05b6f41d`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
