@@ -6926,6 +6926,16 @@ unchanged.
   29 env). Preview equals rigged rest (`ffbfd4cc…79bfb8d4c`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 602 — splay the free-hand fingers (v0.615)
+
+- Pose detail: the four right-hand fingers rotate about Y at the palm base
+  (x=1.21, z=1.85) by -8°, -3°, +3°, +8°, so they fan open like the concept's claw.
+  Finger armor, joints and pads all turn together; the thumb and hand guard stay. No
+  count change.
+- Model **1291 parts**; rig **16 joints, 1290 driven**; `desert.pipe` **1319** (1290 mech +
+  29 env). Preview equals rigged rest (`b293c9ff…0fe4c4`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

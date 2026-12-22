@@ -1660,6 +1660,15 @@ def build():
             parts[i] += "\n  | move(0, 0, -2.20)"
             parts[i] += "\n  | scale(1.0, 1, 1.0)"
             parts[i] += "\n  | move(0, 0, 2.20)"
+    finger_splay = {1: -8.0, 2: -3.0, 3: 3.0, 4: 8.0}
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
+        m = re.search(r"_r([1-4])$", name)
+        if m and name.startswith("finger_"):
+            angle = finger_splay[int(m.group(1))]
+            parts[i] += f"\n  | move({v(-1.21)}, 0, {v(-1.85)})"
+            parts[i] += f"\n  | rot(0, {v(angle)}, 0)"
+            parts[i] += f"\n  | move({v(1.21)}, 0, {v(1.85)})"
     return "\n\n".join(parts) + "\n"
 
 
