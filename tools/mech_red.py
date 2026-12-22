@@ -1548,7 +1548,7 @@ def build():
         if name.startswith("thigh_") and name.endswith(("_l", "_r")):
             side = -1 if name.endswith("_l") else 1
             parts[i] += f"\n  | move({v(-0.54 * side)}, 0, 0)"
-            parts[i] += "\n  | scale(1.04, 1, 1)"
+            parts[i] += "\n  | scale(1.08, 1, 1)"
             parts[i] += f"\n  | move({v(0.54 * side)}, 0, 0)"
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()

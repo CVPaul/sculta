@@ -6431,6 +6431,15 @@ unchanged.
   29 env). Preview equals rigged rest (`42d144ba…78fef85c`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 550 — widen the thighs a little more (v0.563)
+
+- Proportion pass: thigh X scale 1.04→1.08 about the thigh axis (x=±0.54). Thigh lofts,
+  front/side/rear plates, vents and bolts all widen together while the knee, shin, hip
+  skirts and pelvis stay. No new parts.
+- Model **1188 parts**; rig **16 joints, 1187 driven**; `desert.pipe` **1216** (1187 mech +
+  29 env). Preview equals rigged rest (`ec408625…622f7113`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
