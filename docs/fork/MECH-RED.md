@@ -6370,6 +6370,16 @@ unchanged.
   29 env). Preview equals rigged rest (`a664a98a…255fb274`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 544 — add the upper chest grille (v0.557)
+
+- Detail pass: new `chest_vent_frame` (0.22×0.04×0.12, frame), `chest_vent_backing`
+  (0.17×0.02×0.08, black) and three `chest_vent_slat_*` bars at z=3.71/3.75/3.79. It sits
+  on the sternum under the chin, giving the reference's black slatted intake above the
+  core. Five new parts; root-carried.
+- Model **1187 parts**; rig **16 joints, 1186 driven**; `desert.pipe` **1215** (1186 mech +
+  29 env). Preview equals rigged rest (`530b15c2…d5c806a1`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
