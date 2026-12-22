@@ -6779,6 +6779,16 @@ unchanged.
   29 env). Preview equals rigged rest (`bdbf050e…24526292`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 586 — lower-chest V plate (v0.599)
+
+- Shape pass: a central `chest_v_plate` (plate_xz, 0.44 wide, 0.36 tall, 0.06 thick,
+  red_dark) at y=-0.58, z=3.10, pointing down to the abdomen. It reads as the lower
+  chest shield under the core and covers the top of the rib gap. One new part, in the
+  chest scale group.
+- Model **1279 parts**; rig **16 joints, 1278 driven**; `desert.pipe` **1307** (1278 mech +
+  29 env). Preview equals rigged rest (`de838509…67be588`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
