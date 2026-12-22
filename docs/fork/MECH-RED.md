@@ -7267,6 +7267,15 @@ unchanged.
   29 env). Preview equals rigged rest (`836b3c31…a9669f97`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 639 — refresh GLB with the V spine bolt (v0.652)
+
+- Deliverable refresh: re-exported `sandbox/mechR.glb` from the current pipe (2.08 s,
+  8,058,284 bytes; includes the V spine bolt). `sculta inspect` reads V=86,560 F=168,572
+  WT=ok. Rebuilt the local `sandbox/mechR-turnaround.png` (2,033,415 bytes).
+- Model **1307 parts**; rig **16 joints, 1306 driven**; `desert.pipe` **1335** (1306 mech +
+  29 env). Geometry unchanged; preview equals rigged rest (`836b3c31…a9669f97`); strict
+  eval and full views exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
