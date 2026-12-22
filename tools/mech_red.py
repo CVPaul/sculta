@@ -1103,6 +1103,7 @@ def build():
         add(torus("wrist_hinge_ring_in_" + tag, 0.050, 0.009, (1.10 * side - 0.182 * side, wrist_y, 1.92), "steel", axis="x", segs=24, rings=10))
         hand_size = (0.33, 0.36, 0.28) if side == 1 else (0.25, 0.30, 0.24)
         add(bevel_box("hand_" + tag, hand_size, (1.10 * side, hand_y, 1.80), 0.04, "steel"))
+        add(bevel_box("hand_guard_" + tag, (0.24, 0.04, 0.16), (1.10 * side, hand_y - 0.20, 1.98), 0.03, "red_dark"))
         if side == 1:
             for j, yo in enumerate((-0.12, -0.04, 0.04, 0.12), start=1):
                 add(bevel_box(f"finger_upper_{tag}{j}", (0.085, 0.06, 0.15), (1.10 * side, -0.03 + yo, 1.68), 0.02, "steel"))
@@ -1815,6 +1816,7 @@ def rig(part_names, pose_test=False):
             f"wrist_hinge_bolt_in_{tag}", f"wrist_hinge_ring_out_{tag}", f"wrist_hinge_ring_in_{tag}",
             f"hand_vent_backing_{tag}", f"hand_vent_bar_{tag}",
             f"wrist_guard_bolt_{tag}", f"hand_{tag}", f"hand_plate_{tag}",
+            f"hand_guard_{tag}",
             f"knuckle_plate_{tag}", f"knuckle_bolt_a_{tag}", f"knuckle_bolt_b_{tag}",
         ]
         if tag == "r":

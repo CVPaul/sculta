@@ -6861,6 +6861,16 @@ unchanged.
   29 env). Preview equals rigged rest (`cf474ade…74f1e2a`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 595 — red hand guards (v0.608)
+
+- Hand pass: a red_dark guard (0.24×0.04×0.16) on the back of each hand at
+  y=hand_y-0.20, z=1.98, leaving the silver fingers and edges. It cuts the large bright
+  palm plate and echoes the concept's red wrist/hand armor. Two new parts, in the forearm
+  carries.
+- Model **1289 parts**; rig **16 joints, 1288 driven**; `desert.pipe` **1317** (1288 mech +
+  29 env). Preview equals rigged rest (`08b60ed8…f926424c`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
