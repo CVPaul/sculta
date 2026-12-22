@@ -6549,6 +6549,16 @@ unchanged.
   29 env). Preview equals rigged rest (`4d5aaa70…4caad3eb`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 562 — taper the upper-arm outer plates (v0.575)
+
+- Shape pass: the upper-arm outer plate becomes a rotated six-sided `plate_xz` — 0.32
+  deep at the top, 0.26 at the bottom, 0.44 tall, 0.14 thick — centered on the old
+  1.29×−0.02×3.07 position with a 0.05 bevel. The plate now narrows toward the elbow in
+  the side profile. One part replaced per side; no count change.
+- Model **1209 parts**; rig **16 joints, 1208 driven**; `desert.pipe` **1237** (1208 mech +
+  29 env). Preview equals rigged rest (`e15a10bc…512de5c5`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
