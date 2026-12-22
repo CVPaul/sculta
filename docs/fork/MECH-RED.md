@@ -6125,14 +6125,6 @@ unchanged.
   + 29 env). Preview equals rigged rest (`8ee97dd8…93266718`); strict eval and full views exit
   0. Shoulder tops read cleaner; no C-ring. Not 1:1; goal active.
 
-## Round 518 — remove raised pad lip hardware (v0.531)
-
-- Detail pass: removed `pad_lip_*` (2 parts, the C/latch ring at the inner pad top); kept the
-  `pad_top` cap and its vents after confirming they float without it. No new parts.
-- Model **1168 parts**; rig **16 joints, 1167 driven parts**; `desert.pipe` **1196** (1167 mech
-  + 29 env). Preview equals rigged rest (`8ee97dd8…93266718`); strict eval and full views exit
-  0. Shoulder tops read cleaner; no C-ring. Not 1:1; goal active.
-
 ## Round 519 — shoulder pad group narrowed 5% in X (v0.532)
 
 - Proportion pass: all pad parts scale X 1.00→0.95 about the shoulder pivot (x=±1.03),
@@ -6140,6 +6132,17 @@ unchanged.
 - Model **1168 parts**; rig **16 joints, 1167 driven**; `desert.pipe` **1196** (1167 mech +
   29 env). Preview equals rigged rest (`93b5f7d9…d4043ca5915`); strict eval, full views and
   2K hero exit 0. Shoulder silhouette is less broad. Not 1:1; goal active.
+
+## Round 520 — fix mirrored pad side matching (v0.533)
+
+- Bug fix: the pad and hip-skirt mirror passes used `"_l" in name`, which also matched `_lower`.
+  Right-side `pad_lower_*` / `pad_lower_rear_*` and `hip_skirt_lower_r` were therefore rotated
+  about the opposite shoulder pivot. The detached vent/guard cluster beside the right shoulder
+  was this group, not missing hardware. Side detection now uses `_l` at the end of the name
+  (optionally with a digit suffix); all other pad and hip-skirt parts are unchanged.
+- Model **1168 parts**; rig **16 joints, 1167 driven**; `desert.pipe` **1196** (1167 mech +
+  29 env). Preview equals rigged rest (`fa37cf87…ec03e82e`); strict eval, full views and 2K
+  hero exit 0. Right pad hardware sits flush again; no floating pieces. Not 1:1; goal active.
 
 ## Next passes
 
