@@ -7276,6 +7276,21 @@ unchanged.
   29 env). Geometry unchanged; preview equals rigged rest (`836b3c31…a9669f97`); strict
   eval and full views exit 0. Not 1:1; goal active.
 
+## Final state (round 640)
+
+- Model: **1,307 parts**; rig: **16 joints, 1,306 driven**; `desert.pipe`: **1,335**
+  (1,306 mech + 29 env). Generators: `tools/mech_red.py`, `tools/desert_scene.py`.
+- Deliverables: `sandbox/mechR.glb` (8,058,284 bytes, V=86,560 F=168,572, WT=ok),
+  `sandbox/mechR.pipe`, `sandbox/mechR.json`, `sandbox/mechR-pose.json`,
+  `sandbox/desert.pipe`, local `sandbox/mechR-turnaround.png`, `sandbox/ref-vs-current.png`.
+- Verified: `cargo test -p sculta-core --release` green (11 tests); strict eval, rest /
+  pose / side / back views, 2K hero and preview all exit 0; preview = rigged rest
+  (`836b3c31…a9669f97`).
+- Honest gaps: the reference is concept art with no mesh source, so this is a procedural
+  approximation, not a measured 1:1 copy. The shoulder-pad silhouette, chest depth,
+  finger/gun grip and surface wear still differ. P1's 4-view ≤12 ms target and the
+  three.js comparison remain open; GI is P2. The goal stays active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
