@@ -6578,6 +6578,16 @@ unchanged.
   29 env). Preview equals rigged rest (`a638a5da…05b6f41d`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 565 — lift the dark-red secondary armor (v0.578)
+
+- Material pass: `red_dark` 0.40/0.06/0.04 → 0.43/0.085/0.06, roughness 0.54→0.52,
+  metallic 0.34→0.36. The secondary plates, brow, yoke caps, trim and forearm panels
+  read as dark red armor instead of near-black, separating them from the black
+  mechanical recesses. No geometry change, no new parts.
+- Model **1209 parts**; rig **16 joints, 1208 driven**; `desert.pipe` **1237** (1208 mech +
+  29 env). Preview equals rigged rest (`3b184586…392f0b97f`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
