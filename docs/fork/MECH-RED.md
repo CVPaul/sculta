@@ -6954,6 +6954,15 @@ unchanged.
   29 env). Preview equals rigged rest (`2eb7c824…95a15d70`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 605 — hand-guard vents (v0.618)
+
+- Hand pass: each red hand guard gets a black vent (0.08×0.02×0.10) and one steel bar
+  (0.012×0.012×0.07) on its outer face. The large red guard now reads as a mechanical
+  plate rather than a plain slab. Four new parts, in the forearm carries.
+- Model **1295 parts**; rig **16 joints, 1294 driven**; `desert.pipe` **1323** (1294 mech +
+  29 env). Preview equals rigged rest (`9a062dce…6267fd9f`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
