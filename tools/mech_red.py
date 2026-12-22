@@ -1108,7 +1108,7 @@ def build():
         add(torus("wrist_hinge_ring_in_" + tag, 0.050, 0.009, (1.10 * side - 0.182 * side, wrist_y, 1.92), "steel", axis="x", segs=24, rings=10))
         hand_size = (0.33, 0.36, 0.28) if side == 1 else (0.25, 0.30, 0.24)
         add(bevel_box("hand_" + tag, hand_size, (1.10 * side, hand_y, 1.80), 0.04, "steel"))
-        add(bevel_box("hand_guard_" + tag, (0.24, 0.04, 0.16), (1.10 * side, hand_y - 0.20, 1.98), 0.03, "red_dark"))
+        add(bevel_box("hand_guard_" + tag, (0.24, 0.04, 0.16), (1.10 * side, hand_y - 0.20, 1.98), 0.03, "red"))
         add(bevel_box("hand_guard_vent_" + tag, (0.08, 0.02, 0.10), (1.10 * side, hand_y - 0.23, 1.98), 0.006, "black"))
         add(bevel_box("hand_guard_slat_" + tag, (0.012, 0.012, 0.07), (1.10 * side, hand_y - 0.245, 1.98), 0.003, "steel"))
         if side == 1:

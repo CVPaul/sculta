@@ -6973,6 +6973,15 @@ unchanged.
   29 env). Preview equals rigged rest (`318157ed…8138ea9`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 607 — red-paint hand guards (v0.620)
+
+- Material pass: `hand_guard_*` switches from red_dark to the primary red paint, so the
+  back-of-hand armor matches the bright red claws around it. Vent and steel bar stay.
+  No count change.
+- Model **1295 parts**; rig **16 joints, 1294 driven**; `desert.pipe` **1323** (1294 mech +
+  29 env). Preview equals rigged rest (`348b9648…0dc30bc7`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
