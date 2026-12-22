@@ -7248,6 +7248,15 @@ unchanged.
   29 env). Preview equals rigged rest (`41869012…033f7531`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 637 — refresh GLB with the hip trim (v0.650)
+
+- Deliverable refresh: re-exported `sandbox/mechR.glb` from the current pipe (1.83 s,
+  8,055,784 bytes; includes the red hip-skirt trims). `sculta inspect` reads V=86,536
+  F=168,528 WT=ok. Rebuilt the local `sandbox/mechR-turnaround.png` (2,033,402 bytes).
+- Model **1306 parts**; rig **16 joints, 1305 driven**; `desert.pipe` **1334** (1305 mech +
+  29 env). Geometry unchanged; preview equals rigged rest (`41869012…033f7531`); strict
+  eval and full views exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
