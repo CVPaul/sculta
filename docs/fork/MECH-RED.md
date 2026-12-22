@@ -7101,6 +7101,15 @@ unchanged.
   29 env). Geometry unchanged; preview equals rigged rest (`bb17996d…6277ae79`); strict
   eval and full views exit 0. Not 1:1; goal active.
 
+## Round 621 — redder forearm side plates (v0.634)
+
+- Material pass: `forearm_side_plate_*` switches red_dark → red_mid, so the outer forearm
+  armor joins the red front plate; the dark vent bars and cuff keep the contrast. No
+  count change.
+- Model **1303 parts**; rig **16 joints, 1302 driven**; `desert.pipe` **1331** (1302 mech +
+  29 env). Preview equals rigged rest (`301f6205…6fa3fe208`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

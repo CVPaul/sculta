@@ -1075,7 +1075,7 @@ def build():
         add(bevel_box("forearm_inner_bar_a_" + tag, (0.022, 0.02, 0.24), (1.10 * side - 0.12, -0.46, 2.30), 0.004, "steel"))
         add(bevel_box("forearm_inner_bar_b_" + tag, (0.022, 0.02, 0.24), (1.10 * side, -0.46, 2.30), 0.004, "steel"))
         add(bevel_box("forearm_inner_bar_c_" + tag, (0.022, 0.02, 0.24), (1.10 * side + 0.12, -0.46, 2.30), 0.004, "steel"))
-        add(bevel_box("forearm_side_plate_" + tag, (0.06, 0.34, 0.44), (1.46 * side, -0.03, 2.30), 0.025, "red_dark",
+        add(bevel_box("forearm_side_plate_" + tag, (0.06, 0.34, 0.44), (1.46 * side, -0.03, 2.30), 0.025, "red_mid",
                       cutouts=[(0.14, 0.22, 0.035, 0.0, 0.0, 0.08),
                                (0.14, 0.22, 0.035, 0.0, 0.0, -0.08)]))
         add(bevel_box("forearm_side_backing_" + tag, (0.03, 0.24, 0.20), (1.44 * side, -0.03, 2.30), 0.006, "frame"))
