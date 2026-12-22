@@ -6825,6 +6825,15 @@ unchanged.
   29 env). Preview equals rigged rest (`03b95807…1392025d`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 591 — enlarge the head (v0.604)
+
+- Proportion pass: head group scale 1.36/1.36/1.58 → 1.42/1.42/1.64 about z=4.15. The
+  helmet now fills more of the collar between the enlarged shoulders; all face plates,
+  brow plates, ear pods and the mouth grille scale together. No count change.
+- Model **1282 parts**; rig **16 joints, 1281 driven**; `desert.pipe` **1310** (1281 mech +
+  29 env). Preview equals rigged rest (`bee7b92b…5335b29`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
