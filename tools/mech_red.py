@@ -1407,6 +1407,7 @@ def build():
         for k, y in enumerate((-0.50, -0.14, 0.20), start=1):
             add(bevel_box(f"sole_cleat_{tag}{k}", (0.03, 0.10, 0.06), (0.81 * side, y, 0.06), 0.008, "frame", rot=foot_rot))
         add(bevel_box("toe_" + tag, (0.42, 0.34, 0.17), (0.55 * side, -0.40, 0.14), 0.08, "red", rot=foot_rot))
+        add(bevel_box("toe_front_seam_" + tag, (0.018, 0.02, 0.14), (0.585 * side, -0.575, 0.15), 0.004, "frame", rot=foot_rot))
         add(bevel_box("toe_ridge_" + tag, (0.30, 0.13, 0.05), (0.55 * side, -0.47, 0.24), 0.04, "red_dark", rot=foot_rot))
         add(cyl("toe_ridge_bolt_a_" + tag, 0.012, 0.012, (0.45 * side, -0.47, 0.27), "z", "steel", segs=12))
         add(cyl("toe_ridge_bolt_b_" + tag, 0.012, 0.012, (0.65 * side, -0.47, 0.27), "z", "steel", segs=12))
@@ -1955,6 +1956,7 @@ def rig(part_names, pose_test=False):
         ]
         foot = [
             f"boot_gasket_{tag}", f"sole_{tag}", f"foot_{tag}", f"toe_{tag}",
+            f"toe_front_seam_{tag}",
             f"toe_ridge_{tag}", f"heel_{tag}", f"heel_cap_{tag}", f"instep_{tag}",
             f"toe_ridge_bolt_a_{tag}", f"toe_ridge_bolt_b_{tag}",
             f"foot_vent_backing_{tag}", f"foot_vent_bar_{tag}", f"toe_side_{tag}",

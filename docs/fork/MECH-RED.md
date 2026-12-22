@@ -7054,6 +7054,15 @@ unchanged.
   29 env). Preview equals rigged rest (`bb8b11f2…0d5b91a0d`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 616 — toe front seams (v0.629)
+
+- Foot pass: a narrow frame seam (0.018×0.02×0.14) splits each toe front at the centre,
+  rotated with the foot's 12° stance. The toe now reads as two armour panels. Two new
+  parts, in the foot joint carries.
+- Model **1299 parts**; rig **16 joints, 1298 driven**; `desert.pipe` **1327** (1298 mech +
+  29 env). Preview equals rigged rest (`1d556275…f12fa97cd7`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
