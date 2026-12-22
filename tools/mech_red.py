@@ -730,7 +730,7 @@ def build():
         add(plate_xz("jaw_" + tag, mirrored(jaw_pts, side), 0.08, (0.17 * side, -0.27, 4.00), "red_dark", 0.02))
         add(bevel_box("face_bar_" + tag, (0.045, 0.07, 0.16), (0.155 * side, -0.285, 4.12), 0.02, "red"))
 
-        add(bevel_box("face_vent_" + tag, (0.035, 0.02, 0.06), (0.14 * side, -0.30, 4.04), 0.008, "black"))
+        add(bevel_box("face_vent_" + tag, (0.05, 0.03, 0.10), (0.14 * side, -0.31, 4.04), 0.01, "black"))
         add(bevel_box("cheek_" + tag, (0.075, 0.16, 0.18), (0.20 * side, -0.12, 4.02), 0.03, "red"))
         add(bevel_box("cheek_armor_" + tag, (0.08, 0.10, 0.20), (0.20 * side, -0.26, 4.06), 0.025, "red",
                       cutouts=[(0.035, 0.16, 0.06, 0.0, 0.0, 0.02)]))

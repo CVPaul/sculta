@@ -6614,6 +6614,15 @@ unchanged.
   29 env). Preview equals rigged rest (`4f82a8f1…6203facb`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 568 — enlarge the cheek vents (v0.581)
+
+- Detail pass: `face_vent_*` 0.035×0.02×0.06 → 0.05×0.03×0.10 at y=-0.31, bevel
+  0.008→0.010. The dark cheek slots are now readable under the eyes, matching the
+  concept's face vents. No new parts.
+- Model **1213 parts**; rig **16 joints, 1212 driven**; `desert.pipe` **1241** (1212 mech +
+  29 env). Preview equals rigged rest (`52310699…08ee8342`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
