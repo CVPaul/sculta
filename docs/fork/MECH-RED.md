@@ -6588,6 +6588,18 @@ unchanged.
   29 env). Preview equals rigged rest (`3b184586…392f0b97f`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 566 — forearm plate bolts (v0.579)
+
+- Detail pass: two steel bolts per side on the upper corners of the tapered forearm plates
+  at z=2.52, just above the seam. The new `forearm_plate_bolt_*` names are in the forearm
+  joint's carries, so they follow the arm stretch and pose. Four new parts.
+- Note: an earlier attempt to give `frame`/`steel` a metal albedo and normal map had no
+  render effect because `mat()` only emits `unwrap()` for `red`/`red_mid`; that experiment
+  was reverted. Future metal maps must add an unwrap for those keys too.
+- Model **1213 parts**; rig **16 joints, 1212 driven**; `desert.pipe` **1241** (1212 mech +
+  29 env). Preview equals rigged rest (`91aaed2b…72925882`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

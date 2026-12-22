@@ -1023,6 +1023,8 @@ def build():
                                (0.035, 0.30, 0.20, 0.0, 0.0, 0.0),
                                (0.035, 0.30, 0.20, 0.12, 0.0, 0.0)]))
         add(bevel_box("forearm_seam_" + tag, (0.36, 0.02, 0.012), (1.10 * side, -0.46, 2.50), 0.004, "frame"))
+        add(bolt("forearm_plate_bolt_a_" + tag, 1.10 * side - 0.15, -0.46, 2.52, r=0.014, h=0.02))
+        add(bolt("forearm_plate_bolt_b_" + tag, 1.10 * side + 0.15, -0.46, 2.52, r=0.014, h=0.02))
 
         add(bevel_box("forearm_venting_backing_" + tag, (0.33, 0.05, 0.32), (1.10 * side, -0.34, 2.30), 0.008, "frame"))
         add(bevel_box("forearm_inner_bar_a_" + tag, (0.022, 0.02, 0.24), (1.10 * side - 0.12, -0.46, 2.30), 0.004, "steel"))
@@ -1747,6 +1749,7 @@ def rig(part_names, pose_test=False):
         fore = [
             f"elbow_ball_{tag}", f"elbow_ball_ring_{tag}", f"elbow_guard_{tag}", f"elbow_guard_bolt_a_{tag}", f"elbow_guard_bolt_b_{tag}",
             f"elbow_inner_bolt_{tag}", f"forearm_plate_{tag}", f"forearm_seam_{tag}",
+            f"forearm_plate_bolt_a_{tag}", f"forearm_plate_bolt_b_{tag}",
             f"elbow_vent_backing_{tag}", f"elbow_vent_bar_{tag}",
             f"forearm_venting_backing_{tag}", f"forearm_inner_bar_a_{tag}", f"forearm_inner_bar_b_{tag}",
             f"forearm_inner_bar_c_{tag}", f"forearm_rear_plate_{tag}", f"forearm_rear_backing_{tag}",
