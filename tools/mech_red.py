@@ -769,6 +769,10 @@ def build():
     add(bevel_box("mouth_vent", (0.15, 0.05, 0.030), (0, -0.286, 4.00), 0.010, "black"))
 
 
+    add(tube("head_seam_front", [
+        (0, -0.263, 4.24), (0, -0.268, 4.28), (0, -0.252, 4.32),
+        (0, -0.217, 4.35), (0, -0.160, 4.38), (0, -0.080, 4.395),
+    ], 0.009, "red_dark"))
     add(bevel_box("crest_base", (0.15, 0.30, 0.08), (0, 0.0, 4.29), 0.03, "red_dark"))
     face_narrow = (
         "faceplate", "brow", "chin", "jaw_", "face_bar_", "face_vent_",
@@ -1664,7 +1668,7 @@ def rig(part_names, pose_test=False):
         "faceplate", "brow", "chin", "cheek_r", "eye_socket_r", "eye_r", "eye_bridge", "ear_r",
         "ear_cap_r", "cheek_l", "eye_socket_l", "eye_l", "ear_l", "ear_cap_l",
         "mouth_vent",
-        "crest_base",
+        "crest_base", "head_seam_front",
         "temple_r", "temple_l",
         "jaw_r", "jaw_l", "face_vent_r", "face_vent_l",
         "chin_vent", "ear_ring_r", "ear_ring_l",

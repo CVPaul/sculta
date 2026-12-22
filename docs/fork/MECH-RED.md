@@ -6412,6 +6412,16 @@ unchanged.
   29 env). Preview equals rigged rest (`1076ef0d…ae8b2dfe`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 548 — add the front helmet seam (v0.561)
+
+- Detail pass: new `head_seam_front` tube (r=0.009, red_dark) follows the dome from the
+  brow at z=4.24 up to the crown at z=4.395, joining the existing crest ridge. It is part
+  of the head transform and the head joint's carry list, so the centre seam now reads
+  from the face to the top. One new part.
+- Model **1188 parts**; rig **16 joints, 1187 driven**; `desert.pipe` **1216** (1187 mech +
+  29 env). Preview equals rigged rest (`2c12a912…375d86e1`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
