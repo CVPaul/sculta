@@ -307,7 +307,8 @@ def build():
         (2.32, 0.50, 0.35, 0.0),
         (2.48, 0.42, 0.30, 0.0),
     ], (0, 0, 0), "red", power=3.2, n=22))
-    add(bevel_box("pelvis_front", (0.44, 0.14, 0.34), (0, -0.35, 2.20), 0.06, "red_dark"))
+    add(plate_xz("pelvis_front", [(0.22, 0.16), (-0.22, 0.16), (-0.24, 0.00), (0.00, -0.20), (0.24, 0.00)],
+                 0.12, (0, -0.35, 2.20), "red_dark", 0.04))
     add(bevel_box("codpiece_ridge", (0.10, 0.06, 0.30), (0, -0.45, 2.22), 0.02, "red"))
     add(bolt("codpiece_ridge_bolt_a", 0, -0.49, 2.14, r=0.012, h=0.012))
     add(bolt("codpiece_ridge_bolt_b", 0, -0.49, 2.26, r=0.012, h=0.012))

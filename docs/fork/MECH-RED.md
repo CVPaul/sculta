@@ -6270,6 +6270,16 @@ unchanged.
   29 env). Preview equals rigged rest (`ba24a107…e87706e5`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 534 — pointed pelvis front plate (v0.547)
+
+- Shape pass: `pelvis_front` changes from a 0.44×0.14×0.34 bevel box to a plate_xz
+  five-sided shield (0.44 wide at the top, tapering to a point 0.20 below center),
+  0.12 thick with a 0.04 bevel. The existing codpiece ridge, side plates, top plate and
+  bolts stay in front. No new parts.
+- Model **1176 parts**; rig **16 joints, 1175 driven**; `desert.pipe` **1204** (1175 mech +
+  29 env). Preview equals rigged rest (`a1079f04…b76e4e34`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
