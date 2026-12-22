@@ -7082,6 +7082,15 @@ unchanged.
   29 env). Preview equals rigged rest (`2b052f10…f99397b5`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 619 — pad-top vent end bolts (v0.632)
+
+- Detail pass: two small steel bolts on each pad-top vent at x=1.07/1.25, y=-0.48,
+  z=3.84, framing the three slats. Four new parts, in the pad carries. No count change
+  other than those four.
+- Model **1303 parts**; rig **16 joints, 1302 driven**; `desert.pipe` **1331** (1302 mech +
+  29 env). Preview equals rigged rest (`bb17996d…6277ae79`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

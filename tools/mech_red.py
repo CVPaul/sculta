@@ -909,6 +909,8 @@ def build():
         add(bevel_box("pad_top_slat_a_" + tag, (0.18, 0.015, 0.012), (1.16 * side, -0.46, 3.855), 0.004, "steel"))
         add(bevel_box("pad_top_slat_b_" + tag, (0.18, 0.015, 0.012), (1.16 * side, -0.46, 3.820), 0.004, "steel"))
         add(bevel_box("pad_top_slat_c_" + tag, (0.18, 0.015, 0.012), (1.16 * side, -0.46, 3.890), 0.004, "steel"))
+        add(bolt("pad_top_vent_bolt_a_" + tag, 1.07 * side, -0.48, 3.84, r=0.010, h=0.014))
+        add(bolt("pad_top_vent_bolt_b_" + tag, 1.25 * side, -0.48, 3.84, r=0.010, h=0.014))
         pad_plate_pts = [
             (-0.16, -0.13), (0.14, -0.15), (0.19, -0.02), (0.14, 0.14),
             (-0.10, 0.15), (-0.18, 0.05),
@@ -1831,6 +1833,7 @@ def rig(part_names, pose_test=False):
             f"pad_bay_inner_wall_backing_{tag}", f"pad_bay_inner_wall_bar_a_{tag}", f"pad_bay_inner_wall_bar_b_{tag}",
             f"pad_bay_trim_top_{tag}", f"pad_bay_trim_bottom_{tag}",
             f"pad_top_vent_backing_{tag}", f"pad_top_slat_a_{tag}", f"pad_top_slat_b_{tag}", f"pad_top_slat_c_{tag}",
+            f"pad_top_vent_bolt_a_{tag}", f"pad_top_vent_bolt_b_{tag}",
             f"pad_lip_{tag}", f"pad_lip_slot_{tag}", f"pad_frame_{tag}",
             f"pad_vent_{tag}", f"pad_slat_a_{tag}", f"pad_slat_b_{tag}", f"pad_slat_c_{tag}",
             f"pad_vent_bolt_a_{tag}", f"pad_vent_bolt_b_{tag}", f"pad_vent_bolt_c_{tag}",
