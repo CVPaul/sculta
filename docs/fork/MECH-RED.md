@@ -6498,6 +6498,16 @@ unchanged.
   29 env). Preview equals rigged rest (`01f78700…a344fbbd`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 557 — bulge the shoulder pad shells (v0.570)
+
+- Shape pass: pauldron cap bumps raised — main `h_bump` 0.06→0.09 and `b_bump`
+  0.12→0.15, `pad_top` 0.06/0.08→0.08/0.10, `pad_outer_shell` 0.03/0.07→0.05/0.09.
+  The shells bulge more toward the middle, giving the pads a rounder cast volume; all
+  vents, trims and hardware still follow the transformed parts. No new parts.
+- Model **1201 parts**; rig **16 joints, 1200 driven**; `desert.pipe` **1229** (1200 mech +
+  29 env). Preview equals rigged rest (`093dc459…9155a0c4`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
