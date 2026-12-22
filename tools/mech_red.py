@@ -705,6 +705,10 @@ def build():
         name = element.split("=", 1)[0].strip()
         if name.startswith("pec_"):
             parts[i] += "\n  | move(0, -0.055, 0)"
+            pec_side = -1 if name.endswith("_l") else 1
+            parts[i] += f"\n  | move({v(-0.07 * pec_side)}, 0, 0)"
+            parts[i] += f"\n  | rot(0, 0, {v(4.0 * pec_side)})"
+            parts[i] += f"\n  | move({v(0.07 * pec_side)}, 0, 0)"
 
     # ---------------------------------------------------------------- neck / head
     head_start = len(parts)

@@ -6889,6 +6889,15 @@ unchanged.
   29 env). Preview equals rigged rest (`2c5a83f6…40dbe5`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 598 — angle the pectoral plates (v0.611)
+
+- Shape pass: each pec group gets a 4° yaw about a vertical axis at its inner edge
+  (x=±0.07), outer edge swept back. The chest now has a V-shaped, less slab-like front;
+  ports, glows, seams and bolts rotate with the plates. No count change.
+- Model **1291 parts**; rig **16 joints, 1290 driven**; `desert.pipe` **1319** (1290 mech +
+  29 env). Preview equals rigged rest (`71a490fd…c93fe6c`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
