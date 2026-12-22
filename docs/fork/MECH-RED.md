@@ -6231,6 +6231,16 @@ unchanged.
   29 env). Preview equals rigged rest (`43cf747c…b85e68c`); strict eval, full views and 2K
   hero exit 0. Not 1:1; goal active.
 
+## Round 530 — drop the head 0.10 into the collar (v0.543)
+
+- Proportion pass: `HEAD_DROP` 0.07→0.17, lowering the whole head group (helmet, face,
+  ear pods, neck trims) by 0.10 while keeping the head pitch and scale. The head joint
+  pivot is recomputed from the constant, so the rig follows. The head now sits closer
+  to the shoulder line instead of on a tall neck; no part count change.
+- Model **1174 parts**; rig **16 joints, 1173 driven**; `desert.pipe` **1202** (1173 mech +
+  29 env). Preview equals rigged rest (`aabb3ff2…b0f01c3`); strict eval, full views and 2K
+  hero exit 0. Head integrates better with the collar. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
