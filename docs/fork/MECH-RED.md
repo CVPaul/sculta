@@ -6789,6 +6789,15 @@ unchanged.
   29 env). Preview equals rigged rest (`de838509…67be588`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 587 — restore the codpiece scale (v0.600)
+
+- Proportion pass: the pelvis/codpiece group returns from 0.92 to 1.0 about z=2.20, so
+  the codpiece ridge, top plate, side plates and pelvis V shield read larger and fill the
+  crotch gap. No count change; belt and thighs still clear.
+- Model **1279 parts**; rig **16 joints, 1278 driven**; `desert.pipe` **1307** (1278 mech +
+  29 env). Preview equals rigged rest (`c0831f5a…f4a2236`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
