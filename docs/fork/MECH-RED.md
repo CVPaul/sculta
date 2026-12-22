@@ -6963,6 +6963,16 @@ unchanged.
   29 env). Preview equals rigged rest (`9a062dce…6267fd9f`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 606 — forward thumb (v0.619)
+
+- Hand pose: the right thumb group rotates -15° about X at its base (y=-0.20,
+  z=1.93), swinging the tip forward and out. Together with the splayed fingers it reads
+  as an open claw. No count change. (First generator run had a syntax slip; fixed before
+  rendering.)
+- Model **1295 parts**; rig **16 joints, 1294 driven**; `desert.pipe` **1323** (1294 mech +
+  29 env). Preview equals rigged rest (`318157ed…8138ea9`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

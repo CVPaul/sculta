@@ -1669,6 +1669,12 @@ def build():
             parts[i] += "\n  | move(0, 0, -2.20)"
             parts[i] += "\n  | scale(1.0, 1, 1.0)"
             parts[i] += "\n  | move(0, 0, 2.20)"
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
+        if name.startswith("thumb_") and name.endswith("_r"):
+            parts[i] += f"\n  | move(0, {v(0.20)}, {v(-1.93)})"
+            parts[i] += f"\n  | rot({v(-15.0)}, 0, 0)"
+            parts[i] += f"\n  | move(0, {v(-0.20)}, {v(1.93)})"
     finger_splay = {1: -8.0, 2: -3.0, 3: 3.0, 4: 8.0}
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
