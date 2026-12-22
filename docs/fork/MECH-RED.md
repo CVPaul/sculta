@@ -6162,6 +6162,16 @@ unchanged.
   29 env). Preview equals rigged rest (`dea5ff2b…618f7e06`); strict eval, full views and 2K
   hero exit 0. Not 1:1; goal active.
 
+## Round 523 — hexagonal chest core frame (v0.536)
+
+- Detail pass: the round `core_outer_ring` torus is replaced by a flat-top hexagonal
+  `core_hex_frame` (outer radius 0.30, 0.205 bore, 0.11 thick, 0.02 bevel) with a new
+  `hex_ring_xz()` helper. The inner `core_ring`, glow, six bolts and bezel are unchanged.
+  The chest core now reads as a hexagonal housing instead of a second circle.
+- Model **1168 parts** (one ring swapped, not added); rig **16 joints, 1167 driven**;
+  `desert.pipe` **1196** (1167 mech + 29 env). Preview equals rigged rest
+  (`ffe30b34…0eea9a42`); strict eval, full views and 2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

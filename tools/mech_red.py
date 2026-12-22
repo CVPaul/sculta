@@ -265,6 +265,28 @@ def plate_xz(name, pts, thickness, at, key, bevel_w=0.04, segs=2, cutouts=None):
     )
 
 
+def hex_ring_xz(name, r, hole, thickness, at, key, bevel_w=0.02):
+    """Flat-top hexagonal frame with a circular bore, facing -Y."""
+    pts = [
+        (r, 0.0),
+        (r * 0.5, r * 0.8660254),
+        (-r * 0.5, r * 0.8660254),
+        (-r, 0.0),
+        (-r * 0.5, -r * 0.8660254),
+        (r * 0.5, -r * 0.8660254),
+    ]
+    body = ", ".join(f"({v(x)},{v(y)})" for x, y in pts)
+    x, y, z = at
+    span = max(2.0 * r, thickness)
+    return (
+        f"{name} = extrude2d([{body}], {v(-thickness / 2.0)}, {v(thickness / 2.0)})\n"
+        f"  | bevel(all, {v(bevel_w)}, 2)\n"
+        f"  | cut(cyl({v(hole)}, {v(thickness * 3.0)}))\n"
+        + mat(name, key, 1.6 * span)
+        + f"\n  | rot(90, 0, 0)\n  | move({v(x)}, {v(y)}, {v(z)})"
+    )
+
+
 def mirrored(pts, side):
     """Mirror a CCW plate outline across X and keep its winding CCW."""
     if side > 0:
@@ -499,9 +521,7 @@ def build():
             cutouts=[(0.14, 0.12, 0.20, 0.0, 0.21, 0.0),
                      (0.14, 0.12, 0.20, 0.0, -0.21, 0.0)]))
     add(torus("core_ring", 0.18, 0.028, (0, -0.68, 3.40), "frame", axis="y"))
-    add(torus("core_outer_ring", 0.265, 0.025, (0, -0.635, 3.40), "red_dark", axis="y", segs=48, rings=16,
-              cutouts=[(0.14, 0.10, 0.08, 0.0, 0.26, 0.0),
-                       (0.14, 0.10, 0.08, 0.0, -0.26, 0.0)]))
+    add(hex_ring_xz("core_hex_frame", 0.30, 0.205, 0.11, (0, -0.64, 3.40), "red_dark", 0.02))
     add(bevel_box("core_key_backing", (0.12, 0.06, 0.085), (0, -0.55, 3.61), 0.01, "frame"))
     add(bevel_box("core_key_pin", (0.06, 0.03, 0.055), (0, -0.655, 3.625), 0.008, "steel"))
     add(bevel_box("core_key_backing_low", (0.12, 0.06, 0.085), (0, -0.55, 3.19), 0.01, "frame"))
@@ -1480,7 +1500,7 @@ def build():
             parts[i] += "\n  | move(-1.10, 0, 1.927)"
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
-        if name.startswith(("core_bezel", "core_ring", "core_outer_ring", "core_glow", "core_hot", "core_bolt_")):
+        if name.startswith(("core_bezel", "core_ring", "core_hex_frame", "core_glow", "core_hot", "core_bolt_")):
             parts[i] += "\n  | move(0, 0, -3.40)"
             parts[i] += "\n  | scale(0.88, 1, 0.88)"
             parts[i] += "\n  | move(0, 0, 3.40)"
