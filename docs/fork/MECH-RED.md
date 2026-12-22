@@ -7135,6 +7135,18 @@ unchanged.
   29 env). Preview equals rigged rest (`51ea18c0…12f0626`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 625 — brighter visor hood (v0.638)
+
+- Material pass: `visor_hood` switches red_dark → red_mid; the visible brow band above
+  the eye sockets now matches the red helmet instead of reading as a black slot. No
+  count change.
+- Note: trying the same change on `brow`/`brow_v_l/r` produced no image-hash change
+  (they sit inside/behind the visor), so those edits were reverted; only the visor hood
+  is changed.
+- Model **1303 parts**; rig **16 joints, 1302 driven**; `desert.pipe` **1331** (1302 mech +
+  29 env). Preview equals rigged rest (`541f733e…fc6fbcf9d5`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
