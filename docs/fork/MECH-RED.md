@@ -6650,6 +6650,15 @@ unchanged.
   29 env). Preview equals rigged rest (`cc131c8a…23c41544`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 572 — pec plate bolts (v0.585)
+
+- Detail pass: two steel bolts per side on the lower corners of the pectoral plates at
+  x=0.18/0.62, z=3.20, y=-0.585 (pre-pec-move), so they follow the forward pec offset.
+  The chest plates now have visible fasteners under the ports and glows. Four new parts.
+- Model **1226 parts**; rig **16 joints, 1225 driven**; `desert.pipe` **1254** (1225 mech +
+  29 env). Preview equals rigged rest (`ee5691f2…27af8546`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

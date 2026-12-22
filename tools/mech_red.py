@@ -467,6 +467,8 @@ def build():
         add(bevel_box("pec_lower_trim_" + tag, (0.40, 0.03, 0.04), (0.40 * side, -0.565, 3.12), 0.008, "red_dark", rot=(0, -8 * side, 0)))
 
         add(bevel_box("pec_line_" + tag, (0.012, 0.02, 0.32), (0.62 * side, -0.578, 3.42), 0.004, "frame"))
+        add(bolt("pec_bolt_a_" + tag, 0.18 * side, -0.585, 3.20, r=0.014, h=0.018))
+        add(bolt("pec_bolt_b_" + tag, 0.62 * side, -0.585, 3.20, r=0.014, h=0.018))
 
 
         add(bevel_box("pec_vent_frame_" + tag, (0.32, 0.06, 0.09), (0.45 * side, -0.60, 3.55), 0.018, "frame", rot=(0, -24 * side, 0)))
