@@ -6706,6 +6706,15 @@ unchanged.
   29 env). Preview equals rigged rest (`d266bddc…07bf5cd`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 578 — V brow plates (v0.591)
+
+- Face pass: two angled `brow_v_l/r` plates (0.16×0.08×0.045, ±18°) over the brow line at
+  x=±0.10, y=-0.205, z=4.235, leaving a gap for the central face ridge. They join the
+  `brow` prefix carries and the face-narrow group. Two new parts.
+- Model **1244 parts**; rig **16 joints, 1243 driven**; `desert.pipe` **1272** (1243 mech +
+  29 env). Preview equals rigged rest (`73c9a3f3…3c59bcdce`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
