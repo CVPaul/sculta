@@ -6936,6 +6936,15 @@ unchanged.
   29 env). Preview equals rigged rest (`b293c9ff…0fe4c4`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 603 — curl the free-hand fingers (v0.616)
+
+- Pose detail: the free-hand finger curls deepen from 7–10°/10–13° to 12–18°/16–22°
+  at the two joints (first and second). Combined with the 8°/3° splay, the hand now
+  forms a claw closer to the concept. No count change.
+- Model **1291 parts**; rig **16 joints, 1290 driven**; `desert.pipe` **1319** (1290 mech +
+  29 env). Preview equals rigged rest (`eeebe530…36983c2b`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
