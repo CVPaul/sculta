@@ -6093,6 +6093,14 @@ unchanged.
   rigged rest (`811f346d…e3650cb0a`); strict eval, full views and 2K hero exit 0. Pads read
   flatter and more plate-like against the collar. Not 1:1; goal active.
 
+## Round 515 — all pauldron parts unified at 20° roll (v0.528)
+
+- Pose/shape pass: pad group roll 17°→20° for all parts, including the former 10° top cap and
+  face trim top; no split angle, so the lid gap closes. No new parts.
+- Model **1170 parts**; rig **16 joints, 1169 driven**; `desert.pipe` **1198**. Preview equals
+  rigged rest (`8c8a46fc…4359e7e7f`); strict eval, full views and 2K hero exit 0. Shoulder pads
+  read as a more continuous downward wedge; latch/vent hardware still seats. Not 1:1.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
