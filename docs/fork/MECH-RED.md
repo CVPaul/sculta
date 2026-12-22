@@ -6221,6 +6221,16 @@ unchanged.
   29 env). Preview equals rigged rest (`db771b10…3e1377`); strict eval, full views and 2K
   hero exit 0. Not 1:1; goal active.
 
+## Round 529 — add upper helmet ear pods (v0.542)
+
+- Feature pass: two round ear-pod housings added above the existing ear cylinders at
+  z=4.21, x=±0.285, y=0.03 — red_dark cylinder r=0.075, steel ring r=0.070, frame cap
+  r=0.040. They join the head transform and the head joint's carry list, so the dome now
+  has the reference's headphone-like side pods. Six new parts; old ears retained.
+- Model **1174 parts**; rig **16 joints, 1173 driven**; `desert.pipe` **1202** (1173 mech +
+  29 env). Preview equals rigged rest (`43cf747c…b85e68c`); strict eval, full views and 2K
+  hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

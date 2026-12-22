@@ -736,6 +736,9 @@ def build():
         add(cyl("ear_" + tag, 0.085, 0.075, (0.245 * side, 0.02, 4.06), "x", "frame"))
         add(cyl("ear_cap_" + tag, 0.05, 0.02, (0.288 * side, 0.02, 4.06), "x", "steel"))
         add(torus("ear_ring_" + tag, 0.070, 0.012, (0.292 * side, 0.02, 4.06), "red_dark", axis="x", segs=32, rings=14))
+        add(cyl("ear_pod_" + tag, 0.075, 0.10, (0.285 * side, 0.03, 4.21), "x", "red_dark", segs=28))
+        add(torus("ear_pod_ring_" + tag, 0.070, 0.012, (0.335 * side, 0.03, 4.21), "steel", axis="x", segs=28, rings=12))
+        add(cyl("ear_pod_cap_" + tag, 0.040, 0.02, (0.340 * side, 0.03, 4.21), "x", "frame", segs=24))
 
 
 
@@ -1637,6 +1640,8 @@ def rig(part_names, pose_test=False):
         "temple_r", "temple_l",
         "jaw_r", "jaw_l", "face_vent_r", "face_vent_l",
         "chin_vent", "ear_ring_r", "ear_ring_l",
+        "ear_pod_r", "ear_pod_l", "ear_pod_ring_r", "ear_pod_ring_l",
+        "ear_pod_cap_r", "ear_pod_cap_l",
         "face_bar_r", "face_bar_l",
         "visor_hood", "cheek_armor_r", "cheek_armor_l",
 
