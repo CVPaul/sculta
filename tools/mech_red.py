@@ -1554,7 +1554,7 @@ def build():
         if name.startswith("pad_"):
             side = -1 if re.search(r"_l\d*$", name) else 1
             parts[i] += f"\n  | move({v(-1.03 * side)}, 0, {v(-3.55)})"
-            tilt = 26.0
+            tilt = 30.0
             parts[i] += f"\n  | rot(0, {v(tilt * side)}, 0)"
             parts[i] += f"\n  | move({v(1.03 * side)}, 0, {v(3.55)})"
             parts[i] += f"\n  | move(0, 0, {v(-3.55)})"

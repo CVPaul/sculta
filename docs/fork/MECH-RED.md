@@ -7000,6 +7000,15 @@ unchanged.
   29 env). Preview equals rigged rest (`32d00ba3…421e061`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 610 — steeper shoulder pads (v0.623)
+
+- Proportion pass: pad group tilt 26° → 30°. The outer edges drop and the inner edges
+  lift, giving the pauldrons the concept's stronger down-and-out slope; hardware moves
+  with the group. No count change.
+- Model **1295 parts**; rig **16 joints, 1294 driven**; `desert.pipe` **1323** (1294 mech +
+  29 env). Preview equals rigged rest (`b5bce703…da8cd90c`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
