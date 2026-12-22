@@ -6769,6 +6769,16 @@ unchanged.
   29 env). Preview equals rigged rest (`5b77590f…60e7ef`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 585 — abdomen side vents (v0.598)
+
+- Structure pass: each abdominal side plate now has a recessed-look outer vent
+  (`ab_side_vent_backing_*` + three steel slats) and a narrow front vent
+  (`ab_side_front_vent_*` + one steel slat), so the flanks read structurally from the
+  side and the front edge. Twelve new parts, in the chest scale group and root-carried.
+- Model **1278 parts**; rig **16 joints, 1277 driven**; `desert.pipe` **1306** (1277 mech +
+  29 env). Preview equals rigged rest (`bdbf050e…24526292`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
