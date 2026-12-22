@@ -6917,6 +6917,15 @@ unchanged.
   29 env). Preview equals rigged rest (`d2c84e8d…26fe6786`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 601 — angle the shin front plates (v0.614)
+
+- Shape pass: the shin front plate, upper layer, seams, bolts and the two slot bars get
+  a 2.5° yaw about a vertical axis at the inner edge (x=±0.32), outer edge swept back.
+  The shin armor wraps the calf more like the concept's shells. No count change.
+- Model **1291 parts**; rig **16 joints, 1290 driven**; `desert.pipe` **1319** (1290 mech +
+  29 env). Preview equals rigged rest (`ffbfd4cc…79bfb8d4c`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
