@@ -6760,6 +6760,15 @@ unchanged.
   29 env). Preview equals rigged rest (`a8a78717…0dde5b8c`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 584 — ear pod hub bolts (v0.597)
+
+- Head pass: one small steel bolt per ear pod hub, at x=±0.352, y=0.03, z=4.21 (x-axis
+  cylinders), on the outer face of the existing pod cap. Added explicitly to the head
+  carries. Two new parts.
+- Model **1266 parts**; rig **16 joints, 1265 driven**; `desert.pipe` **1294** (1265 mech +
+  29 env). Preview equals rigged rest (`5b77590f…60e7ef`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

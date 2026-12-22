@@ -644,6 +644,8 @@
         "ear_pod_ring_l",
         "ear_pod_cap_r",
         "ear_pod_cap_l",
+        "ear_pod_bolt_r",
+        "ear_pod_bolt_l",
         "face_bar_r",
         "face_bar_l",
         "visor_hood",
