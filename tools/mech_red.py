@@ -1008,6 +1008,7 @@ def build():
         add(plate_xz("upper_front_plate_" + tag, upper_front_plate_pts, 0.08, (1.10 * side, -0.24, 3.13), "red", 0.03))
         add(bevel_box("upper_front_vent_a_" + tag, (0.035, 0.02, 0.14), (0.97 * side, -0.285, 3.14), 0.006, "black"))
         add(bevel_box("upper_front_vent_b_" + tag, (0.035, 0.02, 0.14), (1.23 * side, -0.285, 3.14), 0.006, "black"))
+        add(bevel_box("upper_front_vent_c_" + tag, (0.035, 0.02, 0.14), (1.10 * side, -0.285, 3.14), 0.006, "black"))
         add(bevel_box("upper_outer_bar_" + tag, (0.015, 0.08, 0.02), (1.41 * side, -0.02, 3.07), 0.004, "steel"))
         add(cyl("upper_outer_bolt_a_" + tag, 0.016, 0.02, (1.41 * side, -0.10, 3.18), "x", "steel", segs=12))
         add(cyl("upper_outer_bolt_b_" + tag, 0.016, 0.02, (1.41 * side, 0.10, 3.18), "x", "steel", segs=12))
@@ -1842,7 +1843,7 @@ def rig(part_names, pose_test=False):
             f"pad_outer_vent_{tag}", f"pad_outer_slat_a_{tag}", f"pad_outer_slat_b_{tag}", f"pad_outer_slat_c_{tag}",
             f"upper_plate_{tag}", f"upper_outer_plate_{tag}", f"upper_outer_backing_{tag}",
             f"upper_front_plate_{tag}",
-            f"upper_front_vent_a_{tag}", f"upper_front_vent_b_{tag}",
+            f"upper_front_vent_a_{tag}", f"upper_front_vent_b_{tag}", f"upper_front_vent_c_{tag}",
             f"upper_outer_bar_{tag}", f"upper_outer_bolt_a_{tag}", f"upper_outer_bolt_b_{tag}",
             f"upper_rear_plate_{tag}", f"upper_rear_backing_{tag}", f"upper_rear_bar_{tag}",
             f"upper_inner_plate_{tag}", f"upper_inner_backing_{tag}", f"upper_inner_bar_{tag}",

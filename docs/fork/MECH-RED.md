@@ -7155,6 +7155,15 @@ unchanged.
   29 env). Preview equals rigged rest (`c8c59d7c…b56b89fb3`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 627 — three-slot bicep grille (v0.640)
+
+- Detail pass: a third black vent (`upper_front_vent_c_*`) at the centre of each
+  upper-arm front plate, x=1.10, y=-0.285, z=3.14. The bicep plate now has a three-slot
+  grille like the forearm. Two new parts, in the upper-arm carries.
+- Model **1305 parts**; rig **16 joints, 1304 driven**; `desert.pipe` **1333** (1304 mech +
+  29 env). Preview equals rigged rest (`9fe14f88…5cb8b4f71`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
