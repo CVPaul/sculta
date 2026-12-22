@@ -6715,6 +6715,15 @@ unchanged.
   29 env). Preview equals rigged rest (`73c9a3f3…3c59bcdce`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 579 — shin plate bolts (v0.592)
+
+- Detail pass: two steel bolts per side on the shin front plate at x=±0.15 from the shin
+  axis, y=-0.44, z=0.80, flanking the two vertical slots. They are in the shin joint
+  carries. Four new parts.
+- Model **1248 parts**; rig **16 joints, 1247 driven**; `desert.pipe` **1276** (1247 mech +
+  29 env). Preview equals rigged rest (`3031cbd6…d5fc3771`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

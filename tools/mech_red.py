@@ -1287,6 +1287,8 @@ def build():
         add(plate_xz("shin_plate_" + tag, shin_pts, 0.14, (0.54 * side, -0.36, 0.78), "red", 0.04,
                       cutouts=[(0.026, 0.20, 0.20, -0.06, -0.06, 0.0),
                                (0.026, 0.20, 0.20, 0.06, -0.06, 0.0)]))
+        add(bolt("shin_plate_bolt_a_" + tag, 0.39 * side, -0.44, 0.80, r=0.016, h=0.02))
+        add(bolt("shin_plate_bolt_b_" + tag, 0.69 * side, -0.44, 0.80, r=0.016, h=0.02))
         add(plate_xz("shin_layer_" + tag, shin_layer_pts, 0.12, (0.54 * side, -0.39, 1.03), "red_dark", 0.04))
         add(bevel_box("shin_seam_" + tag, (0.36, 0.02, 0.012), (0.54 * side, -0.435, 0.88), 0.004, "frame"))
         add(bevel_box("shin_side_seam_" + tag, (0.012, 0.02, 0.28), (0.70 * side, -0.435, 0.84), 0.004, "frame"))
@@ -1843,6 +1845,7 @@ def rig(part_names, pose_test=False):
             f"knee_rear_plate_{tag}", f"knee_rear_bar_{tag}",
             f"knee_cuff_top_{tag}", f"knee_cuff_bolt_a_{tag}", f"knee_cuff_bolt_b_{tag}",
             f"shin_plate_{tag}", f"shin_layer_{tag}", f"shin_seam_{tag}",
+            f"shin_plate_bolt_a_{tag}", f"shin_plate_bolt_b_{tag}",
             f"shin_side_seam_{tag}", f"shin_side_seam_bolt_{tag}", f"shin_venting_backing_{tag}",
             f"shin_inner_bar_{tag}1", f"shin_inner_bar_{tag}2", f"calf_{tag}", f"shin_bolt_a_{tag}",
             f"calf_rear_plate_{tag}", f"calf_rear_bolt_a_{tag}", f"calf_rear_bolt_b_{tag}", f"calf_rear_bolt_c_{tag}", f"calf_rear_bolt_d_{tag}", f"calf_rear_bar_{tag}",
