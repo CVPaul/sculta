@@ -120,7 +120,7 @@ def main():
     fine = noise(1.7)
     grain = noise(0.75)
 
-    base_red = np.array([0.47, 0.14, 0.095])
+    base_red = np.array([0.44, 0.115, 0.080])
     bright = 1.0 + 0.095 * large + 0.045 * mid + 0.018 * fine + 0.012 * grain
     colour = np.clip(base_red[None, None, :] * bright[..., None], 0.0, 1.0)
 

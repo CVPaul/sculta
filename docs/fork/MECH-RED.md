@@ -6488,6 +6488,16 @@ unchanged.
   29 env). Preview equals rigged rest (`e46bf0f5…dfecd708b`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 556 — deepen the red paint toward crimson (v0.569)
+
+- Material pass: `base_red` 0.47/0.14/0.095 → 0.44/0.115/0.080. The albedo texture
+  regenerated; ORM and normal map are unchanged. The red armor is now a deeper, less
+  orange crimson that matches the concept's shadow tone better while the key light still
+  produces warm highlights. No geometry change.
+- Model **1201 parts**; rig **16 joints, 1200 driven**; `desert.pipe` **1229** (1200 mech +
+  29 env). Preview equals rigged rest (`01f78700…a344fbbd`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
