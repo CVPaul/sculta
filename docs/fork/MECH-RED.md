@@ -6390,6 +6390,17 @@ unchanged.
   29 env). Preview equals rigged rest (`9b4a22b6…fb4d5106`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 546 — paint normal map (v0.559)
+
+- Material pass: `red_wear.py` now derives a tangent-space normal map from the paint
+  relief (chips lowered 0.55, scratches 0.35, specks 0.12; wrapped gradients ×1.2) and
+  writes `sandbox/red_wear_normal.png`. Both `red` and `red_mid` load it with
+  `normal_map=... normal_scale=0.8`. Scratches and chipped edges now catch light as
+  shallow relief instead of only colour. No geometry or part-count change.
+- Model **1187 parts**; rig **16 joints, 1186 driven**; `desert.pipe` **1215** (1186 mech +
+  29 env). Preview equals rigged rest (`5534b3fe…cb2c52bb`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

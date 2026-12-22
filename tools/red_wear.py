@@ -2,8 +2,9 @@
 
     python tools/red_wear.py
 
-Writes sandbox/red_wear.png (sRGB base colour) and sandbox/red_wear_orm.png
-(R unused, G roughness, B metallic). Noise is FFT-filtered and therefore
+Writes sandbox/red_wear.png (sRGB base colour), sandbox/red_wear_orm.png
+(R unused, G roughness, B metallic) and sandbox/red_wear_normal.png
+(tangent-space relief). Noise is FFT-filtered and therefore
 periodic; chips and scratches are drawn wrapped over a 3x3 tile and cropped,
 so the textures can repeat without hard seams. The mean is deliberately close
 to the old flat red so exposure does not have to change.
@@ -172,7 +173,21 @@ def main():
     Image.fromarray(np.uint8(np.clip(orm, 0.0, 1.0) * 255.0 + 0.5), "RGB").save(
         os.path.join(out_dir, "red_wear_orm.png")
     )
-    print("wrote sandbox/red_wear.png and sandbox/red_wear_orm.png")
+
+    # ---- tangent-space normal map from the paint relief ------------------------
+    height = 1.0 - 0.55 * chip - 0.35 * scratch - 0.12 * speck
+    gx = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) * 0.5
+    gy = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) * 0.5
+    strength = 1.2
+    nx = -gx * strength
+    ny = -gy * strength
+    nz = np.ones_like(height)
+    inv = 1.0 / np.sqrt(nx * nx + ny * ny + nz * nz)
+    normal = np.stack([nx * inv, ny * inv, nz * inv], axis=-1) * 0.5 + 0.5
+    Image.fromarray(np.uint8(np.clip(normal, 0.0, 1.0) * 255.0 + 0.5), "RGB").save(
+        os.path.join(out_dir, "red_wear_normal.png")
+    )
+    print("wrote sandbox/red_wear.png, red_wear_orm.png and red_wear_normal.png")
 
 
 if __name__ == "__main__":
