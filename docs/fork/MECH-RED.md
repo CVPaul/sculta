@@ -6641,6 +6641,15 @@ unchanged.
   29 env). Preview equals rigged rest (`d3c5bd88…840cd128`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 571 — bicep vent slots (v0.584)
+
+- Detail pass: two black vertical vents per side (`upper_front_vent_a/b`, 0.035×0.02×0.14)
+  cut into the new red front bicep plate, x=±0.07 from the arm axis. They are in the upper
+  arm joint carries and scale with the arm. Four new parts.
+- Model **1222 parts**; rig **16 joints, 1221 driven**; `desert.pipe` **1250** (1221 mech +
+  29 env). Preview equals rigged rest (`cc131c8a…23c41544`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
