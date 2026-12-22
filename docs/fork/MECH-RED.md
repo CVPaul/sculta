@@ -6519,6 +6519,16 @@ unchanged.
   29 env). Preview equals rigged rest (`1b9fbef2…91d37b8d`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 559 — reduce white paint speckle (v0.572)
+
+- Material pass: chip clusters 18→15, scattered chips 150→100, scuffs 60→50, scratches
+  180→150, specks 380→300. Chipped-metal base 0.36→0.32 grey, chip roughness 0.40→0.43
+  and chip metallic 0.62→0.56. The albedo, ORM and normal maps regenerate; the red panels
+  read cleaner while edge wear and scratches remain. No geometry change.
+- Model **1201 parts**; rig **16 joints, 1200 driven**; `desert.pipe` **1229** (1200 mech +
+  29 env). Preview equals rigged rest (`5298add4…7704e5f0`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
