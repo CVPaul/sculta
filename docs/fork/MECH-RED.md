@@ -6632,6 +6632,15 @@ unchanged.
   29 env). Preview equals rigged rest (`6459f4ec…17be5b18a`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 570 — red front bicep plates (v0.583)
+
+- Structure pass: new `upper_front_plate_*` (0.26×0.08×0.30, red) on the front of each
+  upper arm at y=-0.24, z=3.13, covering the dark bicep tube with armor. It is in the
+  upper-arm joint carries and receives the arm stretch/thickening. Two new parts.
+- Model **1218 parts**; rig **16 joints, 1217 driven**; `desert.pipe` **1246** (1217 mech +
+  29 env). Preview equals rigged rest (`d3c5bd88…840cd128`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
