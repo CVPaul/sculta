@@ -6470,6 +6470,15 @@ unchanged.
   29 env). Preview equals rigged rest (`1bea5337…0ed76e7aae`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 554 — add yoke ridge and bolts (v0.567)
+
+- Detail pass: each `shoulder_yoke_cap` gets a raised bright-red center strip
+  (0.30×0.07×0.025) with the same 8° roll and two steel bolts on its front face. The new
+  V collar now has a layered highlight and fasteners. Six new parts; root-carried.
+- Model **1201 parts**; rig **16 joints, 1200 driven**; `desert.pipe` **1229** (1200 mech +
+  29 env). Preview equals rigged rest (`811ba43d…c305f3b7`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
