@@ -972,7 +972,7 @@ def build():
             (1.00 * side, -0.29, 3.48), (0.96 * side, -0.32, 3.36), (0.92 * side, -0.29, 3.25),
         ], 0.020, "steel"))
         add(bevel_box("shoulder_yoke_" + tag, (0.50, 0.24, 0.14), (0.62 * side, 0.08, 3.98), 0.03, "frame", rot=(0, 8 * side, 0)))
-        add(bevel_box("shoulder_yoke_cap_" + tag, (0.38, 0.18, 0.05), (0.62 * side, 0.02, 4.055), 0.015, "red_dark", rot=(0, 8 * side, 0)))
+        add(bevel_box("shoulder_yoke_cap_" + tag, (0.38, 0.18, 0.05), (0.62 * side, 0.02, 4.055), 0.015, "red_mid", rot=(0, 8 * side, 0)))
         add(bevel_box("shoulder_yoke_ridge_" + tag, (0.30, 0.07, 0.025), (0.62 * side, 0.02, 4.095), 0.008, "red", rot=(0, 8 * side, 0)))
         add(bolt("shoulder_yoke_bolt_a_" + tag, 0.50 * side, -0.085, 4.072, r=0.012, h=0.014))
         add(bolt("shoulder_yoke_bolt_b_" + tag, 0.74 * side, -0.085, 4.038, r=0.012, h=0.014))

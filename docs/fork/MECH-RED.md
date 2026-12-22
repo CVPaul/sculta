@@ -7027,6 +7027,15 @@ unchanged.
   29 env). Preview equals rigged rest (`a5eeccec…c252ba8`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 613 — brighter collar caps (v0.626)
+
+- Material pass: `shoulder_yoke_cap_*` switches red_dark → red_mid. The V-collar bars
+  behind the head now read as red armor like the concept, with the dark base and bright
+  ridge still giving depth. No count change.
+- Model **1295 parts**; rig **16 joints, 1294 driven**; `desert.pipe` **1323** (1294 mech +
+  29 env). Preview equals rigged rest (`638b0af3…ede650e3a`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
