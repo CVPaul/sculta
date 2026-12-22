@@ -6280,6 +6280,15 @@ unchanged.
   29 env). Preview equals rigged rest (`a1079f04…b76e4e34`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 535 — widen the helmet crown (v0.548)
+
+- Shape pass: the head loft's top two rings widen — z=4.33 from 0.18×0.20 to 0.21×0.22,
+  z=4.39 from 0.12×0.14 to 0.16×0.17. The dome is less conical and stays 0.77 tall; brow,
+  pods, neck and all other head parts unchanged. No new parts.
+- Model **1176 parts**; rig **16 joints, 1175 driven**; `desert.pipe` **1204** (1175 mech +
+  29 env). Preview equals rigged rest (`3244fceb…38ecf790`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
