@@ -6816,6 +6816,15 @@ unchanged.
   29 env). Preview equals rigged rest (`adc214a7…65bffb`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 590 — V plate fasteners (v0.603)
+
+- Detail pass: three steel bolts on the lower-chest V plate — two at x=±0.16, z=3.12 and
+  one at the tip x=0, z=2.96, y=-0.615. The V shield now reads as bolted armor. Three new
+  parts, in the chest scale group.
+- Model **1282 parts**; rig **16 joints, 1281 driven**; `desert.pipe` **1310** (1281 mech +
+  29 env). Preview equals rigged rest (`03b95807…1392025d`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
