@@ -6807,6 +6807,15 @@ unchanged.
   29 env). Preview equals rigged rest (`06c3659f…d5c45b`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 589 — widen the chest (v0.602)
+
+- Proportion pass: the chest/pec group X scale returns from 0.97 to 1.0. The broad
+  breastplate now matches the widened shoulders better; pecs, core, side vents and pecs'
+  bolts all move with the chest. No count change.
+- Model **1279 parts**; rig **16 joints, 1278 driven**; `desert.pipe` **1307** (1278 mech +
+  29 env). Preview equals rigged rest (`adc214a7…65bffb`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
