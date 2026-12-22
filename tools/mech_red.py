@@ -770,6 +770,14 @@ def build():
 
 
     add(bevel_box("crest_base", (0.15, 0.30, 0.08), (0, 0.0, 4.29), 0.03, "red_dark"))
+    face_narrow = (
+        "faceplate", "brow", "chin", "jaw_", "face_bar_", "face_vent_",
+        "cheek_", "eye_", "mouth_vent", "visor_hood",
+    )
+    for i, element in enumerate(parts):
+        name = element.split("=", 1)[0].strip()
+        if name.startswith(face_narrow):
+            parts[i] += "\n  | scale(0.90, 1, 1)"
     for i in range(head_start, len(parts)):
         name = parts[i].split("=", 1)[0].strip()
         if not name.startswith("neck"):

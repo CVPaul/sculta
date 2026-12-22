@@ -6401,6 +6401,17 @@ unchanged.
   29 env). Preview equals rigged rest (`5534b3fe…cb2c52bb`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 547 — narrow the face mask 10% (v0.560)
+
+- Shape pass: the face parts (faceplate, brow, chin, jaws, face bars/vents, cheeks, eye
+  sockets and eyes, mouth vent, visor hood) scale X 0.90 about the head centreline before
+  the head transform. The eyes move closer, the chin/jaw taper, and more of the side
+  temple/helmet stays visible, so the mask no longer spans the full dome. Ear pods,
+  temples, neck and skull loft untouched. No new parts.
+- Model **1187 parts**; rig **16 joints, 1186 driven**; `desert.pipe` **1215** (1186 mech +
+  29 env). Preview equals rigged rest (`1076ef0d…ae8b2dfe`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
