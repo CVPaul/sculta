@@ -742,6 +742,8 @@ def build():
     add(bevel_box("brow", (0.34, 0.11, 0.055), (0, -0.19, 4.225), 0.03, "red_dark"))
     add(bevel_box("brow_v_l", (0.16, 0.08, 0.045), (-0.10, -0.205, 4.235), 0.02, "red_dark", rot=(0, 18, 0)))
     add(bevel_box("brow_v_r", (0.16, 0.08, 0.045), (0.10, -0.205, 4.235), 0.02, "red_dark", rot=(0, -18, 0)))
+    add(bolt("brow_v_bolt_l", -0.10, -0.25, 4.235, r=0.010, h=0.014))
+    add(bolt("brow_v_bolt_r", 0.10, -0.25, 4.235, r=0.010, h=0.014))
     add(bevel_box("visor_hood", (0.32, 0.07, 0.035), (0, -0.285, 4.175), 0.017, "red_dark"))
     add(bevel_box("eye_bridge", (0.075, 0.028, 0.026), (0, -0.303, 4.09), 0.008, "red_dark"))
     add(bevel_box("face_ridge", (0.016, 0.025, 0.20), (0, -0.305, 4.14), 0.005, "red"))

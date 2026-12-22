@@ -7045,6 +7045,15 @@ unchanged.
   29 env). Preview equals rigged rest (`dd70cefc…c72aeea94`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 615 — brow plate bolts (v0.628)
+
+- Detail pass: one small steel bolt at the centre of each V brow plate (x=±0.10,
+  y=-0.25, z=4.235). The brow pieces now read as bolted face armor above the eye
+  sockets. Two new parts, carried by the head through the brow prefix.
+- Model **1297 parts**; rig **16 joints, 1296 driven**; `desert.pipe` **1325** (1296 mech +
+  29 env). Preview equals rigged rest (`bb8b11f2…0d5b91a0d`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
