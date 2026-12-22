@@ -6852,6 +6852,15 @@ unchanged.
   29 env). Preview equals rigged rest (`e1447c75…f43b3c78`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 594 — straighter gun mount (v0.607)
+
+- Pose/mount pass: gun group Y rotation 20° → 12°, still pivoting at (1.20, 0, 1.927).
+  The barrel hangs closer to vertical like the concept's rifle; the hand still sits over
+  the receiver and the grip reads held. No count change.
+- Model **1287 parts**; rig **16 joints, 1286 driven**; `desert.pipe` **1315** (1286 mech +
+  29 env). Preview equals rigged rest (`cf474ade…74f1e2a`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
