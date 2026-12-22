@@ -466,6 +466,7 @@ def build():
     add(bolt("chest_v_bolt_a", -0.16, -0.615, 3.12, r=0.012, h=0.016))
     add(bolt("chest_v_bolt_b", 0.16, -0.615, 3.12, r=0.012, h=0.016))
     add(bolt("chest_v_bolt_c", 0.0, -0.615, 2.96, r=0.012, h=0.016))
+    add(bevel_box("chest_v_spine", (0.022, 0.03, 0.22), (0.0, -0.615, 3.11), 0.006, "red_dark"))
 
 
     pec_pts = [
