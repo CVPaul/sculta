@@ -7126,6 +7126,15 @@ unchanged.
   29 env). Rest/preview still `47c126ad…17d61779`; hero pose changed. Strict eval and full
   views exit 0. Not 1:1; goal active.
 
+## Round 624 — broader, lower shoulder pads (v0.637)
+
+- Proportion pass: pad group X scale 1.0 → 1.05 and Z scale 1.0 → 0.96, keeping the 30°
+  tilt and 0.15 lift. The pads read broader and a little shorter, closer to the concept's
+  wide sloped pauldrons; all hardware scales with them. No count change.
+- Model **1303 parts**; rig **16 joints, 1302 driven**; `desert.pipe` **1331** (1302 mech +
+  29 env). Preview equals rigged rest (`51ea18c0…12f0626`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

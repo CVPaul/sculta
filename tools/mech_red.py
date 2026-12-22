@@ -1563,10 +1563,10 @@ def build():
             parts[i] += f"\n  | rot(0, {v(tilt * side)}, 0)"
             parts[i] += f"\n  | move({v(1.03 * side)}, 0, {v(3.55)})"
             parts[i] += f"\n  | move(0, 0, {v(-3.55)})"
-            parts[i] += "\n  | scale(1, 1, 1.00)"
+            parts[i] += "\n  | scale(1, 1, 0.96)"
             parts[i] += f"\n  | move(0, 0, {v(3.55)})"
             parts[i] += f"\n  | move({v(-1.03 * side)}, 0, 0)"
-            parts[i] += "\n  | scale(1.0, 1, 1)"
+            parts[i] += "\n  | scale(1.05, 1, 1)"
             parts[i] += f"\n  | move({v(1.03 * side)}, 0, 0)"
             parts[i] += "\n  | move(0, 0, 0.15)"
     for i, element in enumerate(parts):
