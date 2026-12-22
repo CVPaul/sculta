@@ -6945,6 +6945,15 @@ unchanged.
   29 env). Preview equals rigged rest (`eeebe530…36983c2b`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 604 — angle the upper-arm front plates (v0.617)
+
+- Shape pass: the upper-arm front plate and its two vent slots get a 2.5° yaw about the
+  inner edge (x=±0.95), outer edge swept back. The bicep armor now wraps like the
+  forearm, thigh and shin. No count change.
+- Model **1291 parts**; rig **16 joints, 1290 driven**; `desert.pipe` **1319** (1290 mech +
+  29 env). Preview equals rigged rest (`2eb7c824…95a15d70`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
