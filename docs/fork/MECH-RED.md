@@ -7036,6 +7036,15 @@ unchanged.
   29 env). Preview equals rigged rest (`638b0af3…ede650e3a`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 614 — wider red helmet crest (v0.627)
+
+- Head shape: `crest_ridge` 0.035×0.30×0.030 → 0.055×0.34×0.040 and red_dark → red. The
+  crown now has a broader raised centre ridge, like the concept helmet, without reading
+  as a fin. No count change.
+- Model **1295 parts**; rig **16 joints, 1294 driven**; `desert.pipe` **1323** (1294 mech +
+  29 env). Preview equals rigged rest (`dd70cefc…c72aeea94`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
