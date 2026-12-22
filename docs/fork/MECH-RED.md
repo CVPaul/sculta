@@ -6359,6 +6359,17 @@ unchanged.
   29 env). Preview equals rigged rest (`6e76c916…3c33d8d2`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 543 — bridge the head-shoulder gap with yokes (v0.556)
+
+- Structure pass: new `shoulder_yoke_*` assembly per side — a 0.50×0.24×0.14 frame bridge
+  at x=±0.62, y=0.08, z=3.98, a red_dark 0.38×0.18×0.05 cap over it, and a steel hose
+  across the front. It fills the empty area between the lowered head and the raised pads,
+  making the upper torso read as one armored mass. Six new parts, root-carried and never
+  moved by the head or pad transforms.
+- Model **1182 parts**; rig **16 joints, 1181 driven**; `desert.pipe` **1210** (1181 mech +
+  29 env). Preview equals rigged rest (`a664a98a…255fb274`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
