@@ -7220,6 +7220,15 @@ unchanged.
   29 env). Preview equals rigged rest (`58aaa8e9…f720b98b`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 634 — redder codpiece sides (v0.647)
+
+- Material pass: `codpiece_side_r/l` switch red_dark → red_mid, so the pelvis shield
+  sides join the red codpiece ridge and top plate; the steel lower cap still separates
+  the crotch. No count change.
+- Model **1306 parts**; rig **16 joints, 1305 driven**; `desert.pipe` **1334** (1305 mech +
+  29 env). Preview equals rigged rest (`20b7a5f1…0185c0b5`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
