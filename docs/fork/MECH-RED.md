@@ -7164,6 +7164,16 @@ unchanged.
   29 env). Preview equals rigged rest (`9fe14f88…5cb8b4f71`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 628 — refresh GLB and turnaround (v0.641)
+
+- Deliverable refresh: re-exported `sandbox/mechR.glb` from the current pipe (1.94 s,
+  8,030,288 bytes; includes the red ear pods, visor, bicep grille, broad shoulder pads).
+  `sculta inspect` reads V=86,488 F=168,436 WT=ok. Rebuilt the local
+  `sandbox/mechR-turnaround.png` (rest/side/back/pose, 2,022,287 bytes).
+- Model **1305 parts**; rig **16 joints, 1304 driven**; `desert.pipe` **1333** (1304 mech +
+  29 env). Geometry unchanged; preview equals rigged rest (`9fe14f88…5cb8b4f71`); strict
+  eval and full views exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
