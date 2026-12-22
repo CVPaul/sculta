@@ -7174,6 +7174,15 @@ unchanged.
   29 env). Geometry unchanged; preview equals rigged rest (`9fe14f88…5cb8b4f71`); strict
   eval and full views exit 0. Not 1:1; goal active.
 
+## Round 629 — redder shoulder rims (v0.642)
+
+- Material pass: `pad_rim_*` switches red_dark → red_mid, so the outer shoulder frame
+  joins the red pad top and shell while its five steel bolts keep the edge detail. No
+  count change.
+- Model **1305 parts**; rig **16 joints, 1304 driven**; `desert.pipe` **1333** (1304 mech +
+  29 env). Preview equals rigged rest (`35174102…0f80a9548`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
