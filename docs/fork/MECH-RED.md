@@ -6330,6 +6330,16 @@ unchanged.
   29 env). Preview equals rigged rest (`29f94422…8f231e`); strict eval, full views and 2K
   hero exit 0. Not 1:1; goal active.
 
+## Round 540 — flare the hip skirts outward (v0.553)
+
+- Proportion pass: the hip-skirt group's post-roll X scale 1.00→1.10 about the hip
+  pivot (x=±0.47), on top of the existing 8° roll. The skirt plates, trim, rear plates
+  and their bolts flare outward a little, giving the waist a broader armored hip line.
+  Thighs, pelvis and legs untouched; no new parts.
+- Model **1176 parts**; rig **16 joints, 1175 driven**; `desert.pipe` **1204** (1175 mech +
+  29 env). Preview equals rigged rest (`40546e18…b7523986`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.

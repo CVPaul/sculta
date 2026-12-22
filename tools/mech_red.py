@@ -1481,7 +1481,7 @@ def build():
             parts[i] += f"\n  | rot(0, {v(-8.0 * side)}, 0)"
             parts[i] += f"\n  | move({v(0.47 * side)}, 0, {v(hip_pivot_z)})"
             parts[i] += f"\n  | move({v(-0.47 * side)}, 0, 0)"
-            parts[i] += "\n  | scale(1.00, 1, 1)"
+            parts[i] += "\n  | scale(1.10, 1, 1)"
             parts[i] += f"\n  | move({v(0.47 * side)}, 0, 0)"
     for i, element in enumerate(parts):
         name = element.split("=", 1)[0].strip()
