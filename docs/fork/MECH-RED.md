@@ -7063,6 +7063,16 @@ unchanged.
   29 env). Preview equals rigged rest (`1d556275…f12fa97cd7`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 617 — export the GLB (v0.630)
+
+- Deliverable: `sandbox/mechR.glb` exported with `sculta eval --strict --scene --out
+  sandbox/mechR.glb < sandbox/mechR.pipe` (1.52 s, 7,943,588 bytes). `sculta inspect`
+  reads it back as V=86,296 F=168,076 WT=ok and lists the named part tree. The source
+  pipes remain the editable source; the GLB is the transfer file for Blender / three.js.
+- Model **1299 parts**; rig **16 joints, 1298 driven**; `desert.pipe` **1327** (1298 mech +
+  29 env). Preview equals rigged rest (`1d556275…f12fa97cd7`); strict eval and full views
+  exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
