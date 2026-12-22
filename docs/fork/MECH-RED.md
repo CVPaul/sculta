@@ -6191,6 +6191,16 @@ unchanged.
   29 env). Preview equals rigged rest (`6f2c43c1…5bd624`); strict eval, full views and 2K
   hero exit 0. Red panels read cleaner with wear still present. Not 1:1; goal active.
 
+## Round 526 — widen and lengthen the feet (v0.539)
+
+- Proportion pass: the foot group (`boot_`, `sole_`, `toe_`, `heel_`, `foot_`, `instep_`)
+  scales X 1.08 / Y 1.06 about each foot center instead of 1.00. Boots now overhang the
+  shin edges more and the toe/heel reach reads heavier, matching the planted stance better.
+  Ankles, shins and ground untouched; no new parts.
+- Model **1168 parts**; rig **16 joints, 1167 driven**; `desert.pipe` **1196** (1167 mech +
+  29 env). Preview equals rigged rest (`b17a2d5a…0fccce8`); strict eval, full views and 2K
+  hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
