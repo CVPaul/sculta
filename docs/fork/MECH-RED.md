@@ -6751,6 +6751,15 @@ unchanged.
   29 env). Preview equals rigged rest (`cafbc571…f4c4ae6`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 583 — rounder shoulder shell (v0.596)
+
+- Shape pass: shoulder caps `power` 3.2 → 2.8 for the main pauldron, top cap and outer
+  shell. The superellipse cross-section is less boxy, so the pads round off at the
+  top/front while the rim, vents and corner bolts still sit on the shell. No count change.
+- Model **1264 parts**; rig **16 joints, 1263 driven**; `desert.pipe` **1292** (1263 mech +
+  29 env). Preview equals rigged rest (`a8a78717…0dde5b8c`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
