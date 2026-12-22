@@ -7147,6 +7147,14 @@ unchanged.
   29 env). Preview equals rigged rest (`541f733e…fc6fbcf9d5`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 626 — redder ear pods (v0.639)
+
+- Material pass: `ear_pod_*` switches red_dark → red_mid; the ear pod shells now join the
+  red helmet while the steel rings and frame caps keep their contrast. No count change.
+- Model **1303 parts**; rig **16 joints, 1302 driven**; `desert.pipe` **1331** (1302 mech +
+  29 env). Preview equals rigged rest (`c8c59d7c…b56b89fb3`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
