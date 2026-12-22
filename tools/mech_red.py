@@ -1000,7 +1000,7 @@ def build():
         parts[-1] += f"\n  | move({v(-1.29 * side)}, {v(0.02)}, {v(-3.07)})"
         parts[-1] += "\n  | rot(0, 0, 90)"
         parts[-1] += f"\n  | move({v(1.29 * side)}, {v(0.02)}, {v(3.07)})"
-        add(bevel_box("upper_outer_plate_" + tag, (0.04, 0.28, 0.36), (1.38 * side, -0.02, 3.07), 0.015, "red_dark",
+        add(bevel_box("upper_outer_plate_" + tag, (0.04, 0.28, 0.36), (1.38 * side, -0.02, 3.07), 0.015, "red_mid",
                       cutouts=[(0.12, 0.10, 0.14, 0.0, 0.0, 0.0)]))
         add(bevel_box("upper_outer_backing_" + tag, (0.03, 0.12, 0.16), (1.35 * side, -0.02, 3.07), 0.006, "frame"))
         upper_front_plate_pts = [(-0.10, -0.15), (0.10, -0.15), (0.14, 0.02),

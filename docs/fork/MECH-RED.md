@@ -7110,6 +7110,14 @@ unchanged.
   29 env). Preview equals rigged rest (`301f6205…6fa3fe208`); strict eval, full views and
   2K hero exit 0. Not 1:1; goal active.
 
+## Round 622 — redder upper-arm outer plates (v0.635)
+
+- Material pass: `upper_outer_plate_*` switches red_dark → red_mid, matching the red
+  bicep front and forearm side armor; the dark backing and vents remain. No count change.
+- Model **1303 parts**; rig **16 joints, 1302 driven**; `desert.pipe` **1331** (1302 mech +
+  29 env). Preview equals rigged rest (`47c126ad…17d61779`); strict eval, full views and
+  2K hero exit 0. Not 1:1; goal active.
+
 ## Next passes
 
 1. Shoulder and chest layering: outer rim, inset panels, cut-outs; reduce the slab read.
